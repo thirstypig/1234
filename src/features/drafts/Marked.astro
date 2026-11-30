@@ -1,0 +1,27 @@
+---
+// Each [PRACTICE: Qn] / [ATTORNEY: Qn] marker renders as a small "to confirm" highlight that links to
+// its question on /en/questions/. data-draft-gap is what the tests and scripts/draft-guard.mjs look for.
+import { QUESTIONS_PATH, gapLabel, splitMarkers } from '../../lib/drafts';
+
+interface Props { text: string }
+// Back-to-back markers ("[PRACTICE: Q5] [ATTORNEY: Q6]") become one highlight that names every question
+// and links to the first, so the page never reads "to confirm to confirm".
+type Part = { text: string; ids?: string[] };
+const parts: Part[] = [];
+for (const p of splitMarkers(Astro.props.text)) {
+  const last = parts[parts.length - 1];
+  const prev = parts[parts.length - 2];
+  if (p.marker && last?.ids) last.ids.push(p.marker.id);
+  else if (p.marker && !last?.ids && last && !last.text.trim() && prev?.ids) { parts.pop(); prev.ids.push(p.marker.id); }
+  else parts.push(p.marker ? { text: p.text, ids: [p.marker.id] } : { text: p.text });
+}
+const label = (ids: string[]) => ids.map((id) => gapLabel(id)).join('; ');
+---
+{parts.map((p) => p.ids
+  ? <a class="c-draft-gap" data-draft-gap={p.ids[0]} href={`${QUESTIONS_PATH}#${p.ids[0]}`} title={label(p.ids)} aria-label={label(p.ids)}>to confirm</a>
+  : p.text)}
+<style>
+  /* Inline, so nothing shifts; #22304A on #FCEBA8 is about 11:1. */
+  .c-draft-gap { background: var(--butter); color: var(--text-primary); padding: 0 4px; border-radius: var(--radius-sm); font-size: 0.875em; font-weight: var(--w-label, 600); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .c-draft-gap:hover, .c-draft-gap:focus-visible { background: var(--accent); }
+</style>

@@ -1,0 +1,12 @@
+---
+import { REVIEW } from '../../lib/site-mode';
+import { DRAFTS, draftStaticPaths } from '../../lib/drafts';
+import QuestionsPage from '../../features/drafts/QuestionsPage.astro';
+import DraftPageView from '../../features/drafts/DraftPageView.astro';
+
+// Review copy only: each draft page at its real address (/en/<slug>/) plus /en/questions/.
+// Production builds get none of these routes (scripts/draft-guard.mjs enforces it).
+export const getStaticPaths = () => draftStaticPaths(REVIEW);
+const page = DRAFTS.pages.find((p) => p.slug === Astro.params.draft);
+---
+{page ? <DraftPageView page={page} /> : <QuestionsPage />}

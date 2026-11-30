@@ -1,0 +1,23 @@
+---
+// Same markup and classes as components/FaqAccordion.astro (live pages use that one), but answers go
+// through Marked so [PRACTICE: Qn] markers become "to confirm" links, and there is no hardcoded id.
+// Questions stay plain text: a link inside <summary> would be a control inside a control
+// (validateDrafts rejects markers there).
+import Icon from '../../components/Icon.astro';
+import Marked from './Marked.astro';
+
+interface Props { title: string; items: { q: string; a: string }[] }
+const { title, items } = Astro.props;
+---
+<section class="ui-section c-paper">
+  <div class="ui-wrap">
+    <div class="ui-faq-wrap">
+      <h2 class="ui-h2">{title}</h2>
+      <ul class="ui-faq">
+        {items.map((it, i) => (
+          <li><details open={i === 0}><summary><Icon name="question" /><span>{it.q}</span><span class="ui-plus" aria-hidden="true"></span></summary><div class="ui-answer"><p class="ui-body"><Marked text={it.a} /></p></div></details></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { draftPath, type DraftQuestion } from '../../lib/drafts';
+
+interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean }
+const { questions, after, anchors = true } = Astro.props;
+---
+<ol class="c-draft-questions ui-stack">
+  {questions.map((q) => (
+    <li id={anchors ? q.id : undefined}>
+      <b>{q.id}. {q.topic}.</b> {q.text}{' '}
+      {q.for === 'practice' ? <em>For Dr. Woo.</em> : <em>For the attorney.</em>}
+      <span class="c-until">For now: {q.forNow}</span>
+      {after?.[q.id] && (
+        <span class="c-asked">Asked on: {after[q.id].map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}</span>
+      )}
+    </li>
+  ))}
+</ol>
+<style>
+  .c-draft-questions { padding-left: var(--space-4); margin: 0; }
+  .c-until, .c-asked { display: block; color: var(--text-secondary); }
+</style>

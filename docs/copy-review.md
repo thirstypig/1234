@@ -197,3 +197,48 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
   - The booking form is hidden (`BOOKING_FORM_ENABLED` in `src/lib/cta.ts`) until requests reach the office through a service covered by a BAA. Every "Book a consultation" link goes to the Call section of the contact page. New call-only drafts: the contact lead "Call either clinic to book a consultation." (請來電預約諮詢，兩間診所皆可。/ 请来电预约咨询，两家诊所均可。), the locations line "Call either clinic to book" (來電預約，兩間診所皆可 / 来电预约，两家诊所均可) and the booking band "Call either clinic and we’ll find a time that works for your family." (請來電，我們會為您安排合適的時間。/ 请来电，我们会为您安排合适的时间。).
   - The terms notice now gives the Walnut address instead of "opening soon" (即將開幕 / 即将开业), and the notice of privacy practices covers "our Walnut office" instead of "when it opens" (即將開設 / 即将开设).
   - The notices now describe call-only booking (2026-11-18), in all three languages. Privacy: no forms and no personal information collected through the site; the form fields, Cloudflare, booking-request retention, form security, the children's form note and the form-related choices are removed. Terms: the "Booking requests" section is removed, and the emergency, doctor–patient and acceptable-use lines no longer mention the form. Accessibility: keyboard access covers pages and menus only. Notice of privacy practices: the last paragraph no longer gives "a booking request" as an example. When the form returns, restore the wording from git history and name the BAA-covered service in the privacy notice.
+
+## Draft pages for review (2026-11-30)
+
+Nine new pages, drafted by Claude, are on the review copy only (English, not on the live site; the production deploy refuses to build with them). Each page is at the address it would have live, for example `https://1234.pasadenaworks.com/en/faq/`, looks as it would live, and is in the review copy's menu: "FAQ" in the desktop header, and all nine pages plus "Questions for the practice" in the mobile menu and the footer's "Learn more" row. Where a page needs an answer, it shows a small yellow "to confirm" highlight that links to the question on `https://1234.pasadenaworks.com/en/questions/`, which lists every page (with how it appears in Google), every question below, and the documents that would help. The copy is in `src/content/drafts/en.json`, where the spots are marked "[PRACTICE: Q#]" or "[ATTORNEY: Q#]". A page goes live only after its questions are answered and the owner approves it.
+
+### Pages
+
+- [ ] **Parent questions** (`/en/faq/`, batch 1, draft): Q1 to Q6.
+- [ ] **Your first visit** (`/en/first-visit/`, batch 1, draft): Q3, Q7 to Q9.
+- [ ] **Cost and insurance** (`/en/cost-insurance/`, batch 1, draft): Q3, Q4, Q10 to Q12.
+- [ ] **Our Alhambra clinic** (`/en/alhambra/`, batch 1, draft): Q13, Q14.
+- [ ] **Our Walnut clinic** (`/en/walnut/`, batch 1, draft): Q15, Q16.
+- [ ] **Dr. Paul T. Woo, Optometrist** (`/en/dr-woo/`, batch 1, draft): Q17 to Q20.
+- [ ] **Nearsightedness in children** (`/en/myopia-in-children/`, batch 2, draft): Q6, Q21, Q22.
+- [ ] **Ortho-K and other options** (`/en/ortho-k-vs-options/`, batch 2, draft): Q23, Q24.
+- [ ] **Caring for Ortho-K lenses** (`/en/lens-care/`, batch 2, draft): Q4, Q25, Q26.
+
+### Questions
+
+- [ ] **Q1 Starting age** (For Dr. Woo): youngest age he usually starts a child, and anything that makes a parent wait. The site's two age ranges stay as they are.
+- [ ] **Q2 Lens handling and training** (For Dr. Woo): who teaches the child, at which visit, how long, and up to what age parents handle the lenses.
+- [ ] **Q3 Price and what it includes** (For Dr. Woo): a price range for a full fitting and what it covers (exam, lenses, follow-ups, care kit, replacement), and any consultation fee.
+- [ ] **Q4 Replacement lenses** (For Dr. Woo): cost and wait for a lost or broken lens, any warranty, how often lenses are replaced, and two lines the answer could say.
+- [ ] **Q5 When the lenses come out, or treatment stops** (For Dr. Woo): how long clear vision lasts after a skipped night, and what happens to vision when a family stops.
+- [ ] **Q6 Slowing nearsightedness** (For the attorney): may the FAQ and the nearsightedness page say anything about how nearsightedness changes as children grow, and in what words.
+- [ ] **Q7 Visit length** (For Dr. Woo): how long to plan for the first visit and whether screening, exam and results are the same day.
+- [ ] **Q8 What to bring** (For Dr. Woo): what families bring to the first visit, and whether a medical history form can be filled in beforehand (please send it).
+- [ ] **Q9 Follow-up schedule** (For Dr. Woo): when the follow-up visits are and how often after the correction phase ends.
+- [ ] **Q10 Insurance** (For Dr. Woo): which plans the practice accepts, or whether it gives an itemized receipt for out-of-network reimbursement.
+- [ ] **Q11 Payment plans** (For Dr. Woo): installments or medical financing, what the site may say about terms, and which payment methods are taken.
+- [ ] **Q12 FSA and HSA** (For Dr. Woo): whether families pay with FSA or HSA cards; the site would only say families can ask.
+- [ ] **Q13 Alhambra parking and transit** (For Dr. Woo): where to park, whether it is free, how to find suite #105, and nearby bus lines.
+- [ ] **Q14 Services at Alhambra** (For Dr. Woo): whether every service on How it works is offered at Alhambra.
+- [ ] **Q15 Services at Walnut** (For Dr. Woo): which services families can book at Walnut compared with Alhambra (the site still shows no hours).
+- [ ] **Q16 Walnut parking** (For Dr. Woo): where to park at 20265 Valley Blvd., whether it is free, and how to find suite #E.
+- [ ] **Q17 Training and timeline** (For Dr. Woo): whether the order of events on the About page is right, and anything to add (graduation years, residency, fellowship, certification).
+- [ ] **Q18 California license number** (For Dr. Woo): his license number and whether he wants it shown.
+- [ ] **Q19 Other professional memberships** (For Dr. Woo): other real memberships to list, with years if wanted.
+- [ ] **Q20 Why Ortho-K** (For Dr. Woo): one to three sentences, in his own words, on why he has focused on Ortho-K for over 30 years.
+- [ ] **Q21 Exam ages and how often** (For Dr. Woo): how often a nearsighted child, or one wearing Ortho-K, should come in for an exam.
+- [ ] **Q22 Explaining nearsightedness, and signs parents notice** (For Dr. Woo): whether he likes the plain explanation of a nearsighted eye, and which warning signs to keep, add or remove.
+- [ ] **Q23 Options the practice offers** (For Dr. Woo): which of the five options (glasses, soft lenses, designed soft lenses, atropine, Ortho-K) the practice offers, and whether each "may suit" line matches how he explains it.
+- [ ] **Q24 Wording for designed daytime lenses and atropine** (For the attorney): may the site name products, say what these options are meant to do, or use the term "myopia-control lenses", and in what words.
+- [ ] **Q25 Lens-care routine and supplies** (For Dr. Woo): which solutions, drops and cases families get, and the night, morning and weekly steps word by word.
+- [ ] **Q26 Where the aftercare tips live** (For Dr. Woo): when the lens-care page goes live, should the tips on How it works stay, shrink to a link, or move.

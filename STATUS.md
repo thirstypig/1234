@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-11-18
+**Last updated:** 2026-11-30
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Optometric Center, an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -35,6 +35,8 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Opt
 - Attorney PDFs rebuilt with the new name but not uploaded to R2; private Worker not redeployed.
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
 
+- Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site.
+
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.
 - Google profile (2026-11-18): two old review replies to replace (one discusses a patient's payment); no Walnut listing; a duplicate "Paul T. Woo, OD" listing.
@@ -53,3 +55,4 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Opt
 - Opening hours, placeholder copy and unanswered FAQs removed (2026-11-07).
 - Practice name "1234 Ortho-K Vision Care" → "1234 Eye Care Clinic & Optometric Center" (matches Google); Chinese name unchanged (2026-11-18).
 - Walnut no longer "Opening soon"; booking form disabled (2026-11-07); notices rewritten for phone-only booking rather than waiting for a booking service (2026-11-18).
+- The production deploy now runs a draft-leak guard (`scripts/draft-guard.mjs`, from `assemble.sh`): it fails the build if any draft page, the questions page, a link to either, a "to confirm" highlight or draft text reaches the live output (2026-11-30).
