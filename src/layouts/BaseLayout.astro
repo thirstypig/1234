@@ -12,7 +12,7 @@ interface Props {
   page: PageId;
   title: string;
   description?: string;
-  /** Review-only draft pages: their own canonical, and no hreflang (they have no translations). */
+  /** Review-only draft pages: their own canonical, no hreflang (they have no translations), and their menu link marked current. */
   draftPath?: string;
 }
 const { lang, page, title, description, draftPath } = Astro.props;
@@ -38,9 +38,9 @@ const site = Astro.site?.origin ?? SITE_ORIGIN;
   </head>
   <body>
     <div class="ui-page" lang={HTML_LANG[lang]}>
-      <SiteHeader lang={lang} page={page} />
+      <SiteHeader lang={lang} page={page} draftPath={draftPath} />
       <slot />
-      <SiteFooter lang={lang} page={page} />
+      <SiteFooter lang={lang} page={page} draftPath={draftPath} />
     </div>
   </body>
 </html>

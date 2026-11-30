@@ -7,12 +7,22 @@ import { pathFor, PARENT, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
 import { legacyImage } from '../lib/images';
+import { draftHeaderNav, draftNav } from '../lib/drafts';
+import { REVIEW } from '../lib/site-mode';
 
-interface Props { lang: Lang; page: PageId }
-const { lang, page } = Astro.props;
+interface Props {
+  lang: Lang;
+  page: PageId;
+  /** Set on review-only draft pages (and /en/questions/): marks that menu link as current instead of a live page. */
+  draftPath?: string;
+}
+const { lang, page, draftPath } = Astro.props;
 const t = makeT(lang);
 const NAV: PageId[] = ['about', 'ortho-k', 'testimonials', 'contact'];
-const current = PARENT[page] ?? page;
+const current = draftPath ? undefined : (PARENT[page] ?? page);
+// Review copy, English only: the draft pages join the menu. Both lists are empty in production.
+const draftHeader = draftHeaderNav(REVIEW && lang === 'en');
+const draftMenu = draftNav(REVIEW && lang === 'en');
 const menuId = `ui-menu-${lang}`;
 ---
 <div class="ui-utility"><div class="ui-wrap ui-utility-in"><LanguageSwitcher lang={lang} page={page} /></div></div>
@@ -21,6 +31,7 @@ const menuId = `ui-menu-${lang}`;
     <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}><Image src={legacyImage('1234orthok-com-051.png')} alt={lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`} widths={[180, 360, 540]} sizes="(max-width: 767px) 134px, 174px" loading="eager" /></a>
     <nav class="ui-nav" aria-label="Main">
       {NAV.map((p) => <a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}</a>)}
+      {draftHeader.map((l) => <a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}</a>)}
     </nav>
     <div class="ui-header-tools">
       <Button href={bookHref(lang)} size="sm" cta="book">{t('cta.book')}</Button>
@@ -32,6 +43,11 @@ const menuId = `ui-menu-${lang}`;
       <ul class="ui-sheet-links">
         {(['home', ...NAV] as PageId[]).map((p) => <li><a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}<Icon name="arrow" /></a></li>)}
       </ul>
+      {draftMenu.length > 0 && (
+        <ul class="ui-sheet-links" aria-label="Learn more" style="border-top:var(--border-hairline) solid var(--border)">
+          {draftMenu.map((l) => <li><a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}<Icon name="arrow" /></a></li>)}
+        </ul>
+      )}
       <div class="ui-sheet-foot ui-stack">
         <Button href={bookHref(lang)} block icon="calendar" cta="book">{t('cta.book')}</Button>
         <Button href={MESSAGE_HREF} variant="secondary" block icon="phone" cta="message">{t('cta.message')}</Button>

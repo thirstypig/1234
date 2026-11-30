@@ -4,10 +4,19 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
+import { draftNav } from '../lib/drafts';
+import { REVIEW } from '../lib/site-mode';
 
-interface Props { lang: Lang; page: PageId }
-const { lang, page } = Astro.props;
+interface Props {
+  lang: Lang;
+  page: PageId;
+  /** Set on review-only draft pages: marks that "Learn more" link as current. */
+  draftPath?: string;
+}
+const { lang, page, draftPath } = Astro.props;
 const t = makeT(lang);
+// Review copy, English only: a "Learn more" row of draft-page links. Empty in production.
+const learnMore = draftNav(REVIEW && lang === 'en');
 ---
 <footer class="ui-footer">
   <div class="ui-wrap">
@@ -21,6 +30,9 @@ const t = makeT(lang);
       <div><h3>{t('locations.alhambra.name')}</h3><p>{t('locations.alhambra.street')}<br />{t('locations.alhambra.city')}</p></div>
       <div><h3>{t('locations.walnut.name')}</h3><p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p></div>
       <div><h3>{t('footer.contact')}</h3><ul><li><a href="tel:18009918881">(800) 991-8881</a></li><li><a href="tel:16262825388">(626) 282-5388</a></li></ul></div>
+      {learnMore.length > 0 && (
+        <div style="grid-column:1/-1"><h3>Learn more</h3><ul style="columns:14rem;column-gap:var(--space-4)">{learnMore.map((l) => <li style="break-inside:avoid;padding:4px 0"><a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}</a></li>)}</ul></div>
+      )}
     </div>
     <div class="ui-footer-legal">
       <span>{t('footer.copyright')}</span>
