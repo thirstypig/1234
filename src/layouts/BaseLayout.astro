@@ -12,8 +12,10 @@ interface Props {
   page: PageId;
   title: string;
   description?: string;
+  /** Review-only draft pages: their own canonical, no hreflang (they have no translations), and their menu link marked current. */
+  draftPath?: string;
 }
-const { lang, page, title, description } = Astro.props;
+const { lang, page, title, description, draftPath } = Astro.props;
 const site = Astro.site?.origin ?? SITE_ORIGIN;
 ---
 <!doctype html>
@@ -23,9 +25,9 @@ const site = Astro.site?.origin ?? SITE_ORIGIN;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {REVIEW && <meta name="robots" content="noindex" />}
     <title>{title}</title>
-    <link rel="canonical" href={site + pathFor(lang, page)} />
+    <link rel="canonical" href={site + (draftPath ?? pathFor(lang, page))} />
     {description && <meta name="description" content={description} />}
-    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={site + pathFor(l, page)} />)}
+    {!draftPath && LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={site + pathFor(l, page)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {lang !== 'en' && <link rel="preload" href={chironUrl} as="font" type="font/woff2" crossorigin />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,9 +38,9 @@ const site = Astro.site?.origin ?? SITE_ORIGIN;
   </head>
   <body>
     <div class="ui-page" lang={HTML_LANG[lang]}>
-      <SiteHeader lang={lang} page={page} />
+      <SiteHeader lang={lang} page={page} draftPath={draftPath} />
       <slot />
-      <SiteFooter lang={lang} page={page} />
+      <SiteFooter lang={lang} page={page} draftPath={draftPath} />
     </div>
   </body>
 </html>

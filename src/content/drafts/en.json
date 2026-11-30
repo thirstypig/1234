@@ -1,0 +1,899 @@
+{
+  "pages": [
+    {
+      "slug": "faq",
+      "batch": 1,
+      "status": "draft",
+      "title": "Parent questions",
+      "metaTitle": "Ortho-K questions from parents · 1234 Eye Care Clinic & Optometric Center",
+      "description": "Answers to the questions parents ask about Ortho-K for children at 1234 Eye Care Clinic & Optometric Center in Alhambra: age, lenses, cost and safety.",
+      "summary": "A full page of parent questions about Ortho-K, for Google searches and phone calls.",
+      "check": "Does each answer match what you tell parents on the phone? Six of the seven answers need a detail from you.",
+      "lead": "Parents ask us many good questions before their child starts Ortho-K. Here are answers to some of them.",
+      "sections": [
+        {
+          "heading": "Getting started",
+          "blocks": [
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "What age can my child start Ortho-K?",
+                  "a": "Our How it works page describes Ortho-K for children, ages 7–18. Every child is different, so Dr. Woo decides after a full eye exam. [PRACTICE: Q1]"
+                },
+                {
+                  "q": "Is it hard for kids to put the lenses in?",
+                  "a": "Like any new skill, it takes practice at first. Our team teaches eye and lens hygiene before treatment begins. [PRACTICE: Q2]"
+                },
+                {
+                  "q": "How much does Ortho-K cost?",
+                  "a": "After your child’s full eye exam, you go over the report with our consultant and settle the treatment plan and fees. Our cost and insurance page explains what a fitting includes. [PRACTICE: Q3]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Everyday wear",
+          "blocks": [
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "How long does clear vision last after the lenses come out?",
+                  "a": "Your child wears the lenses at night and takes them out in the morning to see clearly through the day, without glasses. [PRACTICE: Q5]"
+                },
+                {
+                  "q": "What if a lens is lost or damaged?",
+                  "a": "Call us at (800) 991-8881. [PRACTICE: Q4]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Safety and stopping",
+          "blocks": [
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "Is Ortho-K safe for kids?",
+                  "copyKey": "faq.a1"
+                },
+                {
+                  "q": "What happens if we stop Ortho-K?",
+                  "a": "Talk with Dr. Woo before you stop, so he can check your child’s eyes and plan the next step with you. [PRACTICE: Q5] [ATTORNEY: Q6]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ]
+    },
+    {
+      "slug": "first-visit",
+      "batch": 1,
+      "status": "draft",
+      "title": "Your first visit",
+      "metaTitle": "Your child’s first Ortho-K visit · 1234 Eye Care Clinic & Optometric Center",
+      "description": "What happens at your child’s first Ortho-K visit in Alhambra: the screening and full eye exam, what to bring, and the follow-up visits after fitting.",
+      "summary": "What families can expect at the first visit, and the follow-up visits after the lenses are fitted.",
+      "check": "Is the order of the visit right, and can you fill in the visit length, what to bring and the follow-up schedule?",
+      "lead": "Here’s what to expect at your child’s first visit, from the eye exam to the follow-up visits after the lenses are fitted.",
+      "sections": [
+        {
+          "heading": "What happens",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The first visit starts with these steps:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Screening: you fill in a full medical history form, and we measure your child’s eyes with computerized refraction.",
+                "Full eye exam: a slit-lamp exam and a dilated eye exam. Dr. Woo talks with you about your needs and sets the direction of treatment.",
+                "Your results: you go over the report with our consultant and settle the treatment plan and fees. [PRACTICE: Q3]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "How long it takes",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The full eye exam includes dilating drops. When you call to book, we’ll tell you how much time to set aside. [PRACTICE: Q7]"
+            }
+          ]
+        },
+        {
+          "heading": "What to bring",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "When you call to book, we’ll tell you what to bring. [PRACTICE: Q8]"
+            }
+          ]
+        },
+        {
+          "heading": "After the lenses are fitted",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The correction phase lasts three to six months, with routine checks to adjust the lenses. After that, we book regular follow-up visits to keep track of your child’s eyes. [PRACTICE: Q9]"
+            },
+            {
+              "type": "p",
+              "text": "Please come to every follow-up visit so Dr. Woo can check your child’s eyes."
+            }
+          ]
+        },
+        {
+          "heading": "Book your first visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call (800) 991-8881 to book a consultation. Dr. Woo speaks English, Mandarin and Cantonese."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q3",
+        "Q7",
+        "Q8",
+        "Q9"
+      ]
+    },
+    {
+      "slug": "cost-insurance",
+      "batch": 1,
+      "status": "draft",
+      "title": "Cost and insurance",
+      "metaTitle": "Ortho-K cost and insurance · 1234 Eye Care Clinic & Optometric Center",
+      "description": "Questions about Ortho-K cost and insurance at 1234 Eye Care Clinic & Optometric Center? Call (800) 991-8881 to ask about fees, follow-up visits, replacement lenses and payment.",
+      "summary": "What a fitting includes, replacement lenses, insurance and payment.",
+      "check": "First, whether you want cost and insurance on the site at all. If yes, the fee details in Q3, Q4 and Q10 to Q12.",
+      "lead": "A note for Dr. Woo and Elaine: you removed the insurance and payment-plan sentence from the site earlier. Parents often search for cost and insurance before they call, so this page asks you to look at the topic again. Nothing here goes live unless you approve it.",
+      "sections": [
+        {
+          "heading": "What a fitting includes",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "After your child’s full eye exam, you go over the report with our consultant and settle the treatment plan and fees. [PRACTICE: Q3]"
+            }
+          ]
+        },
+        {
+          "heading": "Follow-up visits",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "During the correction phase, which lasts three to six months, we check your child’s eyes and adjust the lenses. After that, we book regular follow-up visits. Ask us which visits your fee covers. [PRACTICE: Q3]"
+            }
+          ]
+        },
+        {
+          "heading": "Replacement lenses",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Lenses are replaced on a schedule, and sometimes a lens is lost or damaged. Call us and we’ll explain the cost of a new lens. [PRACTICE: Q4]"
+            }
+          ]
+        },
+        {
+          "heading": "Insurance",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Please call the office about insurance before your first visit. [PRACTICE: Q10]"
+            }
+          ]
+        },
+        {
+          "heading": "Paying for treatment",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ask the office which payment options we offer. [PRACTICE: Q11]"
+            },
+            {
+              "type": "p",
+              "text": "Ask whether your family can use a Flexible Spending Account (FSA) or Health Savings Account (HSA). [PRACTICE: Q12]"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q3",
+        "Q4",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    },
+    {
+      "slug": "alhambra",
+      "batch": 1,
+      "status": "draft",
+      "title": "Our Alhambra clinic",
+      "metaTitle": "Ortho-K in Alhambra, CA · 1234 Eye Care Clinic & Optometric Center",
+      "description": "Visit 1234 Eye Care Clinic & Optometric Center at 1234 S. Garfield Ave., #105, Alhambra, CA 91801. Call (800) 991-8881 to book an Ortho-K consultation.",
+      "summary": "A page for the Alhambra clinic: address, phone, getting here, and services.",
+      "check": "Parking and the entrance to #105, and which services are offered at Alhambra.",
+      "lead": "Visit us at 1234 S. Garfield Ave., #105, in Alhambra. Call to book a consultation.",
+      "sections": [
+        {
+          "heading": "Address and phone",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "1234 S. Garfield Ave., #105, Alhambra, CA 91801",
+                "(800) 991-8881 · (626) 282-5388"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Getting here",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our clinic is in suite #105 at 1234 S. Garfield Ave. [PRACTICE: Q13]"
+            }
+          ]
+        },
+        {
+          "heading": "What we offer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Services include: [PRACTICE: Q14]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Complete eye health exams, including children’s eye care",
+                "Ortho-K: orthokeratology lenses worn while your child sleeps",
+                "Atropine: customized myopia management",
+                "Flipper vision therapy: eye-muscle training",
+                "Treatment for strabismus (crossed eyes) and amblyopia (lazy eye) in young children",
+                "Dry eye evaluation and treatment, for children and adults"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Booking a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call (800) 991-8881 to book a consultation. Dr. Woo speaks English, Mandarin and Cantonese."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q13",
+        "Q14"
+      ]
+    },
+    {
+      "slug": "walnut",
+      "batch": 1,
+      "status": "draft",
+      "title": "Our Walnut clinic",
+      "metaTitle": "Our Walnut, CA clinic · 1234 Eye Care Clinic & Optometric Center",
+      "description": "Visit our Walnut clinic at 20265 Valley Blvd., #E, Walnut, CA 91789. Call (800) 991-8881 to book.",
+      "summary": "A page for the Walnut clinic: address, phone, booking by phone, and services.",
+      "check": "Parking at Valley Blvd., and which services families can book at Walnut.",
+      "lead": "Visit us at 20265 Valley Blvd., #E, in Walnut. Call (800) 991-8881 to book.",
+      "sections": [
+        {
+          "heading": "Address and phone",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "20265 Valley Blvd., #E, Walnut, CA 91789",
+                "(800) 991-8881 · (626) 282-5388"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Getting here",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our clinic is in suite #E at 20265 Valley Blvd. [PRACTICE: Q16]"
+            }
+          ]
+        },
+        {
+          "heading": "What we offer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us to ask which services you can book at Walnut. [PRACTICE: Q15]"
+            }
+          ]
+        },
+        {
+          "heading": "Booking a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Booking at Walnut is by phone. Call (800) 991-8881 and tell us you’d like to visit the Walnut clinic."
+            },
+            {
+              "type": "p",
+              "text": "Dr. Woo speaks English, Mandarin and Cantonese. [PRACTICE: Q15]"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q15",
+        "Q16"
+      ]
+    },
+    {
+      "slug": "dr-woo",
+      "batch": 1,
+      "status": "draft",
+      "title": "Dr. Paul T. Woo, Optometrist",
+      "metaTitle": "Dr. Paul T. Woo, Optometrist · 1234 Eye Care Clinic & Optometric Center",
+      "description": "Meet Dr. Paul T. Woo, Optometrist, in Alhambra: over 30 years of Ortho-K experience. He speaks English, Mandarin and Cantonese.",
+      "summary": "A page about Dr. Woo, for parents who search for him by name.",
+      "check": "Every sentence about Dr. Woo, the order of his training and years in Taiwan, his license number, other memberships, and a few words on why Ortho-K.",
+      "lead": "Dr. Woo has over 30 years of Ortho-K experience. He opened 1234 Eye Care Clinic & Optometric Center in 1998.",
+      "sections": [
+        {
+          "heading": "Over 30 years with Ortho-K",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Dr. Woo practiced in Taiwan before opening 1234 Eye Care Clinic & Optometric Center in 1998. He has worked with Ortho-K for over 30 years."
+            },
+            {
+              "type": "p",
+              "text": "He fits VIPOK, CRT, Abiliti, and other Ortho-K lenses."
+            }
+          ]
+        },
+        {
+          "heading": "Why Ortho-K",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "In Dr. Woo’s own words: [PRACTICE: Q20]"
+            }
+          ]
+        },
+        {
+          "heading": "Languages",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Dr. Woo speaks English, Mandarin and Cantonese. Families can talk with him in whichever language is easiest."
+            }
+          ]
+        },
+        {
+          "heading": "Education and license",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Dr. Woo graduated with a bachelor’s degree from the University of California, Irvine, and went on to earn his Doctor of Optometry degree from the Southern California College of Optometry. [PRACTICE: Q17]"
+            },
+            {
+              "type": "p",
+              "text": "California optometry license: [PRACTICE: Q18]"
+            }
+          ]
+        },
+        {
+          "heading": "Professional groups",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Dr. Woo is a former president of the San Gabriel Valley Optometric Association. [PRACTICE: Q19]"
+            }
+          ]
+        },
+        {
+          "heading": "Book with Dr. Woo",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call (800) 991-8881 to book a consultation."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20"
+      ]
+    },
+    {
+      "slug": "myopia-in-children",
+      "batch": 2,
+      "status": "draft",
+      "title": "Nearsightedness in children",
+      "metaTitle": "Nearsightedness (myopia) in children · 1234 Eye Care Clinic & Optometric Center",
+      "description": "What nearsightedness (myopia) is, signs parents may notice, and why regular children’s eye exams matter, from 1234 Eye Care Clinic & Optometric Center in Alhambra.",
+      "summary": "A general explanation of nearsightedness for parents, with signs to watch for and when to book an eye exam.",
+      "check": "Is the explanation of nearsightedness right, are these the signs parents tell you about, and how often should a nearsighted child come in? One section waits on the attorney.",
+      "lead": "Here’s what nearsightedness (myopia) is, signs you may notice at home or hear about from school, and why regular eye exams matter.",
+      "sections": [
+        {
+          "heading": "What nearsightedness is",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A nearsighted child sees things up close clearly, but things far away, like the board at school, look blurry. In a nearsighted eye, light focuses in front of the retina, the layer at the back of the eye, instead of on it. [PRACTICE: Q22]"
+            },
+            {
+              "type": "p",
+              "text": "Nearsightedness is one of the refractive errors a children’s eye exam checks for, along with farsightedness and astigmatism."
+            }
+          ]
+        },
+        {
+          "heading": "Keeping track over time",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "At each eye exam, Dr. Woo checks your child’s prescription and keeps track of any change. Myopia tracking and light-wave imaging to measure the eye’s length are among the services listed on our How it works page. [ATTORNEY: Q6]"
+            }
+          ]
+        },
+        {
+          "heading": "Signs parents may notice",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A child may not say that things look blurry. Here are signs you may notice: [PRACTICE: Q22]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Squinting to see things far away",
+                "Sitting close to the TV, or holding a book or tablet close to the face",
+                "Saying the board at school is hard to see",
+                "Looking at the TV or the board out of the corner of the eye, or tilting the head to look at things",
+                "Not passing a vision screening at school"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Why regular eye exams matter",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Bring your child for a first eye exam at age 3, then once a year. [PRACTICE: Q21]"
+            },
+            {
+              "type": "p",
+              "text": "A full eye exam checks for nearsightedness, and also for strabismus, amblyopia, cataracts and retinal disease. If your child doesn’t pass a vision screening at school, call us to book a full eye exam."
+            },
+            {
+              "type": "p",
+              "text": "Our Children’s Eye Exams page (/en/ortho-k/eye-exams/) explains what the exam includes and why we use dilating eye drops."
+            }
+          ]
+        },
+        {
+          "heading": "Book an eye exam",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call (800) 991-8881 to book an eye exam. Dr. Woo speaks English, Mandarin and Cantonese."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q6",
+        "Q21",
+        "Q22"
+      ]
+    },
+    {
+      "slug": "ortho-k-vs-options",
+      "batch": 2,
+      "status": "draft",
+      "title": "Ortho-K and other options",
+      "metaTitle": "Ortho-K and other options for nearsighted children · 1234 Eye Care Clinic & Optometric Center",
+      "description": "Glasses, daytime soft contact lenses, daytime soft lenses designed for nearsighted children, atropine eye drops and Ortho-K: how each one is worn or used, from 1234 Eye Care Clinic & Optometric Center.",
+      "summary": "A neutral description of the options for nearsighted children, in no order of preference.",
+      "check": "Which of the five options you offer or prescribe, and whether each “may suit” line matches how Dr. Woo explains it to parents. The attorney checks how two of the options are described.",
+      "lead": "There is more than one way to help a nearsighted child see clearly. Here is how each option is worn or used, in no order of preference. After a full eye exam, Dr. Woo talks with you about which one fits your child.",
+      "sections": [
+        {
+          "heading": "Glasses",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Glasses correct blurry distance vision while your child wears them, and there are no lenses to put in or clean. They may suit children who are comfortable wearing glasses through the day. [PRACTICE: Q23]"
+            }
+          ]
+        },
+        {
+          "heading": "Daytime soft contact lenses",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Soft contact lenses worn during the day and taken out at night. They correct vision while your child wears them, and they need daily care. They may suit children who can put in, take out and look after lenses on their own during the day. [PRACTICE: Q23]"
+            }
+          ]
+        },
+        {
+          "heading": "Daytime soft lenses designed for nearsighted children",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Soft contact lenses with a special design, worn during the day and taken out at night. Like other daytime lenses, they need daily care. [PRACTICE: Q23] [ATTORNEY: Q24]"
+            }
+          ]
+        },
+        {
+          "heading": "Atropine eye drops",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Prescription eye drops. Our How it works page lists atropine as customized myopia management. If Dr. Woo recommends them, he explains how and when to use them. [PRACTICE: Q23] [ATTORNEY: Q24]"
+            }
+          ]
+        },
+        {
+          "heading": "Ortho-K",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Semi-hard lenses your child wears while sleeping. They reshape the front surface of the eye (the cornea) overnight. In the morning, your child takes them out and sees clearly through the day without glasses or contact lenses."
+            },
+            {
+              "type": "p",
+              "text": "Ortho-K needs a nightly lens-care routine and regular follow-up visits. It may suit children whose families can keep up that routine. [PRACTICE: Q23]"
+            }
+          ]
+        },
+        {
+          "heading": "Choosing with Dr. Woo",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Every child is different. After a full eye exam, Dr. Woo talks with you about your child’s needs and the options that fit."
+            },
+            {
+              "type": "p",
+              "text": "Call (800) 991-8881 to book a consultation. Dr. Woo speaks English, Mandarin and Cantonese."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q23",
+        "Q24"
+      ]
+    },
+    {
+      "slug": "lens-care",
+      "batch": 2,
+      "status": "draft",
+      "title": "Caring for Ortho-K lenses",
+      "metaTitle": "Caring for your child’s Ortho-K lenses · 1234 Eye Care Clinic & Optometric Center",
+      "description": "How to care for your child’s Ortho-K lenses: the night and morning routine, tips from our office, and the signs that mean you should call us.",
+      "summary": "The daily lens-care routine, the office’s aftercare tips, and when to call.",
+      "check": "The routine, the solutions you give families and the replacement schedule, and where the aftercare tips should live once this page is on the site.",
+      "lead": "Here’s the daily routine for your child’s Ortho-K lenses, tips from our office, and the signs that mean you should call us.",
+      "sections": [
+        {
+          "heading": "The daily routine",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our team teaches eye and lens hygiene before treatment begins. Here is the routine in short: [PRACTICE: Q25]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "At night: wash your hands, then clean the lenses and put them in before bed. [PRACTICE: Q25]",
+                "In the morning: wash your hands, take the lenses out, then clean and store them. [PRACTICE: Q25]",
+                "Once a week: any extra cleaning step Dr. Woo prescribes. [PRACTICE: Q25]",
+                "Lens case: replace it on schedule. [PRACTICE: Q25]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Clean and store the lenses only with the solutions we give you, never with tap water."
+            }
+          ]
+        },
+        {
+          "heading": "Common while your eyes adjust",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "These tips are from our office’s aftercare flyer. [PRACTICE: Q26]"
+            },
+            {
+              "type": "ul",
+              "copyKeys": [
+                "aftercare.a1",
+                "aftercare.a2",
+                "aftercare.a3",
+                "aftercare.a4",
+                "aftercare.a5",
+                "aftercare.a6"
+              ],
+              "tips": {
+                "aftercare.a3": [
+                  "aftercare.a3tip"
+                ],
+                "aftercare.a5": [
+                  "aftercare.a5tip"
+                ],
+                "aftercare.a6": [
+                  "aftercare.a6tip1",
+                  "aftercare.a6tip2"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "heading": "How to keep eye infections away",
+          "blocks": [
+            {
+              "type": "ul",
+              "copyKeys": [
+                "aftercare.i1",
+                "aftercare.i2",
+                "aftercare.i3",
+                "aftercare.i4",
+                "aftercare.i5",
+                "aftercare.i6",
+                "aftercare.i7",
+                "aftercare.i8",
+                "aftercare.i9"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "p",
+              "text": "If a lens is lost, chipped or cracked, call us at (800) 991-8881. [PRACTICE: Q4]"
+            },
+            {
+              "type": "p",
+              "text": "Please come to every follow-up visit so Dr. Woo can check your child’s eyes."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q4",
+        "Q25",
+        "Q26"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "Starting age",
+      "text": "How it works says “Ortho-K for children, ages 7–18,” and the Home page says 5–45 (children and adults). For the FAQ answer to “What age can my child start?”, what is the youngest age at which Dr. Woo usually starts a child, and is there anything that makes a parent wait (for example, the child not yet able to handle lenses)? We won’t change either age range already on the site.",
+      "for": "practice",
+      "forNow": "The answer points to “ages 7–18” from How it works and says Dr. Woo decides after a full eye exam."
+    },
+    {
+      "id": "Q2",
+      "topic": "Lens handling and training",
+      "text": "Who teaches the child to put in and take out the lenses (Dr. Woo, a technician or the consultant), at which visit, and how long does the lesson take? Must the child show they can do it before taking the lenses home? Up to what age do parents usually handle the lenses for the child?",
+      "for": "practice",
+      "forNow": "The answer says it takes practice and that the team teaches eye and lens hygiene (from the live treatment steps), with no details."
+    },
+    {
+      "id": "Q3",
+      "topic": "Price and what it includes",
+      "text": "What does a full Ortho-K fitting cost, as a range parents can plan around (for example, “from $X to $Y for both eyes”)? What does that price include: the first exam, the lenses, follow-up visits (for how many months), a care kit, replacement within a set period? Is there a separate fee for the first consultation? This is the question parents ask first on the phone.",
+      "for": "practice",
+      "forNow": "No prices anywhere. The pages say fees are settled with the consultant after the full eye exam (from the live treatment steps) and invite parents to call."
+    },
+    {
+      "id": "Q4",
+      "topic": "Replacement lenses",
+      "text": "What does a replacement lens cost if one is lost or broken, how soon can a new one be ready, and is there a warranty or replacement plan? How often are lenses normally replaced? Please also confirm two things the FAQ answer could say: that a child should not wear a chipped or cracked lens, and that the office helps families get a replacement.",
+      "for": "practice",
+      "forNow": "The FAQ answer only asks parents to call the office. The cost page says the office explains the cost of a new lens."
+    },
+    {
+      "id": "Q5",
+      "topic": "When the lenses come out, or treatment stops",
+      "text": "Two answers parents ask for. First: if a child skips a night, how long does clear vision usually last? Second: when a family stops Ortho-K for good, what happens to the child’s vision, over roughly how long, and will they need glasses again? Is there a right way to stop?",
+      "for": "practice",
+      "forNow": "The FAQ says only that the lenses are worn at night for clear vision through the day, and that families should talk with Dr. Woo before stopping."
+    },
+    {
+      "id": "Q6",
+      "topic": "Slowing nearsightedness",
+      "text": "When a draft answers “What happens if we stop Ortho-K?”, or explains nearsightedness on the page about nearsightedness in children, may it say anything about how nearsightedness changes over time as children grow? If so, in exactly what words?",
+      "for": "attorney",
+      "forNow": "The drafts describe only clear vision through the day after overnight wear. On the nearsightedness page, the part marked with this question says that Dr. Woo checks the prescription at each exam and keeps track of any change, and that myopia tracking and light-wave imaging to measure the eye’s length are among the services listed on How it works."
+    },
+    {
+      "id": "Q7",
+      "topic": "Visit length",
+      "text": "How long should a family plan for the first visit, including the dilated exam? Are the screening, the full eye exam and the results meeting on the same day, or on separate visits? Parents ask whether to take their child out of school for the day.",
+      "for": "practice",
+      "forNow": "The page lists the first three treatment steps from the live site and says the office will tell families how much time to set aside."
+    },
+    {
+      "id": "Q8",
+      "topic": "What to bring",
+      "text": "What should families bring to the first visit? For example: insurance card, the child’s current glasses or contact lenses, earlier eye records or prescriptions, a list of medicines, and a parent or legal guardian to sign consent. Can the medical history form be filled in before the visit? If so, please send it, and we can offer it on the site.",
+      "for": "practice",
+      "forNow": "The page says the office will explain what to bring when the family calls to book."
+    },
+    {
+      "id": "Q9",
+      "topic": "Follow-up schedule",
+      "text": "After the lenses are fitted, when are the follow-up visits? For example: the morning after the first night, then after one week, one month and three months. How often after the correction phase ends? Does the child come in wearing the lenses for the first check?",
+      "for": "practice",
+      "forNow": "The page repeats the live site: routine checks during the three-to-six-month correction phase, then regular follow-up visits."
+    },
+    {
+      "id": "Q10",
+      "topic": "Insurance",
+      "text": "Does the practice accept any vision or medical insurance plans, for the eye exam or for Ortho-K? If so, please list them. If not, does the office give families an itemized receipt they can send to their own plan for out-of-network reimbursement? Is the eye exam ever billed to insurance when the lenses are not?",
+      "for": "practice",
+      "forNow": "The page asks families to call the office about insurance and promises no coverage."
+    },
+    {
+      "id": "Q11",
+      "topic": "Payment plans",
+      "text": "Does the practice let families pay for Ortho-K in installments, or work with a medical financing service? If so, what may the site say about the terms? Which payment methods does the office take (cash, check, credit cards)?",
+      "for": "practice",
+      "forNow": "The page mentions no payment plans and asks families to call about payment options."
+    },
+    {
+      "id": "Q12",
+      "topic": "FSA and HSA",
+      "text": "Do families pay for Ortho-K with a Flexible Spending Account (FSA) or Health Savings Account (HSA) card at your office? Whether a cost is eligible depends on each family’s plan, so the site would only say that families can ask, unless you tell us more.",
+      "for": "practice",
+      "forNow": "The page asks families to check with the office about FSA and HSA."
+    },
+    {
+      "id": "Q13",
+      "topic": "Alhambra parking and transit",
+      "text": "Where should families park at 1234 S. Garfield Ave.: a lot, a garage or the street? Is parking free or validated? How do families find suite #105: which entrance, and which floor? Is the clinic near a bus line families use?",
+      "for": "practice",
+      "forNow": "The page gives the address and suite number only."
+    },
+    {
+      "id": "Q14",
+      "topic": "Services at Alhambra",
+      "text": "Are all the services listed on How it works offered at the Alhambra clinic (eye exams, Ortho-K, atropine, flipper vision therapy, strabismus and amblyopia treatment, dry eye care), or only some?",
+      "for": "practice",
+      "forNow": "The page lists services drawn from How it works, introduced as “Services include,” and marks the list with this question."
+    },
+    {
+      "id": "Q15",
+      "topic": "Services at Walnut",
+      "text": "Which services can families book at the Walnut clinic, compared with Alhambra? For example, are full exams with dilation, Ortho-K fittings and follow-up visits all done at Walnut? Does Dr. Woo see patients at Walnut, or only at Alhambra? The site will still show no opening hours; this is only so the page never promises a service Walnut doesn’t offer.",
+      "for": "practice",
+      "forNow": "The page lists no services and asks families to call to check what they can book at Walnut. The line that Dr. Woo speaks English, Mandarin and Cantonese is marked with this question, so it doesn’t suggest he sees patients there until you confirm."
+    },
+    {
+      "id": "Q16",
+      "topic": "Walnut parking",
+      "text": "Where should families park at 20265 Valley Blvd. (a shared lot or the street), and is it free? How do families find suite #E?",
+      "for": "practice",
+      "forNow": "The page gives the address and suite number only."
+    },
+    {
+      "id": "Q17",
+      "topic": "Training and timeline",
+      "text": "This page now repeats the About page: a bachelor’s degree from the University of California, Irvine, and a Doctor of Optometry degree from the Southern California College of Optometry. It also says Dr. Woo practiced in Taiwan before opening the clinic in 1998. Is that order of events right? Is there anything to add that the site doesn’t say yet, such as graduation years, a residency, a fellowship or an orthokeratology certification?",
+      "for": "practice",
+      "forNow": "The page repeats the About page sentence on his degrees and the approved Taiwan sentence, and adds nothing else."
+    },
+    {
+      "id": "Q18",
+      "topic": "California license number",
+      "text": "What is Dr. Woo’s California optometry license number, and does he want it shown on this page? Parents can look it up on the California State Board of Optometry website.",
+      "for": "practice",
+      "forNow": "No license number is shown."
+    },
+    {
+      "id": "Q19",
+      "topic": "Other professional memberships",
+      "text": "The page repeats the About page: he is a former president of the San Gabriel Valley Optometric Association. Does he belong, or has he belonged, to any other professional groups the page should list? Please name only real memberships, with years if you want them shown.",
+      "for": "practice",
+      "forNow": "The page lists only the San Gabriel Valley Optometric Association, as the About page does."
+    },
+    {
+      "id": "Q20",
+      "topic": "Why Ortho-K",
+      "text": "In his own words, why has Dr. Woo focused on Ortho-K for over 30 years? One to three sentences we can quote, or a few notes we can shape and send back for his approval. Please leave out comparisons with other doctors or clinics; the site makes no claims of being better than others.",
+      "for": "practice",
+      "forNow": "The section shows only the heading and this question."
+    },
+    {
+      "id": "Q21",
+      "topic": "Exam ages and how often",
+      "text": "The Children’s Eye Exams page says “Bring your child for a first eye exam at age 3, then once a year,” and this page repeats it. For a child who is already nearsighted, or wearing Ortho-K, how often should they come in for an eye exam, so the page can tell parents?",
+      "for": "practice",
+      "forNow": "The page repeats the age-3-then-yearly line and says nothing about more frequent visits for nearsighted children."
+    },
+    {
+      "id": "Q22",
+      "topic": "Explaining nearsightedness, and signs parents notice",
+      "text": "First, the explanation: “In a nearsighted eye, light focuses in front of the retina, the layer at the back of the eye, instead of on it.” Is that how Dr. Woo wants it explained to parents, or would he word it differently? Second, the page lists signs a parent may notice: squinting to see far away; sitting close to the TV or holding a book or tablet close; saying the board at school is hard to see; looking out of the corner of the eye or tilting the head; and not passing a school vision screening. The last two come from Children’s Eye Exams. Are the first three ones you hear from parents? Should any sign be added or taken out?",
+      "for": "practice",
+      "forNow": "The explanation and all five signs are marked for your check; the signs are ones a parent “may notice,” with no claim about how often they appear."
+    },
+    {
+      "id": "Q23",
+      "topic": "Options the practice offers",
+      "text": "The options page describes five ways to help a nearsighted child see clearly: glasses, daytime soft contact lenses, daytime soft lenses designed for nearsighted children, atropine eye drops (already listed on How it works as “Atropine: customized myopia management”) and Ortho-K. Please confirm which of these the practice offers or prescribes, so the page lists only those or says where families get the others. Also check each “may suit” line: is it how Dr. Woo explains the option to parents?",
+      "for": "practice",
+      "forNow": "The page describes all five options in no order of preference, says how each is worn or used, and makes no claims about results."
+    },
+    {
+      "id": "Q24",
+      "topic": "Wording for designed daytime lenses and atropine",
+      "text": "The options page describes daytime soft lenses designed for nearsighted children and atropine eye drops only in general terms and names no products or brands. May the site name specific products of either kind? May it say what these options are meant to do for a nearsighted child, or should it keep to how each one is worn or used? If it may, in exactly what words? Also: may the site use the term “myopia-control lenses” in a heading or in the description search engines show? If not, what neutral name should it use?",
+      "for": "attorney",
+      "forNow": "The page names no products and describes only how each option is worn or used, plus the atropine line already on How it works."
+    },
+    {
+      "id": "Q25",
+      "topic": "Lens-care routine and supplies",
+      "text": "Which cleaning and storage solutions, drops and lens cases do you give families for Ortho-K lenses? Please confirm or correct the night and morning steps on the page, word by word: at night, are the lenses rinsed or cleaned before they go in, and with what? Is there a neutralizing step (for example, with a peroxide system) and how long must it take before the lenses are worn? In the morning, what are the steps after the lenses come out? Is there a weekly cleaning step, and how often should the lens case and the solutions be replaced? Brand names stay off the page unless you want them shown. How often the lenses themselves are replaced is asked in Q4.",
+      "for": "practice",
+      "forNow": "The night and morning steps are general and marked for your check. The rest uses only what the site already says (wash hands, use only the solutions we give you, never tap water, replace the case on schedule) and leaves the weekly step and the schedule open."
+    },
+    {
+      "id": "Q26",
+      "topic": "Where the aftercare tips live",
+      "text": "This page repeats, word for word, the two lists of office tips now on How it works (from the aftercare flyer). When this page goes live, should the How it works section stay as it is, shrink to a short link to this page, or move here entirely?",
+      "for": "practice",
+      "forNow": "Both pages show the same tips. Nothing on How it works changes until you decide."
+    }
+  ],
+  "documents": [
+    "Fee schedule: current prices for the exam, the Ortho-K fitting, follow-up visits and replacement lenses",
+    "List of insurance plans the practice accepts, if any",
+    "Dr. Woo’s CV",
+    "Print file of the aftercare flyer (already requested in N-19)",
+    "Any written lens-care instructions families take home besides the aftercare flyer: the cleaning steps and the solutions used"
+  ]
+}

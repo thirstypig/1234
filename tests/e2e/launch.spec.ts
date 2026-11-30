@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 
 // The default build is the live site (1234orthok.com): indexable, no review overlay.
 test('live pages have no noindex, no review overlay, and a canonical on www.1234orthok.com', async ({ page }) => {
@@ -27,4 +28,17 @@ test('"/" forwards straight to the English home without showing a link page', as
   await page.goto('/');
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator('h1')).toHaveCount(1);
+});
+
+// Mirrors draftPath / QUESTIONS_PATH in src/lib/drafts.ts (see deploy.spec.ts for why it isn't imported).
+const DRAFT_HREFS = [...DRAFTS.pages.map((p) => `/en/${p.slug}/`), '/en/questions/'];
+
+test('draft pages and the questions page are not built into the live site and nothing links to them', async ({ page, request }) => {
+  for (const path of ['/en/faq/', '/en/alhambra/', '/en/questions/']) expect((await request.get(path)).status(), path).toBe(404);
+  for (const path of ['/en/', '/en/ortho-k/']) {
+    await page.goto(path);
+    const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+    expect(hrefs.filter((h) => DRAFT_HREFS.includes(h) || DRAFT_HREFS.includes(`${h}/`)), path).toEqual([]);
+    await expect(page.locator('[data-draft-gap]')).toHaveCount(0);
+  }
 });
