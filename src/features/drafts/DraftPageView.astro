@@ -1,23 +1,19 @@
 ---
+// A draft page laid out as it would be live; only the "to confirm" highlights (Marked) show it is a draft.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import DraftFaq from './DraftFaq.astro';
-import Icon from '../../components/Icon.astro';
 import { makeT } from '../../i18n/t';
-import { DRAFTS, draftPath, type DraftPage } from '../../lib/drafts';
-import DraftBanner from './DraftBanner.astro';
+import { draftPath, type DraftPage } from '../../lib/drafts';
 import Marked from './Marked.astro';
-import Questions from './Questions.astro';
 
 interface Props { page: DraftPage }
 const { page } = Astro.props;
 const t = makeT('en');
-const qs = DRAFTS.questions.filter((q) => page.questions.includes(q.id));
 ---
-<BaseLayout lang="en" page="home" title={`Draft: ${page.metaTitle}`} description={page.description} draftPath={draftPath(page.slug)}>
-  <DraftBanner />
+<BaseLayout lang="en" page="home" title={page.metaTitle} description={page.description} draftPath={draftPath(page.slug)}>
   <main>
-    <Hero lang="en" short eyebrow="Draft" title={page.title} lead={page.lead} />
+    <Hero lang="en" short title={page.title} lead={page.lead} />
     {page.sections.map((s) => {
       const faq = s.blocks.find((b) => b.type === 'faq');
       return faq && faq.type === 'faq' && s.blocks.length === 1 ? (
@@ -36,42 +32,8 @@ const qs = DRAFTS.questions.filter((q) => page.questions.includes(q.id));
         </section>
       );
     })}
-    <section class="ui-section c-paper" aria-labelledby="draft-google-heading">
-      <div class="ui-wrap ui-stack-lg c-draft-prose">
-        <div class="c-draft-google ui-stack">
-          <h2 class="ui-h3" id="draft-google-heading">How this page appears in Google</h2>
-          <p class="ui-body">Google may show this title and description in search results. Please check them as carefully as the page itself.</p>
-          <dl class="c-draft-meta">
-            <dt>Title</dt>
-            <dd data-draft-meta="title">{page.metaTitle}</dd>
-            <dt>Description</dt>
-            <dd data-draft-meta="description">{page.description}</dd>
-          </dl>
-        </div>
-      </div>
-    </section>
-    {qs.length > 0 && (
-      <section class="ui-section c-paper">
-        <div class="ui-wrap ui-stack-lg c-draft-prose">
-          <h2 class="ui-h2">Questions on this page</h2>
-          <Questions questions={qs} />
-        </div>
-      </section>
-    )}
-    <section class="ui-section c-paper">
-      <div class="ui-wrap">
-        <p class="c-back"><a href={draftPath()}><Icon name="arrow" /><span>All draft pages</span></a></p>
-      </div>
-    </section>
   </main>
 </BaseLayout>
 <style>
   .c-draft-list { margin: 0; padding-left: var(--space-4); }
-  .c-back { margin: 0; }
-  .c-draft-google { padding: var(--space-3); background: var(--butter); color: var(--text-primary); border: 2px dashed var(--border-strong); border-radius: var(--radius-md); }
-  .c-draft-meta { margin: 0; display: grid; gap: var(--space-1); overflow-wrap: anywhere; }
-  .c-draft-meta dt { font-weight: var(--w-label); }
-  .c-draft-meta dd { margin: 0 0 var(--space-2); }
-  .c-back a { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--w-label); }
-  .c-back :global(svg) { transform: rotate(180deg); }
 </style>

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import {
   DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant,
-  draftStaticPaths, draftPath,
+  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftHeaderNav, gapLabel,
 } from './drafts.ts';
 
 const page = (over = {}) => ({
@@ -128,14 +128,47 @@ test('mostImportant picks the question on most pages; ties go to lowest', () => 
   assert.strictEqual(mostImportant(tie).id, 'Q2');
 });
 
-test('draftStaticPaths', () => {
+test('draftStaticPaths: one route per page plus the questions page, none in production', () => {
   assert.deepStrictEqual(draftStaticPaths(false), []);
   const d = data([page({ slug: 'a' }), page({ slug: 'b' })]);
   assert.deepStrictEqual(draftStaticPaths(true, d), [
-    { params: { draft: undefined } }, { params: { draft: 'a' } }, { params: { draft: 'b' } },
+    { params: { draft: 'a' } }, { params: { draft: 'b' } }, { params: { draft: 'questions' } },
   ]);
+  assert.strictEqual(draftStaticPaths(true).length, DRAFTS.pages.length + 1);
 });
-test('draftPath', () => {
-  assert.strictEqual(draftPath(), '/en/drafts/');
-  assert.strictEqual(draftPath('faq'), '/en/drafts/faq/');
+test('draftPath and QUESTIONS_PATH are real English URLs', () => {
+  assert.strictEqual(draftPath('faq'), '/en/faq/');
+  assert.strictEqual(QUESTIONS_PATH, '/en/questions/');
+});
+test('no draft slug (or the questions page) lands on a live page URL', () => {
+  assert.deepStrictEqual(draftPathCollisions(DRAFTS), []);
+});
+test('draftPathCollisions catches a live page and the reserved questions slug (positive control)', () => {
+  const errs = draftPathCollisions(data([page({ slug: 'about' }), page({ slug: 'privacy' }), page({ slug: 'questions' })]));
+  assert.ok(errs.some((e) => e.startsWith('about: /en/about/')), errs.join('; '));
+  assert.ok(errs.some((e) => e.startsWith('privacy: /en/privacy/')), errs.join('; '));
+  assert.ok(errs.some((e) => e.includes('reserved for the questions page')), errs.join('; '));
+  assert.ok(has(data([page({ slug: 'contact', questions: ['Q1'] })]), '/en/contact/ is already a live page'));
+});
+test('validate: marker in an FAQ question is rejected', () => {
+  const p = page({ questions: ['Q1'], sections: [{ heading: 'h', blocks: [{ type: 'faq', items: [{ q: 'Ask [PRACTICE: Q1]', a: 'x' }] }] }] });
+  const errs = validateDrafts(data([p]));
+  assert.strictEqual(errs.length, 1);
+  assert.match(errs[0], /is not allowed in sections\[0\]\.blocks\[0\]\.items\[0\]\.q/);
+});
+test('draftNav: every draft page then the questions page, empty in production', () => {
+  assert.deepStrictEqual(draftNav(false), []);
+  const nav = draftNav(true);
+  assert.deepStrictEqual(nav.map((l) => l.href), [...DRAFTS.pages.map((p) => `/en/${p.slug}/`), '/en/questions/']);
+  assert.deepStrictEqual(nav.map((l) => l.label), [...DRAFTS.pages.map((p) => p.title), 'Questions for the practice']);
+});
+test('draftHeaderNav: FAQ link on the review copy only', () => {
+  assert.deepStrictEqual(draftHeaderNav(false), []);
+  assert.deepStrictEqual(draftHeaderNav(true), [{ href: '/en/faq/', label: 'FAQ' }]);
+  assert.deepStrictEqual(draftHeaderNav(true, data([page({ slug: 'x' })])), []);
+});
+test('gapLabel names the question topic and number', () => {
+  const d = data([page()], [{ ...q('Q3'), topic: 'Cost' }]);
+  assert.strictEqual(gapLabel('Q3', d), 'To confirm: Cost (question 3)');
+  assert.strictEqual(gapLabel('Q1'), `To confirm: ${DRAFTS.questions[0].topic} (question 1)`);
 });

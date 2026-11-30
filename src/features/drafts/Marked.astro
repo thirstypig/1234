@@ -1,12 +1,16 @@
 ---
-import { splitMarkers } from '../../lib/drafts';
+// Each [PRACTICE: Qn] / [ATTORNEY: Qn] marker renders as a small "to confirm" highlight that links to
+// its question on /en/questions/. data-draft-gap is what the tests and scripts/draft-guard.mjs look for.
+import { QUESTIONS_PATH, gapLabel, splitMarkers } from '../../lib/drafts';
 
 interface Props { text: string }
 const parts = splitMarkers(Astro.props.text);
 ---
 {parts.map((p) => p.marker
-  ? <mark class="c-draft-marker" data-kind={p.marker.kind}>{p.text}</mark>
+  ? <a class="c-draft-gap" data-draft-gap={p.marker.id} href={`${QUESTIONS_PATH}#${p.marker.id}`} title={gapLabel(p.marker.id)} aria-label={gapLabel(p.marker.id)}>to confirm</a>
   : p.text)}
 <style>
-  .c-draft-marker { background: var(--butter); color: var(--text-primary); outline: 2px dashed var(--border-strong); outline-offset: 1px; padding: 0 4px; border-radius: var(--radius-sm); font-weight: var(--w-label, 600); }
+  /* Inline, so nothing shifts; #22304A on #FCEBA8 is about 11:1. */
+  .c-draft-gap { background: var(--butter); color: var(--text-primary); padding: 0 4px; border-radius: var(--radius-sm); font-size: 0.875em; font-weight: var(--w-label, 600); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .c-draft-gap:hover, .c-draft-gap:focus-visible { background: var(--accent); }
 </style>
