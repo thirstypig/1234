@@ -28,13 +28,11 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Opt
 - Amblyopia poster, treatment steps, aftercare flyer, 404 page.
 - Launched 2026-11-04; www became the main address; GA4 added.
 - Language audit; self-hosted Chinese font subset; Walnut call-only; booking form hidden; notices rewritten for phone-only booking; booking endpoint off (N-24, #37–#40).
-- Attorney PDFs rebuilt (stale since 2026-09-28).
+- Attorney PDFs rebuilt with the new name and uploaded to R2; private Worker redeployed, its checklist quoting the live Home wording (2026-11-30).
 - New practice name on all pages and notices (#42).
 
 ## In progress
-- Attorney PDFs rebuilt with the new name but not uploaded to R2; private Worker not redeployed.
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
-
 - Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site.
 
 ## Open bugs / known issues
