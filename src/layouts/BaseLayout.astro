@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
 import Analytics from '../components/Analytics.astro';
+import StructuredData from '../components/StructuredData.astro';
 import chironUrl from '../assets/fonts/chiron-goround-tc.woff2?url';
 
 interface Props {
@@ -34,6 +35,7 @@ const site = Astro.site?.origin ?? SITE_ORIGIN;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
     {REVIEW && <script type="module" src="/_review/site-review.js" is:inline></script>}
+    <StructuredData page={page} />
     <Analytics />
   </head>
   <body>

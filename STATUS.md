@@ -32,6 +32,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Opt
 - New practice name on all pages and notices (#42).
 
 ## In progress
+- Structured data (JSON-LD, PR `seo/structured-data`, awaiting merge): Home gets an Organization, two Optometrist locations and Dr. Woo; About gets Dr. Woo. Only facts already on the site; no hours, ratings or price range.
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
 - Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site.
 

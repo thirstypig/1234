@@ -1,0 +1,17 @@
+---
+// schema.org JSON-LD on Home and About (both copies; the review copy is noindex). See src/lib/structured-data.ts.
+import { getImage } from 'astro:assets';
+import type { PageId } from '../i18n/locales';
+import { buildStructuredData, serializeJsonLd } from '../lib/structured-data';
+import { legacyImage } from '../lib/images';
+import { SITE_ORIGIN } from '../lib/site-mode';
+import en from '../content/copy/en.json';
+
+interface Props { page: PageId }
+const { page } = Astro.props;
+const origin = Astro.site?.origin ?? SITE_ORIGIN;
+// The header logo as built (same source file as SiteHeader).
+const logo = await getImage({ src: legacyImage('1234orthok-com-051.png') });
+const data = buildStructuredData({ page, copy: en, origin, logoUrl: origin + logo.src });
+---
+{data && <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)}></script>}
