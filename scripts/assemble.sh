@@ -14,7 +14,8 @@
 #     /concepts/legacy-images/   legacy image catalog
 #     /_review/                  review gate + comments scripts
 #
-# The production build runs scripts/draft-guard.mjs and fails the deploy if any draft page or [PRACTICE:]/[ATTORNEY:] marker leaks.
+# The production build runs scripts/draft-guard.mjs and fails the deploy if any draft page, the questions page,
+# a link to them, a "to confirm" highlight or a [PRACTICE:]/[ATTORNEY:] marker leaks.
 # Nothing under design/concepts/ is modified.
 set -euo pipefail
 MODE="${SITE_MODE:-production}"

@@ -1,14 +1,24 @@
-// Production deploy guard: finds review-only draft pages and open-question
-// markers in a built site. `node scripts/draft-guard.mjs dist` prints each
-// leak and exits 1, or exits 0 silently.
+// Production deploy guard: finds review-only draft content in a built site.
+// The draft pages live at their real addresses on the review copy (/en/<slug>/, slugs from
+// src/content/drafts/en.json) plus /en/questions/, so the guard fails on any of those pages, any
+// link to them (including the review copy's menu links), any sitemap entry for them, any
+// "to confirm" highlight (data-draft-gap) and any raw [PRACTICE:/[ATTORNEY: marker.
+// `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MARKER = /\[(PRACTICE|ATTORNEY):/;
+const GAP = /data-draft-gap/;
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
-const DRAFT_LINK = /\/en\/drafts\//;
-const DRAFT_PATH = /(^|\/)drafts\//;
+const QUESTIONS_SLUG = 'questions';
+
+export function draftSlugs() {
+  const data = JSON.parse(readFileSync(new URL('../src/content/drafts/en.json', import.meta.url), 'utf8'));
+  return data.pages.map((p) => p.slug);
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function* walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -18,21 +28,27 @@ function* walk(dir) {
   }
 }
 
-export function findDraftLeaks(distDir) {
+export function findDraftLeaks(distDir, slugs = draftSlugs()) {
+  const alt = [...slugs, QUESTIONS_SLUG].map(escape).join('|');
+  const pagePath = new RegExp(`^en/(${alt})(/|\\.html?$)`);
+  // href="/en/faq/", href="https://…/en/faq", href='/en/questions/#Q3' — but not /en/ortho-k/ for slug ortho-k-vs-options.
+  const link = new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/en/(${alt})(?=[/"'#?\\s>]|$)`);
+  const sitemapUrl = new RegExp(`/en/(${alt})(?=[/<?#\\s]|$)`);
   const leaks = [];
   for (const file of walk(distDir)) {
     const rel = relative(distDir, file).split(sep).join('/');
     const isHtml = /\.html?$/.test(rel);
     const isSitemap = /(^|\/)sitemap[^/]*\.xml$/.test(rel);
-    if (isHtml && DRAFT_PATH.test(rel)) {
+    if (isHtml && pagePath.test(rel)) {
       leaks.push(`${rel}: draft page`);
       continue;
     }
     if (!TEXT_FILE.test(rel)) continue;
     const text = readFileSync(file, 'utf8');
     if (MARKER.test(text)) leaks.push(`${rel}: open-question marker`);
-    else if (isHtml && DRAFT_LINK.test(text)) leaks.push(`${rel}: link to a draft page`);
-    else if (isSitemap && /\/drafts\//.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
+    if (GAP.test(text)) leaks.push(`${rel}: "to confirm" highlight`);
+    if (isHtml && link.test(text)) leaks.push(`${rel}: link to a draft page`);
+    if (isSitemap && sitemapUrl.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
   }
   return leaks;
 }
