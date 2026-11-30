@@ -170,3 +170,23 @@ design system, exact copy within the rules above.
 
 Main → review copy rebuild (thirstypig/1234-review). Merging to `main` also deploys
 the live site; the gating test is what keeps drafts off it. The user runs the merge.
+
+## Revision (user, 2026-11-30): show the pages as they would look live
+
+The review copy is already password-gated and noindex, so the draft framing comes off. The
+gating stays: the review copy is built from the same `main` as the live site, so the pages
+must still be left out of the production build until approved.
+
+- **Real URLs:** `/en/<slug>/` (e.g. `/en/faq/`, `/en/alhambra/`) instead of `/en/drafts/<slug>/`.
+- **In the menu, review copy only:** desktop header nav gains "FAQ"; the mobile Menu sheet and a
+  footer "Learn more" column list all nine pages plus "Questions for the practice". Live pages
+  on the review copy show these links too; the production build shows none.
+- **No banner, no draft eyebrow, no per-page question lists, no Google box on the pages.**
+- **Gaps:** each `[PRACTICE: Qn]` / `[ATTORNEY: Qn]` marker renders as a small yellow
+  "to confirm" highlight linking to that question; no codes are shown. Markers stay in the data.
+- **One questions page** `/en/questions/` (review only) replaces the drafts index: intro,
+  "Most important", the nine pages (link, summary, what to check, how each appears in Google:
+  metaTitle and description), all questions Q1–Q26 in the VIPOK format with the pages that ask
+  them, and "Documents that would help".
+- **Deploy guard:** fails the live build if `dist/` contains any draft slug page or
+  `/en/questions/`, any link to them, any draft highlight markup, or any raw marker.
