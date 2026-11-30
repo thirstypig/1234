@@ -42,3 +42,34 @@ test('draft pages and the questions page are not built into the live site and no
     await expect(page.locator('[data-draft-gap]')).toHaveCount(0);
   }
 });
+
+// Structured data (JSON-LD) on Home and About only.
+const ld = async (page: import('@playwright/test').Page) =>
+  (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
+
+test('/en/ has one JSON-LD script with an Organization, two Optometrists and Dr. Woo', async ({ page }) => {
+  await page.goto('/en/');
+  const blocks = await ld(page);
+  expect(blocks).toHaveLength(1);
+  const graph = blocks[0]['@graph'];
+  expect(graph.filter((n: any) => n['@type'] === 'Optometrist')).toHaveLength(2);
+  expect(graph.filter((n: any) => n['@type'] === 'Organization')).toHaveLength(1);
+  expect(graph.find((n: any) => n['@type'] === 'Person').name).toBe('Dr. Paul T. Woo, Optometrist');
+});
+
+test('/zh-hant/ also carries the Home graph', async ({ page }) => {
+  await page.goto('/zh-hant/');
+  const blocks = await ld(page);
+  expect(blocks).toHaveLength(1);
+  expect(blocks[0]['@graph'].filter((n: any) => n['@type'] === 'Optometrist')).toHaveLength(2);
+});
+
+test('/en/about/ has the Person and /en/contact/ has none', async ({ page }) => {
+  await page.goto('/en/about/');
+  const blocks = await ld(page);
+  expect(blocks).toHaveLength(1);
+  expect(blocks[0]['@type']).toBe('Person');
+  expect(blocks[0].alumniOf).toHaveLength(2);
+  await page.goto('/en/contact/');
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+});

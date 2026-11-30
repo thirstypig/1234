@@ -1,0 +1,68 @@
+// schema.org JSON-LD for the live site. A pure function: every fact comes from the English copy
+// (src/content/copy/en.json) or the live components. Deliberately absent (owner rules): opening
+// hours, ratings/reviews, price range, geo coordinates, medical specialty claims.
+import type { PageId } from '../i18n/locales';
+
+export const PHONES = ['(800) 991-8881', '(626) 282-5388'] as const; // as LocationCard and SiteFooter show them
+
+interface Loc { name: string; street: string; city: string }
+export interface Copy {
+  site: { name: string; nameZh: string };
+  locations: { alhambra: Loc; walnut: Loc };
+  about: { title: string; bio1: string };
+}
+
+const LANGUAGES = ['English', 'Mandarin', 'Cantonese'];
+
+function address(loc: Loc) {
+  const m = loc.city.match(/^(.+), ([A-Z]{2}) (\d{5})$/);
+  if (!m) throw new Error(`Unparseable city line: ${loc.city}`);
+  return { '@type': 'PostalAddress', streetAddress: loc.street, addressLocality: m[1], addressRegion: m[2], postalCode: m[3], addressCountry: 'US' };
+}
+
+export function buildStructuredData(opts: { page: PageId; copy: Copy; origin: string; logoUrl: string }): object | null {
+  const { page, copy, origin, logoUrl } = opts;
+  if (page !== 'home' && page !== 'about') return null;
+  const id = (k: string) => `${origin}/#${k}`;
+  const orgName = copy.site.name;
+  const person = (worksFor: object) => ({
+    '@type': 'Person',
+    '@id': id('dr-woo'),
+    name: copy.about.title, // "Dr. Paul T. Woo, Optometrist"
+    jobTitle: 'Optometrist',
+    knowsLanguage: LANGUAGES,
+    worksFor,
+    // From the live bio: bachelor's at UC Irvine, then the Doctor of Optometry degree.
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'University of California, Irvine' },
+      { '@type': 'CollegeOrUniversity', name: 'Southern California College of Optometry' },
+    ],
+  });
+  if (page === 'about') {
+    return { '@context': 'https://schema.org', ...person({ '@type': 'Organization', '@id': id('organization'), name: orgName, url: origin + '/' }) };
+  }
+  const clinic = (key: 'alhambra' | 'walnut') => ({
+    '@type': 'Optometrist',
+    '@id': id(key),
+    name: `${orgName}, ${copy.locations[key].name}`,
+    url: origin + '/',
+    address: address(copy.locations[key]),
+    telephone: [...PHONES],
+    parentOrganization: { '@id': id('organization') },
+  });
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', '@id': id('organization'), name: orgName, alternateName: copy.site.nameZh, url: origin + '/', logo: logoUrl },
+      clinic('alhambra'),
+      clinic('walnut'),
+      // Alhambra only: whether Dr. Woo sees patients at Walnut is unconfirmed.
+      person({ '@id': id('alhambra') }),
+    ],
+  };
+}
+
+/** Serialized for a <script> tag: "<" escaped so copy can never close the tag. */
+export function serializeJsonLd(data: object): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

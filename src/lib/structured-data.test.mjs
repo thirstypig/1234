@@ -1,0 +1,74 @@
+import { test } from 'node:test';
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+import en from '../content/copy/en.json' with { type: 'json' };
+import { buildStructuredData, serializeJsonLd, PHONES } from './structured-data.ts';
+
+const args = { copy: en, origin: 'https://www.1234orthok.com', logoUrl: 'https://www.1234orthok.com/_astro/logo.png' };
+const home = buildStructuredData({ page: 'home', ...args });
+const about = buildStructuredData({ page: 'about', ...args });
+const node = (t) => home['@graph'].filter((n) => n['@type'] === t);
+
+test('serialized JSON-LD is valid JSON and round-trips', () => {
+  assert.deepStrictEqual(JSON.parse(serializeJsonLd(home)), home);
+  assert.deepStrictEqual(JSON.parse(serializeJsonLd(about)), about);
+  assert.ok(!serializeJsonLd({ a: '</script>' }).includes('</script>'));
+});
+
+test('only Home and About emit data', () => {
+  for (const p of ['contact', 'ortho-k', 'privacy', 'testimonials']) assert.strictEqual(buildStructuredData({ page: p, ...args }), null);
+});
+
+test('Organization uses the copy names and url', () => {
+  const [org] = node('Organization');
+  assert.strictEqual(org.name, en.site.name);
+  assert.strictEqual(org.alternateName, en.site.nameZh);
+  assert.strictEqual(org.url, 'https://www.1234orthok.com/');
+  assert.strictEqual(org.logo, args.logoUrl);
+});
+
+test('two Optometrist nodes match the location copy and parent the Organization', () => {
+  const clinics = node('Optometrist');
+  assert.strictEqual(clinics.length, 2);
+  for (const [i, key] of ['alhambra', 'walnut'].entries()) {
+    const c = clinics[i];
+    const loc = en.locations[key];
+    assert.ok(c.name.includes(en.site.name) && c.name.includes(loc.name));
+    assert.strictEqual(c.address.streetAddress, loc.street);
+    assert.strictEqual(`${c.address.addressLocality}, ${c.address.addressRegion} ${c.address.postalCode}`, loc.city);
+    assert.strictEqual(c.address.addressRegion, 'CA');
+    assert.strictEqual(c.address.addressCountry, 'US');
+    assert.deepStrictEqual(c.telephone, ['(800) 991-8881', '(626) 282-5388']);
+    assert.deepStrictEqual(c.parentOrganization, { '@id': node('Organization')[0]['@id'] });
+  }
+});
+
+test('Dr. Woo works for Alhambra only on Home, and speaks three languages', () => {
+  const [p] = node('Person');
+  assert.strictEqual(p.name, 'Dr. Paul T. Woo, Optometrist');
+  assert.deepStrictEqual(p.worksFor, { '@id': node('Optometrist')[0]['@id'] });
+  assert.deepStrictEqual(p.knowsLanguage, ['English', 'Mandarin', 'Cantonese']);
+  assert.ok(!JSON.stringify(p).includes(node('Optometrist')[1]['@id']));
+});
+
+test('About Person has alumniOf from the live bio and no memberOf', () => {
+  assert.strictEqual(about['@type'], 'Person');
+  assert.strictEqual(about.name, en.about.title);
+  const names = about.alumniOf.map((a) => a.name);
+  assert.deepStrictEqual(names, ['University of California, Irvine', 'Southern California College of Optometry']);
+  for (const n of names) assert.ok(en.about.bio1.includes(n));
+  assert.ok(!('memberOf' in about));
+});
+
+test('phones equal what the live components show', () => {
+  for (const f of ['../components/LocationCard.astro', '../components/SiteFooter.astro']) {
+    const src = readFileSync(new URL(f, import.meta.url), 'utf8');
+    for (const ph of PHONES) assert.ok(src.includes(ph), `${f} shows ${ph}`);
+  }
+});
+
+test('no hours, ratings, reviews, price range, geo or specialty', () => {
+  const s = serializeJsonLd(home) + serializeJsonLd(about);
+  for (const k of ['openingHours', 'aggregateRating', 'review', 'priceRange', 'geo', 'medicalSpecialty'])
+    assert.ok(!s.includes(`"${k}`), k);
+});
