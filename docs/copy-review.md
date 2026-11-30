@@ -200,19 +200,19 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
 
 ## Draft pages for review (2026-11-30)
 
-Nine new pages, drafted by Claude, are on the review copy only, at `https://1234.pasadenaworks.com/en/drafts/` (English, not on the live site; the production deploy refuses to build with them). Each page marks the spots that need an answer with "[PRACTICE: Q#]" or "[ATTORNEY: Q#]". The copy is in `src/content/drafts/en.json`. A page goes live only after its questions are answered and the owner approves it.
+Nine new pages, drafted by Claude, are on the review copy only (English, not on the live site; the production deploy refuses to build with them). Each page is at the address it would have live, for example `https://1234.pasadenaworks.com/en/faq/`, looks as it would live, and is in the review copy's menu: "FAQ" in the desktop header, and all nine pages plus "Questions for the practice" in the mobile menu and the footer's "Learn more" column. Where a page needs an answer, it shows a small yellow "to confirm" highlight that links to the question on `https://1234.pasadenaworks.com/en/questions/`, which lists every page (with how it appears in Google), every question below, and the documents that would help. The copy is in `src/content/drafts/en.json`, where the spots are marked "[PRACTICE: Q#]" or "[ATTORNEY: Q#]". A page goes live only after its questions are answered and the owner approves it.
 
 ### Pages
 
-- [ ] **Parent questions** (`/en/drafts/faq/`, batch 1, draft): Q1 to Q6.
-- [ ] **Your first visit** (`/en/drafts/first-visit/`, batch 1, draft): Q3, Q7 to Q9.
-- [ ] **Cost and insurance** (`/en/drafts/cost-insurance/`, batch 1, draft): Q3, Q4, Q10 to Q12.
-- [ ] **Our Alhambra clinic** (`/en/drafts/alhambra/`, batch 1, draft): Q13, Q14.
-- [ ] **Our Walnut clinic** (`/en/drafts/walnut/`, batch 1, draft): Q15, Q16.
-- [ ] **Dr. Paul T. Woo, Optometrist** (`/en/drafts/dr-woo/`, batch 1, draft): Q17 to Q20.
-- [ ] **Nearsightedness in children** (`/en/drafts/myopia-in-children/`, batch 2, draft): Q6, Q21, Q22.
-- [ ] **Ortho-K and other options** (`/en/drafts/ortho-k-vs-options/`, batch 2, draft): Q23, Q24.
-- [ ] **Caring for Ortho-K lenses** (`/en/drafts/lens-care/`, batch 2, draft): Q4, Q25, Q26.
+- [ ] **Parent questions** (`/en/faq/`, batch 1, draft): Q1 to Q6.
+- [ ] **Your first visit** (`/en/first-visit/`, batch 1, draft): Q3, Q7 to Q9.
+- [ ] **Cost and insurance** (`/en/cost-insurance/`, batch 1, draft): Q3, Q4, Q10 to Q12.
+- [ ] **Our Alhambra clinic** (`/en/alhambra/`, batch 1, draft): Q13, Q14.
+- [ ] **Our Walnut clinic** (`/en/walnut/`, batch 1, draft): Q15, Q16.
+- [ ] **Dr. Paul T. Woo, Optometrist** (`/en/dr-woo/`, batch 1, draft): Q17 to Q20.
+- [ ] **Nearsightedness in children** (`/en/myopia-in-children/`, batch 2, draft): Q6, Q21, Q22.
+- [ ] **Ortho-K and other options** (`/en/ortho-k-vs-options/`, batch 2, draft): Q23, Q24.
+- [ ] **Caring for Ortho-K lenses** (`/en/lens-care/`, batch 2, draft): Q4, Q25, Q26.
 
 ### Questions
 
