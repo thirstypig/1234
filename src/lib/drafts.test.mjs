@@ -97,7 +97,7 @@ test('validateDrafts(DRAFTS) is clean', () => {
 const RULES = [
   /ortho-k/, /\bOD\b/, /opening soon/i, /\b\d{1,2}(:\d{2})?\s?(am|pm)\b/i,
   /\d+\s*%|success rate|most \w+|\bbest\b|\bfinest\b|\d[\d,]* patients/i,
-  /1234 Ortho-K Vision Care/, /\bcolour|centre|favour/i,
+  /1234 Eye Care Clinic/, /\bcolour|centre|favour/i,
 ];
 test('copy rules hold over every draft page', () => {
   for (const p of DRAFTS.pages) {

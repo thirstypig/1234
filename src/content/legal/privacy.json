@@ -3,7 +3,7 @@
     "title": "Website Privacy Policy",
     "effective": "Draft — effective date to be set by the practice",
     "blocks": [
-      {"type": "p", "text": "This policy explains how 1234 Eye Care Clinic & Optometric Center (\"we,\" \"us,\" or \"our\") handles information from people who visit this website. It covers this website only."},
+      {"type": "p", "text": "This policy explains how 1234 Eye Care Clinic & Optometric Center, doing business as 1234 Ortho-K Vision Care (\"we,\" \"us,\" or \"our\") handles information from people who visit this website. It covers this website only."},
       {"type": "p", "text": "If you are our patient, the health information we hold as your eye care provider is covered by our separate Notice of Privacy Practices, not by this policy. You can ask our office for a copy at any time."},
 
       {"type": "h2", "text": "Information we collect"},
@@ -52,7 +52,7 @@
 
       {"type": "h2", "text": "How to contact us"},
       {"type": "p", "text": "If you have questions about this policy, please contact:"},
-      {"type": "p", "text": "Privacy Officer, 1234 Eye Care Clinic & Optometric Center"},
+      {"type": "p", "text": "Privacy Officer, 1234 Ortho-K Vision Care"},
       {"type": "p", "text": "1234 S. Garfield Ave. #105, Alhambra, CA 91801"},
       {"type": "p", "text": "Phone: (626) 282-5388"},
       {"type": "p", "text": "Toll-free: (800) 991-8881"}
@@ -63,7 +63,7 @@
     "title": "網站隱私權政策",
     "effective": "草稿——生效日期由本診所訂定",
     "blocks": [
-      {"type": "p", "text": "本政策說明1234兒童視力矯正中心（以下稱「本診所」或「我們」）如何處理網站訪客的資料。本政策只適用於本網站。"},
+      {"type": "p", "text": "本政策說明1234兒童視力矯正中心（1234 Eye Care Clinic & Optometric Center, doing business as 1234 Ortho-K Vision Care，以下稱「本診所」或「我們」）如何處理網站訪客的資料。本政策只適用於本網站。"},
       {"type": "p", "text": "如果您是本診所的病患，我們以眼科照護提供者身分所保存的健康資料，是由另行提供的《隱私權保護措施通知》（Notice of Privacy Practices）規範，而不適用本政策。您可以隨時向診所索取一份。"},
 
       {"type": "h2", "text": "我們收集哪些資料"},
@@ -123,7 +123,7 @@
     "title": "网站隐私政策",
     "effective": "草稿——生效日期由本诊所确定",
     "blocks": [
-      {"type": "p", "text": "本政策说明1234儿童视力矫正中心（以下简称“本诊所”或“我们”）如何处理网站访客的信息。本政策仅适用于本网站。"},
+      {"type": "p", "text": "本政策说明1234儿童视力矫正中心（1234 Eye Care Clinic & Optometric Center, doing business as 1234 Ortho-K Vision Care，以下简称“本诊所”或“我们”）如何处理网站访客的信息。本政策仅适用于本网站。"},
       {"type": "p", "text": "如果您是本诊所的患者，我们作为您的眼科医疗服务提供者所保存的健康信息，由另行提供的《隐私保护措施通知》（Notice of Privacy Practices）规范，不适用本政策。您可以随时向诊所索取一份。"},
 
       {"type": "h2", "text": "我们收集哪些信息"},

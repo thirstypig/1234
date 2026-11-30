@@ -4,7 +4,7 @@
     "effective": "Draft — effective date to be set by the practice",
     "blocks": [
       {"type": "h2", "text": "Our commitment"},
-      {"type": "p", "text": "1234 Eye Care Clinic & Optometric Center complies with applicable federal civil rights laws. We do not discriminate on the basis of race, color, national origin, age, disability or sex. We do not exclude people or treat them differently because of race, color, national origin, age, disability or sex."},
+      {"type": "p", "text": "1234 Eye Care Clinic & Optometric Center, doing business as 1234 Ortho-K Vision Care, complies with applicable federal civil rights laws. We do not discriminate on the basis of race, color, national origin, age, disability or sex. We do not exclude people or treat them differently because of race, color, national origin, age, disability or sex."},
       {"type": "h2", "text": "Free help for people with disabilities"},
       {"type": "p", "text": "We provide free aids and services to people with disabilities so they can communicate with us effectively, such as:"},
       {"type": "li", "text": "Qualified sign language interpreters"},
@@ -17,7 +17,7 @@
       {"type": "p", "text": "If you need any of these services, please call our office at (626) 282-5388 or toll-free at (800) 991-8881. If you are deaf or hard of hearing, you can reach us through the California Relay Service by dialing 711."},
       {"type": "h2", "text": "How to file a grievance with us"},
       {"type": "p", "text": "If you believe that we have failed to provide these services or discriminated against you in another way on the basis of race, color, national origin, age, disability or sex, you can file a grievance with our Privacy Officer:"},
-      {"type": "li", "text": "Privacy Officer, 1234 Eye Care Clinic & Optometric Center"},
+      {"type": "li", "text": "Privacy Officer, 1234 Ortho-K Vision Care"},
       {"type": "li", "text": "Mail or in person: 1234 S. Garfield Ave. #105, Alhambra, CA 91801"},
       {"type": "li", "text": "Phone: (626) 282-5388"},
       {"type": "p", "text": "You can file a grievance in person, by mail or by phone. If you need help filing a grievance, our Privacy Officer is available to help you."},
@@ -43,7 +43,7 @@
     "effective": "草稿——生效日期由本中心另行訂定",
     "blocks": [
       {"type": "h2", "text": "我們的承諾"},
-      {"type": "p", "text": "1234兒童視力矯正中心遵守適用的聯邦民權法律，不會因種族、膚色、原國籍、年齡、身心障礙或性別而歧視任何人，也不會因上述原因排斥任何人或給予差別待遇。"},
+      {"type": "p", "text": "1234兒童視力矯正中心（1234 Eye Care Clinic & Optometric Center, doing business as 1234 Ortho-K Vision Care）遵守適用的聯邦民權法律，不會因種族、膚色、原國籍、年齡、身心障礙或性別而歧視任何人，也不會因上述原因排斥任何人或給予差別待遇。"},
       {"type": "h2", "text": "身心障礙人士的免費協助"},
       {"type": "p", "text": "我們免費為身心障礙人士提供輔助工具與服務，協助他們與我們順利溝通，例如："},
       {"type": "li", "text": "合格的手語翻譯員"},
@@ -82,7 +82,7 @@
     "effective": "草稿——生效日期由本中心另行确定",
     "blocks": [
       {"type": "h2", "text": "我们的承诺"},
-      {"type": "p", "text": "1234儿童视力矫正中心遵守适用的联邦民权法律，不会因种族、肤色、原国籍、年龄、残障或性别而歧视任何人，也不会因上述原因排斥任何人或给予区别对待。"},
+      {"type": "p", "text": "1234儿童视力矫正中心（1234 Eye Care Clinic & Optometric Center, doing business as 1234 Ortho-K Vision Care）遵守适用的联邦民权法律，不会因种族、肤色、原国籍、年龄、残障或性别而歧视任何人，也不会因上述原因排斥任何人或给予区别对待。"},
       {"type": "h2", "text": "为残障人士提供的免费帮助"},
       {"type": "p", "text": "我们免费为残障人士提供辅助工具和服务，帮助他们与我们顺畅沟通，例如："},
       {"type": "li", "text": "合格的手语翻译"},

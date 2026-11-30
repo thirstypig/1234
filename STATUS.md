@@ -3,7 +3,7 @@
 **Last updated:** 2026-11-30
 
 ## One-line description
-Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Optometric Center, an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
+Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
 
 ## Scope / positioning
 - Replaces the old Web.com site; old URLs redirect to the new pages.
@@ -30,16 +30,17 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Opt
 - Language audit; self-hosted Chinese font subset; Walnut call-only; booking form hidden; notices rewritten for phone-only booking; booking endpoint off (N-24, #37–#40).
 - Attorney PDFs rebuilt with the new name and uploaded to R2; private Worker redeployed, its checklist quoting the live Home wording (2026-11-30).
 - New practice name on all pages and notices (#42).
+- Structured data (JSON-LD, #45): Home gets an Organization, two Optometrist locations and Dr. Woo; About gets Dr. Woo. Only facts already on the site; no hours, ratings or price range.
+- Public name back to the DBA "1234 Ortho-K Vision Care"; notices and structured data `legalName` carry the legal name (2026-11-30).
 
 ## In progress
-- Structured data (JSON-LD, PR `seo/structured-data`, awaiting merge): Home gets an Organization, two Optometrist locations and Dr. Woo; About gets Dr. Woo. Only facts already on the site; no hours, ratings or price range.
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
 - Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site.
 
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.
 - Google profile (2026-11-18): two old review replies to replace (one discusses a patient's payment); no Walnut listing; a duplicate "Paul T. Woo, OD" listing.
-- Name spelling unconfirmed: site and Google say "Eye Care"; logo and permit checklist say "Eyecare"; a photographed sign says "1234 Ortho-K Vision Care". Photo release forms keep the old name.
+- Confirm the §3078 permit covers the DBA "1234 Ortho-K Vision Care" (attorney checklist).
 - Abiliti logo file not yet supplied (N-13).
 - Amblyopia threshold (0.8 vs 0.7) waiting on the practice to confirm (N-17).
 - Attorney questions: VIPOK disclosure (N-7), testimonials (T-1).
@@ -52,6 +53,6 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Eye Care Clinic & Opt
 ## Decisions changed recently
 - Chinese font self-hosted as a subset; English still loads Quicksand from Google Fonts (2026-11-07).
 - Opening hours, placeholder copy and unanswered FAQs removed (2026-11-07).
-- Practice name "1234 Ortho-K Vision Care" → "1234 Eye Care Clinic & Optometric Center" (matches Google); Chinese name unchanged (2026-11-18).
+- Practice name: "1234 Ortho-K Vision Care" (registered DBA, on the office sign; the Google profile is to use it too) is the public name again; the legal name "1234 Eye Care Clinic & Optometric Center" appears only in the notices ("…, doing business as 1234 Ortho-K Vision Care") and structured data `legalName`. Replaces the 2026-11-18 switch to the legal name; Chinese name unchanged (2026-11-30).
 - Walnut no longer "Opening soon"; booking form disabled (2026-11-07); notices rewritten for phone-only booking rather than waiting for a booking service (2026-11-18).
 - The production deploy now runs a draft-leak guard (`scripts/draft-guard.mjs`, from `assemble.sh`): it fails the build if any draft page, the questions page, a link to either, a "to confirm" highlight or draft text reaches the live output (2026-11-30).
