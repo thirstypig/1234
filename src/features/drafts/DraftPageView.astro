@@ -20,7 +20,7 @@ const t = makeT('en');
         <DraftFaq title={s.heading} items={faq.items.map((i) => ({ q: i.q, a: i.copyKey ? t(i.copyKey) : (i.a ?? '') }))} />
       ) : (
         <section class="ui-section c-paper">
-          <div class="ui-wrap ui-stack-lg c-draft-prose">
+          <div class="ui-wrap ui-stack-lg">
             <h2 class="ui-h2">{s.heading}</h2>
             {s.blocks.map((b) =>
               b.type === 'p' ? <p class="ui-body"><Marked text={b.text} /></p>

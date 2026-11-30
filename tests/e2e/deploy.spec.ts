@@ -127,7 +127,7 @@ test.describe('draft pages', () => {
       for (const g of gaps) {
         expect(g.text).toBe('to confirm');
         expect(g.href).toBe(`${QUESTIONS_PATH}#${g.id}`);
-        expect(g.label).toMatch(new RegExp(`^To confirm: .+ \\(question ${g.id!.slice(1)}\\)$`));
+        expect(g.label).toMatch(new RegExp(`^To confirm: [^;]+ \\(question ${g.id!.slice(1)}\\)(; To confirm: [^;]+ \\(question \\d+\\))*$`));
         expect(ids.has(g.id!), `${p.slug}: #${g.id}`).toBe(true);
       }
     }
@@ -147,7 +147,7 @@ test.describe('draft pages', () => {
   test('/en/questions/ has one h1, unique ids, every page with its Google title, and passes axe', async ({ page }) => {
     await page.goto(QUESTIONS_PATH);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText('Questions for Dr. Woo and our attorney');
+    await expect(page.locator('h1')).toHaveText('Questions for Dr. Woo and the attorney');
     const ids = await page.$$eval('[id]', (els) => els.map((e) => e.id));
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
     for (const p of DRAFTS.pages) {

@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DRAFTS, QUESTIONS_PATH, draftPath, mostImportant, questionPages, type DraftStatus } from '../../lib/drafts';
 import Questions from './Questions.astro';
 
-const TITLE = 'Questions for Dr. Woo and our attorney';
+const TITLE = 'Questions for Dr. Woo and the attorney';
 const STATUS: Record<DraftStatus, string> = { draft: 'draft', 'english-approved': 'English approved', translating: 'being translated' };
 const top = DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
 const topPages = top ? questionPages(DRAFTS, top.id) : [];
