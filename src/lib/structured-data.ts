@@ -4,6 +4,8 @@
 import type { PageId } from '../i18n/locales';
 
 export const PHONES = ['(800) 991-8881', '(626) 282-5388'] as const; // as LocationCard and SiteFooter show them
+// The legal entity; `copy.site.name` is its registered DBA, the name families see (decision 2026-11-30).
+export const LEGAL_NAME = '1234 Eye Care Clinic & Optometric Center';
 
 interface Loc { name: string; street: string; city: string }
 export interface Copy {
@@ -39,7 +41,7 @@ export function buildStructuredData(opts: { page: PageId; copy: Copy; origin: st
     ],
   });
   if (page === 'about') {
-    return { '@context': 'https://schema.org', ...person({ '@type': 'Organization', '@id': id('organization'), name: orgName, url: origin + '/' }) };
+    return { '@context': 'https://schema.org', ...person({ '@type': 'Organization', '@id': id('organization'), name: orgName, legalName: LEGAL_NAME, url: origin + '/' }) };
   }
   const clinic = (key: 'alhambra' | 'walnut') => ({
     '@type': 'Optometrist',
@@ -53,7 +55,7 @@ export function buildStructuredData(opts: { page: PageId; copy: Copy; origin: st
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': id('organization'), name: orgName, alternateName: copy.site.nameZh, url: origin + '/', logo: logoUrl },
+      { '@type': 'Organization', '@id': id('organization'), name: orgName, legalName: LEGAL_NAME, alternateName: copy.site.nameZh, url: origin + '/', logo: logoUrl },
       clinic('alhambra'),
       clinic('walnut'),
       // Alhambra only: whether Dr. Woo sees patients at Walnut is unconfirmed.

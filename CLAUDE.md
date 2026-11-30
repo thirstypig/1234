@@ -1,4 +1,4 @@
-# 1234 Eye Care Clinic & Optometric Center — project notes
+# 1234 Ortho-K Vision Care — project notes
 
 ## Design concepts
 
@@ -60,13 +60,22 @@ Rules:
   on a file from the practice. The owner removed the sentence "Dr. Woo is
   an owner of VIPOK Inc." from How it works on 2026-10-10 (`docs/copy-review.md`,
   N-7, still open for the attorney): don't put it back unasked.
-- Practice name (2026-11-18): "1234 Eye Care Clinic & Optometric Center", matching the
-  Google profile, everywhere in English, notices included (`&amp;` in raw HTML). It
-  replaced "1234 Ortho-K Vision Care", which stays only where it describes the
-  physical sign in a photo (`photoAlt`, `p20`) and inside reviews. The Chinese name
-  (`site.nameZh`, 1234兒童視力矯正中心) is unchanged. The domain stays 1234orthok.com.
-  Unconfirmed: the logo and the §3078 permit checklist spell it "Eyecare"; if the
-  permit does, switch site and notices (and the Google listing) to that spelling.
+- Practice name (2026-11-30, replaces the 2026-11-18 decision): the legal entity is
+  "1234 Eye Care Clinic & Optometric Center"; "1234 Ortho-K Vision Care" is its
+  registered DBA and the name families see (site, Google profile, office sign). Use
+  the DBA everywhere the site shows the name in English: logo alt, footer, meta titles
+  (" · " separator), page copy, draft pages, structured data `name`. The legal name
+  appears only (a) in the five notices, as "1234 Eye Care Clinic & Optometric Center,
+  doing business as 1234 Ortho-K Vision Care" at the first mention and wherever a
+  notice names the entity for a legal purpose (NPP covered entity, nondiscrimination
+  statement, terms party; later mentions use the DBA, "we" or "the practice"), with the
+  same English legal name + DBA in parentheses after the Chinese name at the Chinese
+  notices' first mention; and (b) as structured data `legalName` (`LEGAL_NAME` in
+  `src/lib/structured-data.ts`). Reviews stay word for word (two say "1234 Eye Care
+  Clinic"); sign alt text (`photoAlt`, `p20`) already matches the DBA. The Chinese name
+  (`site.nameZh`, 1234兒童視力矯正中心) and the domain (1234orthok.com) are unchanged.
+  `&amp;` in raw HTML. Still to confirm (attorney checklist): the §3078 fictitious-name
+  permit for the DBA.
 - Walnut: 20265 Valley Blvd., #E, Walnut, CA 91789, shown with the
   Alhambra sign photo; a plain location with the office numbers and a
   Call button, never "Opening soon" (owner, 2026-11-07, N-24).

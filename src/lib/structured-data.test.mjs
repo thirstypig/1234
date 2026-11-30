@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import en from '../content/copy/en.json' with { type: 'json' };
-import { buildStructuredData, serializeJsonLd, PHONES } from './structured-data.ts';
+import { buildStructuredData, serializeJsonLd, PHONES, LEGAL_NAME } from './structured-data.ts';
 
 const args = { copy: en, origin: 'https://www.1234orthok.com', logoUrl: 'https://www.1234orthok.com/_astro/logo.png' };
 const home = buildStructuredData({ page: 'home', ...args });
@@ -21,7 +21,10 @@ test('only Home and About emit data', () => {
 
 test('Organization uses the copy names and url', () => {
   const [org] = node('Organization');
+  assert.strictEqual(org.name, '1234 Ortho-K Vision Care');
   assert.strictEqual(org.name, en.site.name);
+  assert.strictEqual(org.legalName, '1234 Eye Care Clinic & Optometric Center');
+  assert.strictEqual(org.legalName, LEGAL_NAME);
   assert.strictEqual(org.alternateName, en.site.nameZh);
   assert.strictEqual(org.url, 'https://www.1234orthok.com/');
   assert.strictEqual(org.logo, args.logoUrl);
@@ -58,6 +61,8 @@ test('About Person has alumniOf from the live bio and no memberOf', () => {
   assert.deepStrictEqual(names, ['University of California, Irvine', 'Southern California College of Optometry']);
   for (const n of names) assert.ok(en.about.bio1.includes(n));
   assert.ok(!('memberOf' in about));
+  assert.strictEqual(about.worksFor.name, en.site.name);
+  assert.strictEqual(about.worksFor.legalName, LEGAL_NAME);
 });
 
 test('phones equal what the live components show', () => {
