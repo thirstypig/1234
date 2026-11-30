@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 import en from '../../src/content/copy/en.json' with { type: 'json' };
@@ -87,6 +87,9 @@ const BANNED = /\d+\s*%|success rate|most \w+|\bbest\b|\bfinest\b|\d[\d,]* patie
 test.describe('draft pages', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    // Never touch the real comments Worker (the sidebar and the questions page's answer form both read it).
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
+      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   for (const p of DRAFTS.pages) {
@@ -178,5 +181,167 @@ test.describe('draft pages', () => {
     const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH];
     for (const h of hrefs) await expect(page.locator(`a[href="${h}"]`)).toHaveCount(0);
     await expect(page.locator('.ui-footer h3', { hasText: 'Learn more' })).toHaveCount(0);
+  });
+});
+
+// The answer form on /en/questions/ (src/features/drafts/answers-client.ts). The Worker is always
+// mocked; the thread mirrors ANSWERS_PAGE in src/lib/answers.ts.
+test.describe('answer form on /en/questions/', () => {
+  const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
+  const ANSWERS_PAGE = 'en/questions/answers';
+  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+  const practice = DRAFTS.questions.filter((q) => q.for === 'practice');
+  const attorney = DRAFTS.questions.filter((q) => q.for === 'attorney');
+  type Worker = { answers: { text: string; createdAt: string }[]; fail: boolean; posted: any[] };
+  let worker: Worker;
+
+  test.beforeEach(async ({ page }) => {
+    worker = { answers: [], fail: false, posted: [] };
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route(`${WORKER}/**`, async (route) => {
+      const req = route.request();
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      const body = req.method() === 'POST' ? req.postDataJSON() : null;
+      const isAnswers = (body?.page ?? new URL(req.url()).searchParams.get('page')) === ANSWERS_PAGE;
+      // The feedback sidebar's own thread (en/questions): always empty.
+      if (!isAnswers) return route.fulfill({ headers: CORS, json: body ? {} : { comments: [] } });
+      if (worker.fail) return route.abort('failed');
+      if (body) {
+        worker.posted.push(body);
+        return route.fulfill({ status: 201, headers: CORS, json: { text: body.text, createdAt: '2026-11-30T18:00:00.000Z' } });
+      }
+      return route.fulfill({ headers: CORS, json: { comments: worker.answers } });
+    });
+  });
+
+  const box = (page: Page, id: string) => page.locator(`#${id} textarea[data-answer="${id}"]`);
+  const status = (page: Page, id: string) => page.locator(`[data-answer-status="${id}"]`);
+  const panel = (page: Page, where: 'top' | 'bottom') => page.locator(`[data-answer-panel="${where}"]`);
+
+  test('every practice question has a labelled answer box; attorney questions get a line instead', async ({ page }) => {
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator('textarea[data-answer]')).toHaveCount(practice.length);
+    for (const q of practice) {
+      await expect(page.getByLabel(`Your answer to ${q.id}`, { exact: true })).toHaveCount(1);
+      await expect(box(page, q.id)).toBeVisible();
+    }
+    for (const q of attorney) {
+      await expect(page.locator(`#${q.id} textarea`)).toHaveCount(0);
+      await expect(page.locator(`#${q.id}`)).toContainText('We’ll send this one to the attorney.');
+    }
+    await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
+    await expect(page.locator('[data-answer-send]')).toHaveCount(2);
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+
+  test('typing is saved on this device and survives a reload', async ({ page }) => {
+    await page.goto(QUESTIONS_PATH);
+    await box(page, 'Q1').fill('Usually around age 7.');
+    await expect(status(page, 'Q1')).toHaveText('Saved on this device. Not sent yet.');
+    await page.reload();
+    await expect(box(page, 'Q1')).toHaveValue('Usually around age 7.');
+    expect(worker.posted).toEqual([]);
+  });
+
+  test('Send posts one comment per new answer, marks them answered, and re-sends only edits as "(updated)"', async ({ page }) => {
+    const [a, b] = practice;
+    await page.goto(QUESTIONS_PATH);
+    await box(page, a.id).fill('  First answer.  ');
+    await box(page, b.id).fill('Second answer,\non two lines.');
+    await panel(page, 'top').locator('[data-answer-send]').click();
+    await expect.poll(() => worker.posted.length).toBe(2);
+    expect(worker.posted).toEqual([
+      { concept: 'C-site', page: ANSWERS_PAGE, text: `${a.id} · ${a.topic}\nFirst answer.` },
+      { concept: 'C-site', page: ANSWERS_PAGE, text: `${b.id} · ${b.topic}\nSecond answer,\non two lines.` },
+    ]);
+    await expect(panel(page, 'top').locator('[data-answer-msg]')).toHaveText('Sent 2 answers. Thank you!');
+    await expect(status(page, a.id)).toHaveText('Answered November 30, 2026.');
+    await expect(page.locator('[data-answer-count]')).toHaveText(`2 of ${practice.length} answered`);
+
+    // Nothing changed: nothing is sent.
+    await panel(page, 'bottom').locator('[data-answer-send]').click();
+    await expect(panel(page, 'bottom').locator('[data-answer-msg]')).toContainText('Nothing new to send');
+    expect(worker.posted).toHaveLength(2);
+
+    // Edit one: only it goes again, marked (updated).
+    await box(page, b.id).fill('A better second answer.');
+    await expect(status(page, b.id)).toContainText('changed it since');
+    await panel(page, 'bottom').locator('[data-answer-send]').click();
+    await expect.poll(() => worker.posted.length).toBe(3);
+    expect(worker.posted[2]).toEqual({ concept: 'C-site', page: ANSWERS_PAGE, text: `${b.id} · ${b.topic} (updated)\nA better second answer.` });
+  });
+
+  test('answers already sent (from any device) are marked answered when the page loads', async ({ page }) => {
+    const [a, b] = practice;
+    worker.answers = [
+      { text: `${b.id} · ${b.topic} (updated)\nNewest.`, createdAt: '2026-11-30T19:00:00.000Z' },
+      { text: `${b.id} · ${b.topic}\nOlder.`, createdAt: '2026-11-29T19:00:00.000Z' },
+      { text: `${a.id} · ${a.topic}\nFrom the office computer.`, createdAt: '2026-11-28T19:00:00.000Z' },
+    ];
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator('[data-answer-count]')).toHaveText(`2 of ${practice.length} answered`);
+    await expect(status(page, a.id)).toHaveText('Answered November 28, 2026.');
+    await expect(status(page, b.id)).toHaveText('Answered November 30, 2026.');
+    await expect(box(page, b.id)).toHaveValue('Newest.');
+    await expect(box(page, a.id)).toHaveValue('From the office computer.');
+    await expect(status(page, practice[2].id)).toHaveText('Not answered yet.');
+  });
+
+  test('when the Worker can\'t be reached, the page says so and keeps every word', async ({ page }) => {
+    worker.fail = true;
+    await page.goto(QUESTIONS_PATH);
+    const topError = panel(page, 'top').locator('[data-answer-error]');
+    await expect(topError).toBeVisible();
+    await expect(topError).toContainText('drafts are safe');
+    await box(page, 'Q2').fill('Please keep this.');
+    await panel(page, 'bottom').locator('[data-answer-send]').click();
+    const bottomError = panel(page, 'bottom').locator('[data-answer-error]');
+    await expect(bottomError).toContainText('We couldn’t send 1 answer');
+    await expect(topError).toBeHidden();
+    await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
+    await expect(status(page, 'Q2')).toHaveText('Saved on this device. Not sent yet.');
+    await page.reload();
+    await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
+  });
+
+  test('passes axe with answers and errors showing, and fits 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    worker.answers = [{ text: `${practice[0].id} · ${practice[0].topic}\nDone.`, createdAt: '2026-11-30T18:00:00.000Z' }];
+    await page.goto(QUESTIONS_PATH);
+    await expect(status(page, practice[0].id)).toContainText('Answered');
+    await box(page, practice[1].id).fill('Draft');
+    await panel(page, 'bottom').locator('[data-answer-send]').click();
+    await expect(panel(page, 'bottom').locator('[data-answer-msg]')).toContainText('Sent 1 answer');
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+    worker.fail = true;
+    await page.reload();
+    await expect(panel(page, 'top').locator('[data-answer-error]')).toBeVisible();
+    const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+
+  test('a "to confirm" link lands with the answer box in view, even on a phone and for the longest question', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const inView = (id: string) => expect.poll(() => box(page, id).evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= window.innerHeight;
+    })).toBe(true);
+    const longest = [...practice].sort((x, y) => (y.text.length + y.forNow.length) - (x.text.length + x.forNow.length))[0];
+    await page.goto(`${QUESTIONS_PATH}#${longest.id}`);
+    await inView(longest.id);
+
+    // Follow a real yellow link from a draft page.
+    const isPractice = (id: string) => practice.some((q) => q.id === id);
+    const p = DRAFTS.pages.find((d) => d.questions.some(isPractice))!;
+    const id = p.questions.find(isPractice)!;
+    await page.goto(draftPath(p.slug));
+    const link = page.locator(`[data-draft-gap="${id}"]`).first();
+    await link.scrollIntoViewIfNeeded();
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`${QUESTIONS_PATH}#${id}$`));
+    await inView(id);
   });
 });

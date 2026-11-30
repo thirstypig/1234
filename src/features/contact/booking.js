@@ -1,5 +1,5 @@
 // Booking request form: posts to the review Worker, shows inline status (never alert()).
-const API = 'https://1234-review-comments.jimmyc316.workers.dev'; // same Worker as inject.js API_BASE
+import { COMMENTS_API as API } from '../../lib/review-api';
 
 const form = document.querySelector('[data-booking]');
 if (form) {
