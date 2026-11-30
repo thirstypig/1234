@@ -1,0 +1,12 @@
+---
+import { REVIEW } from '../../../lib/site-mode';
+import { DRAFTS, draftStaticPaths } from '../../../lib/drafts';
+import DraftIndex from '../../../features/drafts/DraftIndex.astro';
+import DraftPageView from '../../../features/drafts/DraftPageView.astro';
+
+// Review copy only: production builds get no draft routes (scripts/draft-guard.mjs enforces it).
+export const getStaticPaths = () => draftStaticPaths(REVIEW);
+const slug = Astro.params.draft;
+const page = slug ? DRAFTS.pages.find((p) => p.slug === slug) : undefined;
+---
+{page ? <DraftPageView page={page} /> : <DraftIndex />}

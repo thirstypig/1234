@@ -196,6 +196,8 @@ delete route, so a thread is cleared by deleting its KV key from
 --namespace-id <id in wrangler.toml> --remote`. A pin left on one
 language usually means all three.
 
+Draft pages (2026-11-30): nine review-only pages live at `/en/drafts/` on the review copy, English only, with copy in `src/content/drafts/en.json` and questions Q1–Q26 tracked in `docs/copy-review.md`. They are not in `PAGES`, and `scripts/draft-guard.mjs`, run from the production branch of `scripts/assemble.sh`, fails the deploy if any draft output or draft text reaches the live build. Going live is a normal page addition: add it to `PAGES`, write the copy in all three `src/content/copy/*.json` files (replacing any `copyKey`/`copyKeys` references with the live strings and removing the page's `[PRACTICE: Qn]`/`[ATTORNEY: Qn]` markers), run `npm run fonts`, delete the draft entry from `en.json`, delete from `en.json` every question no remaining draft page uses (otherwise `validateDrafts` fails with "used by no page"), and tick the page's Q items in `docs/copy-review.md`. Draft validation runs in `npm run test:unit`, which CI runs before every deploy, so a broken draft edit blocks live deploys until it is fixed.
+
 `main` is production: a merge deploys 1234orthok.com, so new work goes on a
 branch and a PR into `main`.
 

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DRAFTS, draftPath, mostImportant, questionPages } from '../../lib/drafts';
+import DraftBanner from './DraftBanner.astro';
+import Questions from './Questions.astro';
+
+const top = DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
+const topPages = top ? questionPages(DRAFTS, top.id) : [];
+const batches = ([1, 2] as const).map((n) => ({ n, pages: DRAFTS.pages.filter((p) => p.batch === n) })).filter((b) => b.pages.length);
+const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPages(DRAFTS, q.id).map((p) => ({ slug: p.slug, title: p.title }))]));
+---
+<BaseLayout lang="en" page="home" title="Draft pages for review" draftPath={draftPath()}>
+  <DraftBanner />
+  <main>
+    <section class="ui-section c-paper">
+      <div class="ui-wrap ui-stack-lg c-draft-prose">
+        <h1 class="ui-h1">Draft pages for review</h1>
+        <p class="ui-lead">Our web team wrote these pages for Dr. Woo and Elaine to review.</p>
+        <p class="ui-body">Each page covers a topic parents look up on Google or ask the office about by phone. Once approved, the pages can help more families find the site through Google, and save the front desk from answering the same questions again and again.</p>
+        <p class="ui-body">Where a page needs a fact only the practice or its attorney can give, it shows a highlighted question number. Every question is listed below under “All questions,” with what the page says until it’s answered.</p>
+        <p class="ui-body">To comment, use the feedback panel or place a pin on any page, just as on the rest of the review site.</p>
+        <p class="ui-body">Nothing here is on the live site. Each page goes live only after you approve it and it has been translated into <span lang="zh-Hans">简体</span> and <span lang="zh-Hant">繁體</span>.</p>
+        {top && (
+          <div class="c-draft-callout ui-stack">
+            <h2 class="ui-h3">Most important</h2>
+            <Questions questions={[top]} anchors={false} />
+            <p class="ui-body">This blocks: {topPages.map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}.</p>
+          </div>
+        )}
+        {batches.map((b) => (
+          <Fragment>
+            <h2 class="ui-h2">Batch {b.n}</h2>
+            <ul class="c-draft-pages ui-stack">
+              {b.pages.map((p) => (
+                <li class="ui-stack">
+                  <h3 class="ui-h3"><a href={draftPath(p.slug)}>{p.title}</a></h3>
+                  <p class="ui-body">{p.summary}</p>
+                  <p class="ui-body"><b>Please check:</b> {p.check}</p>
+                  <p class="ui-body c-status">Status: {p.status}</p>
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
+        <h2 class="ui-h2">All questions</h2>
+        <Questions questions={DRAFTS.questions} after={after} />
+        {DRAFTS.documents.length > 0 && (
+          <Fragment>
+            <h2 class="ui-h2">Documents that would help</h2>
+            <ul class="c-draft-docs">{DRAFTS.documents.map((d) => <li>{d}</li>)}</ul>
+          </Fragment>
+        )}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+<style>
+  .c-draft-callout { padding: var(--space-3); background: var(--butter); color: var(--text-primary); border: 2px dashed var(--border-strong); border-radius: var(--radius-md); }
+  .c-draft-pages, .c-draft-docs { margin: 0; padding-left: 0; list-style: none; }
+  .c-draft-pages > li { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
+  .c-draft-docs { list-style: disc; padding-left: var(--space-4); }
+  .c-status { color: var(--text-secondary); }
+</style>

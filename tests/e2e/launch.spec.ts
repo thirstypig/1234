@@ -28,3 +28,12 @@ test('"/" forwards straight to the English home without showing a link page', as
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator('h1')).toHaveCount(1);
 });
+
+test('draft pages are not built into the live site and nothing links to them', async ({ page, request }) => {
+  expect((await request.get('/en/drafts/')).status()).toBe(404);
+  expect((await request.get('/en/drafts/faq/')).status()).toBe(404);
+  for (const path of ['/en/', '/en/ortho-k/']) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="/en/drafts/"]')).toHaveCount(0);
+  }
+});

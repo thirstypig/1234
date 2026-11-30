@@ -14,6 +14,7 @@
 #     /concepts/legacy-images/   legacy image catalog
 #     /_review/                  review gate + comments scripts
 #
+# The production build runs scripts/draft-guard.mjs and fails the deploy if any draft page or [PRACTICE:]/[ATTORNEY:] marker leaks.
 # Nothing under design/concepts/ is modified.
 set -euo pipefail
 MODE="${SITE_MODE:-production}"
@@ -25,6 +26,7 @@ node --import tsx scripts/site-files.mjs "$MODE"
 
 if [ "$MODE" = production ]; then
   rm -rf dist/_review   # copied from public/; the live site never loads it
+  node scripts/draft-guard.mjs dist
   echo "www.1234orthok.com" > dist/CNAME
   exit 0
 fi

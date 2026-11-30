@@ -1,0 +1,12 @@
+---
+import { splitMarkers } from '../../lib/drafts';
+
+interface Props { text: string }
+const parts = splitMarkers(Astro.props.text);
+---
+{parts.map((p) => p.marker
+  ? <mark class="c-draft-marker" data-kind={p.marker.kind}>{p.text}</mark>
+  : p.text)}
+<style>
+  .c-draft-marker { background: var(--butter); color: var(--text-primary); outline: 2px dashed var(--border-strong); outline-offset: 1px; padding: 0 4px; border-radius: var(--radius-sm); font-weight: var(--w-label, 600); }
+</style>
