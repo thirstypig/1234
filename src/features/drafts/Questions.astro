@@ -1,8 +1,10 @@
 ---
 import { draftPath, type DraftQuestion } from '../../lib/drafts';
 
-interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean }
-const { questions, after, anchors = true } = Astro.props;
+// answers: the full list on /en/questions/ gives each practice question an answer box
+// (answers-client.ts, loaded by QuestionsPage.astro, saves and sends them).
+interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean; answers?: boolean }
+const { questions, after, anchors = true, answers = false } = Astro.props;
 ---
 <ol class="c-draft-questions ui-stack">
   {questions.map((q) => (
@@ -13,10 +15,25 @@ const { questions, after, anchors = true } = Astro.props;
       {after?.[q.id] && (
         <span class="c-asked">Asked on: {after[q.id].map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}</span>
       )}
+      {answers && (q.for === 'practice' ? (
+        <div class="ui-field c-answer" data-answer-field={q.id}>
+          <label class="ui-label" for={`answer-${q.id}`}>Your answer to {q.id}</label>
+          <textarea class="ui-input c-answer-box" id={`answer-${q.id}`} rows="4" data-answer={q.id} data-topic={q.topic}
+            aria-describedby={`answer-${q.id}-status`}></textarea>
+          <p class="ui-hint c-answer-status" id={`answer-${q.id}-status`} data-answer-status={q.id}>Not answered yet.</p>
+        </div>
+      ) : (
+        <p class="c-answer-attorney" data-answer-attorney={q.id}>We’ll send this one to the attorney.</p>
+      ))}
     </li>
   ))}
 </ol>
 <style>
   .c-draft-questions { padding-left: var(--space-4); margin: 0; }
   .c-until, .c-asked { display: block; color: var(--text-secondary); }
+  .c-answer { margin-top: var(--space-2); }
+  .c-answer-box { display: block; min-height: 120px; padding: var(--space-2); resize: vertical; line-height: 1.5; scroll-margin-bottom: 100px; } /* clear of the mobile sticky Book bar */
+  .c-answer-status { margin: 4px 0 0; }
+  .c-answer-status.is-answered { color: var(--text-primary); font-weight: var(--w-label); }
+  .c-answer-attorney { margin: var(--space-1) 0 0; font-style: italic; color: var(--text-secondary); }
 </style>

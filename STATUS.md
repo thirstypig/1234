@@ -35,7 +35,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 ## In progress
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
-- Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site.
+- Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site. Answer form (PR `review/answer-form`, awaiting merge): Dr. Woo answers his 24 questions in boxes on `/en/questions/`; drafts save in his browser and "Send answers" posts them to the comments Worker (thread `C-site:en/questions/answers`), with an "N of 24 answered" count. No Worker change.
 
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.

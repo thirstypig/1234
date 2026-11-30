@@ -73,6 +73,12 @@ test('a "to confirm" highlight is a leak', () => {
   assert.match(leaks[0], /en\/about\/index\.html: "to confirm" highlight/);
 });
 
+test('the questions page\'s answer-form script in a shared bundle is a leak', () => {
+  const leaks = findDraftLeaks(dist({ '_astro/Base.abc123.js': 'const p="en/questions/answers";fetch(p)' }));
+  assert.equal(leaks.length, 1);
+  assert.match(leaks[0], /_astro\/Base\.abc123\.js: answer-form script/);
+});
+
 test('a draft URL in the sitemap is a leak', () => {
   for (const loc of ['https://www.1234orthok.com/en/faq/', 'https://www.1234orthok.com/en/questions/']) {
     const leaks = findDraftLeaks(dist({ 'sitemap.xml': `<loc>${loc}</loc>` }));

@@ -3,12 +3,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DRAFTS, QUESTIONS_PATH, draftPath, mostImportant, questionPages, type DraftStatus } from '../../lib/drafts';
 import Questions from './Questions.astro';
+import Icon from '../../components/Icon.astro';
 
 const TITLE = 'Questions for Dr. Woo and the attorney';
 const STATUS: Record<DraftStatus, string> = { draft: 'draft', 'english-approved': 'English approved', translating: 'being translated' };
 const top = DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
 const topPages = top ? questionPages(DRAFTS, top.id) : [];
 const batches = ([1, 2] as const).map((n) => ({ n, pages: DRAFTS.pages.filter((p) => p.batch === n) })).filter((b) => b.pages.length);
+const forPractice = DRAFTS.questions.filter((q) => q.for === 'practice').length;
 const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPages(DRAFTS, q.id).map((p) => ({ slug: p.slug, title: p.title }))]));
 ---
 <BaseLayout lang="en" page="home" title={TITLE} draftPath={QUESTIONS_PATH}>
@@ -20,6 +22,8 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
         <p class="ui-body">Each page covers a topic parents look up on Google or ask the office about by phone. Once approved, the pages can help more families find the site through Google, and save the front desk from answering the same questions again and again.</p>
         <p class="ui-body">On this review site, each page is at the address it would have on the live site and is listed in the menu, so you can see it as parents would.</p>
         <p class="ui-body">Where a page needs a fact only the practice or its attorney can give, it shows a small yellow “to confirm” highlight. Each highlight links to its question below, with what the page says until it’s answered.</p>
+        <p class="ui-body">Dr. Woo, you can answer your questions right on this page: each one has a box under it in the list below. What you type is saved on this device as you go, so you can stop and come back later. Nothing reaches our web team until you press “Send answers.”</p>
+        <p class="ui-body c-answer-count" data-answer-count>{forPractice} questions for Dr. Woo.</p>
         <p class="ui-body">To comment, use the feedback panel or place a pin on any page, just as on the rest of the review site.</p>
         <p class="ui-body">Nothing here is on the live site. Each page goes live only after you approve it and it has been translated into <span lang="zh-Hans">简体</span> and <span lang="zh-Hant">繁體</span>.</p>
         {top && (
@@ -51,8 +55,19 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
             </ul>
           </Fragment>
         ))}
-        <h2 class="ui-h2">All questions</h2>
-        <Questions questions={DRAFTS.questions} after={after} />
+        <h2 class="ui-h2" id="answers">All questions</h2>
+        <div class="c-answer-panel ui-stack" data-answer-panel="top">
+          <p class="ui-body">Send your answers whenever you’re ready. You can send a few now and the rest later. If you change an answer after sending it, just press “Send answers” again.</p>
+          <div><button class="ui-btn ui-btn--primary" type="button" data-answer-send>Send answers</button></div>
+          <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
+          <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
+        </div>
+        <Questions questions={DRAFTS.questions} after={after} answers />
+        <div class="c-answer-panel ui-stack" data-answer-panel="bottom">
+          <div><button class="ui-btn ui-btn--primary" type="button" data-answer-send>Send answers</button></div>
+          <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
+          <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
+        </div>
         {DRAFTS.documents.length > 0 && (
           <Fragment>
             <h2 class="ui-h2">Documents that would help</h2>
@@ -63,11 +78,20 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
     </section>
   </main>
 </BaseLayout>
+<script>
+  // Review copy only. This page has no production routes, but Astro still bundles its script, so the
+  // live build must drop the form code: REVIEW_COPY is the constant false there (astro.config.mjs),
+  // and scripts/draft-guard.mjs fails the deploy if the thread name turns up in dist/.
+  if (import.meta.env.REVIEW_COPY) import('./answers-client');
+</script>
 <style>
   .c-draft-callout { padding: var(--space-3); background: var(--butter); color: var(--text-primary); border: 2px dashed var(--border-strong); border-radius: var(--radius-md); }
   .c-draft-pages { margin: 0; padding-left: 0; list-style: none; }
   .c-draft-pages > li { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
   .c-draft-docs { margin: 0; padding-left: var(--space-4); list-style: disc; }
+  .c-answer-panel { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
+  .c-answer-msg:empty { display: none; }
+  .c-answer-count { font-weight: var(--w-label); }
   .c-status { color: var(--text-secondary); }
   .c-draft-meta { margin: 0; padding-left: var(--space-2); border-left: 3px solid var(--border); display: grid; gap: 4px; overflow-wrap: anywhere; }
   .c-draft-meta dt { font-weight: var(--w-label); }
