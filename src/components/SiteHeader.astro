@@ -6,7 +6,7 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, PARENT, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
-import { clientArt } from '../lib/images';
+import { legacyImage } from '../lib/images';
 import { draftHeaderNav, draftNav } from '../lib/drafts';
 import { REVIEW } from '../lib/site-mode';
 
@@ -28,7 +28,7 @@ const menuId = `ui-menu-${lang}`;
 <div class="ui-utility"><div class="ui-wrap ui-utility-in"><LanguageSwitcher lang={lang} page={page} /></div></div>
 <header class="ui-header">
   <div class="ui-wrap ui-header-in">
-    <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}><Image src={clientArt('logo-sign.webp')} alt={lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`} widths={[60, 100, 120, 200, 300]} sizes="(max-width: 1023px) 60px, 100px" loading="eager" /></a>
+    <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}><Image src={legacyImage('1234orthok-com-051.png')} alt={lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" /></a>
     <nav class="ui-nav" aria-label="Main">
       {NAV.map((p) => <a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}</a>)}
       {draftHeader.map((l) => <a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}</a>)}
@@ -66,14 +66,13 @@ const menuId = `ui-menu-${lang}`;
   });
 </script>
 <style>
-  /* Circular logo cut from the office sign (assets/client/logo-sign.webp) until the client supplies a vector file.
-     Taller header and a step larger nav than Concept C's defaults, for legibility (2026-11-30). */
+  /* Old-site PNG logo until the client supplies a vector file (restored 2026-11-30 after the sign-photo badge, PR #49).
+     A step larger than Concept C's default, and a step larger nav links, for legibility. */
   .c-brand-logo { display: block; line-height: 0; flex: none; }
-  .c-brand-logo img { display: block; width: 100px; height: 100px; }
-  .ui-header-in { min-height: 125px; }
+  .c-brand-logo img { display: block; width: 200px; height: auto; }
   .ui-nav a { font-size: 18px; padding: 0 14px; }
   :global(:lang(zh)) .ui-nav a { font-size: 19px; font-weight: var(--w-zh-head); }
   /* 1024–1199px: the review copy adds a sixth link; keep the row on one line. */
   @media (max-width: 1199px) { .ui-nav a { font-size: 17px; padding: 0 10px; } :global(:lang(zh)) .ui-nav a { font-size: 18px; } }
-  @media (max-width: 1023px) { .ui-header-in { min-height: 76px; } .c-brand-logo img { width: 60px; height: 60px; } }
+  @media (max-width: 1023px) { .c-brand-logo img { width: 150px; } }
 </style>

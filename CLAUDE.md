@@ -9,13 +9,13 @@ truth is `concepts/<X>/project/` (`tokens.json`, `README.md`,
 Rules:
 - EN / 简体 / 繁體 as separate pages with the switcher always visible.
 - Chinese body >= 17px, line height >= 1.7.
-- Header logo (2026-11-30): the circular logo cut from the office-sign photo
-  (`assets/client/logo-sign.webp`, via `clientArt()`; 100px desktop in a 125px header,
-  60px below 1024px; the circle fills its box)
-  until the client supplies a vector file; the footer keeps the plain-text name.
-  The old-site PNG (`1234orthok-com-051.png`, the legal entity's logo) is shown
-  small on About (Our team) only, alt `about.legalLogoAlt`; it must not compete
-  with the header logo. Structured data `logo` is the header logo (built as PNG).
+- Header logo (2026-11-30): the old-site PNG (`1234orthok-com-051.png`, via `legacyImage()`),
+  about 200px wide on desktop and 150px below 1024px, until the client supplies a vector
+  file; the footer keeps the plain-text name. A circular badge cut from the sign photo
+  (`assets/client/logo-sign.webp`) was tried for one day (#49) and the owner disliked it:
+  the file stays in `assets/client/` and the inventory for rework on the review copy, but
+  nothing in production may load it. The logo is not on About; structured data `logo` is the
+  header PNG. The nav links keep #49's larger size; location cards stay text only.
 - Use only client-provided copy. Exception (owner direction,
   2026-09-28): Claude drafted the Chinese translations of all site copy,
   the English and Simplified versions of the two eye-care pages, the
@@ -77,9 +77,7 @@ Rules:
   same English legal name + DBA in parentheses after the Chinese name at the Chinese
   notices' first mention; and (b) as structured data `legalName` (`LEGAL_NAME` in
   `src/lib/structured-data.ts`). Reviews stay word for word (two say "1234 Eye Care
-  Clinic"); sign alt text (`p20`) already matches the DBA. Also (2026-11-30): the
-  old-site logo on About carries the legal name in its alt text ("1234 Eye Care Clinic
-  & Optometric Center logo"), because that is what the logo shows. The Chinese name
+  Clinic"); sign alt text (`p20`) already matches the DBA. The Chinese name
   (`site.nameZh`, 1234兒童視力矯正中心) and the domain (1234orthok.com) are unchanged.
   `&amp;` in raw HTML. Still to confirm (attorney checklist): the §3078 fictitious-name
   permit for the DBA.
