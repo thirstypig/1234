@@ -8,6 +8,7 @@
 // It also covers the review-copy proposals (src/content/proposals/en.json): the logo options page
 // (/en/logo-options/, its links and sitemap entry), any proposal logo file (logo-option-*), and any
 // proposal string (the proposed Home hero, the logo page's wording) in any text file.
+// And the review copy's Chinese font (chiron-goround-tc-review*, file or reference).
 // And the review copy's chrome (2026-11-30): the footer's VIPOK link (any vipok.com reference: it waits on the
 // attorney, N-7/N-28; the footer itself went live 2026-12-01) and the Review tab (data-review-tab, its title, its script or script file).
 // And the review overlay (2026-12-01): any file under _review/ (assemble.sh deletes it from the live build) and
@@ -35,6 +36,8 @@ export function draftSlugs() {
 }
 
 const PROPOSAL_FILE = /logo-option-[a-z]/;
+// The review copy's Chinese font subset (2026-12-01): it carries the review-only drafts' characters.
+const REVIEW_FONT = /chiron-goround-tc-review/;
 // Shorter proposal strings ("Wordmark", "Logo options") are too generic to search for safely.
 const MIN_PROPOSAL_STRING = 16;
 
@@ -102,6 +105,10 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
       leaks.push(`${rel}: proposal logo file`);
       continue;
     }
+    if (REVIEW_FONT.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: review font`);
+      continue;
+    }
     if (REVIEW_TAB.test(rel.split('/').pop())) {
       leaks.push(`${rel}: Review tab script`);
       continue;
@@ -119,6 +126,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);
     if (isSitemap && proposal.sitemap.test(text)) leaks.push(`${rel}: proposal URL in sitemap`);
     if (PROPOSAL_FILE.test(text)) leaks.push(`${rel}: proposal logo reference`);
+    if (REVIEW_FONT.test(text)) leaks.push(`${rel}: review font reference`);
     const hit = strings.find(({ forms }) => forms.some((f) => text.includes(f)));
     if (hit) leaks.push(`${rel}: proposal copy ("${hit.s.slice(0, 40)}${hit.s.length > 40 ? '…' : ''}")`);
   }

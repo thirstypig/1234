@@ -4,7 +4,7 @@
 import { GUIDE_WORDS, QUESTIONS_PATH, gapLabel, splitMarkers } from '../../lib/drafts';
 import type { Lang } from '../../i18n/locales';
 
-// On the Chinese guides the highlight reads 待確認 / 待确认 and still links to the English questions page.
+// On the Chinese guides the highlight reads the Chinese "to confirm" (GUIDE_WORDS) and still links to the English questions page.
 interface Props { text: string; lang?: Lang }
 const lang = Astro.props.lang ?? 'en';
 const word = GUIDE_WORDS[lang].toConfirm;
@@ -21,7 +21,7 @@ for (const p of splitMarkers(Astro.props.text)) {
 }
 const label = (ids: string[]) => lang === 'en'
   ? ids.map((id) => gapLabel(id)).join('; ')
-  : ids.map((id) => `${word}（${lang === 'zh-hant' ? '問題' : '问题'} ${id.slice(1)}）`).join('；');
+  : ids.map((id) => `${word}（${GUIDE_WORDS[lang].question} ${id.slice(1)}）`).join('；');
 ---
 {parts.map((p) => p.ids
   ? <a class="c-draft-gap" data-draft-gap={p.ids[0]} href={`${QUESTIONS_PATH}#${p.ids[0]}`} title={label(p.ids)} aria-label={label(p.ids)}>{word}</a>

@@ -7,7 +7,8 @@ import ReviewTab from '../components/ReviewTab.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
 import Analytics from '../components/Analytics.astro';
 import StructuredData from '../components/StructuredData.astro';
-import chironUrl from '../assets/fonts/chiron-goround-tc.woff2?url';
+// The Chinese font subset: the live one, or the review copy's fuller one (the @site-font alias, astro.config.mjs).
+import chironUrl from '@site-font?url';
 
 interface Props {
   lang: Lang;

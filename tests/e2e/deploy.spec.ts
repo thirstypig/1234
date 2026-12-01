@@ -339,6 +339,25 @@ test.describe('eye care guides', () => {
     await expect(page.locator('h1')).toHaveText('How often should my child get an eye exam?');
   });
 
+  // The review copy uses its own Chinese subset (chiron-goround-tc-review, the @site-font alias), which has the
+  // guides' characters; the live subset doesn't. One Chinese font file per page, as chinese-font.spec.ts checks live.
+  for (const lang of ['zh-hant', 'zh-hans'] as const) {
+    test(`/${lang}/guides/<guide>/ loads only the review Chinese font, and it draws every character on the page`, async ({ page }) => {
+      const g = GUIDES[0];
+      const fonts: string[] = [];
+      page.on('request', (r) => { if (r.resourceType() === 'font') fonts.push(r.url()); });
+      await page.goto(`/${lang}/guides/${g.slug}/`, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const chinese = fonts.filter((u) => /chiron-goround-tc/.test(u));
+      expect(chinese).toHaveLength(1);
+      expect(chinese[0]).toMatch(/chiron-goround-tc-review\.[\w-]+\.woff2$/);
+      const text = await page.locator('main').innerText();
+      const han = [...new Set([...text].filter((c) => /[\u3400-\u9fff]/.test(c)))].join('');
+      expect(han.length).toBeGreaterThan(50);
+      expect(await page.evaluate((t) => document.fonts.check('400 20px "Chiron GoRound TC"', t), han)).toBe(true);
+    });
+  }
+
   for (const [lang, words] of [['zh-hant', ZH.hant], ['zh-hans', ZH.hans]] as const) {
     test(`/${lang}/guides/ and its guides: Chinese words, draft label, planned date, ${words.gap} links, switcher, axe, 390px`, async ({ page }) => {
       const tr = (lang === 'zh-hant' ? GUIDES_ZH_HANT : GUIDES_ZH_HANS).guides;

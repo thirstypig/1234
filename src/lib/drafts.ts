@@ -1,6 +1,7 @@
 import drafts from '../content/drafts/en.json';
 import guidesZhHant from '../content/drafts/zh-hant.json';
 import guidesZhHans from '../content/drafts/zh-hans.json';
+import guideWordsZh from '../content/drafts/guide-words.json';
 import { makeT } from '../i18n/t';
 import { PAGES, pathFor, type Lang } from '../i18n/locales';
 
@@ -257,47 +258,32 @@ export function guideGroups(d: DraftData = DRAFTS) {
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/** "Planned for January 5, 2027" / 預計發布：2027年1月5日 / 预计发布：2027年1月5日, from the ISO date (no time zone involved). */
+/** "Planned for January 5, 2027" in English, or the Chinese form from guide-words.json, from the ISO date (no time zone involved). */
 export function plannedLabel(iso: string, lang: Lang): string {
   const [y, m, dd] = iso.split('-').map(Number);
-  if (lang === 'en') return `Planned for ${MONTHS.at(m - 1)} ${dd}, ${y}`;
-  return `${lang === 'zh-hant' ? '預計發布' : '预计发布'}：${y}年${m}月${dd}日`;
+  if (lang === 'en') return `${GUIDE_WORDS.en.planned} ${MONTHS.at(m - 1)} ${dd}, ${y}`;
+  return ZH_WORDS[lang].date.replace('{prefix}', ZH_WORDS[lang].planned).replace('{y}', String(y)).replace('{m}', String(m)).replace('{d}', String(dd));
 }
 
 /** The words guide pages and the index show in each language. */
-export const GUIDE_WORDS: Record<Lang, { title: string; lead: string; description: string; status: string; toConfirm: string; tracks: Record<GuideTrack, { title: string; line: string }> }> = {
+type GuideWords = { title: string; lead: string; description: string; status: string; toConfirm: string; question: string; planned: string; tracks: Record<GuideTrack, { title: string; line: string }> };
+type ZhWords = GuideWords & { date: string };
+// The Chinese words live in src/content/drafts/guide-words.json, so the live font subset (which skips
+// src/content/drafts/ and src/features/drafts/) never picks them up; see scripts/fonts/chars.mjs.
+const ZH_WORDS = guideWordsZh as Record<GuideLang, ZhWords>;
+export const GUIDE_WORDS: Record<Lang, GuideWords> = {
   en: {
     title: GUIDES_TITLE,
     lead: 'Plain answers to common questions about Ortho-K, children’s vision and eye health for the whole family. Each guide is reviewed by Dr. Paul T. Woo, Optometrist.',
     description: 'Plain answers about Ortho-K, children’s eye exams and eye health for the whole family, from 1234 Ortho-K Vision Care in Alhambra and Walnut, CA.',
     status: 'Draft · not published yet · up for review',
     toConfirm: 'to confirm',
+    question: 'question',
+    planned: 'Planned for',
     tracks: Object.fromEntries(GUIDE_TRACKS_BASE.map((t) => [t.id, { title: t.title, line: t.line }])) as Record<GuideTrack, { title: string; line: string }>,
   },
-  'zh-hant': {
-    title: '護眼指南',
-    lead: '用淺白的話，回答家長最常問的角膜塑型、兒童視力和全家人眼睛健康問題。每篇指南都由胡醫師審閱。',
-    description: '1234兒童視力矯正中心（阿罕布拉、核桃市）的護眼指南：角膜塑型、兒童眼睛檢查，以及全家人的眼睛健康。',
-    status: '草稿・尚未發布・待審閱',
-    toConfirm: '待確認',
-    tracks: {
-      'ortho-k': { title: '角膜塑型', line: '夜戴型角膜塑型鏡片如何運作，以及日常生活中會遇到的情況。' },
-      children: { title: '兒童視力', line: '眼睛檢查、視力如何發育，以及家長在家中可能注意到的徵兆。' },
-      family: { title: '全家人的眼睛健康', line: '乾眼症等眼表問題，以及家中大人的眼睛照護。' },
-    },
-  },
-  'zh-hans': {
-    title: '护眼指南',
-    lead: '用浅显的话，回答家长最常问的角膜塑形镜、儿童视力和全家人眼睛健康问题。每篇指南都由胡医生审阅。',
-    description: '1234儿童视力矫正中心（阿罕布拉、核桃市）的护眼指南：角膜塑形镜、儿童眼睛检查，以及全家人的眼睛健康。',
-    status: '草稿・尚未发布・待审阅',
-    toConfirm: '待确认',
-    tracks: {
-      'ortho-k': { title: '角膜塑形镜', line: '夜戴型角膜塑形镜如何起作用，以及日常生活中会遇到的情况。' },
-      children: { title: '儿童视力', line: '眼睛检查、视力如何发育，以及家长在家里可能注意到的迹象。' },
-      family: { title: '全家人的眼睛健康', line: '干眼症等眼表问题，以及家里大人的眼睛护理。' },
-    },
-  },
+  'zh-hant': ZH_WORDS['zh-hant'],
+  'zh-hans': ZH_WORDS['zh-hans'],
 };
 
 /** Draft slugs (and the questions page) that would land on a live page's English URL. */

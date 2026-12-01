@@ -8,7 +8,7 @@ import { reviewTabItems } from '../lib/review-links';
 import { REVIEW } from '../lib/site-mode';
 
 const items = reviewTabItems(REVIEW);
-// Both tabs are sized like the karmart review tab (2026-12-01): 19px bold, 26px × 15px padding, smaller at ≤640px.
+// Both tabs are sized like the karmart review tab (2026-12-01): 19px bold, 26px × 15px padding, smaller at 640px and narrower.
 // The Feedback tab is centred on the right edge and at most ~200px tall at that size ("Feedback (99)"; ~140px on
 // phones); this tab ends 120px above the centre line, so they never touch. z-index 9997 keeps it under the Feedback
 // sidebar (9999) and the gate.
