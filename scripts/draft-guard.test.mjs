@@ -164,11 +164,11 @@ test('the logo options page, links to it and its sitemap entry are leaks', () =>
   assert.deepEqual(map, ['sitemap.xml: proposal URL in sitemap']);
 });
 
-test('a proposal logo file, or a page that loads one, is a leak', () => {
+test('a proposal art file, or a page that loads one, is a leak', () => {
   const file = findDraftLeaks(dist({ '_astro/logo-option-b.BMnUqVUL.svg': '<svg/>' }));
-  assert.deepEqual(file, ['_astro/logo-option-b.BMnUqVUL.svg: proposal logo file']);
+  assert.deepEqual(file, ['_astro/logo-option-b.BMnUqVUL.svg: proposal art file']);
   const ref = findDraftLeaks(dist({ 'en/index.html': '<img src="/_astro/logo-option-a.x1.svg" alt="">' }));
-  assert.deepEqual(ref, ['en/index.html: proposal logo reference']);
+  assert.deepEqual(ref, ['en/index.html: proposal art reference']);
   // The live header logo and the sign-photo badge are not proposals.
   assert.deepEqual(findDraftLeaks(dist({ '_astro/1234orthok-com-051.abc.webp': 'x', '_astro/logo-sign.C_dQTbJb.webp': 'x' })), []);
 });
@@ -222,4 +222,10 @@ test('a link to the feedback log or the Worker listing is a leak', () => {
 test('the SEO plan page and any link to it are leaks', () => {
   assert.deepEqual(findDraftLeaks(dist({ '_review/seo-plan.html': '<h1>SEO plan and next steps</h1>' })), ['_review/seo-plan.html: review overlay file']);
   assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<a href="/_review/seo-plan.html">SEO plan</a>' })), ['en/index.html: SEO plan link']);
+});
+
+// Proposed guide drawings (2026-12-01) are proposal art too: the file or any reference to it is a leak.
+test('a proposed guide drawing file or reference is a leak', () => {
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/guide-art-eye-rubbing.Ab12.svg': '<svg/>' })), ['_astro/guide-art-eye-rubbing.Ab12.svg: proposal art file']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<img src="/_astro/guide-art-faq.Cd34.svg">' })), ['en/index.html: proposal art reference']);
 });
