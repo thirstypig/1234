@@ -64,7 +64,7 @@ Every image from the old site (`assets/legacy/catalog.json`, 75) and every photo
 | `1234orthok-com-048.png` | likely-stock | Private page — S-06 | Stock icon; license unknown |
 | `1234orthok-com-049.jpg` | needs-review | Site — Community page (H-03) | Owner approved 2026-09-29 |
 | `1234orthok-com-050.jpg` | patient-photo | Site — Stories gallery (P-18) | Owner confirmed permission 2026-09-29; `assets/patients/P-18.jpg` |
-| `1234orthok-com-051.png` | practice-logo | Site — header logo | Old-site logo (1234 Eyecare Clinic & Optometric Center); restored to the header 2026-11-30 after the sign-photo badge was dropped |
+| `1234orthok-com-051.png` | practice-logo | Site — header logo | Old-site logo (1234 Eyecare Clinic & Optometric Center); restored to the header 2026-11-30 after the sign-photo badge was dropped; also the link-preview image `public/og/share.png` (this logo on white, 1200×630, 2026-12-01) |
 | `1234orthok-com-052.png` | decorative | Private page — L-06 | FDA logo; do not use |
 | `1234orthok-com-053.png` | decorative | Not used | Old-site layout icons (arrows, close, download) — not photos |
 | `1234orthok-com-054.jpg` | needs-review | Site — Community page | Events, captioned (owner approved 2026-09-28) |

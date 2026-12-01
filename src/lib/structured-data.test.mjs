@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import en from '../content/copy/en.json' with { type: 'json' };
-import { buildStructuredData, serializeJsonLd, PHONES, LEGAL_NAME } from './structured-data.ts';
+import { buildStructuredData, buildBreadcrumbs, serializeJsonLd, PHONES, LEGAL_NAME } from './structured-data.ts';
 
 const args = { copy: en, origin: 'https://www.1234orthok.com', logoUrl: 'https://www.1234orthok.com/_astro/1234orthok-com-051.Ab12Cd.png' };
 const home = buildStructuredData({ page: 'home', ...args });
@@ -103,4 +103,17 @@ test('no ratings, reviews, price range, geo or specialty', () => {
   const s = serializeJsonLd(home) + serializeJsonLd(about);
   for (const k of ['aggregateRating', 'review', 'priceRange', 'geo', 'medicalSpecialty'])
     assert.ok(!s.includes(`"${k}`), k);
+});
+
+// Breadcrumbs (2026-12-01): Home > page, or Home > How it works > page for the two pages under it.
+test('breadcrumbs: none on Home, the notices or draft pages; Home > page elsewhere', () => {
+  const label = (p) => ({ home: 'Home', about: 'Dr. Woo', 'ortho-k': 'How it works', 'eye-exams': 'Children’s Eye Exams' })[p] ?? p;
+  const o = 'https://www.1234orthok.com';
+  assert.strictEqual(buildBreadcrumbs({ lang: 'en', page: 'home', label, origin: o }), null);
+  assert.strictEqual(buildBreadcrumbs({ lang: 'en', page: 'privacy', label, origin: o }), null);
+  const about = buildBreadcrumbs({ lang: 'en', page: 'about', label, origin: o });
+  assert.strictEqual(about['@type'], 'BreadcrumbList');
+  assert.deepStrictEqual(about.itemListElement.map((i) => [i.position, i.name, i.item]), [[1, 'Home', `${o}/en/`], [2, 'Dr. Woo', `${o}/en/about/`]]);
+  const exams = buildBreadcrumbs({ lang: 'zh-hant', page: 'eye-exams', label, origin: o });
+  assert.deepStrictEqual(exams.itemListElement.map((i) => i.item), [`${o}/zh-hant/`, `${o}/zh-hant/ortho-k/`, `${o}/zh-hant/ortho-k/eye-exams/`]);
 });

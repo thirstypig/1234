@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -34,6 +34,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Public name back to the DBA "1234 Ortho-K Vision Care"; notices and structured data `legalName` carry the legal name (2026-11-30).
 - Header logo is the old-site PNG again (about 200px wide, 150px on phones) after a one-day trial of a circular badge cut from the sign photo (#49, dropped); nav links keep #49's larger size; location cards stay text only; structured-data `logo` is the PNG again; `assets/client/logo-sign.webp` kept in the repo for rework on the review copy (2026-11-30, N-26 withdrawn).
 - Alhambra opening hours on Contact, the location cards, every footer and the structured data, in all three languages; Walnut shows none (2026-11-30, N-25).
+- Search basics (2026-12-01, PR `site/seo-meta`): every page has a search-friendly title and a description in all three languages (the notices keep plain titles), link-preview tags with a share image (`public/og/share.png`, the header logo on white), and breadcrumbs in the structured data on inner pages. A test fails if a live page loses its title, description or preview tags.
 
 ## In progress
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
@@ -53,7 +54,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 ## Next phases (in order)
   1. Attorney review; apply changes on the live site.
   2. Pick a booking service covered by a BAA; re-enable the form and Worker, restore the notices' form wording and name the service.
-  3. A separate FAQ page for SEO ("planned later").
+  3. SEO plan (2026-12-01): launch the nine draft pages once Q1–Q26 are answered (clinic pages first), then their Chinese versions; then a monthly "Parent guides" library (undated, reviewed by Dr. Woo, English and Chinese), starting January; news goes in Google Business Profile posts, not a blog.
 
 ## Decisions changed recently
 - Chinese font self-hosted as a subset; English still loads Quicksand from Google Fonts (2026-11-07).

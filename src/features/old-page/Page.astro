@@ -34,7 +34,7 @@ for (let i = 0; i < blocks.length; i++) {
   if (b.poster) groups.push({ type: 'poster', items: [`poster-${b.poster}-${lang === 'en' ? 'en' : 'zh-hant'}.webp`] });
 }
 ---
-<BaseLayout lang={lang} page={slug} title={t(`meta.${slug}`)} description={slug === 'eye-exams' ? t('metaDesc.eye-exams') : undefined}>
+<BaseLayout lang={lang} page={slug} title={t(`meta.${slug}`)} description={t(`metaDesc.${slug}`)}>
   <main>
     <Hero lang={lang} short eyebrow={t('nav.ortho-k')} title={t(`oldPages.${slug}.title`)} />
     <section class="ui-section c-paper">
