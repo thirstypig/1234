@@ -146,10 +146,9 @@ test('a proposal logo file, or a page that loads one, is a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ '_astro/1234orthok-com-051.abc.webp': 'x', '_astro/logo-sign.C_dQTbJb.webp': 'x' })), []);
 });
 
-// The review copy's redesigned footer, its VIPOK link and the Review tab (2026-11-30).
-test('the review footer\'s markup is a leak', () => {
-  const leaks = findDraftLeaks(dist({ 'en/about/index.html': '<footer class="ui-footer c-rf" data-review-footer><p>x</p></footer>' }));
-  assert.deepEqual(leaks, ['en/about/index.html: review footer']);
+// The footer's VIPOK link and the Review tab (2026-11-30). The footer itself is live (2026-12-01).
+test('the live footer\'s markup is not a leak', () => {
+  assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<footer class="ui-footer c-rf"><div data-rf-col="practice"><a href="/en/about/">About</a></div></footer>' })), []);
 });
 
 test('a VIPOK link, in any form, is a leak', () => {
@@ -178,4 +177,16 @@ test('CLI exits 0 with no output on a clean dist', () => {
   const r = spawnSync(process.execPath, ['scripts/draft-guard.mjs', dist({})], { encoding: 'utf8' });
   assert.equal(r.status, 0);
   assert.equal(r.stdout + r.stderr, '');
+});
+
+// The review overlay's files and the feedback log (2026-12-01).
+test('any review overlay file, including the feedback log page, is a leak', () => {
+  const leaks = findDraftLeaks(dist({ '_review/comments.html': '<h1>Feedback log</h1>', '_review/site-review.js': 'x', 'en/index.html': '<p>ok</p>' }));
+  assert.deepEqual(leaks.sort(), ['_review/comments.html: review overlay file', '_review/site-review.js: review overlay file']);
+});
+
+test('a link to the feedback log or the Worker listing is a leak', () => {
+  for (const html of ['<a href="/_review/comments.html">Feedback log</a>', '<script>fetch("https://w.dev/comments/all?concept=C-site")</script>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: feedback log link'], html);
+  }
 });

@@ -5,9 +5,13 @@
 import { installGate } from './gate.js';
 import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer } from './sidebar.js';
 import { commentKeyFor } from './site-key.js';
+import { openComments } from './log-model.js';
 
 const API_BASE = 'https://1234-review-comments.jimmyc316.workers.dev';
 const OPEN_KEY = '1234-review-sidebar-open';
+const LOG_PATH = '/_review/comments.html';
+// The instructions start open and stay closed once the reviewer closes them.
+const HELP_KEY = '1234-review-help-closed';
 
 async function loadComments({ concept, page }) {
   try {
@@ -61,11 +65,16 @@ function buildSidebarShell() {
       <p style="margin:0;font-weight:700;font-size:17px;">Feedback on this page</p>
       <button type="button" id="review-sidebar-close" aria-label="Close feedback">✕</button>
     </div>
-    <p style="font-size:13px;color:#444;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;">
-      Comment on <strong>this page</strong>: wording, photos, layout, anything that looks wrong.
-      Use <strong>Pin on page</strong> to point at a spot. Everyone reviewing the site
-      can see comments, and they are timestamped automatically.
-    </p>
+    <details id="review-instructions" style="font-size:14px;color:#333;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;margin:12px 0;">
+      <summary style="cursor:pointer;font-weight:700;color:#5b2a86;">How to leave feedback</summary>
+      <ol style="margin:8px 0 0;padding-left:20px;">
+        <li><strong>A general comment:</strong> type it in the box below and press <strong>Add comment</strong>.</li>
+        <li><strong>About one spot:</strong> press <strong>Pin on page</strong>, click the spot, type your comment and save it. A red pin marks it.</li>
+        <li>Comments are about <strong>this page</strong>, in this language. Everyone reviewing the site can see them, with the date.</li>
+        <li>When we've fixed something, its comment and pin disappear from the page. It stays in the feedback log, marked “Addressed” with the date.</li>
+      </ol>
+      <p style="margin:8px 0 0;"><a id="review-log-link" href="${LOG_PATH}" style="color:#5b2a86;font-weight:700;">See every comment and what's been addressed</a></p>
+    </details>
     <div id="review-comment-list"></div>
     <label for="review-comment-input" style="display:block;margin-top:12px;font-weight:600;">Your comment</label>
     <textarea id="review-comment-input" style="width:100%;height:90px;box-sizing:border-box;font:inherit;"></textarea>
@@ -124,6 +133,13 @@ async function init() {
     writeOpen(open);
   };
   setOpen(readOpen());
+  const help = aside.querySelector('#review-instructions');
+  try { help.open = localStorage.getItem(HELP_KEY) !== 'true'; } catch { help.open = true; }
+  // Record the reviewer's own choice on the summary click (it fires before the details toggles), not on the
+  // toggle event, which also fires for the open state set just above.
+  help.querySelector('summary').addEventListener('click', () => {
+    try { localStorage.setItem(HELP_KEY, String(help.open)); } catch { /* private mode */ }
+  });
   toggle.addEventListener('click', () => setOpen(true));
   aside.querySelector('#review-sidebar-close').addEventListener('click', () => setOpen(false));
 
@@ -131,7 +147,8 @@ async function init() {
   const closeOverlay = () => { openOverlay?.remove(); openOverlay = null; };
 
   const refresh = async () => {
-    const comments = await loadComments(key);
+    // Addressed comments leave the page; the feedback log (LOG_PATH) still lists them.
+    const comments = openComments(await loadComments(key));
     // Images load lazily, so size the pin layer to the page each time it's redrawn.
     pinLayer.style.height = `${document.documentElement.scrollHeight}px`;
     renderSidebar(list, comments);

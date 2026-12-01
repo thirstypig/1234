@@ -159,10 +159,10 @@ for (const l of ['en', 'zh-hans', 'zh-hant']) {
   for (const p of ['', 'terms/']) {
     test(`/${l}/${p} footer shows Alhambra's hours under its address, none for Walnut`, async ({ page }) => {
       await page.goto(`/${l}/${p}`);
-      const cols = page.locator('footer .ui-footer-grid > div');
+      const cols = page.locator('footer [data-rf-col]');
       await expect(page.locator('footer [data-hours]')).toHaveCount(1);
       for (const h of HOURS) await expect(cols.nth(1).locator('[data-hours]')).toContainText(h);
-      expect(await cols.nth(2).innerText()).not.toMatch(NO_HOURS);
+      expect(await cols.nth(1).locator('.c-rf-place').nth(1).innerText()).not.toMatch(NO_HOURS);
     });
   }
 

@@ -25,4 +25,6 @@ test('reviewTabItems: null in production; questions, logos, home wording and the
   assert.deepEqual(r.home, { href: '/en/', label: 'New homepage wording', note: 'The hero at the top of the home page is a proposed rewrite.' });
   assert.equal(r.pages.length, 9);
   assert.deepEqual(r.pages.map((p) => p.href), DRAFTS.pages.map((p) => `/en/${p.slug}/`));
+  assert.equal(r.log.href, '/_review/comments.html');
+  assert.equal(r.log.label, 'Feedback log');
 });
