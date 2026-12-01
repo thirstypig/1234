@@ -4,6 +4,9 @@
 // link to them (including the review copy's menu links), any sitemap entry for them, any
 // "to confirm" highlight (data-draft-gap), any raw [PRACTICE:/[ATTORNEY: marker and the questions
 // page's answer-form script (any file naming its thread, en/questions/answers).
+// It also covers the review-copy proposals (src/content/proposals/en.json): the logo options page
+// (/en/logo-options/, its links and sitemap entry), any proposal logo file (logo-option-*), and any
+// proposal string (the proposed Home hero, the logo page's wording) in any text file.
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -21,6 +24,26 @@ export function draftSlugs() {
   return data.pages.map((p) => p.slug);
 }
 
+const PROPOSAL_FILE = /logo-option-[a-z]/;
+// Shorter proposal strings ("Wordmark", "Logo options") are too generic to search for safely.
+const MIN_PROPOSAL_STRING = 16;
+
+export function proposalData() {
+  const data = JSON.parse(readFileSync(new URL('../src/content/proposals/en.json', import.meta.url), 'utf8'));
+  const strings = [];
+  const walk = (v) => {
+    if (typeof v === 'string') strings.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(data);
+  // File names are caught by PROPOSAL_FILE on their own.
+  return { slugs: [data.logos.slug], strings: [...new Set(strings.filter((x) => x.length >= MIN_PROPOSAL_STRING && !PROPOSAL_FILE.test(x)))] };
+}
+
+// The forms a string can take in built HTML (Astro escapes &, <, >, " and ' in text and attributes).
+const htmlForms = (s) => [...new Set([s, s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')])];
+
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function* walk(dir) {
@@ -31,19 +54,36 @@ function* walk(dir) {
   }
 }
 
-export function findDraftLeaks(distDir, slugs = draftSlugs()) {
-  const alt = [...slugs, QUESTIONS_SLUG].map(escape).join('|');
-  const pagePath = new RegExp(`^en/(${alt})(/|\\.html?$)`);
-  // href="/en/faq/", href="https://…/en/faq", href='/en/questions/#Q3' — but not /en/ortho-k/ for slug ortho-k-vs-options.
-  const link = new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/en/(${alt})(?=[/"'#?\\s>]|$)`);
-  const sitemapUrl = new RegExp(`/en/(${alt})(?=[/<?#\\s]|$)`);
+// Page, link and sitemap patterns for review-only pages at /en/<slug>/.
+function pagePatterns(slugs) {
+  const alt = slugs.map(escape).join('|');
+  return {
+    page: new RegExp(`^en/(${alt})(/|\\.html?$)`),
+    // href="/en/faq/", href="https://…/en/faq", href='/en/questions/#Q3' — but not /en/ortho-k/ for slug ortho-k-vs-options.
+    link: new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/en/(${alt})(?=[/"'#?\\s>]|$)`),
+    sitemap: new RegExp(`/en/(${alt})(?=[/<?#\\s]|$)`),
+  };
+}
+
+export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = proposalData()) {
+  const draft = pagePatterns([...slugs, QUESTIONS_SLUG]);
+  const proposal = pagePatterns(proposals.slugs);
+  const strings = proposals.strings.map((s) => ({ s, forms: htmlForms(s) }));
   const leaks = [];
   for (const file of walk(distDir)) {
     const rel = relative(distDir, file).split(sep).join('/');
     const isHtml = /\.html?$/.test(rel);
     const isSitemap = /(^|\/)sitemap[^/]*\.xml$/.test(rel);
-    if (isHtml && pagePath.test(rel)) {
+    if (isHtml && draft.page.test(rel)) {
       leaks.push(`${rel}: draft page`);
+      continue;
+    }
+    if (isHtml && proposal.page.test(rel)) {
+      leaks.push(`${rel}: proposal page`);
+      continue;
+    }
+    if (PROPOSAL_FILE.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: proposal logo file`);
       continue;
     }
     if (!TEXT_FILE.test(rel)) continue;
@@ -51,8 +91,13 @@ export function findDraftLeaks(distDir, slugs = draftSlugs()) {
     if (MARKER.test(text)) leaks.push(`${rel}: open-question marker`);
     if (GAP.test(text)) leaks.push(`${rel}: "to confirm" highlight`);
     if (ANSWERS.test(text)) leaks.push(`${rel}: answer-form script`);
-    if (isHtml && link.test(text)) leaks.push(`${rel}: link to a draft page`);
-    if (isSitemap && sitemapUrl.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
+    if (isHtml && draft.link.test(text)) leaks.push(`${rel}: link to a draft page`);
+    if (isSitemap && draft.sitemap.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
+    if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);
+    if (isSitemap && proposal.sitemap.test(text)) leaks.push(`${rel}: proposal URL in sitemap`);
+    if (PROPOSAL_FILE.test(text)) leaks.push(`${rel}: proposal logo reference`);
+    const hit = strings.find(({ forms }) => forms.some((f) => text.includes(f)));
+    if (hit) leaks.push(`${rel}: proposal copy ("${hit.s.slice(0, 40)}${hit.s.length > 40 ? '…' : ''}")`);
   }
   return leaks;
 }
@@ -60,7 +105,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs()) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const leaks = findDraftLeaks(process.argv[2] || 'dist');
   if (leaks.length) {
-    console.error('Draft content leaked into the production build:');
+    console.error('Draft or proposal content leaked into the production build:');
     for (const l of leaks) console.error(`  ${l}`);
     process.exit(1);
   }

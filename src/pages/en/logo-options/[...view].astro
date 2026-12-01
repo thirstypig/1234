@@ -1,0 +1,10 @@
+---
+import { REVIEW } from '../../../lib/site-mode';
+import { logoOptionsStaticPaths } from '../../../lib/proposals';
+import LogoOptions from '../../../features/proposals/LogoOptions.astro';
+
+// Review copy only: /en/logo-options/ shows the three proposed logos. Production builds get no route
+// (scripts/draft-guard.mjs enforces it); the page is not in PAGES, so it is not in the sitemap either.
+export const getStaticPaths = () => logoOptionsStaticPaths(REVIEW);
+---
+<LogoOptions />

@@ -4,7 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { findDraftLeaks, draftSlugs } from './draft-guard.mjs';
+import { findDraftLeaks, draftSlugs, proposalData } from './draft-guard.mjs';
+import { readFileSync } from 'node:fs';
 
 function dist(files) {
   const dir = mkdtempSync(join(tmpdir(), 'draft-guard-'));
@@ -93,6 +94,56 @@ test('markers and highlights are caught in non-HTML text files too', () => {
     assert.equal(leaks.length, 1, file);
     assert.ok(leaks[0].includes(file), leaks[0]);
   }
+});
+
+// Review-copy proposals (src/content/proposals/en.json): the proposed Home hero and the logo options.
+const PROPOSALS = JSON.parse(readFileSync(new URL('../src/content/proposals/en.json', import.meta.url), 'utf8'));
+const LIVE = JSON.parse(readFileSync(new URL('../src/content/copy/en.json', import.meta.url), 'utf8'));
+
+test('proposal strings and the logo page slug come from src/content/proposals/en.json', () => {
+  const p = proposalData();
+  assert.deepEqual(p.slugs, ['logo-options']);
+  for (const s of Object.values(PROPOSALS.hero)) assert.ok(p.strings.includes(s), s);
+  assert.ok(p.strings.includes(PROPOSALS.logos.lead));
+  // Generic short labels and file names are not searched for as copy.
+  assert.ok(!p.strings.includes('Wordmark') && !p.strings.some((s) => s.endsWith('.svg')));
+});
+
+test('the live Home copy is not mistaken for proposal copy', () => {
+  const html = Object.values(LIVE.home).map((s) => `<p>${s}</p>`).join('');
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), []);
+});
+
+test('each proposed hero line in a live page is a leak', () => {
+  for (const s of Object.values(PROPOSALS.hero)) {
+    const leaks = findDraftLeaks(dist({ 'en/index.html': `<h1>${s}</h1>` }));
+    assert.equal(leaks.length, 1, s);
+    assert.match(leaks[0], /en\/index\.html: proposal copy/);
+  }
+});
+
+test('proposal copy is caught HTML-escaped and in scripts', () => {
+  const p = { slugs: ['logo-options'], strings: ['Kids’ glasses & "play" <time>'] };
+  const leaks = findDraftLeaks(dist({ 'en/index.html': '<p>Kids’ glasses &amp; &quot;play&quot; &lt;time&gt;</p>', '_astro/x.js': 'x=`Kids’ glasses & "play" <time>`' }), undefined, p);
+  assert.deepEqual(leaks.map((l) => l.split(':')[0]).sort(), ['_astro/x.js', 'en/index.html'], leaks.join('\n'));
+});
+
+test('the logo options page, links to it and its sitemap entry are leaks', () => {
+  const page = findDraftLeaks(dist({ 'en/logo-options/index.html': '<p>x</p>' }));
+  assert.deepEqual(page, ['en/logo-options/index.html: proposal page']);
+  const link = findDraftLeaks(dist({ 'en/about/index.html': '<ul><li><a href="/en/logo-options/">Logo options</a></li></ul>' }));
+  assert.deepEqual(link, ['en/about/index.html: link to a proposal page']);
+  const map = findDraftLeaks(dist({ 'sitemap.xml': '<loc>https://www.1234orthok.com/en/logo-options/</loc>' }));
+  assert.deepEqual(map, ['sitemap.xml: proposal URL in sitemap']);
+});
+
+test('a proposal logo file, or a page that loads one, is a leak', () => {
+  const file = findDraftLeaks(dist({ '_astro/logo-option-b.BMnUqVUL.svg': '<svg/>' }));
+  assert.deepEqual(file, ['_astro/logo-option-b.BMnUqVUL.svg: proposal logo file']);
+  const ref = findDraftLeaks(dist({ 'en/index.html': '<img src="/_astro/logo-option-a.x1.svg" alt="">' }));
+  assert.deepEqual(ref, ['en/index.html: proposal logo reference']);
+  // The live header logo and the sign-photo badge are not proposals.
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/1234orthok-com-051.abc.webp': 'x', '_astro/logo-sign.C_dQTbJb.webp': 'x' })), []);
 });
 
 test('CLI exits 1 and names the file on a leaky dist', () => {

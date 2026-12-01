@@ -1,0 +1,82 @@
+---
+// The three proposed logos (review copy only): each large on white, at actual size in a mock of the
+// real header, at phone size and on the navy footer. Copy: src/content/proposals/en.json.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Icon from '../../components/Icon.astro';
+import { makeT } from '../../i18n/t';
+import { LOGO_OPTIONS_PATH, PROPOSALS } from '../../lib/proposals';
+import { HEADER_LOGO, proposalLogo } from '@proposal-art';
+
+const t = makeT('en');
+const L = PROPOSALS.logos;
+// Display sizes: the header logo is about 56–64px tall on desktop (B is 224px wide, as in the review header).
+const SIZES: Record<string, { large: string; header: string; phone: string; footer: string }> = {
+  a: { large: 'width:min(100%,360px)', header: 'height:64px', phone: 'height:52px', footer: 'height:120px' },
+  b: { large: 'width:min(100%,640px)', header: 'width:224px', phone: 'width:168px', footer: 'width:min(100%,300px)' },
+  c: { large: 'width:min(100%,720px)', header: 'height:50px', phone: 'height:36px', footer: 'width:min(100%,320px)' },
+};
+const options = L.options.map((o) => ({ ...o, img: proposalLogo(o.file), size: SIZES[o.id], inHeader: o.file === HEADER_LOGO }));
+const NAV = ['about', 'ortho-k', 'testimonials', 'contact'];
+---
+<BaseLayout lang="en" page="home" title={L.metaTitle} description={L.description} draftPath={LOGO_OPTIONS_PATH}>
+  <main>
+    <Hero lang="en" short title={L.title} lead={L.lead} />
+    {options.map((o) => (
+      <section class="ui-section c-paper c-logo-option" data-logo-option={o.id} aria-labelledby={`option-${o.id}`}>
+        <div class="ui-wrap ui-stack-lg">
+          <h2 class="ui-h2" id={`option-${o.id}`}>Option {o.id.toUpperCase()}: {o.name}</h2>
+          <p class="ui-body">{o.line}</p>
+          <figure class="c-view">
+            <figcaption>{L.views.large}</figcaption>
+            <div class="c-white"><img src={o.img.src} width={o.img.width} height={o.img.height} alt={o.alt} style={o.size.large} /></div>
+          </figure>
+          <figure class="c-view">
+            <figcaption>{L.views.header}</figcaption>
+            <div class="c-mock-header">
+              <img src={o.img.src} width={o.img.width} height={o.img.height} alt={o.alt} style={o.size.header} />
+              <span class="c-mock-nav" aria-hidden="true">{NAV.map((p) => <span>{t(`nav.${p}`)}</span>)}</span>
+              <span class="ui-btn ui-btn--primary ui-btn--sm c-mock-book" aria-hidden="true">{t('cta.book')}</span>
+            </div>
+          </figure>
+          <div class="c-pair">
+            <figure class="c-view">
+              <figcaption>{L.views.phone}</figcaption>
+              <div class="c-mock-phone">
+                <img src={o.img.src} width={o.img.width} height={o.img.height} alt={o.alt} style={o.size.phone} />
+                <span class="ui-btn ui-btn--secondary ui-btn--sm c-mock-menu" aria-hidden="true"><Icon name="menu" />{t('nav.menu')}</span>
+              </div>
+            </figure>
+            <figure class="c-view">
+              <figcaption>{L.views.footer}</figcaption>
+              <div class="c-mock-footer">
+                <div class="c-footer-card"><img src={o.img.src} width={o.img.width} height={o.img.height} alt={o.alt} style={o.size.footer} /></div>
+                <p>{L.footerNote}</p>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+<style>
+  .c-view { margin: var(--space-2) 0 0; display: grid; gap: var(--space-1); }
+  .c-view figcaption { font-weight: 700; color: var(--text-primary); }
+  .c-view img { display: block; max-width: 100%; height: auto; }
+  .c-view img[style*='height'] { width: auto; }
+  .c-white { background: #fff; border: var(--border-hairline) solid var(--border); border-radius: var(--radius-lg, 16px); padding: var(--space-4); display: flex; justify-content: center; }
+  .c-mock-header { background: var(--header-bg, #FFF8EE); border: var(--border-hairline) solid var(--border); border-radius: 12px; min-height: 76px; padding: 6px 24px; display: flex; align-items: center; gap: var(--space-3); overflow: hidden; }
+  .c-mock-nav { display: flex; margin-left: auto; color: var(--text-primary); font-size: 18px; font-weight: 600; white-space: nowrap; }
+  .c-mock-nav span { padding: 0 12px; }
+  .c-mock-book { flex: none; pointer-events: none; }
+  .c-pair { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .c-mock-phone { background: var(--header-bg, #FFF8EE); border: 6px solid var(--text-primary); border-radius: 24px; min-height: 64px; padding: 6px 16px; display: flex; align-items: center; gap: var(--space-2); max-width: 390px; }
+  .c-mock-menu { margin-left: auto; pointer-events: none; }
+  .c-mock-footer { background: var(--primary); color: var(--on-night); border-radius: 16px; padding: var(--space-4); display: grid; gap: var(--space-2); justify-items: start; }
+  .c-footer-card { background: #fff; border-radius: 12px; padding: 12px 16px; max-width: 100%; }
+  .c-mock-footer p { margin: 0; font-size: 15px; }
+  /* Below the real header's desktop width, the mock drops its links like the real header does. */
+  @media (max-width: 1023px) { .c-mock-nav, .c-mock-book { display: none; } .c-mock-header { padding: 6px 16px; } }
+  @media (max-width: 767px) { .c-pair { grid-template-columns: minmax(0, 1fr); } .c-white { padding: var(--space-2); } }
+</style>
