@@ -129,6 +129,15 @@ for (const l of ['en', 'zh-hans', 'zh-hant']) {
     await expect(page.locator('footer [aria-disabled="true"]')).toHaveCount(0);
   });
 
+  // The old-site logo of the legal entity sits small on About (2026-11-30), not in the header.
+  test(`/${l}/about/ shows the legal-entity logo once, small`, async ({ page }) => {
+    await page.goto(`/${l}/about/`);
+    const logo = page.locator('main img[src*="1234orthok-com-051"]');
+    await expect(logo).toHaveCount(1);
+    await expect(logo).toHaveAttribute('alt', /^1234 Eye Care Clinic & Optometric Center ?(logo|标志|標誌)$/);
+    expect((await logo.boundingBox())!.width).toBeLessThanOrEqual(180);
+  });
+
   // Alhambra hours (owner, 2026-11-30, replacing N-23); Walnut stays call-only with no hours.
   const HOURS = {
     en: ['Mon, Tue, Wed, Fri: 12–6 pm', 'Sat: 12–4 pm', 'Closed Thu and Sun'],
@@ -142,6 +151,8 @@ for (const l of ['en', 'zh-hans', 'zh-hant']) {
       await page.goto(`/${l}/${p}`);
       const cards = page.locator('#locations .ui-loc');
       await expect(cards).toHaveCount(2);
+      // The sign photo came off the cards on 2026-11-30 (it is the header logo now).
+      await expect(cards.locator('img')).toHaveCount(0);
       for (const h of HOURS) await expect(cards.nth(0).locator('[data-hours]')).toContainText(h);
       await expect(cards.nth(1).locator('[data-hours]')).toHaveCount(0);
       expect(await cards.nth(1).innerText()).not.toMatch(NO_HOURS);

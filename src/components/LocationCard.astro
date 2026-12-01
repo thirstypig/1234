@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, BOOKING_FORM_ENABLED } from '../lib/cta';
-import { legacyImage } from '../lib/images';
 
 interface Props { lang: Lang; id: 'alhambra' | 'walnut' }
 const { lang, id } = Astro.props;
@@ -15,7 +13,6 @@ const zh = makeT('zh-hant');
 const directions = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${en(`locations.${id}.street`)}, ${en(`locations.${id}.city`)}`.replace('., #', '. #'));
 ---
 <article class="ui-loc">
-  <Image class="ui-map c-loc-photo" src={legacyImage('1234orthok-com-055.jpg')} alt={t(`locations.${id}.photoAlt`)} widths={[400, 800]} sizes="(max-width: 767px) 90vw, 560px" />
   <div class="ui-loc-body">
     <div class="ui-loc-name"><h3 class="ui-h3">{en(`locations.${id}.name`)}</h3><span class="ui-loc-alt" lang="zh-Hant">{zh(`locations.${id}.name`)}</span></div>
     <div class="ui-kv"><Icon name="pin" /><p class="ui-body">{t(`locations.${id}.street`)}<br />{t(`locations.${id}.city`)}</p></div>
@@ -31,6 +28,3 @@ const directions = 'https://www.google.com/maps/search/?api=1&query=' + encodeUR
     </div>
   </div>
 </article>
-<style>
-  .c-loc-photo { display: block; width: 100%; height: auto; object-fit: cover; padding: 0; }
-</style>

@@ -118,7 +118,7 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
 
 ## Photos
 
-- [ ] **P-1** Chinese alt text (the description screen readers read out) for the new photos is still a placeholder: the About gallery (8 photos), the Ortho-K exam room, and the Alhambra clinic sign. English versions are in `src/content/copy/en.json` under `about.gallery`, `ortho.examAlt` and `locations.alhambra.photoAlt`.
+- [ ] **P-1** Chinese alt text (the description screen readers read out) for the new photos is still a placeholder: the About gallery (8 photos), the Ortho-K exam room, and the Alhambra clinic sign. English versions are in `src/content/copy/en.json` under `about.gallery` and `ortho.examAlt` (the sign photo and its alt text came off the location cards on 2026-11-30, N-26).
 - [ ] **P-2** Patient photos are not on the site. To use any, the practice needs a signed photo release (and HIPAA marketing authorization) for each patient, from a parent for anyone under 18. The photo of a girl holding her lens record card would also need the card blurred, since it shows visit dates and prescription values. The photos, the reason they're held back, and the release form (English, 繁體, 简体) are on the private patient-photos page; ask Jimmy for the link and password.
 - [ ] **P-3** The Walnut clinic card has no photo yet — please send one when the office is ready.
 - [ ] **P-4** Chinese captions for the 17 Community-page photos and the 10 About-gallery photos are placeholders; English versions are under `community` in `src/content/copy/en.json`.
@@ -201,6 +201,10 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
 ## Owner decision, 2026-11-30 — please review the Chinese
 
 - [ ] **N-25 Alhambra opening hours** (owner Dr. Paul T. Woo, confirmed 2026-11-30; replaces the "no hours" part of N-23): the Alhambra clinic's hours are on the live site in all three languages, on the Contact page and Home location cards, in the footer of every page under the Alhambra address, and in the Home structured data (`openingHoursSpecification` on the Alhambra location only). Walnut shows no hours and stays a call-only location. The notices are unchanged: the terms notice already says to call "during office hours" (門診時間 / 门诊时间), which agrees. English: "Hours", "Mon, Tue, Wed, Fri: 12–6 pm", "Sat: 12–4 pm", "Closed Thu and Sun". Claude's Chinese drafts, for the practice to check: 繁體 門診時間；週一、二、三、五 中午12時至下午6時；週六 中午12時至下午4時；週四、週日休診. 简体 门诊时间；周一、二、三、五 中午12时至下午6时；周六 中午12时至下午4时；周四、周日休诊. The draft Alhambra page (`/en/alhambra/`) does not show the hours yet; it could, once Dr. Woo has reviewed it.
+
+## Logo change, 2026-11-30 — please review
+
+- [ ] **N-26 Logos**: the header now shows a circular logo cut from the photo of the office sign (the navy "1234 ORTHO-K VISION CARE 兒童視力矯正中心" circle, with the handprint wall removed and the photo straightened; the lettering is unchanged), until the practice can send a vector file of the logo. The sign photo is no longer shown on the two location cards (Contact and Home), which are now text only. The old-site logo ("1234 Eyecare Clinic & Optometric Center", 兒童近視防治中心) moved from the header to the About page, small, under "Our team". Its alt text (what screen readers read out) names the legal entity, the only place outside the notices and structured data that does. English: "1234 Eye Care Clinic & Optometric Center logo". Claude's Chinese drafts, for the practice to check: 繁體 1234 Eye Care Clinic & Optometric Center 標誌；简体 1234 Eye Care Clinic & Optometric Center标志. Please send a vector (SVG, AI or PDF) file of the sign logo if one exists.
 
 ## Draft pages for review (2026-11-30)
 

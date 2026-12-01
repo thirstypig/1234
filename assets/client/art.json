@@ -78,5 +78,10 @@
     "file": "aftercare-flyer-zh-hant.webp",
     "source": "Ortho-K aftercare flyer (繁體), photographed 2026-11-04; cropped above the footer (old locations and phone numbers), metadata and GPS removed",
     "supplied": "Owner direction, 2026-11-04 (the practice owns its flyer artwork, 2026-10-28)"
+  },
+  {
+    "file": "logo-sign.webp",
+    "source": "Cut from the office-sign photo 1234orthok-com-055.jpg (old site, practice-photo): the sign's circle only, wall and handprints masked out, perspective and tilt corrected, background color evened; lettering unchanged",
+    "supplied": "The practice's own office sign; made the header logo on 2026-11-30 at the site maintainer's request"
   }
 ]
