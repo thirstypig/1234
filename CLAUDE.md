@@ -267,6 +267,8 @@ the same branch.
 
 Search basics (2026-12-01): every live page passes `title` and `description` (`meta.*`, `metaDesc.*` in all three copy files, the five notices included; notice titles end in `BRAND[lang]` from `src/lib/brand.ts`) to `BaseLayout`, which also writes an `x-default` hreflang (the English page), which also writes Open Graph and Twitter tags (`og:image` is `public/og/share.png`, the 051 logo on white, 1200×630). The practice graph (Organization, both Optometrist locations, Dr. Woo) is on Home and Contact; About has Dr. Woo. `StructuredData` adds a `BreadcrumbList` (`buildBreadcrumbs` in `src/lib/structured-data.ts`) on every live page except Home and the notices, not on draft pages. Titles lead with what parents search for, then " · " and the name; English descriptions stay 70–170 characters. `launch.spec.ts` checks every page (`PAGES` × `LOCALES`) for a unique title, a description, the preview tags and breadcrumbs: a new page needs its `meta.*` and `metaDesc.*` keys.
 
+SEO plan page (2026-12-01, review copy only): `/_review/seo-plan.html`, "SEO plan and next steps" for Dr. Woo, first item in the Review tab (`SEO_PLAN_PATH` in `src/lib/review-links.ts`). `scripts/sync-review.mjs` (prebuild/predev) writes it from `scripts/review/seo-plan.mjs` on every build, so its 2027 guide calendar always matches the guides in `src/content/drafts/en.json`; the file is git-ignored like the rest of `public/_review/`. It loads the review gate, is `noindex`, names Dr. Woo and James only (never Elaine) and carries no attorney notes. Edit its wording in `seo-plan.mjs`. The live build deletes `dist/_review`, and `draft-guard.mjs` fails on the file or any link to `/_review/seo-plan`.
+
 ## Tests
 
 - `npm run test:unit`: scripts, i18n parity, image guards

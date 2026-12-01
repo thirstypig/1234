@@ -139,6 +139,38 @@ test('the feedback log says so when the Worker cannot be reached', async ({ page
   await expect(page.locator('#log-table')).toBeHidden();
 });
 
+// The SEO plan page for Dr. Woo (2026-12-01): generated from the drafts file, behind the gate, linked from the Review tab.
+test('the SEO plan page is gated, lists every guide in date order, passes axe, fits 390px and never names Elaine', async ({ page }) => {
+  await page.goto('/_review/seo-plan.html');
+  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await page.reload();
+  await expect(page.locator('h1')).toHaveText('SEO plan and next steps');
+  const guides = DRAFTS.pages.filter((p: any) => p.guide).sort((a: any, b: any) => (a.plannedDate < b.plannedDate ? -1 : 1));
+  const links = page.locator('tbody tr a');
+  await expect(links).toHaveCount(guides.length);
+  await expect(links.first()).toHaveAttribute('href', `/en/guides/${guides[0].slug}/`);
+  await expect(links.last()).toHaveAttribute('href', `/en/guides/${guides.at(-1).slug}/`);
+  await expect(page.locator('body')).not.toContainText('Elaine');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(results.violations).toEqual([]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('the Review tab links the SEO plan first, and the questions page no longer names Elaine', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await page.goto('/en/');
+  await page.click('#review-tab');
+  const first = page.locator('#review-tab-panel .c-rt-list > li').first();
+  await expect(first).toHaveAttribute('data-rt-item', 'seo-plan');
+  await expect(first.locator('a')).toHaveAttribute('href', '/_review/seo-plan.html');
+  await expect(first.locator('a')).toHaveText('SEO plan and next steps');
+  await page.goto('/en/questions/');
+  await expect(page.locator('.ui-lead').first()).not.toContainText('Elaine');
+});
+
 test('the review copy does not load Google Analytics', async ({ request }) => {
   const html = await (await request.get('/en/')).text();
   expect(html).not.toContain('googletagmanager.com');

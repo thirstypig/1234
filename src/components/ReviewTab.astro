@@ -49,6 +49,7 @@ const CSS = `
       </div>
       <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them.</p>
       <ul class="c-rt-list">
+        <li data-rt-item="seo-plan"><a href={items.seoPlan.href}>{items.seoPlan.label}</a><span class="c-rt-note">{items.seoPlan.note}</span></li>
         <li data-rt-item="questions"><a href={items.questions.href}>{items.questions.label}</a><span class="c-rt-count" data-review-tab-count data-ids={JSON.stringify(items.questions.ids)} hidden></span></li>
         <li data-rt-item="logos"><a href={items.logos.href}>{items.logos.label}</a></li>
         <li data-rt-item="home"><a href={items.home.href}>{items.home.label}</a><span class="c-rt-note">{items.home.note}</span></li>

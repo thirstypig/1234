@@ -12,7 +12,8 @@
 // And the review copy's chrome (2026-11-30): the footer's VIPOK link (any vipok.com reference: it waits on the
 // attorney, N-7/N-28; the footer itself went live 2026-12-01) and the Review tab (data-review-tab, its title, its script or script file).
 // And the review overlay (2026-12-01): any file under _review/ (assemble.sh deletes it from the live build) and
-// any link to the feedback log (/_review/comments.html) or its Worker listing (/comments/all).
+// any link to the feedback log (/_review/comments.html) or its Worker listing (/comments/all), and any link to the
+// SEO plan page for Dr. Woo (/_review/seo-plan.html).
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -25,6 +26,7 @@ const ANSWERS = /en\/questions\/answers/;
 const VIPOK = /vipok\.com/i;
 const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
+const SEO_PLAN = /_review\/seo-plan/;
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
 // The eye care guides (2026-12-01): the index /<lang>/guides/ and every guide under it, in all three languages.
@@ -121,6 +123,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (VIPOK.test(text)) leaks.push(`${rel}: VIPOK link`);
     if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
+    if (SEO_PLAN.test(text)) leaks.push(`${rel}: SEO plan link`);
     if (isHtml && (draft.link.test(text) || zhGuides.link.test(text))) leaks.push(`${rel}: link to a draft page`);
     if (isSitemap && (draft.sitemap.test(text) || zhGuides.sitemap.test(text))) leaks.push(`${rel}: draft URL in sitemap`);
     if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);

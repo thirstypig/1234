@@ -217,3 +217,9 @@ test('a link to the feedback log or the Worker listing is a leak', () => {
     assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: feedback log link'], html);
   }
 });
+
+// The SEO plan page for Dr. Woo (2026-12-01): its file is under _review/ (caught above); a link to it is a leak too.
+test('the SEO plan page and any link to it are leaks', () => {
+  assert.deepEqual(findDraftLeaks(dist({ '_review/seo-plan.html': '<h1>SEO plan and next steps</h1>' })), ['_review/seo-plan.html: review overlay file']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<a href="/_review/seo-plan.html">SEO plan</a>' })), ['en/index.html: SEO plan link']);
+});
