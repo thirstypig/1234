@@ -22,7 +22,7 @@ export function logoOptionsStaticPaths(review: boolean): { params: { view: undef
   return review ? [{ params: { view: undefined } }] : [];
 }
 
-/** Extra "Learn more" links (mobile menu and footer) on the review copy's English pages; empty otherwise. */
+/** The logo options link, for the review copy's "Review" tab (src/lib/review-links.ts); empty otherwise. */
 export function proposalNav(enabled: boolean): NavLink[] {
   return enabled ? [{ href: LOGO_OPTIONS_PATH, label: PROPOSALS.logos.navLabel }] : [];
 }

@@ -1,0 +1,65 @@
+---
+// The review copy's "Review" tab (2026-11-30): a small fixed tab on the right edge, just above the review
+// overlay's purple "Feedback" tab (public/_review/site-review.js), opening a panel of what Dr. Woo has to
+// review. BaseLayout renders it only when REVIEW. Its CSS is is:inline and its script sits behind
+// import.meta.env.REVIEW_COPY, so the live build gets none of it; scripts/draft-guard.mjs fails the
+// production deploy on data-review-tab or the panel's title. English on every locale: it is for the practice.
+import { reviewTabItems } from '../lib/review-links';
+import { REVIEW } from '../lib/site-mode';
+
+const items = reviewTabItems(REVIEW);
+// The Feedback tab is centred on the right edge and at most ~150px tall ("Feedback (99)"); this tab ends 84px
+// above the centre line, so they never touch. z-index 9997 keeps it under the Feedback sidebar (9999) and the gate.
+const CSS = `
+.c-rt-tab{position:fixed;right:env(safe-area-inset-right,0px);bottom:calc(50% + 84px);z-index:9997;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 8px;min-width:44px;background:#1F5C4A;color:#fff;border:0;border-radius:0 8px 8px 0;font:600 14px/1 sans-serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.c-rt-tab:hover{background:#174A3B}
+.c-rt-tab:focus-visible{outline:3px solid #1F3563;outline-offset:2px}
+.c-rt-tab[aria-expanded="true"]{background:#174A3B}
+.c-rt-panel{position:fixed;z-index:9997;right:calc(env(safe-area-inset-right,0px) + 52px);--rt-top:max(calc(env(safe-area-inset-top,0px) + 12px),calc(50% - 300px));top:var(--rt-top);width:min(360px,calc(100vw - 68px));max-height:calc(100% - var(--rt-top) - 24px - env(safe-area-inset-bottom,0px));overflow:auto;box-sizing:border-box;padding:20px;background:#fff;color:#22304A;border:1px solid #EADCC8;border-radius:18px;box-shadow:0 14px 34px rgba(31,53,99,.22);font:15px/1.5 Quicksand,system-ui,sans-serif;text-align:left}
+.c-rt-panel[hidden]{display:none}
+.c-rt-panel h2{margin:0;font:700 18px/1.3 Quicksand,system-ui,sans-serif;color:#1F3563}
+.c-rt-panel h2:focus{outline:none}
+.c-rt-sub{margin:4px 0 0;color:#4F5B72;font-size:14px}
+.c-rt-list{list-style:none;margin:14px 0 0;padding:0}
+.c-rt-list>li{padding:10px 0;border-top:1px solid #EADCC8}
+.c-rt-list a{color:#1F3563;font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
+.c-rt-list a:focus-visible,.c-rt-list summary:focus-visible,.c-rt-close:focus-visible{outline:3px solid #1F3563;outline-offset:2px;border-radius:4px}
+.c-rt-note,.c-rt-count{display:block;margin:2px 0 0;color:#4F5B72;font-size:14px}
+.c-rt-count{color:#2D6A4F;font-weight:700}
+.c-rt-list summary{cursor:pointer;font-weight:700;color:#1F3563;min-height:32px;display:flex;align-items:center;gap:6px}
+.c-rt-list details ul{list-style:none;margin:6px 0 0;padding:0 0 0 14px;border-left:2px solid #EADCC8}
+.c-rt-list details li a{font-weight:600}
+.c-rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.c-rt-close{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;border-radius:10px;background:transparent;color:#1F3563;font:400 26px/1 sans-serif;cursor:pointer}
+.c-rt-close:hover{background:#F6EDDF}
+/* Phones: stop above the sticky Book/Message bar (about 76px tall with its margin). */
+@media (max-width:767px){.c-rt-panel{max-height:calc(100% - var(--rt-top) - 100px - env(safe-area-inset-bottom,0px))}.c-rt-list a,.c-rt-list summary{min-height:44px}}`;
+---
+{items && (
+  <div class="c-rt" data-review-tab lang="en">
+    <style is:inline set:html={CSS} />
+    <button type="button" class="c-rt-tab" id="review-tab" aria-expanded="false" aria-controls="review-tab-panel">Review</button>
+    <div class="c-rt-panel" id="review-tab-panel" role="dialog" aria-modal="false" aria-labelledby="review-tab-title" hidden>
+      <div class="c-rt-head">
+        <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2>
+        <button type="button" class="c-rt-close" data-review-tab-close aria-label="Close">×</button>
+      </div>
+      <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them.</p>
+      <ul class="c-rt-list">
+        <li data-rt-item="questions"><a href={items.questions.href}>{items.questions.label}</a><span class="c-rt-count" data-review-tab-count data-ids={JSON.stringify(items.questions.ids)} hidden></span></li>
+        <li data-rt-item="logos"><a href={items.logos.href}>{items.logos.label}</a></li>
+        <li data-rt-item="home"><a href={items.home.href}>{items.home.label}</a><span class="c-rt-note">{items.home.note}</span></li>
+        <li data-rt-item="pages">
+          <details>
+            <summary>New pages ({items.pages.length})</summary>
+            <ul>{items.pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+          </details>
+        </li>
+      </ul>
+    </div>
+  </div>
+)}
+<script>
+  // Bundled into every page that imports BaseLayout, so the live build must compile it to nothing.
+  if (import.meta.env.REVIEW_COPY) import('../features/review/review-tab-client');
+</script>

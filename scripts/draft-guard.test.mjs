@@ -146,6 +146,28 @@ test('a proposal logo file, or a page that loads one, is a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ '_astro/1234orthok-com-051.abc.webp': 'x', '_astro/logo-sign.C_dQTbJb.webp': 'x' })), []);
 });
 
+// The review copy's redesigned footer, its VIPOK link and the Review tab (2026-11-30).
+test('the review footer\'s markup is a leak', () => {
+  const leaks = findDraftLeaks(dist({ 'en/about/index.html': '<footer class="ui-footer c-rf" data-review-footer><p>x</p></footer>' }));
+  assert.deepEqual(leaks, ['en/about/index.html: review footer']);
+});
+
+test('a VIPOK link, in any form, is a leak', () => {
+  for (const html of ['<a href="https://www.vipok.com" target="_blank" rel="noopener">VIPOK lenses</a>', "<a href='http://vipok.com/lenses'>x</a>", '<a href="https://WWW.VIPOK.COM">x</a>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: VIPOK link'], html);
+  }
+  // The VIPOK name and logo on How it works are live and fine.
+  assert.deepEqual(findDraftLeaks(dist({ 'en/ortho-k/index.html': '<img src="/_astro/vipok.abc.webp" alt="VIPOK">' })), []);
+});
+
+test('the Review tab, its title, its script or its script file is a leak', () => {
+  for (const html of ['<div class="c-rt" data-review-tab lang="en"></div>', '<h2>For Dr. Woo to review</h2>', '<script type="module" src="/_astro/ReviewTab.astro_astro_type_script_index_0_lang.x.js"></script>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: Review tab'], html);
+  }
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/review-tab-client.CGWPExEn.js': 'x' })), ['_astro/review-tab-client.CGWPExEn.js: Review tab script']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/ReviewTab.astro_astro_type_script_index_0_lang.DIMDwi7r.js': 'x' })), ['_astro/ReviewTab.astro_astro_type_script_index_0_lang.DIMDwi7r.js: Review tab script']);
+});
+
 test('CLI exits 1 and names the file on a leaky dist', () => {
   const r = spawnSync(process.execPath, ['scripts/draft-guard.mjs', dist({ 'en/faq/index.html': '<p>x</p>' })], { encoding: 'utf8' });
   assert.equal(r.status, 1);

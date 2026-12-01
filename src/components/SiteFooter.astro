@@ -4,21 +4,20 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
-import { draftNav } from '../lib/drafts';
+import ReviewFooter from './ReviewFooter.astro';
 import { REVIEW } from '../lib/site-mode';
-import { proposalNav } from '../lib/proposals';
 
 interface Props {
   lang: Lang;
   page: PageId;
-  /** Set on review-only draft pages: marks that "Learn more" link as current. */
+  /** Set on review-only draft pages: marks that footer link as current (review footer only). */
   draftPath?: string;
 }
 const { lang, page, draftPath } = Astro.props;
 const t = makeT(lang);
-// Review copy, English only: a "Learn more" row of draft-page links. Empty in production.
-const learnMore = [...draftNav(REVIEW && lang === 'en'), ...proposalNav(REVIEW && lang === 'en')];
+// The review copy shows the redesigned footer (ReviewFooter.astro) for the owner to approve; the live site keeps this one.
 ---
+{REVIEW ? <ReviewFooter lang={lang} page={page} draftPath={draftPath} /> : (
 <footer class="ui-footer">
   <div class="ui-wrap">
     <div class="ui-footer-grid">
@@ -31,9 +30,6 @@ const learnMore = [...draftNav(REVIEW && lang === 'en'), ...proposalNav(REVIEW &
       <div><h3>{t('locations.alhambra.name')}</h3><p>{t('locations.alhambra.street')}<br />{t('locations.alhambra.city')}</p><p data-hours style="margin-top:var(--space-1)">{t('locations.alhambra.hoursWeekdays')}<br />{t('locations.alhambra.hoursSat')}<br />{t('locations.alhambra.hoursClosed')}</p></div>
       <div><h3>{t('locations.walnut.name')}</h3><p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p></div>
       <div><h3>{t('footer.contact')}</h3><ul><li><a href="tel:18009918881">(800) 991-8881</a></li><li><a href="tel:16262825388">(626) 282-5388</a></li></ul></div>
-      {learnMore.length > 0 && (
-        <div style="grid-column:1/-1"><h3>Learn more</h3><ul style="columns:14rem;column-gap:var(--space-4)">{learnMore.map((l) => <li style="break-inside:avoid;padding:4px 0"><a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}</a></li>)}</ul></div>
-      )}
     </div>
     <div class="ui-footer-legal">
       <span>{t('footer.copyright')}</span>
@@ -45,6 +41,7 @@ const learnMore = [...draftNav(REVIEW && lang === 'en'), ...proposalNav(REVIEW &
     </div>
   </div>
 </footer>
+)}
 <div class="ui-stickybar" role="region" aria-label={t('cta.book')} data-sticky-bar>
   <Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
   <Button href={MESSAGE_HREF} variant="secondary" icon="phone" cta="message">{t('cta.message')}</Button>

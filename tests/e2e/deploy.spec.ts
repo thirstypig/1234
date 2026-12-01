@@ -81,6 +81,9 @@ test('the review copy does not load Google Analytics', async ({ request }) => {
 const draftPath = (slug: string) => `/en/${slug}/`;
 const QUESTIONS_PATH = '/en/questions/';
 const stripMarkers = (t: string) => t.replace(/\[(PRACTICE|ATTORNEY): (Q\d+)\]/g, '');
+// Mirrors PARENT_DRAFTS in src/lib/drafts.ts: the review footer's "For parents" drafts, in order.
+const PARENT_DRAFT_TITLES = ['faq', 'first-visit', 'cost-insurance', 'lens-care', 'myopia-in-children', 'ortho-k-vs-options']
+  .map((s) => DRAFTS.pages.find((p) => p.slug === s)!.title);
 
 // Review-only draft pages (src/features/drafts), shown at their real addresses as they would look live.
 // The banned-claims regex is the one inner-pages.spec.ts uses.
@@ -166,23 +169,22 @@ test.describe('draft pages', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 
-  test('the review copy\'s English header and footer link every draft page', async ({ page }) => {
+  test('the review copy\'s English footer links the parent drafts and location pages; the header adds only FAQ', async ({ page }) => {
     await page.goto('/en/');
     await expect(page.locator('.ui-nav a[href="/en/faq/"]')).toHaveText('FAQ');
-    const learn = page.locator('.ui-footer h3', { hasText: 'Learn more' }).locator('..');
-    await expect(learn).toBeVisible();
-    for (const p of DRAFTS.pages) {
-      await expect(learn.locator(`a[href="${draftPath(p.slug)}"]`)).toHaveText(p.title);
-      await expect(page.locator(`.ui-sheet a[href="${draftPath(p.slug)}"]`)).toHaveCount(1);
-    }
-    await expect(learn.locator(`a[href="${QUESTIONS_PATH}"]`)).toHaveText('Questions for the practice');
-    await expect(page.locator(`.ui-sheet a[href="${QUESTIONS_PATH}"]`)).toHaveCount(1);
+    const parents = page.locator('[data-review-footer] [data-rf-col="parents"] a');
+    await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
+    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(2);
+    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
+    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
+    // Dr. Woo's draft page and the questions page are not in the footer (the Review tab lists them).
+    await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
   });
 
-  test('the review copy\'s Chinese pages show no draft links', async ({ page }) => {
+  test('the review copy\'s Chinese pages show no draft links outside the Review tab', async ({ page }) => {
     await page.goto('/zh-hant/');
     const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH];
-    for (const h of hrefs) await expect(page.locator(`a[href="${h}"]`)).toHaveCount(0);
+    for (const h of hrefs) await expect(page.locator(`a[href="${h}"]:not([data-review-tab] a)`)).toHaveCount(0);
     await expect(page.locator('.ui-footer h3', { hasText: 'Learn more' })).toHaveCount(0);
   });
 });
@@ -444,16 +446,198 @@ test.describe('review-copy proposals', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
-  test('the "Learn more" rows link the logo options page on English pages only, and it is not in the sitemap', async ({ page, request }) => {
+  test('the logo options page is linked from the Review tab only, and it is not in the sitemap', async ({ page, request }) => {
     await page.goto('/en/');
-    await expect(page.locator(`.ui-sheet ul[aria-label="Learn more"] a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
-    const learn = page.locator('.ui-footer h3', { hasText: 'Learn more' }).locator('..');
-    await expect(learn.locator(`a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
-    await page.goto(LOGO_PAGE);
-    await expect(page.locator(`.ui-footer a[href="${LOGO_PAGE}"]`)).toHaveAttribute('aria-current', 'page');
-    await page.goto('/zh-hant/');
-    await expect(page.locator(`a[href="${LOGO_PAGE}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-review-tab] a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
+    await expect(page.locator(`a[href="${LOGO_PAGE}"]:not([data-review-tab] a)`)).toHaveCount(0);
     const sitemap = await request.get('/sitemap.xml');
     if (sitemap.ok()) expect(await sitemap.text()).not.toContain(PROPOSALS.logos.slug);
+  });
+});
+
+// The review copy's redesigned footer (src/components/ReviewFooter.astro) and "Review" tab
+// (src/components/ReviewTab.astro). The live build keeps the old footer and has no tab (launch.spec.ts).
+test.describe('review footer and Review tab', () => {
+  const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
+  const PRACTICE_COUNT = DRAFTS.questions.filter((q) => q.for === 'practice').length;
+  let answersFail = false;
+  test.beforeEach(async ({ page }) => {
+    answersFail = false;
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route(`${WORKER}/**`, (route) => {
+      const isAnswers = new URL(route.request().url()).searchParams.get('page') === 'en/questions/answers';
+      if (isAnswers && answersFail) return route.abort('failed');
+      const comments = isAnswers ? [
+        { text: 'Q1 · Age\nUsually 7.', createdAt: '2026-11-30T18:00:00.000Z' },
+        { text: 'Q2 · Visits\nThree.', createdAt: '2026-11-30T18:00:00.000Z' },
+        { text: 'A general note', createdAt: '2026-11-30T18:00:00.000Z' },
+      ] : [];
+      return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments } });
+    });
+  });
+
+  for (const [path, copy] of [['/en/about/', en], ['/zh-hant/about/', zhHant], ['/zh-hans/about/', zhHans]] as const) {
+    test(`${path} footer: four columns by purpose, the legal row, no "Learn more", Walnut without hours`, async ({ page }) => {
+      await page.goto(path);
+      const f = page.locator('footer[data-review-footer]');
+      await expect(f).toHaveCount(1);
+      await expect(f.locator('[data-rf-col]')).toHaveCount(4);
+      await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
+      await expect(f.locator('h3', { hasText: 'Learn more' })).toHaveCount(0);
+      await expect(page.locator('text=Learn more')).toHaveCount(0);
+      const brand = f.locator('[data-rf-col="brand"]');
+      await expect(brand).toContainText(copy.site.name);
+      await expect(brand).toContainText(copy.site.nameZh);
+      await expect(brand.locator('a[href="tel:18009918881"]')).toHaveCount(1);
+      await expect(brand.locator('a[href="tel:16262825388"]')).toHaveCount(1);
+      await expect(brand.locator('[data-cta="book"]')).toHaveText(copy.cta.book);
+      await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', `${path.replace('about/', '')}contact/#call`);
+      await expect(brand.locator('.ui-lang a')).toHaveCount(3);
+      const visit = f.locator('[data-rf-col="visit"]');
+      await expect(f.locator('[data-hours]')).toHaveCount(1);
+      await expect(visit.locator('.c-rf-place').nth(0).locator('[data-hours]')).toContainText(copy.locations.alhambra.hoursSat);
+      await expect(visit.locator('.c-rf-place').nth(1).locator('[data-hours]')).toHaveCount(0);
+      await expect(visit.locator('.c-rf-place').nth(1).locator('a[href="tel:+16262825388"]')).toHaveText(copy.cta.message);
+      const practice = f.locator('[data-rf-col="practice"] a:not([data-vipok])');
+      await expect(practice).toHaveText([copy.nav.about, copy.nav['ortho-k'], copy.nav.testimonials, copy.nav.community]);
+      const vipok = f.locator('a[data-vipok]');
+      await expect(vipok).toHaveAttribute('href', 'https://www.vipok.com');
+      await expect(vipok).toHaveAttribute('rel', /noopener/);
+      await expect(vipok).toHaveAttribute('target', '_blank');
+      await expect(f.locator('.ui-footer-legal a')).toHaveCount(5);
+      await expect(f.locator('.ui-footer-legal')).toContainText(copy.footer.copyright);
+    });
+  }
+
+  test('the Chinese footer lists only the live parent pages, no draft links', async ({ page }) => {
+    for (const [path, copy] of [['/zh-hant/', zhHant], ['/zh-hans/', zhHans]] as const) {
+      await page.goto(path);
+      const lang = path.slice(1, -1);
+      await expect(page.locator('[data-review-footer] [data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
+      await expect(page.locator('[data-review-footer] [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
+      for (const h of [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH]) await expect(page.locator(`footer a[href="${h}"]`)).toHaveCount(0);
+      await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(0);
+    }
+  });
+
+  test('the mobile Menu sheet shows Home, the main pages and FAQ only', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/');
+    await page.click('[data-ui-menu]');
+    await expect(page.locator('.ui-sheet-links a')).toHaveText([en.nav.home, en.nav.about, en.nav['ortho-k'], en.nav.testimonials, en.nav.contact, 'FAQ']);
+    await expect(page.locator('.ui-sheet-links')).toHaveCount(1);
+    for (const h of [...DRAFTS.pages.filter((p) => p.slug !== 'faq').map((p) => draftPath(p.slug)), QUESTIONS_PATH, `/en/${PROPOSALS.logos.slug}/`]) {
+      await expect(page.locator(`.ui-sheet a[href="${h}"]`)).toHaveCount(0);
+    }
+    await page.goto('/zh-hant/');
+    await expect(page.locator('.ui-sheet-links a')).toHaveCount(5);
+  });
+
+  test('the Review tab opens and closes from the keyboard and lists what Dr. Woo has to review', async ({ page }) => {
+    await page.goto('/en/about/');
+    const tab = page.locator('#review-tab');
+    const panel = page.locator('#review-tab-panel');
+    await expect(tab).toHaveText('Review');
+    await expect(tab).toHaveAttribute('aria-expanded', 'false');
+    await expect(panel).toBeHidden();
+    await tab.focus();
+    await page.keyboard.press('Enter');
+    await expect(tab).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute('role', 'dialog');
+    await expect(page.getByRole('dialog', { name: 'For Dr. Woo to review' })).toBeVisible();
+    await expect(page.locator('#review-tab-title')).toBeFocused();
+    await expect(panel.locator('[data-rt-item="questions"] a')).toHaveAttribute('href', QUESTIONS_PATH);
+    await expect(panel.locator('[data-review-tab-count]')).toHaveText(`2 of ${PRACTICE_COUNT} answered`);
+    await expect(panel.locator('[data-rt-item="logos"] a')).toHaveAttribute('href', `/en/${PROPOSALS.logos.slug}/`);
+    await expect(panel.locator('[data-rt-item="home"] a')).toHaveAttribute('href', '/en/');
+    await expect(panel.locator('[data-rt-item="home"]')).toContainText('The hero at the top of the home page is a proposed rewrite.');
+    // The nine new pages, behind a keyboard-operable disclosure.
+    const summary = panel.locator('summary');
+    await expect(summary).toHaveText(`New pages (${DRAFTS.pages.length})`);
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    const pages = panel.locator('[data-rt-item="pages"] li a');
+    await expect(pages).toHaveText(DRAFTS.pages.map((p) => p.title));
+    for (const [i, p] of DRAFTS.pages.entries()) await expect(pages.nth(i)).toHaveAttribute('href', draftPath(p.slug));
+    // Esc closes and returns focus to the tab.
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(tab).toHaveAttribute('aria-expanded', 'false');
+    await expect(tab).toBeFocused();
+    // Space reopens; a click outside closes.
+    await page.keyboard.press(' ');
+    await expect(panel).toBeVisible();
+    await page.mouse.click(200, 400);
+    await expect(panel).toBeHidden();
+    // The close button closes too.
+    await tab.click();
+    await panel.locator('[data-review-tab-close]').click();
+    await expect(panel).toBeHidden();
+    await expect(tab).toBeFocused();
+  });
+
+  test('the Review tab hides the answered count when the Worker can\'t be reached', async ({ page }) => {
+    answersFail = true;
+    await page.goto('/zh-hant/');
+    await page.click('#review-tab');
+    await expect(page.locator('#review-tab-panel')).toBeVisible();
+    await expect(page.locator('[data-rt-item="questions"] a')).toBeVisible();
+    await page.waitForTimeout(300);
+    await expect(page.locator('[data-review-tab-count]')).toBeHidden();
+  });
+
+  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
+    test(`at ${w}px the Review tab sits clear of the Feedback tab and the sticky bar; footer and panel pass axe and fit`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/en/about/');
+      const review = await page.locator('#review-tab').boundingBox();
+      const feedback = await page.locator('#review-sidebar-toggle').boundingBox();
+      expect(review && feedback).toBeTruthy();
+      const overlap = (a: NonNullable<typeof review>, b: NonNullable<typeof review>) =>
+        a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      expect(overlap(review!, feedback!)).toBe(false);
+      expect(review!.y + review!.height).toBeLessThan(feedback!.y);
+      expect(review!.x + review!.width).toBeLessThanOrEqual(w);
+      if (w < 768) {
+        const bar = await page.locator('[data-sticky-bar]').boundingBox();
+        expect(overlap(review!, bar!)).toBe(false);
+      }
+      // Footer: no sideways scroll, nothing under the sticky bar once scrolled to the end.
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+      if (w < 768) {
+        const bar = await page.locator('[data-sticky-bar]').boundingBox();
+        const last = await page.locator('.ui-footer-legal a').last().boundingBox();
+        expect(last!.y + last!.height).toBeLessThanOrEqual(bar!.y);
+        for (const a of await page.locator('[data-review-footer] .c-rf-links a').all()) {
+          expect((await a.boundingBox())!.height, await a.innerText()).toBeGreaterThanOrEqual(44);
+        }
+      }
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      // Open, with the page list expanded: still clear of the sticky bar, and still passes axe.
+      await page.click('#review-tab');
+      await page.locator('#review-tab-panel summary').click();
+      const panel = await page.locator('#review-tab-panel').boundingBox();
+      expect(panel!.x + panel!.width).toBeLessThanOrEqual(review!.x);
+      expect(panel!.x).toBeGreaterThanOrEqual(0);
+      if (w < 768) {
+        const bar = await page.locator('[data-sticky-bar]').boundingBox();
+        expect(panel!.y + panel!.height).toBeLessThanOrEqual(bar!.y);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+      const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+
+  test('the Chinese review footer passes axe and fits 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/zh-hant/');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const r = await new AxeBuilder({ page }).include('footer').withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 });
