@@ -16,8 +16,10 @@ interface Props {
   description?: string;
   /** Review-only draft pages: their own canonical, no hreflang (they have no translations), and their menu link marked current. */
   draftPath?: string;
+  /** Review-only guides: the language switcher's targets (the same guide in each language). */
+  langPaths?: Record<Lang, string>;
 }
-const { lang, page, title, description, draftPath } = Astro.props;
+const { lang, page, title, description, draftPath, langPaths } = Astro.props;
 const site = Astro.site?.origin ?? SITE_ORIGIN;
 const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-hant': 'zh_TW' };
 const OG_SITE_NAME: Record<Lang, string> = { en: '1234 Ortho-K Vision Care', 'zh-hans': '1234儿童视力矫正中心', 'zh-hant': '1234兒童視力矯正中心' };
@@ -55,9 +57,9 @@ const OG_SITE_NAME: Record<Lang, string> = { en: '1234 Ortho-K Vision Care', 'zh
   </head>
   <body>
     <div class="ui-page" lang={HTML_LANG[lang]}>
-      <SiteHeader lang={lang} page={page} draftPath={draftPath} />
+      <SiteHeader lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
       <slot />
-      <SiteFooter lang={lang} page={page} draftPath={draftPath} />
+      <SiteFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
     </div>
     {REVIEW && <ReviewTab />}
   </body>

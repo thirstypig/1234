@@ -4,6 +4,7 @@ import {
   DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant,
   draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftHeaderNav, parentDraftNav, draftLocationHref, PARENT_DRAFTS, gapLabel,
   GUIDES_PATH, guideStaticPaths, guidesNav, guidePages, guideGroups, GUIDE_TRACKS,
+  guidePath, guideLangPaths, guideIn, plannedLabel, validateGuideTranslations, TRANSLATIONS, GUIDE_WORDS,
 } from './drafts.ts';
 
 const page = (over = {}) => ({
@@ -197,19 +198,23 @@ test('gapLabel names the question topic and number', () => {
 
 // Eye care guides (2026-12-01): batch 3, at /en/guides/<slug>/, listed on /en/guides/.
 test('guides: own routes, path, nav, and the batch-3 rule', () => {
-  const g = page({ slug: 'g', batch: 3, guide: true, track: 'children', title: 'G' });
+  const g = page({ slug: 'g', batch: 3, guide: true, track: 'children', plannedDate: '2027-01-05', title: 'G' });
   const d = data([page({ slug: 'a' }), g]);
   assert.strictEqual(draftPath('g', d), '/en/guides/g/');
   assert.strictEqual(draftPath('a', d), '/en/a/');
   assert.deepStrictEqual(guideStaticPaths(false, d), []);
-  assert.deepStrictEqual(guideStaticPaths(true, d), [{ params: { guide: undefined } }, { params: { guide: 'g' } }]);
+  assert.deepStrictEqual(guideStaticPaths(true, d), ['en', 'zh-hant', 'zh-hans'].flatMap((lang) => [{ params: { lang, guide: undefined } }, { params: { lang, guide: 'g' } }]));
+  assert.strictEqual(guidePath('zh-hant', 'g'), '/zh-hant/guides/g/');
+  assert.strictEqual(guidePath('zh-hans'), '/zh-hans/guides/');
+  assert.deepStrictEqual(guideLangPaths('g'), { en: '/en/guides/g/', 'zh-hans': '/zh-hans/guides/g/', 'zh-hant': '/zh-hant/guides/g/' });
   assert.deepStrictEqual(guidesNav(true, d), { href: '/en/guides/', label: 'Eye care guides' });
   assert.strictEqual(guidesNav(false, d), null);
   assert.strictEqual(guidesNav(true, data([page({ slug: 'a' })])), null);
   assert.deepStrictEqual(guidePages(d).map((p) => p.slug), ['g']);
   // Grouped by track in GUIDE_TRACKS order; tracks with no guide are left out.
-  const d2 = data([page({ slug: 'f', batch: 3, guide: true, track: 'family' }), g, page({ slug: 'g2', batch: 3, guide: true, track: 'children' })]);
-  assert.deepStrictEqual(guideGroups(d2).map((x) => [x.id, x.guides.map((p) => p.slug)]), [['children', ['g', 'g2']], ['family', ['f']]]);
+  const d2 = data([page({ slug: 'f', batch: 3, guide: true, track: 'family', plannedDate: '2027-02-01' }), page({ slug: 'g2', batch: 3, guide: true, track: 'children', plannedDate: '2026-12-20' }), g]);
+  // Each track in plannedDate order, whatever the en.json order.
+  assert.deepStrictEqual(guideGroups(d2).map((x) => [x.id, x.guides.map((p) => p.slug)]), [['children', ['g2', 'g']], ['family', ['f']]]);
   assert.deepStrictEqual(GUIDE_TRACKS.map((t) => t.title), ['Ortho-K', 'Children’s vision', 'Family eye health']);
   assert.ok(validateDrafts(data([page({ slug: 'x', batch: 3, guide: true })])).some((e) => e.includes('needs a track')));
   assert.ok(validateDrafts(data([page({ slug: 'x', batch: 3, guide: true, track: 'news' })])).some((e) => e.includes('needs a track')));
@@ -230,4 +235,46 @@ test('byline: markers allowed and checked', () => {
   const d = (byline, questions) => ({ pages: [page({ slug: 'a', byline, questions })], questions: [{ id: 'Q1', topic: 't', text: 'x', for: 'practice', forNow: 'n' }], documents: [] });
   assert.deepStrictEqual(validateDrafts(d('Reviewed on [PRACTICE: Q1]', ['Q1'])), []);
   assert.ok(validateDrafts(d('Reviewed on [PRACTICE: Q1]', [])).some((e) => e.includes('not in the page')));
+});
+
+// Chinese guides and planned dates (2026-12-01).
+test('plannedLabel: localized, from the ISO date', () => {
+  assert.strictEqual(plannedLabel('2027-01-05', 'en'), 'Planned for January 5, 2027');
+  assert.strictEqual(plannedLabel('2027-01-05', 'zh-hant'), '預計發布：2027年1月5日');
+  assert.strictEqual(plannedLabel('2027-12-20', 'zh-hans'), '预计发布：2027年12月20日');
+  assert.strictEqual(GUIDE_WORDS.en.status, 'Draft · not published yet · up for review');
+  assert.strictEqual(GUIDE_WORDS['zh-hant'].status, '草稿・尚未發布・待審閱');
+  assert.strictEqual(GUIDE_WORDS['zh-hans'].status, '草稿・尚未发布・待审阅');
+});
+test('guides need an ISO plannedDate; other drafts may not have one', () => {
+  assert.ok(has(data([page({ slug: 'x', batch: 3, guide: true, track: 'children' })]), 'needs a plannedDate'));
+  assert.ok(has(data([page({ slug: 'x', batch: 3, guide: true, track: 'children', plannedDate: 'Jan 5' })]), 'needs a plannedDate'));
+  assert.ok(has(data([page({ slug: 'x', plannedDate: '2027-01-05' })]), 'only guides have a plannedDate'));
+});
+test('translations: every guide in both Chinese scripts, same shape and markers, links to that language', () => {
+  const g = page({ slug: 'g', batch: 3, guide: true, track: 'children', plannedDate: '2027-01-05', questions: ['Q1'],
+    sections: [{ heading: 'h', blocks: [{ type: 'p', text: 'a [PRACTICE: Q1]' }, { type: 'links', items: [{ href: '/en/', label: 'Home' }] }] }] });
+  const tr = (lang, over = {}) => ({ slug: 'g', title: 'T', metaTitle: 'M', description: 'D', lead: 'L',
+    sections: [{ heading: 'h', blocks: [{ type: 'p', text: '甲 [PRACTICE: Q1]' }, { type: 'links', items: [{ href: `/${lang}/`, label: '首頁' }] }] }], ...over });
+  const d = data([g]);
+  assert.deepStrictEqual(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant')], 'zh-hans': [tr('zh-hans')] }), []);
+  assert.ok(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant')], 'zh-hans': [] }).some((e) => e.includes('no zh-hans translation')));
+  const noMarker = tr('zh-hans', { sections: [{ heading: 'h', blocks: [{ type: 'p', text: '甲' }, { type: 'links', items: [{ href: '/zh-hans/', label: '首页' }] }] }] });
+  assert.ok(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant')], 'zh-hans': [noMarker] }).some((e) => e.includes('markers differ')));
+  const extraBlock = tr('zh-hans', { sections: [{ heading: 'h', blocks: [{ type: 'p', text: '甲 [PRACTICE: Q1]' }, { type: 'p', text: '乙' }] }] });
+  assert.ok(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant')], 'zh-hans': [extraBlock] }).some((e) => e.includes('differ from the English')));
+  assert.ok(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant')], 'zh-hans': [tr('en')] }).some((e) => e.includes('not a live zh-hans page')));
+  assert.ok(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant'), { ...tr('zh-hant'), slug: 'ghost' }], 'zh-hans': [tr('zh-hans')] }).some((e) => e.includes('has no English guide')));
+  assert.ok(validateGuideTranslations(d, { 'zh-hant': [tr('zh-hant', { lead: 'L [PRACTICE: Q1]' })], 'zh-hans': [tr('zh-hans')] }).some((e) => e.includes('not allowed in lead')));
+});
+test('the real guides have both translations and guideIn merges them', () => {
+  for (const g of DRAFTS.pages.filter((p) => p.guide)) {
+    for (const lang of ['zh-hant', 'zh-hans']) {
+      const t = guideIn(g.slug, lang);
+      assert.ok(t && t.title !== g.title && t.track === g.track && t.plannedDate === g.plannedDate, `${g.slug} ${lang}`);
+    }
+  }
+  assert.strictEqual(guideIn('how-often-eye-exams', 'en').title, 'How often should my child get an eye exam?');
+  assert.strictEqual(guideIn('how-often-eye-exams', 'en').plannedDate, '2027-01-05');
+  assert.strictEqual(TRANSLATIONS['zh-hant'].length, DRAFTS.pages.filter((p) => p.guide).length);
 });

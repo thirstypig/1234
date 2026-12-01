@@ -1,0 +1,19 @@
+---
+// A guide's visible review status (2026-12-01): "Draft · not published yet · up for review" and its planned date,
+// on each guide page and each index entry, in the page's language. Review copy only (guides never build live).
+import { GUIDE_WORDS, plannedLabel } from '../../lib/drafts';
+import type { Lang } from '../../i18n/locales';
+
+interface Props { lang: Lang; plannedDate: string }
+const { lang, plannedDate } = Astro.props;
+---
+<p class="c-guide-status" data-guide-status>
+  <span class="c-guide-badge" data-guide-draft>{GUIDE_WORDS[lang].status}</span>
+  <span class="c-guide-planned" data-guide-planned>{plannedLabel(plannedDate, lang)}</span>
+</p>
+<style>
+  .c-guide-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; }
+  /* #22304A on #FCEBA8, about 11:1, as the "to confirm" highlight. */
+  .c-guide-badge { background: var(--butter); color: var(--text-primary); border-radius: var(--radius-sm); padding: 2px 8px; font-weight: var(--w-label, 600); font-size: 0.9375rem; }
+  .c-guide-planned { color: var(--text-primary); font-weight: var(--w-label, 600); font-size: 0.9375rem; }
+</style>

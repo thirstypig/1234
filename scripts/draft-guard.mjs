@@ -26,7 +26,7 @@ const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. 
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
-// The eye care guides (2026-12-01): the index /en/guides/ and every guide under it (/en/guides/<slug>/).
+// The eye care guides (2026-12-01): the index /<lang>/guides/ and every guide under it, in all three languages.
 const GUIDES_SLUG = 'guides';
 
 export function draftSlugs() {
@@ -64,19 +64,21 @@ function* walk(dir) {
   }
 }
 
-// Page, link and sitemap patterns for review-only pages at /en/<slug>/.
-function pagePatterns(slugs) {
+// Page, link and sitemap patterns for review-only pages at /<lang>/<slug>/ (lang = 'en' unless given).
+function pagePatterns(slugs, lang = 'en') {
   const alt = slugs.map(escape).join('|');
   return {
-    page: new RegExp(`^en/(${alt})(/|\\.html?$)`),
+    page: new RegExp(`^${lang}/(${alt})(/|\\.html?$)`),
     // href="/en/faq/", href="https://…/en/faq", href='/en/questions/#Q3' — but not /en/ortho-k/ for slug ortho-k-vs-options.
-    link: new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/en/(${alt})(?=[/"'#?\\s>]|$)`),
-    sitemap: new RegExp(`/en/(${alt})(?=[/<?#\\s]|$)`),
+    link: new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/${lang}/(${alt})(?=[/"'#?\\s>]|$)`),
+    sitemap: new RegExp(`/${lang}/(${alt})(?=[/<?#\\s]|$)`),
   };
 }
 
 export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = proposalData()) {
   const draft = pagePatterns([...slugs, QUESTIONS_SLUG, GUIDES_SLUG]);
+  // The guides' Chinese versions (/zh-hant/guides/…, /zh-hans/guides/…); no other draft has one.
+  const zhGuides = pagePatterns([GUIDES_SLUG], '(?:zh-hant|zh-hans)');
   const proposal = pagePatterns(proposals.slugs);
   const strings = proposals.strings.map((s) => ({ s, forms: htmlForms(s) }));
   const leaks = [];
@@ -84,7 +86,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     const rel = relative(distDir, file).split(sep).join('/');
     const isHtml = /\.html?$/.test(rel);
     const isSitemap = /(^|\/)sitemap[^/]*\.xml$/.test(rel);
-    if (isHtml && draft.page.test(rel)) {
+    if (isHtml && (draft.page.test(rel) || zhGuides.page.test(rel))) {
       leaks.push(`${rel}: draft page`);
       continue;
     }
@@ -112,8 +114,8 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (VIPOK.test(text)) leaks.push(`${rel}: VIPOK link`);
     if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
-    if (isHtml && draft.link.test(text)) leaks.push(`${rel}: link to a draft page`);
-    if (isSitemap && draft.sitemap.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
+    if (isHtml && (draft.link.test(text) || zhGuides.link.test(text))) leaks.push(`${rel}: link to a draft page`);
+    if (isSitemap && (draft.sitemap.test(text) || zhGuides.sitemap.test(text))) leaks.push(`${rel}: draft URL in sitemap`);
     if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);
     if (isSitemap && proposal.sitemap.test(text)) leaks.push(`${rel}: proposal URL in sitemap`);
     if (PROPOSAL_FILE.test(text)) leaks.push(`${rel}: proposal logo reference`);

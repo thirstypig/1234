@@ -235,9 +235,9 @@ Nine new pages, drafted by Claude, are on the review copy only (English, not on 
 
 ### Eye care guides (2026-12-01)
 
-Two guides a month, each drafted by Claude and reviewed by Dr. Woo, in three tracks: Ortho-K, Children's vision and Family eye health (only what the practice treats: eye-surface problems such as dry eye, adult eye exams, Ortho-K at the live site's ages). On the review copy they are listed at `https://1234.pasadenaworks.com/en/guides/`, grouped by track, and each guide is at `/en/guides/<slug>/` with a "Reviewed by Dr. Paul T. Woo, Optometrist" line whose date is "to confirm" until he signs off (Q27). Same questions page, same "to confirm" highlights, same approval and translation steps as the pages above.
+Two guides a month, each drafted by Claude and reviewed by Dr. Woo, in three tracks: Ortho-K, Children's vision and Family eye health (only what the practice treats: eye-surface problems such as dry eye, adult eye exams, Ortho-K at the live site's ages). On the review copy they are listed at `https://1234.pasadenaworks.com/en/guides/` (and `/zh-hant/guides/`, `/zh-hans/guides/`), grouped by track and in planned-date order, each marked "Draft · not published yet · up for review" with its planned date, and each guide is at `/en/guides/<slug>/` with a "Reviewed by Dr. Paul T. Woo, Optometrist" line whose date is "to confirm" until he signs off (Q27). Same questions page, same "to confirm" highlights, same approval and translation steps as the pages above.
 
-- [ ] **How often should children have eye exams?** (`/en/guides/how-often-eye-exams/`, Children's vision, draft): Q21, Q22, Q27, Q28, Q29.
+- [ ] **How often should my child get an eye exam?** (`/en/guides/how-often-eye-exams/`, also `/zh-hant/…` and `/zh-hans/…`; Children's vision, planned January 5, 2027, draft): Q21, Q22, Q27, Q28, Q29. The Chinese versions are Claude's drafts for Paul to check, like the rest of the site's Chinese.
 
 ### Questions
 

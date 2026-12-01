@@ -1,9 +1,13 @@
 ---
 // Each [PRACTICE: Qn] / [ATTORNEY: Qn] marker renders as a small "to confirm" highlight that links to
 // its question on /en/questions/. data-draft-gap is what the tests and scripts/draft-guard.mjs look for.
-import { QUESTIONS_PATH, gapLabel, splitMarkers } from '../../lib/drafts';
+import { GUIDE_WORDS, QUESTIONS_PATH, gapLabel, splitMarkers } from '../../lib/drafts';
+import type { Lang } from '../../i18n/locales';
 
-interface Props { text: string }
+// On the Chinese guides the highlight reads 待確認 / 待确认 and still links to the English questions page.
+interface Props { text: string; lang?: Lang }
+const lang = Astro.props.lang ?? 'en';
+const word = GUIDE_WORDS[lang].toConfirm;
 // Back-to-back markers ("[PRACTICE: Q5] [ATTORNEY: Q6]") become one highlight that names every question
 // and links to the first, so the page never reads "to confirm to confirm".
 type Part = { text: string; ids?: string[] };
@@ -15,10 +19,12 @@ for (const p of splitMarkers(Astro.props.text)) {
   else if (p.marker && !last?.ids && last && !last.text.trim() && prev?.ids) { parts.pop(); prev.ids.push(p.marker.id); }
   else parts.push(p.marker ? { text: p.text, ids: [p.marker.id] } : { text: p.text });
 }
-const label = (ids: string[]) => ids.map((id) => gapLabel(id)).join('; ');
+const label = (ids: string[]) => lang === 'en'
+  ? ids.map((id) => gapLabel(id)).join('; ')
+  : ids.map((id) => `${word}（${lang === 'zh-hant' ? '問題' : '问题'} ${id.slice(1)}）`).join('；');
 ---
 {parts.map((p) => p.ids
-  ? <a class="c-draft-gap" data-draft-gap={p.ids[0]} href={`${QUESTIONS_PATH}#${p.ids[0]}`} title={label(p.ids)} aria-label={label(p.ids)}>to confirm</a>
+  ? <a class="c-draft-gap" data-draft-gap={p.ids[0]} href={`${QUESTIONS_PATH}#${p.ids[0]}`} title={label(p.ids)} aria-label={label(p.ids)}>{word}</a>
   : p.text)}
 <style>
   /* Inline, so nothing shifts; #22304A on #FCEBA8 is about 11:1. */

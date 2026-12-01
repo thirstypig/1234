@@ -4,33 +4,39 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import DraftFaq from './DraftFaq.astro';
 import { makeT } from '../../i18n/t';
-import { draftPath, type DraftPage } from '../../lib/drafts';
+import { draftPath, guideLangPaths, guidePath, type DraftPage } from '../../lib/drafts';
+import type { Lang } from '../../i18n/locales';
+import GuideStatus from './GuideStatus.astro';
 import Marked from './Marked.astro';
 
-interface Props { page: DraftPage }
-const { page } = Astro.props;
-const t = makeT('en');
+// Guides also render in Chinese (lang) and show their draft label and planned date; the nine draft pages are English only.
+interface Props { page: DraftPage; lang?: Lang }
+const { page, lang = 'en' } = Astro.props;
+const t = makeT(lang);
+const path = page.guide ? guidePath(lang, page.slug) : draftPath(page.slug);
+const langPaths = page.guide ? guideLangPaths(page.slug) : undefined;
 ---
-<BaseLayout lang="en" page="home" title={page.metaTitle} description={page.description} draftPath={draftPath(page.slug)}>
+<BaseLayout lang={lang} page="home" title={page.metaTitle} description={page.description} draftPath={path} langPaths={langPaths}>
   <main>
-    <Hero lang="en" short title={page.title} lead={page.lead} />
+    <Hero lang={lang} short title={page.title} lead={page.lead} />
+    {page.guide && page.plannedDate && <div class="ui-wrap c-draft-byline"><GuideStatus lang={lang} plannedDate={page.plannedDate} /></div>}
     {page.byline && (
-      <div class="ui-wrap c-draft-byline"><p class="ui-body" data-draft-byline><Marked text={page.byline} /></p></div>
+      <div class="ui-wrap c-draft-byline"><p class="ui-body" data-draft-byline><Marked text={page.byline} lang={lang} /></p></div>
     )}
     {page.sections.map((s) => {
       const faq = s.blocks.find((b) => b.type === 'faq');
       return faq && faq.type === 'faq' && s.blocks.length === 1 ? (
-        <DraftFaq title={s.heading} items={faq.items.map((i) => ({ q: i.q, a: i.copyKey ? t(i.copyKey) : (i.a ?? '') }))} />
+        <DraftFaq title={s.heading} items={faq.items.map((i) => ({ q: i.q, a: i.copyKey ? t(i.copyKey) : (i.a ?? '') }))} lang={lang} />
       ) : (
         <section class="ui-section c-paper">
           <div class="ui-wrap ui-stack-lg">
             <h2 class="ui-h2">{s.heading}</h2>
             {s.blocks.map((b) =>
-              b.type === 'p' ? <p class="ui-body"><Marked text={b.text} /></p>
+              b.type === 'p' ? <p class="ui-body"><Marked text={b.text} lang={lang} /></p>
               : b.type === 'ul' && 'copyKeys' in b ? <ul class="c-draft-list">{b.copyKeys.map((k) => <li>{t(k)}{b.tips?.[k] && <ul class="c-draft-list">{b.tips[k].map((tip) => <li>{t(tip)}</li>)}</ul>}</li>)}</ul>
-              : b.type === 'ul' ? <ul class="c-draft-list">{b.items.map((i) => <li><Marked text={i} /></li>)}</ul>
+              : b.type === 'ul' ? <ul class="c-draft-list">{b.items.map((i) => <li><Marked text={i} lang={lang} /></li>)}</ul>
               : b.type === 'links' ? <ul class="c-draft-list" data-draft-links>{b.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
-              : <DraftFaq title={s.heading} items={b.items.map((i) => ({ q: i.q, a: i.copyKey ? t(i.copyKey) : (i.a ?? '') }))} />
+              : <DraftFaq title={s.heading} items={b.items.map((i) => ({ q: i.q, a: i.copyKey ? t(i.copyKey) : (i.a ?? '') }))} lang={lang} />
             )}
           </div>
         </section>
