@@ -12,7 +12,7 @@ import { patientPhoto } from '../../lib/images';
 const { lang } = Astro.props as { lang: Lang };
 const t = makeT(lang);
 ---
-<BaseLayout lang={lang} page="testimonials" title={t('meta.testimonials')}>
+<BaseLayout lang={lang} page="testimonials" title={t('meta.testimonials')} description={t('metaDesc.testimonials')}>
   <main>
     <Hero lang={lang} short eyebrow={t('stories.eyebrow')} title={t('stories.title')} lead={t('stories.lead')} />
     <section class="ui-section" id="photos">

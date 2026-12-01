@@ -22,7 +22,7 @@ const hero = proposal ?? {
   introTitle: t('home.introTitle'), introLead: t('home.introLead'),
 };
 ---
-<BaseLayout lang={lang} page="home" title={t('meta.home')}>
+<BaseLayout lang={lang} page="home" title={t('meta.home')} description={t('metaDesc.home')}>
   <main>
     <Hero lang={lang} eyebrow={hero.eyebrow} title={hero.title} mark={hero.mark} lead={hero.lead} trust={trust} />
     <section class="ui-section c-paper">
