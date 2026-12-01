@@ -1,35 +1,76 @@
 ---
+// The site footer (redesigned 2026-11-30, approved 2026-12-01): four columns grouped by purpose (brand, Visit,
+// For parents, Practice), then the legal row. Its CSS is in src/styles/site.css (.c-rf). On the review copy only, the
+// English footer adds the draft and location pages, and Practice adds the VIPOK link (vipokLink: it waits on the
+// attorney, docs/copy-review.md N-7/N-28); scripts/draft-guard.mjs fails the production deploy on any vipok.com.
 import Button from './Button.astro';
+import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
-import ReviewFooter from './ReviewFooter.astro';
+import { draftLocationHref, parentDraftNav, type NavLink } from '../lib/drafts';
+import { vipokLink } from '../lib/review-links';
 import { REVIEW } from '../lib/site-mode';
 
 interface Props {
   lang: Lang;
   page: PageId;
-  /** Set on review-only draft pages: marks that footer link as current (review footer only). */
+  /** Set on review-only draft pages: marks that footer link as current. */
   draftPath?: string;
 }
 const { lang, page, draftPath } = Astro.props;
 const t = makeT(lang);
-// The review copy shows the redesigned footer (ReviewFooter.astro) for the owner to approve; the live site keeps this one.
+const en = REVIEW && lang === 'en';
+// Draft pages are English only, so the Chinese pages list just the live pages.
+const parents: NavLink[] = [
+  ...parentDraftNav(en),
+  ...(['eye-exams', 'eye-surface'] as const).map((p) => ({ href: pathFor(lang, p), label: t(`oldPages.${p}.title`) })),
+];
+const practice: NavLink[] = (['about', 'ortho-k', 'testimonials', 'community'] as const).map((p) => ({ href: pathFor(lang, p), label: t(`nav.${p}`) }));
+const vipok = vipokLink(REVIEW);
+const alhambraHref = draftLocationHref(en, 'alhambra');
+const walnutHref = draftLocationHref(en, 'walnut');
+const livePath = draftPath ? undefined : pathFor(lang, page);
+const current = (href: string) => (href === draftPath || href === livePath ? 'page' : undefined);
 ---
-{REVIEW ? <ReviewFooter lang={lang} page={page} draftPath={draftPath} /> : (
-<footer class="ui-footer">
+<footer class="ui-footer c-rf">
   <div class="ui-wrap">
-    <div class="ui-footer-grid">
-      <div>
+    <div class="c-rf-grid">
+      <div class="c-rf-brand" data-rf-col="brand">
         <p class="ui-brand ui-brand--footer">{t('site.name')}</p>
         <p lang="zh-Hant" class="ui-footer-zh">{t('site.nameZh')}</p>
-        <div style="margin-top:var(--space-2)"><h3>{t('nav.language')}</h3><LanguageSwitcher lang={lang} page={page} /></div>
-        <p style="margin-top:var(--space-2)"><a href={pathFor(lang, 'community')}>{t('nav.community')}</a></p>
+        <ul class="c-rf-links c-rf-phones">
+          <li><a href="tel:18009918881"><Icon name="phone" />(800) 991-8881</a></li>
+          <li><a href="tel:16262825388"><Icon name="phone" />(626) 282-5388</a></li>
+        </ul>
+        <Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
+        <div class="c-rf-lang"><span class="c-rf-label" aria-hidden="true">{t('nav.language')}</span><LanguageSwitcher lang={lang} page={page} /></div>
       </div>
-      <div><h3>{t('locations.alhambra.name')}</h3><p>{t('locations.alhambra.street')}<br />{t('locations.alhambra.city')}</p><p data-hours style="margin-top:var(--space-1)">{t('locations.alhambra.hoursWeekdays')}<br />{t('locations.alhambra.hoursSat')}<br />{t('locations.alhambra.hoursClosed')}</p></div>
-      <div><h3>{t('locations.walnut.name')}</h3><p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p></div>
-      <div><h3>{t('footer.contact')}</h3><ul><li><a href="tel:18009918881">(800) 991-8881</a></li><li><a href="tel:16262825388">(626) 282-5388</a></li></ul></div>
+      <div data-rf-col="visit">
+        <h2 class="c-rf-h">{t('footer.visit')}</h2>
+        <div class="c-rf-place">
+          <h3 class="c-rf-sub">{alhambraHref ? <a href={alhambraHref} aria-current={current(alhambraHref)}>{t('locations.alhambra.name')}</a> : t('locations.alhambra.name')}</h3>
+          <p>{t('locations.alhambra.street')}<br />{t('locations.alhambra.city')}</p>
+          <p class="c-rf-hours" data-hours>{t('locations.alhambra.hoursWeekdays')}<br />{t('locations.alhambra.hoursSat')}<br />{t('locations.alhambra.hoursClosed')}</p>
+        </div>
+        <div class="c-rf-place">
+          <h3 class="c-rf-sub">{walnutHref ? <a href={walnutHref} aria-current={current(walnutHref)}>{t('locations.walnut.name')}</a> : t('locations.walnut.name')}</h3>
+          <p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p>
+          <a class="c-rf-call" href="tel:+16262825388"><Icon name="phone" />{t('cta.message')}</a>
+        </div>
+      </div>
+      <div data-rf-col="parents">
+        <h2 class="c-rf-h">{t('footer.parents')}</h2>
+        <ul class="c-rf-links">{parents.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
+      <div data-rf-col="practice">
+        <h2 class="c-rf-h">{t('footer.practice')}</h2>
+        <ul class="c-rf-links">
+          {practice.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+          {vipok && <li><a href={vipok.href} target="_blank" rel="noopener" lang="en" data-vipok>{vipok.label}<span class="c-rf-ext" aria-hidden="true">↗</span><span class="c-rf-sr"> (opens in a new tab)</span></a></li>}
+        </ul>
+      </div>
     </div>
     <div class="ui-footer-legal">
       <span>{t('footer.copyright')}</span>
@@ -41,7 +82,6 @@ const t = makeT(lang);
     </div>
   </div>
 </footer>
-)}
 <div class="ui-stickybar" role="region" aria-label={t('cta.book')} data-sticky-bar>
   <Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
   <Button href={MESSAGE_HREF} variant="secondary" icon="phone" cta="message">{t('cta.message')}</Button>
