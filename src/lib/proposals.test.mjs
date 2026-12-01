@@ -18,7 +18,7 @@ test('the proposed hero makes none of the claims under attorney review', () => {
   assert.doesNotMatch(text, /\b30\b|years|best|effective|slow|stop|increas|hyperopic|corneal|oxygen|reshap/i);
 });
 
-test('the logo options page exists only on the review copy, off every live URL, and in the "Learn more" row', () => {
+test('the logo options page exists only on the review copy, off every live URL, and in the Review tab', () => {
   assert.deepEqual(logoOptionsStaticPaths(false), []);
   assert.deepEqual(logoOptionsStaticPaths(true), [{ params: { view: undefined } }]);
   assert.equal(LOGO_OPTIONS_PATH, '/en/logo-options/');

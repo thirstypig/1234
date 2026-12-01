@@ -1,0 +1,70 @@
+// The review copy's "Review" tab (src/components/ReviewTab.astro): opens and closes the panel (button,
+// Esc, click outside, focus to the title and back), and on first open shows "N of 24 answered" for
+// /en/questions/, read the way the answer form reads it (src/features/drafts/answers-client.ts): the
+// Worker's answers thread merged with this browser's own sent record. If the Worker can't be reached
+// the count stays hidden. Review copy only: ReviewTab.astro imports this behind import.meta.env.REVIEW_COPY.
+import { COMMENTS_API } from '../../lib/review-api';
+import { ANSWERS_SENT_KEY, answeredCount, answersUrl, mergeSent, parseAnswered, type SentAnswers, type WorkerComment } from '../../lib/answers';
+
+const tab = document.getElementById('review-tab') as HTMLButtonElement | null;
+const panel = document.getElementById('review-tab-panel');
+if (tab && panel) init(tab, panel);
+
+function localSent(): SentAnswers {
+  try {
+    const v = JSON.parse(localStorage.getItem(ANSWERS_SENT_KEY) ?? 'null');
+    return v && typeof v === 'object' ? v : {};
+  } catch {
+    return {};
+  }
+}
+
+async function loadCount(el: HTMLElement) {
+  let ids: string[] = [];
+  try { ids = JSON.parse(el.dataset.ids ?? '[]'); } catch { /* leave hidden */ }
+  if (!ids.length) return;
+  try {
+    const res = await fetch(answersUrl(COMMENTS_API));
+    if (!res.ok) throw new Error(String(res.status));
+    const body = await res.json();
+    const server = parseAnswered(Array.isArray(body?.comments) ? (body.comments as WorkerComment[]) : []);
+    el.textContent = `${answeredCount(ids, mergeSent(server, localSent()))} of ${ids.length} answered`;
+    el.hidden = false;
+  } catch {
+    el.hidden = true;
+  }
+}
+
+function init(tab: HTMLButtonElement, panel: HTMLElement) {
+  const title = panel.querySelector<HTMLElement>('#review-tab-title');
+  const count = panel.querySelector<HTMLElement>('[data-review-tab-count]');
+  let counted = false;
+
+  const isOpen = () => tab.getAttribute('aria-expanded') === 'true';
+  function open() {
+    tab.setAttribute('aria-expanded', 'true');
+    panel.hidden = false;
+    title?.focus();
+    if (count && !counted) { counted = true; loadCount(count); }
+  }
+  function close(returnFocus: boolean) {
+    tab.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    if (returnFocus) tab.focus();
+  }
+
+  tab.addEventListener('click', () => (isOpen() ? close(true) : open()));
+  panel.querySelector('[data-review-tab-close]')?.addEventListener('click', () => close(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); }
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.target as Node;
+    if (isOpen() && !panel.contains(t) && !tab.contains(t)) close(false);
+  });
+  // Tabbing out of the panel closes it, so it never sits over the page while the keyboard is elsewhere.
+  panel.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && !panel.contains(next) && next !== tab) close(false);
+  });
+}

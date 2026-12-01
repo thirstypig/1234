@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import {
   DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant,
-  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftHeaderNav, gapLabel,
+  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftHeaderNav, parentDraftNav, draftLocationHref, PARENT_DRAFTS, gapLabel,
 } from './drafts.ts';
 
 const page = (over = {}) => ({
@@ -156,11 +156,28 @@ test('validate: marker in an FAQ question is rejected', () => {
   assert.strictEqual(errs.length, 1);
   assert.match(errs[0], /is not allowed in sections\[0\]\.blocks\[0\]\.items\[0\]\.q/);
 });
-test('draftNav: every draft page then the questions page, empty in production', () => {
+test('draftNav: every draft page in en.json order (the Review tab), empty in production', () => {
   assert.deepStrictEqual(draftNav(false), []);
   const nav = draftNav(true);
-  assert.deepStrictEqual(nav.map((l) => l.href), [...DRAFTS.pages.map((p) => `/en/${p.slug}/`), '/en/questions/']);
-  assert.deepStrictEqual(nav.map((l) => l.label), [...DRAFTS.pages.map((p) => p.title), 'Questions for the practice']);
+  assert.deepStrictEqual(nav.map((l) => l.href), DRAFTS.pages.map((p) => `/en/${p.slug}/`));
+  assert.deepStrictEqual(nav.map((l) => l.label), DRAFTS.pages.map((p) => p.title));
+  assert.ok(!nav.some((l) => l.href === QUESTIONS_PATH), 'the questions page has its own Review tab row');
+});
+test('parentDraftNav: the footer\'s "For parents" drafts in the agreed order, no location or Dr. Woo pages', () => {
+  assert.deepStrictEqual(parentDraftNav(false), []);
+  assert.deepStrictEqual(parentDraftNav(true).map((l) => l.label), [
+    'Parent questions', 'Your first visit', 'Cost and insurance', 'Caring for Ortho-K lenses', 'Nearsightedness in children', 'Ortho-K and other options',
+  ]);
+  assert.deepStrictEqual(parentDraftNav(true).map((l) => l.href), PARENT_DRAFTS.map((s) => `/en/${s}/`));
+  for (const s of PARENT_DRAFTS) assert.ok(DRAFTS.pages.some((p) => p.slug === s), `${s} is a draft page`);
+  // A page that went live (its draft deleted) drops out instead of linking to a 404.
+  assert.deepStrictEqual(parentDraftNav(true, data([page({ slug: 'faq', title: 'FAQ' })])), [{ href: '/en/faq/', label: 'FAQ' }]);
+});
+test('draftLocationHref: the Visit headings link the draft location pages on the review copy only', () => {
+  assert.strictEqual(draftLocationHref(false, 'alhambra'), undefined);
+  assert.strictEqual(draftLocationHref(true, 'alhambra'), '/en/alhambra/');
+  assert.strictEqual(draftLocationHref(true, 'walnut'), '/en/walnut/');
+  assert.strictEqual(draftLocationHref(true, 'walnut', data([page({ slug: 'faq' })])), undefined);
 });
 test('draftHeaderNav: FAQ link on the review copy only', () => {
   assert.deepStrictEqual(draftHeaderNav(false), []);

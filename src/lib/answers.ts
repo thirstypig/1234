@@ -4,6 +4,13 @@
 // src/features/drafts/answers-client.ts.
 export const ANSWERS_CONCEPT = 'C-site';
 export const ANSWERS_PAGE = 'en/questions/answers';
+// This browser's record of answers it sent (the answer form writes it; the Review tab's count reads it).
+export const ANSWERS_SENT_KEY = '1234-review-answers-sent';
+
+/** The Worker URL that lists the answers thread. */
+export function answersUrl(api: string): string {
+  return `${api}/comments?concept=${encodeURIComponent(ANSWERS_CONCEPT)}&page=${encodeURIComponent(ANSWERS_PAGE)}`;
+}
 
 export type WorkerComment = { text: string; createdAt: string };
 /** The most recent answer sent for a question: its text and when it was sent (ISO). */

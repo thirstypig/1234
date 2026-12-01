@@ -7,9 +7,8 @@ import { pathFor, PARENT, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
 import { legacyImage } from '../lib/images';
-import { draftHeaderNav, draftNav } from '../lib/drafts';
+import { draftHeaderNav } from '../lib/drafts';
 import { REVIEW } from '../lib/site-mode';
-import { proposalNav } from '../lib/proposals';
 import { HEADER_LOGO, proposalLogo } from '@proposal-art';
 
 interface Props {
@@ -22,9 +21,9 @@ const { lang, page, draftPath } = Astro.props;
 const t = makeT(lang);
 const NAV: PageId[] = ['about', 'ortho-k', 'testimonials', 'contact'];
 const current = draftPath ? undefined : (PARENT[page] ?? page);
-// Review copy, English only: the draft pages join the menu. Both lists are empty in production.
+// Review copy, English only: "FAQ" joins the desktop nav and the mobile Menu sheet, as it would live. The other
+// draft pages are reached from the review footer and the Review tab. Empty in production.
 const draftHeader = draftHeaderNav(REVIEW && lang === 'en');
-const draftMenu = [...draftNav(REVIEW && lang === 'en'), ...proposalNav(REVIEW && lang === 'en')];
 const menuId = `ui-menu-${lang}`;
 const logoAlt = lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`;
 // Review copy only: the proposed logo (option B, /en/logo-options/) replaces the live header logo so the owner sees it in place.
@@ -50,12 +49,8 @@ const REVIEW_LOGO_CSS = '.c-brand-logo img.c-proposal-logo{width:224px!important
     <div class="ui-sheet">
       <ul class="ui-sheet-links">
         {(['home', ...NAV] as PageId[]).map((p) => <li><a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}<Icon name="arrow" /></a></li>)}
+        {draftHeader.map((l) => <li><a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}<Icon name="arrow" /></a></li>)}
       </ul>
-      {draftMenu.length > 0 && (
-        <ul class="ui-sheet-links" aria-label="Learn more" style="border-top:var(--border-hairline) solid var(--border)">
-          {draftMenu.map((l) => <li><a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}<Icon name="arrow" /></a></li>)}
-        </ul>
-      )}
       <div class="ui-sheet-foot ui-stack">
         <Button href={bookHref(lang)} block icon="calendar" cta="book">{t('cta.book')}</Button>
         <Button href={MESSAGE_HREF} variant="secondary" block icon="phone" cta="message">{t('cta.message')}</Button>

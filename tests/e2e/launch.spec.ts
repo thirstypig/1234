@@ -103,3 +103,38 @@ test('the logo options page is not built, nothing links to it, and no page loads
     expect(html, path).not.toContain(`/en/${PROPOSALS.logos.slug}`);
   }
 });
+
+// The review copy's redesigned footer, its VIPOK link and the Review tab stay off the live site
+// (src/components/ReviewFooter.astro, ReviewTab.astro; scripts/draft-guard.mjs too).
+test('the live footer is the old one: four columns, Contact phones, the legal row, no review footer', async ({ page }) => {
+  for (const path of ['/en/', '/zh-hant/about/']) {
+    await page.goto(path);
+    await expect(page.locator('footer.ui-footer')).toHaveCount(1);
+    await expect(page.locator('[data-review-footer]')).toHaveCount(0);
+    await expect(page.locator('footer .ui-footer-grid > div')).toHaveCount(4);
+    await expect(page.locator('footer .ui-footer-grid h3')).toHaveCount(4);
+    await expect(page.locator('footer .ui-footer-legal a')).toHaveCount(5);
+    await expect(page.locator('footer h3', { hasText: 'Learn more' })).toHaveCount(0);
+    await expect(page.locator('footer h2')).toHaveCount(0);
+  }
+  await page.goto('/en/');
+  await expect(page.locator('footer .ui-footer-grid h3')).toHaveText([en.nav.language, en.locations.alhambra.name, en.locations.walnut.name, en.footer.contact]);
+});
+
+test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
+  for (const path of ['/en/', '/en/ortho-k/', '/zh-hans/', '/zh-hant/about/']) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="vipok.com" i]')).toHaveCount(0);
+    await expect(page.locator('#review-tab, [data-review-tab]')).toHaveCount(0);
+    const html = await page.content();
+    expect(html, path).not.toContain('For Dr. Woo to review');
+    expect(html, path).not.toMatch(/ReviewTab|review-tab-client/);
+  }
+});
+
+test('the live mobile menu has Home and the four main pages only', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/en/');
+  await page.click('[data-ui-menu]');
+  await expect(page.locator('.ui-sheet-links a')).toHaveText([en.nav.home, en.nav.about, en.nav['ortho-k'], en.nav.testimonials, en.nav.contact]);
+});

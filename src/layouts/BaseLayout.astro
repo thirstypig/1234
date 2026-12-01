@@ -3,6 +3,7 @@ import '../styles/site.css';
 import { LOCALES, HTML_LANG, pathFor, type Lang, type PageId } from '../i18n/locales';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ReviewTab from '../components/ReviewTab.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
 import Analytics from '../components/Analytics.astro';
 import StructuredData from '../components/StructuredData.astro';
@@ -44,5 +45,6 @@ const site = Astro.site?.origin ?? SITE_ORIGIN;
       <slot />
       <SiteFooter lang={lang} page={page} draftPath={draftPath} />
     </div>
+    {REVIEW && <ReviewTab />}
   </body>
 </html>

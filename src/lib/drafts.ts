@@ -146,13 +146,31 @@ export function draftPathCollisions(d: DraftData): string[] {
 
 export type NavLink = { href: string; label: string };
 
-/** Review copy's mobile menu and footer "Learn more" links: every draft page, then the questions page. */
+/** Every draft page, in en.json order (the Review tab's "New pages" list); empty in production. */
 export function draftNav(review: boolean, d: DraftData = DRAFTS): NavLink[] {
   if (!review) return [];
-  return [...d.pages.map((p) => ({ href: draftPath(p.slug), label: p.title })), { href: QUESTIONS_PATH, label: 'Questions for the practice' }];
+  return d.pages.map((p) => ({ href: draftPath(p.slug), label: p.title }));
 }
 
-/** Review copy's extra desktop header link. */
+/** The review footer's "For parents" draft pages, in this order. The location pages and Dr. Woo's page
+ *  are reached from the Visit and Practice columns instead. A slug with no draft (it went live) drops out. */
+export const PARENT_DRAFTS = ['faq', 'first-visit', 'cost-insurance', 'lens-care', 'myopia-in-children', 'ortho-k-vs-options'] as const;
+
+/** Review copy, English only: the "For parents" draft links; empty in production and on Chinese pages. */
+export function parentDraftNav(review: boolean, d: DraftData = DRAFTS): NavLink[] {
+  if (!review) return [];
+  return PARENT_DRAFTS.flatMap((slug) => {
+    const p = d.pages.find((x) => x.slug === slug);
+    return p ? [{ href: draftPath(slug), label: p.title }] : [];
+  });
+}
+
+/** Review copy, English only: the draft location page a footer "Visit" heading links to; undefined otherwise. */
+export function draftLocationHref(review: boolean, slug: 'alhambra' | 'walnut', d: DraftData = DRAFTS): string | undefined {
+  return review && d.pages.some((p) => p.slug === slug) ? draftPath(slug) : undefined;
+}
+
+/** Review copy's extra header link (desktop nav and the mobile Menu sheet). */
 export function draftHeaderNav(review: boolean, d: DraftData = DRAFTS): NavLink[] {
   if (!review || !d.pages.some((p) => p.slug === 'faq')) return [];
   return [{ href: draftPath('faq'), label: 'FAQ' }];

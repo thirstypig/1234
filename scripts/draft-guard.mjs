@@ -7,6 +7,9 @@
 // It also covers the review-copy proposals (src/content/proposals/en.json): the logo options page
 // (/en/logo-options/, its links and sitemap entry), any proposal logo file (logo-option-*), and any
 // proposal string (the proposed Home hero, the logo page's wording) in any text file.
+// And the review copy's chrome (2026-11-30): the redesigned footer (data-review-footer, until the owner
+// approves it), its VIPOK link (any vipok.com reference: it waits on the attorney, N-7/N-28, even once the
+// footer is approved) and the Review tab (data-review-tab, its title, its script or script file).
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -16,6 +19,9 @@ const MARKER = /\[(PRACTICE|ATTORNEY):/;
 const GAP = /data-draft-gap/;
 // The questions page's answer-form script (src/features/drafts/answers-client.ts) names its thread.
 const ANSWERS = /en\/questions\/answers/;
+const REVIEW_FOOTER = /data-review-footer/;
+const VIPOK = /vipok\.com/i;
+const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
 
@@ -86,11 +92,18 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
       leaks.push(`${rel}: proposal logo file`);
       continue;
     }
+    if (REVIEW_TAB.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: Review tab script`);
+      continue;
+    }
     if (!TEXT_FILE.test(rel)) continue;
     const text = readFileSync(file, 'utf8');
     if (MARKER.test(text)) leaks.push(`${rel}: open-question marker`);
     if (GAP.test(text)) leaks.push(`${rel}: "to confirm" highlight`);
     if (ANSWERS.test(text)) leaks.push(`${rel}: answer-form script`);
+    if (REVIEW_FOOTER.test(text)) leaks.push(`${rel}: review footer`);
+    if (VIPOK.test(text)) leaks.push(`${rel}: VIPOK link`);
+    if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (isHtml && draft.link.test(text)) leaks.push(`${rel}: link to a draft page`);
     if (isSitemap && draft.sitemap.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
     if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);
@@ -105,7 +118,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const leaks = findDraftLeaks(process.argv[2] || 'dist');
   if (leaks.length) {
-    console.error('Draft or proposal content leaked into the production build:');
+    console.error('Draft, proposal or review-copy content leaked into the production build:');
     for (const l of leaks) console.error(`  ${l}`);
     process.exit(1);
   }

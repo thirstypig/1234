@@ -3,12 +3,12 @@
 // comments Worker as its own comment, and the Worker's thread says which questions are answered.
 import { COMMENTS_API } from '../../lib/review-api';
 import {
-  ANSWERS_CONCEPT, ANSWERS_PAGE, answerComment, answeredCount, answeredDate, changedAnswers, mergeSent, parseAnswered,
+  ANSWERS_CONCEPT, ANSWERS_PAGE, ANSWERS_SENT_KEY, answerComment, answersUrl, answeredCount, answeredDate, changedAnswers, mergeSent, parseAnswered,
   type SentAnswers, type WorkerComment,
 } from '../../lib/answers';
 
 const DRAFTS_KEY = '1234-review-answer-drafts';
-const SENT_KEY = '1234-review-answers-sent';
+const SENT_KEY = ANSWERS_SENT_KEY;
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -86,7 +86,7 @@ function init() {
   }
 
   async function load() {
-    const url = `${COMMENTS_API}/comments?concept=${encodeURIComponent(ANSWERS_CONCEPT)}&page=${encodeURIComponent(ANSWERS_PAGE)}`;
+    const url = answersUrl(COMMENTS_API);
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(String(res.status));
