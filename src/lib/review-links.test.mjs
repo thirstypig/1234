@@ -22,7 +22,9 @@ test('reviewTabItems: null in production; questions, logos, home wording, the ni
   assert.equal(r.questions.label, 'Questions for the practice');
   assert.equal(r.questions.ids.length, 55);
   assert.deepEqual(r.logos, { href: '/en/logo-options/', label: 'Logo options' });
-  assert.deepEqual(r.home, { href: '/en/', label: 'New homepage wording', note: 'The hero at the top of the home page is a proposed rewrite.' });
+  assert.equal(r.home.href, '/en/');
+  assert.equal(r.home.label, 'Proposed simpler wording');
+  assert.match(r.home.note, /^\d+ passages on Home/);
   assert.equal(r.pages.length, 9);
   assert.deepEqual(r.pages.map((p) => p.href), DRAFTS.pages.filter((p) => !p.guide).map((p) => `/en/${p.slug}/`));
   assert.deepEqual(r.guides, { href: '/en/guides/', label: 'Eye care guides', note: '24 drafted so far; two a month, each reviewed by Dr. Woo.' });

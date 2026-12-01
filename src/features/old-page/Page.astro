@@ -9,6 +9,8 @@ import { makeT } from '../../i18n/t';
 import { HTML_LANG, pathFor, type Lang } from '../../i18n/locales';
 import pages from '../../content/old-pages.json';
 import documents from '../../content/documents.json';
+import { oldPageText } from '../../lib/proposals';
+import { REVIEW } from '../../lib/site-mode';
 
 /** Old-site pages (originally Traditional Chinese only), now in all three languages under How it works. */
 interface Props { lang: Lang; slug: 'eye-exams' | 'eye-surface' }
@@ -19,7 +21,8 @@ const t = makeT(lang);
 // A heading with a poster panel shows that panel (English, or 繁體 for both Chinese pages) under it.
 type Card = { art: string; title?: string; text: string; n?: number };
 const groups: { type: string; items: string[]; cards?: Card[] }[] = [];
-const blocks: { type: string; text: string; art?: string; poster?: string }[] = pages[slug][lang];
+// The review copy's English page shows proposed simpler wording where there is some (src/lib/proposals.ts).
+const blocks: { type: string; text: string; art?: string; poster?: string }[] = pages[slug][lang].map((b) => ({ ...b, text: oldPageText(REVIEW && lang === 'en', slug, b.text) }));
 for (let i = 0; i < blocks.length; i++) {
   const b = blocks[i];
   const last = groups[groups.length - 1];

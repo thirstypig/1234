@@ -14,6 +14,28 @@ export function heroProposal(enabled: boolean): HeroCopy | null {
   return enabled ? PROPOSALS.hero : null;
 }
 
+/** Proposed simpler wording for live English copy (2026-12-01, grade-8 reading level), shown on the review
+ *  copy only. `copy` maps a copy key (src/content/copy/en.json) to its proposed text; makeT (src/i18n/t.ts)
+ *  applies it when REVIEW and the page is English. `oldPages` maps an Eye Exams / Eye Surface block's live
+ *  text to its proposed text. Owner-approved claims, the notices and patient reviews are never proposed. */
+export function copyProposals(enabled: boolean): Record<string, string> {
+  return enabled ? PROPOSALS.copy : {};
+}
+
+/** An old-site page block's text, or its proposed rewrite on the review copy's English page. */
+export function oldPageText(enabled: boolean, slug: string, text: string): string {
+  if (!enabled) return text;
+  const map = (PROPOSALS.oldPages as Record<string, Record<string, string>>)[slug];
+  return map?.[text] ?? text;
+}
+
+/** Every proposed live-copy string, hero included: the review copy highlights them, the Review tab counts them. */
+export function proposedLiveTexts(p = PROPOSALS): string[] {
+  const hero = Object.values(p.hero);
+  const old = Object.values(p.oldPages as Record<string, Record<string, string>>).flatMap((m) => Object.values(m));
+  return [...hero, ...Object.values(p.copy), ...old];
+}
+
 /** The review-only logo options page. */
 export const LOGO_OPTIONS_PATH = `/en/${PROPOSALS.logos.slug}/`;
 

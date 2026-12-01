@@ -2,7 +2,7 @@
 // (src/components/ReviewTab.astro). Every function returns nothing unless `review` is true, so the
 // live build renders none of it; scripts/draft-guard.mjs fails the production deploy if any leaks.
 import { DRAFTS, QUESTIONS_PATH, draftNav, guidesNav, type DraftData, type NavLink } from './drafts';
-import { proposalNav } from './proposals';
+import { proposalNav, proposedLiveTexts } from './proposals';
 
 export const VIPOK_URL = 'https://www.vipok.com';
 
@@ -41,7 +41,7 @@ export function reviewTabItems(review: boolean, d: DraftData = DRAFTS): ReviewTa
   return {
     questions: { href: QUESTIONS_PATH, label: 'Questions for the practice', ids: practiceQuestionIds(d) },
     logos: proposalNav(true)[0],
-    home: { href: '/en/', label: 'New homepage wording', note: 'The hero at the top of the home page is a proposed rewrite.' },
+    home: { href: '/en/', label: 'Proposed simpler wording', note: `${proposedLiveTexts().length} passages on Home, How it works, Dr. Woo and the two eye-care pages, rewritten to read more easily. Each has a thin purple line beside it.` },
     pages: draftNav(true, d),
     seoPlan: { href: SEO_PLAN_PATH, label: 'SEO plan and next steps', note: 'What’s live, what’s next, and the 2027 guide calendar.' },
     log: { href: FEEDBACK_LOG_PATH, label: 'Feedback log', note: 'Every comment left with the Feedback tab, and what has been addressed.' },

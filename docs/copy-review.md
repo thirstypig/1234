@@ -337,3 +337,52 @@ Every draft page and guide now reads as finished public copy; notes for Dr. Woo 
 - [ ] **Q78 Eyelid surgery for ectropion** (For Dr. Woo): The Eye Surface Therapy page lists “Surgery to correct an outward-turning eyelid.” Is eyelid surgery done at the practice, or does Dr. Woo refer patients to an eyelid surgeon? What does the office do for ectropion (exam, drops or ointment, follow-up)? For now: The guide describes the signs, says surgery is the usual lasting fix, and says “We can check it and tell you your options,” without saying where surgery is done.
 - [ ] **Q79 Adults and older adults as patients** (For Dr. Woo): Several family eye health guides invite parents and grandparents to call about their own eyes: red eyes, ingrown eyelashes, watery eyes, a sagging eyelid. Apart from dry eye care (“for children and adults” on How it works) and Ortho-K, does the practice see adults and seniors for these problems? Can a parent book a visit for themselves at the same time as their child? For now: The guides invite adults to call about the problems on the Eye Surface Therapy page and about dry eye, and don’t mention routine eye exams for adults.
 - Q58 and Q72 (same-day and after-hours problems, from the children's and family guides) were merged into Q38 on 2026-12-01; the numbers are not reused.
+
+## Reading level pass (2026-12-01)
+
+Owner target: grade 8 or lower (Flesch-Kincaid, measured with `node scripts/readability.mjs`; the syllable count is a heuristic, so read each grade as ±1). The drafts and guides already scored grade 2–8; this pass split and simplified their hardest sentences (the repeated warning line, the screening step, long lists of conditions) without changing their meaning, so the Chinese versions, which already say the same thing in plain words, are unchanged. Live pages get proposed rewrites on the review copy only (`src/content/proposals/en.json`, `copy` and `oldPages`), marked with a thin purple line; owner-approved claims (`claims.*`, the Home hero, Dr. Woo's bio line about myopia, the Eye Surface statistics), the notices and patient reviews are not touched. Live pages after = if every proposal is approved.
+
+| Kind | Page | Grade before | Grade after |
+| --- | --- | --- | --- |
+| live (proposal) | home | 6.0 | 6 |
+| live (proposal) | ortho-k | 5.6 | 4.6 |
+| live (proposal) | about | 7.1 | 6.7 |
+| live (proposal) | contact | 2.4 | 2.4 |
+| live (proposal) | community | 5.8 | 5.8 |
+| live (proposal) | eye-exams | 9.3 | 7.7 |
+| live (proposal) | eye-surface | 9.1 | 7.1 |
+| draft | faq | 3.4 | 3.8 |
+| draft | first-visit | 4.5 | 4 |
+| draft | cost-insurance | 7.1 | 6.4 |
+| draft | alhambra | 6.8 | 6.8 |
+| draft | walnut | 2.2 | 2.2 |
+| draft | dr-woo | 7.5 | 7.4 |
+| draft | myopia-in-children | 5.7 | 5 |
+| draft | ortho-k-vs-options | 4.8 | 4.8 |
+| draft | lens-care | 4.3 | 3.9 |
+| guide | how-often-eye-exams | 5.1 | 5 |
+| guide | ortho-k-age | 4.7 | 4.6 |
+| guide | ortho-k-stopping | 4.8 | 4.7 |
+| guide | ortho-k-teens | 4.5 | 4.4 |
+| guide | ortho-k-travel | 4.6 | 4.5 |
+| guide | ortho-k-first-weeks | 4.7 | 4.5 |
+| guide | ortho-k-sports | 5.2 | 5.1 |
+| guide | ortho-k-warning-signs | 4.1 | 3.9 |
+| guide | ortho-k-winter-break | 5.1 | 4.8 |
+| guide | signs-child-eye-exam | 4 | 4 |
+| guide | strabismus-in-children | 5.5 | 5.5 |
+| guide | screen-time-habits | 3.8 | 3.8 |
+| guide | kids-sunglasses | 4.3 | 4.3 |
+| guide | school-screening | 4.7 | 4.7 |
+| guide | lazy-eye | 6.9 | 6.8 |
+| guide | eye-rubbing | 4.7 | 4.7 |
+| guide | dry-eyes-winter | 4.5 | 4.4 |
+| guide | ingrown-eyelashes | 5 | 5 |
+| guide | something-in-eye | 5.1 | 5 |
+| guide | red-irritated-eyes | 5.7 | 5.5 |
+| guide | calcium-deposits | 6.8 | 6.6 |
+| guide | blocked-tear-ducts | 5.5 | 5.4 |
+| guide | ortho-k-for-adults | 5.5 | 5.3 |
+| guide | ectropion | 5.6 | 5.6 |
+
+New in the Parent questions draft: "What do these eye care terms mean?" (section "Eye care words"), pointing to the Eye care terms glossary page in plain text until both are live.
