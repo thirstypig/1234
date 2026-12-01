@@ -8,7 +8,7 @@
       "metaTitle": "Ortho-K for kids: answers to parents’ questions · 1234 Ortho-K Vision Care",
       "description": "Answers to the questions parents ask about Ortho-K for children at 1234 Ortho-K Vision Care in Alhambra: age, lenses, cost and safety.",
       "summary": "A full page of parent questions about Ortho-K, for Google searches and phone calls.",
-      "check": "Does each answer match what you tell parents on the phone? Six of the seven answers need a detail from you. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
+      "check": "Does each answer match what you tell parents on the phone? Six of the seven answers need a detail from you. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use? The new \"What do these eye care terms mean?\" answer points to the Eye care terms page (the glossary), which is also waiting for your review; it becomes a link once both pages are live.",
       "lead": "Parents ask us many good questions before their child starts Ortho-K. Here are answers to some of them.",
       "sections": [
         {
@@ -46,6 +46,20 @@
                 {
                   "q": "What if a lens is lost or damaged?",
                   "a": "Call us at (800) 991-8881. [PRACTICE: Q4]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Eye care words",
+          "blocks": [
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "What do these eye care terms mean?",
+                  "a": "Eye care has a lot of special words, like amblyopia, corneal topography and dilating drops. Our Eye care terms page explains each one in plain language, in English and Chinese. On our pages, an underlined term shows a short definition when you tap or hover over it."
                 }
               ]
             }
@@ -121,7 +135,7 @@
             {
               "type": "ul",
               "items": [
-                "Screening: you fill in a full medical history form, and we measure your child’s eyes with computerized refraction.",
+                "Screening: you fill in a health history form. Then we use a computer to measure how your child’s eyes focus.",
                 "Full eye exam: a slit-lamp exam and a dilated eye exam. Dr. Woo talks with you about your needs and sets the direction of treatment.",
                 "Your results: you go over the report with our consultant and settle the treatment plan and fees. [PRACTICE: Q3]"
               ]
@@ -204,7 +218,7 @@
       "description": "Ortho-K cost and insurance in Alhambra: what a fitting includes, follow-up visits, replacement lenses, and what to ask about insurance and payment.",
       "summary": "What a fitting includes, replacement lenses, insurance and payment.",
       "check": "A note for Dr. Woo: the insurance and payment-plan sentence was removed from the site earlier. Parents often search for cost and insurance before they call, so please look at the topic again. First, whether you want cost and insurance on the site at all. If yes, the fee details in Q3, Q4 and Q10 to Q12. Nothing here goes live unless you approve it. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
-      "lead": "Here’s what an Ortho-K fitting includes, how follow-up visits and replacement lenses work, and what to ask about insurance and payment before you book.",
+      "lead": "Here’s what an Ortho-K fitting includes and how follow-up visits and new lenses work. You’ll also see what to ask about insurance and payment before you book.",
       "sections": [
         {
           "heading": "What does an Ortho-K fitting include?",
@@ -503,7 +517,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Dr. Woo graduated with a bachelor’s degree from the University of California, Irvine, and went on to earn his Doctor of Optometry degree from the Southern California College of Optometry. [PRACTICE: Q17]"
+              "text": "Dr. Woo earned his bachelor’s degree at the University of California, Irvine. He then earned his Doctor of Optometry degree at the Southern California College of Optometry. [PRACTICE: Q17]"
             },
             {
               "type": "p",
@@ -573,7 +587,7 @@
       "description": "What nearsightedness (myopia) is, signs parents may notice, and why regular children’s eye exams matter, from 1234 Ortho-K Vision Care in Alhambra.",
       "summary": "A general explanation of nearsightedness for parents, with signs to watch for and when to book an eye exam.",
       "check": "Is the explanation of nearsightedness right, are these the signs parents tell you about, and how often should a nearsighted child come in? One section waits on the attorney.",
-      "lead": "Here’s what nearsightedness (myopia) is, signs you may notice at home or hear about from school, and why regular eye exams matter.",
+      "lead": "Learn what nearsightedness (myopia) is and the signs to watch for at home or school. You’ll also see why regular eye exams matter.",
       "sections": [
         {
           "heading": "What is nearsightedness (myopia)?",
@@ -584,7 +598,7 @@
             },
             {
               "type": "p",
-              "text": "Nearsightedness is one of the refractive errors a children’s eye exam checks for, along with farsightedness and astigmatism."
+              "text": "A children’s eye exam checks for nearsightedness. It also checks for farsightedness and astigmatism. Together these are called refractive errors."
             }
           ]
         },
@@ -855,7 +869,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "p",
@@ -968,7 +982,7 @@
             },
             {
               "type": "p",
-              "text": "A full eye exam checks for refractive errors (nearsightedness, farsightedness and astigmatism), strabismus (eyes that don’t line up), amblyopia (“lazy eye”), childhood cataracts and retinal disease."
+              "text": "A full eye exam checks whether your child needs glasses for nearsightedness, farsightedness or astigmatism. It also checks for eyes that don’t line up (strabismus), lazy eye (amblyopia), cataracts in children and disease of the retina."
             }
           ]
         },
@@ -983,7 +997,7 @@
               "type": "ul",
               "items": [
                 "A cover test of how the eyes line up, to check for strabismus",
-                "Computerized refraction before and after the eye’s focusing muscles are relaxed, to check for refractive errors",
+                "A computer test of how the eyes focus, before and after drops relax the focusing muscles, to see if your child needs glasses",
                 "Vision testing with and without glasses, before and after the focusing muscles are relaxed, to check for amblyopia",
                 "A look at the lens and the retina after the pupils are dilated, to check for cataracts and retinal disease"
               ]
@@ -1179,7 +1193,7 @@
             },
             {
               "type": "p",
-              "text": "If your child already wears Ortho-K lenses and has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your child already wears Ortho-K lenses and has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "links",
@@ -1315,7 +1329,7 @@
             },
             {
               "type": "p",
-              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "links",
@@ -1447,7 +1461,7 @@
             },
             {
               "type": "p",
-              "text": "If your teen has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your teen has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "p",
@@ -1595,7 +1609,7 @@
             },
             {
               "type": "p",
-              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881. Keep the lenses out until you’ve talked with us. If you’re far from home and the signs are severe, get care nearby. Don’t wait until you’re back."
+              "text": "If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881. Keep the lenses out until you’ve talked with us. If you’re far from home and the signs are severe, get care nearby. Don’t wait until you’re back."
             },
             {
               "type": "links",
@@ -1689,7 +1703,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Some things are not part of adjusting. If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "Some things are not part of adjusting. If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "p",
@@ -1708,7 +1722,7 @@
               "type": "ul",
               "items": [
                 "The first check, soon after the first night: to see how the lenses fit and how your child’s eyes responded overnight. [PRACTICE: Q9]",
-                "Checks in the following weeks: to measure how well your child sees, examine the health of the eyes with a slit lamp, and adjust or change the lenses if needed.",
+                "Checks in the weeks after: we see how well your child sees, look at eye health with a microscope called a slit lamp, and adjust or change the lenses if needed.",
                 "Toward the end of the correction phase: to check that your child sees clearly through the day, and to plan what comes next.",
                 "After that: regular follow-up visits to keep track of your child’s eyes."
               ]
@@ -1837,7 +1851,7 @@
             {
               "type": "ul",
               "items": [
-                "If your child has eye pain, redness, sensitivity to light, or blurry vision that doesn’t clear after a hit, call us right away at (800) 991-8881.",
+                "If your child has eye pain, redness, light sensitivity, or blurry vision that doesn’t clear after a hit, call us right away at (800) 991-8881.",
                 "Don’t put the lenses in that night until you’ve talked with us. [PRACTICE: Q36]",
                 "For a serious injury, such as a cut to the eye or something stuck in it, get emergency care right away."
               ]
@@ -1870,7 +1884,7 @@
             },
             {
               "type": "p",
-              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "links",
@@ -1924,7 +1938,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "p",
@@ -1940,7 +1954,7 @@
               "items": [
                 "Eye pain",
                 "Redness, or eyes that look red or bloodshot",
-                "Sensitivity to light: your child squints or turns away from light that didn’t bother them before",
+                "Light sensitivity: your child squints or turns away from light that didn’t bother them before",
                 "Discharge: watery, sticky or yellow fluid from the eye, or crust on the lashes",
                 "Blurry vision that doesn’t clear",
                 "A white or gray spot on the clear front of the eye [PRACTICE: Q37]"
@@ -1978,7 +1992,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Our Alhambra clinic is open from noon on Monday, Tuesday, Wednesday, Friday and Saturday, and closed on Thursday and Sunday."
+              "text": "Our Alhambra clinic opens at noon on Monday, Tuesday, Wednesday, Friday and Saturday. It is closed on Thursday and Sunday."
             },
             {
               "type": "p",
@@ -2105,7 +2119,7 @@
             {
               "type": "ul",
               "items": [
-                "Screening: you fill in a full medical history form, and we measure your child’s eyes with computerized refraction.",
+                "Screening: you fill in a health history form. Then we use a computer to measure how your child’s eyes focus.",
                 "Full eye exam: a slit-lamp exam and a dilated eye exam. Dr. Woo talks with you about your needs and sets the direction of treatment.",
                 "Your results: you go over the report with our consultant and settle the treatment plan and fees.",
                 "Getting ready: lenses custom-designed for your child, and lessons in eye and lens hygiene."
@@ -2159,7 +2173,7 @@
             },
             {
               "type": "p",
-              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If your child has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             },
             {
               "type": "links",
@@ -2879,7 +2893,7 @@
               "items": [
                 "Who does it: a screening is often done by school staff or volunteers. A full eye exam is done by an eye doctor.",
                 "What it checks: a screening checks how well your child reads a chart. A full exam also checks focusing, how the eyes line up, and the health of the eyes, inside and out.",
-                "Eye drops: at a full exam, drops relax the eye’s focusing muscles so the prescription we measure is accurate, and widen the pupils so we can see the back of the eye. [PRACTICE: Q29]",
+                "Eye drops: at a full exam, drops relax the eye’s focusing muscles so we can measure the prescription correctly. The drops also widen the pupils so we can see the back of the eye. [PRACTICE: Q29]",
                 "The result: a screening says “pass” or “refer.” A full exam tells you what, if anything, is wrong and what to do about it, such as glasses or treatment."
               ]
             }
@@ -3024,7 +3038,7 @@
               "items": [
                 "Strabismus (a turned eye): when the two eyes don’t line up, the brain ignores the turned eye to avoid double vision.",
                 "A large difference between the two eyes: when the two eyes’ prescriptions are very different, vision in one eye may not develop well.",
-                "High refractive error: high nearsightedness, farsightedness or astigmatism keeps light from focusing properly in the eye.",
+                "A strong need for glasses: high nearsightedness, farsightedness or astigmatism keeps images from focusing clearly in the eye.",
                 "Something blocking the light: a drooping eyelid, a cataract present at birth or a scar on the cornea (the clear front of the eye) can keep a clear image from reaching the back of the eye."
               ]
             }
@@ -3379,7 +3393,7 @@
             },
             {
               "type": "p",
-              "text": "Call us right away, or get urgent care, if you have eye pain, strong sensitivity to light, discharge or a sudden change in vision, or if you wear contact lenses and your eye is red and painful."
+              "text": "Call us right away, or get urgent care, if you have eye pain, strong light sensitivity, discharge or a sudden change in vision. Do the same if you wear contact lenses and your eye is red and painful."
             }
           ]
         },
@@ -3492,7 +3506,7 @@
                 "A feeling that something is in your eye that won’t go away",
                 "Scratching or stinging that gets worse when you blink",
                 "Red, watery eyes",
-                "Sensitivity to light",
+                "Light sensitivity",
                 "In children: rubbing one eye often, blinking a lot, or not wanting to open the eye in bright light"
               ]
             },
@@ -3672,7 +3686,7 @@
             },
             {
               "type": "p",
-              "text": "To prevent splashes, keep cleaners and chemicals in their original containers, out of children’s reach, and wear safety glasses for yard work, power tools and home projects."
+              "text": "To prevent splashes, keep cleaners and chemicals in their original containers and out of children’s reach. Wear safety glasses for yard work, power tools and home projects."
             }
           ]
         },
@@ -3836,7 +3850,7 @@
               "type": "ul",
               "items": [
                 "Eye pain, not just itching or a scratchy feeling",
-                "Sensitivity to light",
+                "Light sensitivity",
                 "Blurry vision that doesn’t clear when you blink",
                 "Thick yellow or green discharge",
                 "An injury, or a chemical in the eye",
@@ -3845,7 +3859,7 @@
             },
             {
               "type": "p",
-              "text": "If you or your child wears Ortho-K or other contact lenses and has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881. Don’t put the lenses back in until we’ve checked the eye. [PRACTICE: Q38]"
+              "text": "If you or your child wears Ortho-K or other contact lenses and has eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881. Don’t put the lenses back in until we’ve checked the eye. [PRACTICE: Q38]"
             }
           ]
         },
@@ -3901,7 +3915,7 @@
             },
             {
               "type": "p",
-              "text": "Problems on the eye’s surface are treated according to their cause. Treatments listed on our Eye Surface Therapy page include removing a foreign body, medication for keratoconjunctivitis (swelling of the cornea and the conjunctiva), and treating dry eye based on its cause. Our office also offers dry eye evaluation and treatment for children and adults. [PRACTICE: Q74]"
+              "text": "Problems on the eye’s surface are treated based on the cause. Our Eye Surface Therapy page lists treatments such as removing something stuck in the eye, medicine for keratoconjunctivitis (swelling of the cornea and the conjunctiva), and dry eye care based on its cause. Our office also offers dry eye evaluation and treatment for children and adults. [PRACTICE: Q74]"
             },
             {
               "type": "p",
@@ -4062,7 +4076,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Calcium deposits are not a serious condition. But if they’re ignored, long-term inflammation can create a vicious cycle, so be sure to see a doctor when symptoms appear. Protecting your eyes from frequent irritation in daily life also helps prevent them:"
+              "text": "Calcium deposits are not serious. But if you ignore them, long-term swelling can keep making things worse, so see a doctor when symptoms start. Protecting your eyes from frequent irritation in daily life also helps prevent them:"
             },
             {
               "type": "ul",
@@ -4196,7 +4210,7 @@
             },
             {
               "type": "p",
-              "text": "Signs of a blocked tear duct include tears running down the cheek, blurry vision from pooled tears, crusting on the lashes, eye infections that keep coming back, and a tender bump at the inner corner of the eye."
+              "text": "Signs of a blocked tear duct include tears running down the cheek and blurry vision from pooled tears. Others are crusty lashes, eye infections that keep coming back, and a sore bump at the inner corner of the eye."
             },
             {
               "type": "p",
@@ -4364,7 +4378,7 @@
             {
               "type": "ul",
               "items": [
-                "Screening: you fill in a full medical history form, and we measure your eyes with computerized refraction.",
+                "Screening: you fill in a health history form. Then we use a computer to measure how your eyes focus.",
                 "Full eye exam: a slit-lamp exam and a dilated eye exam. Dr. Woo talks with you about your needs and sets the direction of treatment.",
                 "Your results: you go over the report with our consultant and settle the treatment plan and fees.",
                 "Getting ready: lenses custom-designed for your eyes, and lessons in eye and lens hygiene.",
@@ -4392,7 +4406,7 @@
             },
             {
               "type": "p",
-              "text": "If you have eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+              "text": "If you have eye pain, redness, light sensitivity, discharge, or blurry vision that doesn’t clear, take the lenses out. Then call us right away at (800) 991-8881."
             }
           ]
         },

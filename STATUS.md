@@ -49,6 +49,8 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 - Pictures on the review copy's draft pages and guides (2026-12-01): Dr. Woo's portrait beside every guide's review line; the practice's poster drawings, aftercare flyer, exam-room, team and front-desk photos where they fit; and 20 new drawings in the poster's style, marked "Proposed drawing" for Dr. Woo to approve. None of it is on the live site.
 
+- Reading level pass (2026-12-01, PR `review/grade8-copy`): drafts and guides at grade 8 or lower with their hardest sentences simplified; proposed simpler wording for How it works, Dr. Woo and the two eye-care pages on the review copy only (39 passages, marked with a purple line, for Dr. Woo to approve); the Parent questions draft adds "What do these eye care terms mean?".
+
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.
 - Google profile (2026-11-18): two old review replies to replace (one discusses a patient's payment); no Walnut listing; a duplicate "Paul T. Woo, OD" listing.

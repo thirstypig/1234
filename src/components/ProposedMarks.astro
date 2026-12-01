@@ -1,0 +1,26 @@
+---
+// Review copy, English pages only (BaseLayout): marks each paragraph or list item that shows proposed simpler
+// wording (src/lib/proposals.ts) with a thin purple line and a tooltip, so Dr. Woo can tell what would change.
+// The live build never renders this component, so none of these strings reach production.
+import { proposedLiveTexts } from '../lib/proposals';
+const data = JSON.stringify(proposedLiveTexts()).replace(/</g, '\\u003c');
+const CSS = `.c-proposed{box-shadow:inset 3px 0 0 #6B46C1;padding-left:12px!important}`;
+---
+<style is:inline set:html={CSS} />
+<script type="application/json" id="proposed-texts" is:inline set:html={data}></script>
+<script is:inline>
+  (() => {
+    const norm = (s) => s.replace(/\s+/g, ' ').trim();
+    const texts = new Set(JSON.parse(document.getElementById('proposed-texts').textContent).map(norm));
+    const SEL = 'p, li, span, h1, h2';
+    const hit = (el) => texts.has(norm(el.textContent || ''));
+    for (const el of document.querySelectorAll(SEL.split(', ').map((s) => `main ${s}`).join(', '))) {
+      // Mark the innermost match only (a card's <li> and its <p> can hold the same text).
+      if (hit(el) && ![...el.querySelectorAll(SEL)].some(hit)) {
+        el.classList.add('c-proposed');
+        el.setAttribute('data-proposed', '');
+        el.title = 'Proposed simpler wording for Dr. Woo to approve';
+      }
+    }
+  })();
+</script>
