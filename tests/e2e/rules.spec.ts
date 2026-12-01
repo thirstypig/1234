@@ -31,10 +31,11 @@ for (const path of ALL) {
       const logo = page.locator('header .ui-brand img');
       await expect(logo).toHaveCount(1);
       await expect(logo).toHaveAttribute('alt', /1234 Ortho-K Vision Care/);
-      // The circular logo cut from the office sign (2026-11-30), not the old-site PNG.
-      await expect(logo).toHaveAttribute('src', /logo-sign/);
+      // The old-site PNG (restored 2026-11-30), not the sign-photo badge; wide, ~200px desktop / ~150px phone.
+      await expect(logo).toHaveAttribute('src', /1234orthok-com-051/);
+      await expect(logo).not.toHaveAttribute('src', /logo-sign/);
       const box = (await logo.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(page.viewportSize()!.width < 1024 ? 56 : 96);
+      expect(box.width).toBeGreaterThanOrEqual(page.viewportSize()!.width < 1024 ? 140 : 190);
       await expect(page.locator('header .ui-brand')).toHaveAttribute('href', `/${path.split('/')[1]}/`);
     });
 

@@ -68,8 +68,6 @@ const GALLERY = [
             <h2 class="ui-h2">{t('about.staffTitle')}</h2>
             {CLINIC.map((p) => <p class="ui-body">{p}</p>)}
             <p class="ui-lead">{t('about.staff')}</p>
-            {/* The practice's legal-entity logo (old site), kept small so it doesn't compete with the header logo. */}
-            <Image class="c-legal-logo" src={legacyImage('1234orthok-com-051.png')} alt={t('about.legalLogoAlt')} widths={[180, 360]} sizes="180px" />
           </div>
         </div>
         <ul class="c-gallery" aria-label={t('about.gallery.label')}>
@@ -83,8 +81,6 @@ const GALLERY = [
   </main>
 </BaseLayout>
 <style>
-  .c-legal-logo { display: block; width: 180px; height: auto; }
-  @media (max-width: 767px) { .c-legal-logo { width: 150px; } }
   .c-creds { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-1); font-weight: var(--w-label); }
   .c-gallery { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); }
   .c-gallery figure { margin: 0; }

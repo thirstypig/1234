@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import en from '../content/copy/en.json' with { type: 'json' };
 import { buildStructuredData, serializeJsonLd, PHONES, LEGAL_NAME } from './structured-data.ts';
 
-const args = { copy: en, origin: 'https://www.1234orthok.com', logoUrl: 'https://www.1234orthok.com/_astro/logo-sign.Ab12Cd.png' };
+const args = { copy: en, origin: 'https://www.1234orthok.com', logoUrl: 'https://www.1234orthok.com/_astro/1234orthok-com-051.Ab12Cd.png' };
 const home = buildStructuredData({ page: 'home', ...args });
 const about = buildStructuredData({ page: 'about', ...args });
 const node = (t) => home['@graph'].filter((n) => n['@type'] === t);
@@ -30,12 +30,13 @@ test('Organization uses the copy names and url', () => {
   assert.strictEqual(org.logo, args.logoUrl);
 });
 
-test('the Organization logo is built from the header logo (the circle cut from the office sign)', () => {
+test('the Organization logo is built from the header logo (the old-site PNG)', () => {
   const src = readFileSync(new URL('../components/StructuredData.astro', import.meta.url), 'utf8');
   const header = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
-  assert.match(src, /clientArt\('logo-sign\.webp'\)/);
-  assert.match(header, /clientArt\('logo-sign\.webp'\)/);
-  assert.doesNotMatch(src, /1234orthok-com-051/);
+  assert.match(src, /legacyImage\('1234orthok-com-051\.png'\)/);
+  assert.match(header, /legacyImage\('1234orthok-com-051\.png'\)/);
+  assert.doesNotMatch(src, /logo-sign/);
+  assert.doesNotMatch(header, /logo-sign/);
 });
 
 test('two Optometrist nodes match the location copy and parent the Organization', () => {
