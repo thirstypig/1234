@@ -370,7 +370,9 @@ test.describe('review-copy proposals', () => {
     await expect(page.locator('main')).toContainText(PROPOSALS.hero.introLead);
     // Buttons and trust line stay as live.
     await expect(hero.locator('[data-cta="book"]')).toHaveText(en.cta.book);
-    await expect(hero.locator('.c-trust-chip')).toContainText(en.home.trust);
+    // The proposed hero's trust chip is the name only: no "30 years" anywhere in the hero (N-27).
+    await expect(hero.locator('.c-trust-chip')).toHaveText(en.home.trust);
+    expect(await hero.innerText()).not.toMatch(/30 years/i);
     const text = await page.locator('main').innerText();
     for (const k of ['eyebrow', 'title', 'mark', 'lead', 'introTitle', 'introLead'] as const) expect(text, k).not.toContain(en.home[k]);
   });

@@ -13,9 +13,11 @@ import { REVIEW } from '../../lib/site-mode';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = makeT(lang);
-const trust = isApproved('F-home-1') ? `${t('home.trust')} · ${t('doctor.years')}` : t('home.trust');
+const proposal = heroProposal(REVIEW && lang === 'en');
+// The proposed hero's trust chip drops "Over 30 years" (N-27); the live chip keeps it while F-home-1 is approved.
+const trust = isApproved('F-home-1') && !proposal ? `${t('home.trust')} · ${t('doctor.years')}` : t('home.trust');
 // Review copy, English only: the proposed hero and intro (src/content/proposals/en.json) for the owner to approve.
-const hero = heroProposal(REVIEW && lang === 'en') ?? {
+const hero = proposal ?? {
   eyebrow: t('home.eyebrow'), title: t('home.title'), mark: t('home.mark'), lead: t('home.lead'),
   introTitle: t('home.introTitle'), introLead: t('home.introLead'),
 };
