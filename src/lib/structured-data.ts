@@ -30,7 +30,8 @@ function address(loc: Loc) {
 
 export function buildStructuredData(opts: { page: PageId; copy: Copy; origin: string; logoUrl: string }): object | null {
   const { page, copy, origin, logoUrl } = opts;
-  if (page !== 'home' && page !== 'about') return null;
+  // Contact gets the same practice graph as Home: it is the page with the addresses, phones and hours.
+  if (page !== 'home' && page !== 'about' && page !== 'contact') return null;
   const id = (k: string) => `${origin}/#${k}`;
   const orgName = copy.site.name;
   const person = (worksFor: object) => ({
