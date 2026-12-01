@@ -1,0 +1,11 @@
+---
+import { REVIEW } from '../../lib/site-mode';
+import { LOCALES, type Lang } from '../../i18n/locales';
+import GlossaryPage from '../../features/glossary/GlossaryPage.astro';
+
+// Review copy only (2026-12-01, N-31): "Eye care terms" in all three languages, until Dr. Woo approves the
+// definitions. Production builds get no route (scripts/draft-guard.mjs fails the deploy on the page, links or sitemap).
+export const getStaticPaths = () => (REVIEW ? LOCALES.map((lang) => ({ params: { lang } })) : []);
+const lang = Astro.params.lang as Lang;
+---
+<GlossaryPage lang={lang} />

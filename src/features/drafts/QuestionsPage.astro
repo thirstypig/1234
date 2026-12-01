@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { DRAFTS, QUESTIONS_PATH, draftPath, mostImportant, questionPages, type DraftStatus } from '../../lib/drafts';
 import Questions from './Questions.astro';
 import Icon from '../../components/Icon.astro';
+import { GLOSSARY, NEEDS_APPROVAL, glossaryPath } from '../../lib/glossary';
 
 const TITLE = 'Questions for Dr. Woo and the attorney';
 const STATUS: Record<DraftStatus, string> = { draft: 'draft', 'english-approved': 'English approved', translating: 'being translated' };
@@ -13,6 +14,8 @@ const batches = ([1, 2, 3] as const).map((n) => ({ n, pages: DRAFTS.pages.filter
 const pageCount = DRAFTS.pages.filter((p) => !p.guide).length;
 const guideCount = DRAFTS.pages.length - pageCount;
 const forPractice = DRAFTS.questions.filter((q) => q.for === 'practice').length;
+// The glossary's notes for Dr. Woo (N-31): shown here, never on the glossary page itself.
+const termNotes = GLOSSARY.terms.filter((t) => t.note || NEEDS_APPROVAL.includes(t.id));
 const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPages(DRAFTS, q.id).map((p) => ({ slug: p.slug, title: p.title }))]));
 ---
 <BaseLayout lang="en" page="home" title={TITLE} draftPath={QUESTIONS_PATH}>
@@ -70,6 +73,13 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
           <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
           <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
         </div>
+        <h2 class="ui-h2" id="eye-care-terms">Eye care terms: notes for Dr. Woo</h2>
+        <p class="ui-body">The new <a href={glossaryPath('en')}>Eye care terms</a> page explains {GLOSSARY.terms.length} words in plain language, in English and both Chinese scripts. On this review copy, the first use of each term on a page is underlined and opens a short definition. Please read the definitions; these need your attention:</p>
+        <ul class="c-draft-docs" data-glossary-notes>
+          {termNotes.map((t) => (
+            <li data-term-note={t.id}><a href={glossaryPath('en', t.id)}>{t.en.term}</a>{NEEDS_APPROVAL.includes(t.id) && <strong> Needs your approval before it goes live.</strong>} {t.note}</li>
+          ))}
+        </ul>
         {DRAFTS.documents.length > 0 && (
           <Fragment>
             <h2 class="ui-h2">Documents that would help</h2>

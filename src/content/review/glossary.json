@@ -1,0 +1,2181 @@
+{
+  "meta": {
+    "status": "draft — not reviewed by Dr. Paul T. Woo, Optometrist",
+    "generated": "2026-12-01",
+    "title": {
+      "en": "Eye care terms",
+      "zh-hant": "護眼名詞解釋",
+      "zh-hans": "护眼名词解释"
+    },
+    "lead": {
+      "en": "Plain-language meanings of the eye care words you’ll see on our site and hear at an eye exam.",
+      "zh-hant": "用淺白的話，說明網站上和眼睛檢查時常見的護眼名詞。",
+      "zh-hans": "用浅显的话，说明网站上和眼睛检查时常见的护眼名词。"
+    },
+    "disclaimer": {
+      "en": "These definitions are general information, not medical advice for your child.",
+      "zh-hant": "以上說明為一般資訊，不能取代針對孩子個別情況的醫療建議。",
+      "zh-hans": "以上说明为一般信息，不能代替针对孩子个人情况的医疗建议。"
+    },
+    "matchRules": {
+      "how": "Match every language's strings in one pass, longest string first. English: case-insensitive, whole words only. Chinese: plain substring. A hit on an exclude string consumes that text and is not underlined (this is what keeps 角膜 from firing inside 角膜塑型). Underline only the first hit per term per page, and only in body text (not headings, nav, buttons, alt text or meta).",
+      "exclude": {
+        "en": [
+          "Ortho-K",
+          "Dr. Paul T. Woo, Optometrist",
+          "Tear duct blockage procedure"
+        ],
+        "zh-hant": [
+          "角膜塑型鏡片",
+          "角膜塑型",
+          "眼表治療",
+          "淚管阻塞術",
+          "異物感",
+          "胡醫師（Dr. Paul T. Woo, Optometrist）"
+        ],
+        "zh-hans": [
+          "角膜塑形镜片",
+          "角膜塑形镜",
+          "角膜塑形",
+          "眼表治疗",
+          "泪管阻塞术",
+          "异物感",
+          "胡医生（Dr. Paul T. Woo, Optometrist）"
+        ]
+      }
+    },
+    "whereFormat": "content file › page slug or copy section, from a scan of copy/*.json, old-pages.json and drafts/*.json using the matches above (drafts questions/documents lists skipped). drafts/zh-*.json hold only the 24 guides; the 9 draft pages are English-only so far."
+  },
+  "faq": {
+    "en": {
+      "question": "What do these eye care terms mean?",
+      "answer": "Eye care has a lot of special words, like amblyopia, corneal topography and dilating drops. Our Eye care terms page explains each one in plain language, in English and Chinese. On our pages, an underlined term shows a short definition when you tap or hover over it."
+    },
+    "zh-hant": {
+      "question": "這些眼睛照護的專有名詞是什麼意思？",
+      "answer": "眼睛照護有不少專有名詞，例如弱視、角膜地形圖和散瞳。我們的「護眼名詞解釋」頁面用淺白的話逐一說明，並提供英文和中文版本。網站上加了底線的名詞，點一下或把游標移上去，就會顯示簡短的解釋。"
+    },
+    "zh-hans": {
+      "question": "这些眼睛护理的专业名词是什么意思？",
+      "answer": "眼睛护理有不少专业名词，例如弱视、角膜地形图和散瞳。我们的“护眼名词解释”页面用浅显的话逐一说明，并提供英文和中文版本。网站上加了下划线的名词，点一下或把鼠标移上去，就会显示简短的解释。"
+    }
+  },
+  "terms": [
+    {
+      "id": "orthokeratology",
+      "en": {
+        "term": "Orthokeratology (Ortho-K)",
+        "aka": [
+          "Ortho-K",
+          "overnight lenses",
+          "night lenses",
+          "corneal reshaping lenses"
+        ],
+        "short": "Special lenses worn while sleeping that gently reshape the front of the eye, so your child can see clearly the next day without glasses.",
+        "full": "Orthokeratology, or Ortho-K, uses special semi-hard lenses that your child wears overnight. While your child sleeps, the lenses gently reshape the cornea, the clear front surface of the eye, so they can see clearly the next day without glasses or contacts. The effect is temporary and wears off if the lenses are not worn."
+      },
+      "zh-hant": {
+        "term": "角膜塑型（Ortho-K）",
+        "aka": [
+          "角膜塑型鏡片",
+          "夜戴型鏡片",
+          "OK 鏡"
+        ],
+        "short": "睡覺時配戴的特殊鏡片，會輕柔地改變眼睛前方的形狀，讓孩子隔天白天不必戴眼鏡也能看清楚。",
+        "full": "角膜塑型（Ortho-K）是孩子在睡覺時配戴的半硬式特殊鏡片。鏡片會在夜間輕柔地改變角膜（眼睛前方透明的表面）的形狀，讓孩子隔天白天不必戴眼鏡或隱形眼鏡也能看得清楚。這個效果是暫時的，停止配戴後就會逐漸消失。"
+      },
+      "zh-hans": {
+        "term": "角膜塑形镜（Ortho-K）",
+        "aka": [
+          "角膜塑形镜片",
+          "夜戴型角膜塑形镜",
+          "OK镜"
+        ],
+        "short": "睡觉时佩戴的特殊镜片，会温和地改变眼睛前部的形状，让孩子第二天白天不用戴眼镜也能看清楚。",
+        "full": "角膜塑形镜（Ortho-K）是孩子在睡觉时佩戴的半硬式特殊镜片。镜片会在夜间温和地改变角膜（眼睛前部透明的表面）的形状，让孩子第二天白天不用戴眼镜或隐形眼镜也能看得清楚。这种效果是暂时的，停止佩戴后就会逐渐消失。"
+      },
+      "matches": {
+        "en": [
+          "orthokeratology"
+        ],
+        "zh-hant": [],
+        "zh-hans": []
+      },
+      "note": "Chinese matches left empty on purpose: 角膜塑型 / 角膜塑形镜 is the site's core term (120+ uses), the Chinese counterpart of not matching \"Ortho-K\". If you want a pop-up for it, underline only the first occurrence per page.",
+      "where": [
+        "copy/en.json › about",
+        "copy/en.json › claims",
+        "copy/en.json › services",
+        "drafts/en.json › alhambra"
+      ]
+    },
+    {
+      "id": "semi-hard-lens",
+      "en": {
+        "term": "Rigid gas permeable (semi-hard) lens",
+        "aka": [
+          "RGP lens",
+          "GP lens",
+          "semi-hard lens",
+          "hard contact lens"
+        ],
+        "short": "A firm contact lens that lets oxygen pass through to the eye. Ortho-K lenses are a special kind of this lens.",
+        "full": "A rigid gas permeable (RGP) lens is a contact lens made of firm plastic that lets oxygen pass through to the eye. It keeps its shape on the eye instead of bending like a soft lens, which can give sharp vision. Ortho-K lenses are a special kind of RGP lens designed to be worn overnight."
+      },
+      "zh-hant": {
+        "term": "半硬式隱形眼鏡（RGP）",
+        "aka": [
+          "硬式高透氧隱形眼鏡",
+          "硬式隱形眼鏡",
+          "RGP"
+        ],
+        "short": "質地較硬、能讓氧氣通過到達眼睛的隱形眼鏡。角膜塑型鏡片就是一種特殊的半硬式鏡片。",
+        "full": "半硬式隱形眼鏡（RGP）由質地較硬的材質製成，能讓氧氣通過鏡片到達眼睛。它戴在眼睛上會維持原本的形狀，不像軟式隱形眼鏡那樣彎曲，因此能提供清晰的視力。角膜塑型鏡片是一種專為夜間配戴設計的特殊半硬式鏡片。"
+      },
+      "zh-hans": {
+        "term": "半硬式隐形眼镜（RGP）",
+        "aka": [
+          "硬性透气性隐形眼镜",
+          "硬性隐形眼镜",
+          "RGP"
+        ],
+        "short": "质地较硬、能让氧气透过到达眼睛的隐形眼镜。角膜塑形镜就是一种特殊的半硬式镜片。",
+        "full": "半硬式隐形眼镜（RGP）由质地较硬的材料制成，能让氧气透过镜片到达眼睛。它戴在眼睛上会保持原来的形状，不像软性隐形眼镜那样弯曲，因此能提供清晰的视力。角膜塑形镜是一种专为夜间佩戴设计的特殊半硬式镜片。"
+      },
+      "matches": {
+        "en": [
+          "rigid gas permeable",
+          "rigid gas-permeable",
+          "gas permeable",
+          "gas-permeable",
+          "RGP",
+          "semi-hard",
+          "oxygen-permeable"
+        ],
+        "zh-hant": [
+          "半硬式"
+        ],
+        "zh-hans": [
+          "半硬式"
+        ]
+      },
+      "where": [
+        "copy/en.json › home",
+        "copy/zh-hans.json › home",
+        "copy/zh-hant.json › home",
+        "drafts/en.json › ortho-k-age",
+        "drafts/en.json › ortho-k-for-adults",
+        "drafts/en.json › ortho-k-sports",
+        "drafts/en.json › ortho-k-stopping",
+        "drafts/en.json › ortho-k-teens",
+        "drafts/en.json › ortho-k-vs-options",
+        "drafts/zh-hans.json › ortho-k-age",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › ortho-k-sports",
+        "drafts/zh-hans.json › ortho-k-stopping",
+        "drafts/zh-hans.json › ortho-k-teens",
+        "drafts/zh-hant.json › ortho-k-age",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › ortho-k-sports",
+        "drafts/zh-hant.json › ortho-k-stopping",
+        "drafts/zh-hant.json › ortho-k-teens"
+      ]
+    },
+    {
+      "id": "myopia",
+      "en": {
+        "term": "Myopia (nearsightedness)",
+        "aka": [
+          "nearsightedness",
+          "nearsighted",
+          "shortsightedness"
+        ],
+        "short": "Things up close look clear, but things far away, like the board at school, look blurry.",
+        "full": "Myopia, or nearsightedness, means things up close look clear but things far away look blurry. It happens when light focuses in front of the retina, the light-sensing layer at the back of the eye, instead of right on it. Glasses, contact lenses or Ortho-K lenses can help a nearsighted child see clearly."
+      },
+      "zh-hant": {
+        "term": "近視",
+        "aka": [
+          "近視眼"
+        ],
+        "short": "看近的東西清楚，看遠的東西（例如教室的黑板）卻模糊。",
+        "full": "近視是指看近的東西清楚，看遠的東西卻模糊。原因是光線聚焦在視網膜（眼睛後方感光的那一層）的前方，而不是剛好落在視網膜上。眼鏡、隱形眼鏡或角膜塑型鏡片都可以幫助近視的孩子看清楚。"
+      },
+      "zh-hans": {
+        "term": "近视",
+        "aka": [
+          "近视眼"
+        ],
+        "short": "看近处的东西清楚，看远处的东西（例如教室的黑板）却模糊。",
+        "full": "近视是指看近处的东西清楚，看远处的东西却模糊。原因是光线聚焦在视网膜（眼睛后部感光的那一层）的前方，而不是刚好落在视网膜上。眼镜、隐形眼镜或角膜塑形镜都可以帮助近视的孩子看清楚。"
+      },
+      "matches": {
+        "en": [
+          "myopia",
+          "nearsightedness",
+          "nearsighted"
+        ],
+        "zh-hant": [
+          "近視"
+        ],
+        "zh-hans": [
+          "近视"
+        ]
+      },
+      "where": [
+        "copy/en.json › about",
+        "copy/en.json › claims",
+        "copy/en.json › community",
+        "copy/en.json › home",
+        "copy/en.json › metaDesc",
+        "copy/en.json › services",
+        "copy/zh-hans.json › about",
+        "copy/zh-hans.json › claims",
+        "copy/zh-hans.json › community",
+        "copy/zh-hans.json › home",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › services",
+        "copy/zh-hans.json › steps",
+        "copy/zh-hant.json › about",
+        "copy/zh-hant.json › claims",
+        "copy/zh-hant.json › community",
+        "copy/zh-hant.json › home",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › services",
+        "copy/zh-hant.json › steps",
+        "drafts/en.json › alhambra",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › ortho-k-vs-options",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › screen-time-habits",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › screen-time-habits",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › screen-time-habits",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "hyperopia",
+      "en": {
+        "term": "Hyperopia (farsightedness)",
+        "aka": [
+          "farsightedness",
+          "farsighted",
+          "longsightedness"
+        ],
+        "short": "The eye has to work extra hard to focus, especially up close. A little farsightedness is normal in young children.",
+        "full": "Hyperopia, or farsightedness, happens when light focuses behind the retina instead of on it, so the eye has to work extra hard to see clearly, especially up close. A small amount is normal in young children. A larger amount can cause blur, tired eyes or headaches, and may need glasses."
+      },
+      "zh-hant": {
+        "term": "遠視",
+        "aka": [
+          "遠視眼"
+        ],
+        "short": "眼睛要更用力才能對焦，看近的東西尤其吃力。幼兒有一點遠視是正常的。",
+        "full": "遠視是指光線聚焦在視網膜的後方，而不是剛好落在視網膜上，所以眼睛要更用力才能看清楚，看近的東西尤其吃力。幼兒有輕微的遠視是正常的。遠視度數較高時，可能造成視力模糊、眼睛疲勞或頭痛，可能需要配戴眼鏡。"
+      },
+      "zh-hans": {
+        "term": "远视",
+        "aka": [
+          "远视眼"
+        ],
+        "short": "眼睛要更用力才能对焦，看近处尤其吃力。幼儿有一点远视是正常的。",
+        "full": "远视是指光线聚焦在视网膜的后方，而不是刚好落在视网膜上，所以眼睛要更用力才能看清楚，看近处尤其吃力。幼儿有轻微的远视是正常的。远视度数较高时，可能造成视力模糊、眼睛疲劳或头痛，可能需要佩戴眼镜。"
+      },
+      "matches": {
+        "en": [
+          "hyperopia",
+          "farsightedness",
+          "farsighted"
+        ],
+        "zh-hant": [
+          "遠視"
+        ],
+        "zh-hans": [
+          "远视"
+        ]
+      },
+      "where": [
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "astigmatism",
+      "en": {
+        "term": "Astigmatism",
+        "aka": [],
+        "short": "The front of the eye is curved unevenly, so things can look blurry or stretched, both near and far.",
+        "full": "Astigmatism means the cornea or the lens inside the eye is shaped more like a football than a basketball. Light doesn’t focus evenly, so things can look blurry or stretched both near and far. It is common, often comes with nearsightedness or farsightedness, and is usually corrected with glasses or contact lenses."
+      },
+      "zh-hant": {
+        "term": "散光",
+        "aka": [],
+        "short": "眼睛前方的弧度不均勻，所以看遠、看近都可能模糊或變形。",
+        "full": "散光是指角膜或眼睛內水晶體的弧度不均勻，形狀比較像橄欖球，而不是籃球。光線無法聚焦在同一點，所以看遠、看近都可能模糊或變形。散光很常見，常和近視或遠視同時出現，通常可以用眼鏡或隱形眼鏡矯正。"
+      },
+      "zh-hans": {
+        "term": "散光",
+        "aka": [],
+        "short": "眼睛前部的弧度不均匀，所以看远、看近都可能模糊或变形。",
+        "full": "散光是指角膜或眼内晶状体的弧度不均匀，形状更像橄榄球，而不是篮球。光线无法聚焦在同一点，所以看远、看近都可能模糊或变形。散光很常见，常和近视或远视同时出现，通常可以用眼镜或隐形眼镜矫正。"
+      },
+      "matches": {
+        "en": [
+          "astigmatism"
+        ],
+        "zh-hant": [
+          "散光"
+        ],
+        "zh-hans": [
+          "散光"
+        ]
+      },
+      "where": [
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "refractive-error",
+      "en": {
+        "term": "Refractive error",
+        "aka": [
+          "refractive problem",
+          "focusing problem"
+        ],
+        "short": "A focusing problem caused by the eye’s shape. Nearsightedness, farsightedness and astigmatism are refractive errors.",
+        "full": "A refractive error means the eye doesn’t bend (refract) light to a sharp focus on the retina, so vision is blurry. The three common types are nearsightedness, farsightedness and astigmatism. They are usually corrected with glasses, contact lenses or other lens options."
+      },
+      "zh-hant": {
+        "term": "屈光異常",
+        "aka": [
+          "屈光不正",
+          "屈光問題"
+        ],
+        "short": "眼睛形狀造成的對焦問題。近視、遠視和散光都屬於屈光異常。",
+        "full": "屈光異常是指眼睛無法把光線準確地聚焦在視網膜上，所以看東西模糊。最常見的三種是近視、遠視和散光。通常可以用眼鏡、隱形眼鏡或其他鏡片矯正。"
+      },
+      "zh-hans": {
+        "term": "屈光异常",
+        "aka": [
+          "屈光不正",
+          "屈光问题"
+        ],
+        "short": "眼睛形状造成的对焦问题。近视、远视和散光都属于屈光异常。",
+        "full": "屈光异常是指眼睛无法把光线准确地聚焦在视网膜上，所以看东西模糊。最常见的三种是近视、远视和散光。通常可以用眼镜、隐形眼镜或其他镜片矫正。"
+      },
+      "matches": {
+        "en": [
+          "refractive error",
+          "refractive errors"
+        ],
+        "zh-hant": [
+          "屈光異常",
+          "屈光問題",
+          "屈光不正"
+        ],
+        "zh-hans": [
+          "屈光异常",
+          "屈光问题",
+          "屈光不正"
+        ]
+      },
+      "where": [
+        "copy/zh-hans.json › documents",
+        "copy/zh-hant.json › documents",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "hyperopic-reserve",
+      "en": {
+        "term": "Hyperopic reserve",
+        "aka": [
+          "farsighted reserve"
+        ],
+        "short": "The small amount of farsightedness most young children have. It usually shrinks as the eye grows.",
+        "full": "Most young children’s eyes are slightly farsighted, and eye doctors call this small cushion of farsightedness the hyperopic reserve. As a child grows, the eye normally gets a little longer and this reserve usually shrinks. Eye doctors may measure it at exams to see how a child’s eyes are changing over time."
+      },
+      "zh-hant": {
+        "term": "遠視儲備",
+        "aka": [
+          "遠視儲備量"
+        ],
+        "short": "大多數幼兒都有的輕微遠視。隨著眼睛發育，通常會慢慢減少。",
+        "full": "大多數幼兒的眼睛都有輕微的遠視，眼科專業人員把這一點遠視稱為「遠視儲備」。孩子長大時，眼睛通常會稍微變長，遠視儲備也通常會慢慢減少。醫師可能會在檢查時測量它，了解孩子的眼睛隨時間的變化。"
+      },
+      "zh-hans": {
+        "term": "远视储备",
+        "aka": [
+          "远视储备量"
+        ],
+        "short": "大多数幼儿都有的轻微远视。随着眼睛发育，通常会慢慢减少。",
+        "full": "大多数幼儿的眼睛都有轻微的远视，眼科专业人员把这一点远视称为“远视储备”。孩子长大时，眼睛通常会稍微变长，远视储备也通常会慢慢减少。医生可能会在检查时测量它，了解孩子的眼睛随时间的变化。"
+      },
+      "matches": {
+        "en": [
+          "hyperopic reserve"
+        ],
+        "zh-hant": [
+          "遠視儲備"
+        ],
+        "zh-hans": [
+          "远视储备"
+        ]
+      },
+      "note": "Only used in copy/*.json home (\"Hyperopic reserve program\", \"so their prescription stops increasing\"). Definition is deliberately general and makes no progression claim; confirm the owner wants it, since the surrounding home copy is the claim the glossary must not echo.",
+      "where": [
+        "copy/en.json › home",
+        "copy/zh-hans.json › home",
+        "copy/zh-hant.json › home"
+      ]
+    },
+    {
+      "id": "amblyopia",
+      "en": {
+        "term": "Amblyopia (lazy eye)",
+        "aka": [
+          "lazy eye"
+        ],
+        "short": "Vision that didn’t develop normally in childhood, so glasses alone can’t make it fully clear. The eye itself looks healthy.",
+        "full": "Amblyopia, often called lazy eye, is vision that doesn’t develop normally in early childhood, so glasses alone can’t make it fully clear. The eye itself usually looks healthy; the eye and the brain simply didn’t learn to work together to see sharply. It often has no outward signs, which is why early eye exams matter."
+      },
+      "zh-hant": {
+        "term": "弱視",
+        "aka": [
+          "懶惰眼"
+        ],
+        "short": "兒童時期視力沒有正常發育，只戴眼鏡也無法完全看清楚，但眼睛外觀通常正常。",
+        "full": "弱視（俗稱「懶惰眼」）是指視力在幼兒時期沒有正常發育，只靠眼鏡也無法矯正到完全清楚。眼睛本身通常看起來很健康，問題在於眼睛和大腦沒有學會一起合作、看清楚影像。弱視常常沒有外在徵兆，所以及早做眼睛檢查很重要。"
+      },
+      "zh-hans": {
+        "term": "弱视",
+        "aka": [
+          "懒惰眼",
+          "懒眼"
+        ],
+        "short": "儿童时期视力没有正常发育，只戴眼镜也无法完全看清楚，但眼睛外观通常正常。",
+        "full": "弱视（俗称“懒惰眼”）是指视力在幼儿时期没有正常发育，只靠眼镜也无法矫正到完全清楚。眼睛本身通常看起来很健康，问题在于眼睛和大脑没有学会一起配合、看清楚图像。弱视往往没有外在迹象，所以及早做眼睛检查很重要。"
+      },
+      "matches": {
+        "en": [
+          "amblyopia",
+          "lazy eye"
+        ],
+        "zh-hant": [
+          "弱視",
+          "懶惰眼"
+        ],
+        "zh-hans": [
+          "弱视",
+          "懒惰眼",
+          "懒眼"
+        ]
+      },
+      "where": [
+        "copy/en.json › claims",
+        "copy/en.json › documents",
+        "copy/en.json › metaDesc",
+        "copy/en.json › ortho",
+        "copy/en.json › services",
+        "copy/zh-hans.json › claims",
+        "copy/zh-hans.json › documents",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › ortho",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › claims",
+        "copy/zh-hant.json › documents",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › ortho",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › alhambra",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › signs-child-eye-exam",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › signs-child-eye-exam",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › signs-child-eye-exam",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "strabismus",
+      "en": {
+        "term": "Strabismus",
+        "aka": [
+          "crossed eyes",
+          "wandering eye",
+          "eye turn",
+          "squint"
+        ],
+        "short": "The two eyes don’t line up. One eye may turn in, out, up or down, all the time or only now and then.",
+        "full": "Strabismus means the two eyes don’t point in the same direction. One eye may turn inward (crossed eyes), outward (a wandering eye), up or down, either all the time or only sometimes, such as when a child is tired. It is different from amblyopia but can lead to it, so an eye that doesn’t line up is a reason for an eye exam."
+      },
+      "zh-hant": {
+        "term": "斜視",
+        "aka": [
+          "鬥雞眼",
+          "眼睛外飄"
+        ],
+        "short": "兩隻眼睛沒有對齊，一隻眼睛可能往內、往外、往上或往下偏，可能一直如此或偶爾出現。",
+        "full": "斜視是指兩隻眼睛沒有看向同一個方向。一隻眼睛可能往內偏（鬥雞眼）、往外偏（眼睛外飄），或往上、往下偏，可能一直如此，也可能只在孩子疲倦等時候出現。斜視和弱視不同，但可能導致弱視，所以只要發現眼睛沒有對齊，就值得做眼睛檢查。"
+      },
+      "zh-hans": {
+        "term": "斜视",
+        "aka": [
+          "斗鸡眼",
+          "眼睛外飘"
+        ],
+        "short": "两只眼睛没有对齐，一只眼睛可能向内、向外、向上或向下偏，可能一直如此或偶尔出现。",
+        "full": "斜视是指两只眼睛没有看向同一个方向。一只眼睛可能向内偏（斗鸡眼）、向外偏（眼睛外飘），或向上、向下偏，可能一直如此，也可能只在孩子疲劳等时候出现。斜视和弱视不同，但可能导致弱视，所以只要发现眼睛没有对齐，就值得做眼睛检查。"
+      },
+      "matches": {
+        "en": [
+          "strabismus",
+          "crossed eyes",
+          "crossed eye",
+          "wandering eye",
+          "eye turn"
+        ],
+        "zh-hant": [
+          "斜視",
+          "鬥雞眼",
+          "眼睛外飄"
+        ],
+        "zh-hans": [
+          "斜视",
+          "斗鸡眼",
+          "眼睛外飘"
+        ]
+      },
+      "note": "\"squint\" is kept out of the English matches: the site mostly uses it to mean squinting to see, not strabismus. 斜眼 is likewise kept out of zh-hant matches (used as 斜眼看電視, looking sideways).",
+      "where": [
+        "copy/en.json › services",
+        "copy/zh-hans.json › documents",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › documents",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › alhambra",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "vision-screening",
+      "en": {
+        "term": "Vision screening",
+        "aka": [
+          "school eye test",
+          "school screening",
+          "eye screening"
+        ],
+        "short": "A quick check, often at school, to spot children who may need a full eye exam. It is not a full eye exam.",
+        "full": "A vision screening is a short check, often done at school or a pediatrician’s office, usually by reading an eye chart or using a handheld device. It can flag children who may need help, but it can miss problems with eye health, focusing or how the eyes work together. Passing a screening does not replace a full eye exam."
+      },
+      "zh-hant": {
+        "term": "視力篩檢",
+        "aka": [
+          "學校視力檢查"
+        ],
+        "short": "常在學校進行的快速檢查，用來找出可能需要做完整眼睛檢查的孩子，並不是完整的眼睛檢查。",
+        "full": "視力篩檢是簡短的檢查，常在學校或小兒科診所進行，通常是讀視力表，或使用手持儀器。它可以找出可能需要協助的孩子，但可能漏掉眼睛健康、對焦或雙眼合作方面的問題。通過篩檢，不能取代完整的眼睛檢查。"
+      },
+      "zh-hans": {
+        "term": "视力筛查",
+        "aka": [
+          "学校视力检查"
+        ],
+        "short": "常在学校进行的快速检查，用来找出可能需要做全面眼睛检查的孩子，并不是全面的眼睛检查。",
+        "full": "视力筛查是简短的检查，常在学校或儿科诊所进行，通常是读视力表，或使用手持仪器。它可以找出可能需要帮助的孩子，但可能漏掉眼睛健康、对焦或双眼配合方面的问题。通过筛查，不能代替全面的眼睛检查。"
+      },
+      "matches": {
+        "en": [
+          "vision screening",
+          "vision screenings",
+          "school screening"
+        ],
+        "zh-hant": [
+          "視力篩檢"
+        ],
+        "zh-hans": [
+          "视力筛查"
+        ]
+      },
+      "where": [
+        "copy/en.json › community",
+        "copy/en.json › metaDesc",
+        "copy/zh-hans.json › community",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hant.json › community",
+        "copy/zh-hant.json › metaDesc",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › signs-child-eye-exam",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › signs-child-eye-exam",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › signs-child-eye-exam",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "visual-acuity",
+      "en": {
+        "term": "Visual acuity (20/20 vision)",
+        "aka": [
+          "20/20",
+          "eyesight",
+          "sharpness of vision"
+        ],
+        "short": "How sharply you can see, measured with an eye chart. 20/20 is normal; on the decimal scale it is written 1.0.",
+        "full": "Visual acuity is how clearly a person can see small details, usually measured by reading letters or shapes on an eye chart. In the U.S. it is written as a fraction: 20/20 is normal, and 20/40 means you must stand at 20 feet to see what a person with normal vision sees from 40 feet. Another common scale uses decimals, where 1.0 equals 20/20 and 0.5 equals 20/40."
+      },
+      "zh-hant": {
+        "term": "視力值",
+        "aka": [
+          "視力",
+          "視力表",
+          "1.0",
+          "20/20"
+        ],
+        "short": "用視力表測量看清細節的能力。小數記法的 1.0，等於美國常用的 20/20。",
+        "full": "視力值代表眼睛看清細小細節的能力，通常是讀出視力表上的字母或圖形來測量。美國用分數記法，20/20 為正常，20/40 代表要站在 20 英尺處，才看得清正常視力者在 40 英尺處就能看清的東西。另一種常見的是小數記法，1.0 等於 20/20，0.5 等於 20/40。"
+      },
+      "zh-hans": {
+        "term": "视力值",
+        "aka": [
+          "视力",
+          "视力表",
+          "1.0",
+          "20/20"
+        ],
+        "short": "用视力表测量看清细节的能力。小数记录的1.0，相当于美国常用的20/20。",
+        "full": "视力值代表眼睛看清细小细节的能力，通常是读出视力表上的字母或图形来测量。美国用分数记录，20/20为正常，20/40表示要站在20英尺处，才看得清正常视力者在40英尺处就能看清的东西。另一种常见的是小数记录，1.0相当于20/20，0.5相当于20/40。"
+      },
+      "matches": {
+        "en": [
+          "visual acuity",
+          "20/20 vision",
+          "20/20"
+        ],
+        "zh-hant": [
+          "視力表",
+          "視力值"
+        ],
+        "zh-hans": [
+          "视力表",
+          "视力值"
+        ]
+      },
+      "where": [
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › signs-child-eye-exam",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › signs-child-eye-exam"
+      ]
+    },
+    {
+      "id": "refraction",
+      "en": {
+        "term": "Refraction (prescription test)",
+        "aka": [
+          "vision test",
+          "prescription check",
+          "computerized refraction"
+        ],
+        "short": "The test that measures how each eye focuses light, to find the right glasses or lens prescription.",
+        "full": "A refraction measures how each eye focuses light and finds the lens power that makes vision sharpest. It may be done with a computerized machine and by having the person compare lenses (“Which is clearer, one or two?”). The result is the prescription, written in units called diopters."
+      },
+      "zh-hant": {
+        "term": "驗光",
+        "aka": [
+          "電腦驗光",
+          "配鏡度數檢查"
+        ],
+        "short": "測量每隻眼睛如何聚焦光線的檢查，用來找出合適的眼鏡或鏡片度數。",
+        "full": "驗光是測量每隻眼睛如何聚焦光線，找出能讓視力最清楚的鏡片度數。可以用電腦驗光儀測量，也可以請受檢者比較不同鏡片（「第一個比較清楚，還是第二個？」）。驗光的結果就是度數處方，單位是屈光度。"
+      },
+      "zh-hans": {
+        "term": "验光",
+        "aka": [
+          "电脑验光",
+          "配镜度数检查"
+        ],
+        "short": "测量每只眼睛如何聚焦光线的检查，用来找出合适的眼镜或镜片度数。",
+        "full": "验光是测量每只眼睛如何聚焦光线，找出能让视力最清楚的镜片度数。可以用电脑验光仪测量，也可以请受检者比较不同镜片（“第一个更清楚，还是第二个？”）。验光的结果就是度数处方，单位是屈光度。"
+      },
+      "matches": {
+        "en": [
+          "refraction"
+        ],
+        "zh-hant": [
+          "驗光"
+        ],
+        "zh-hans": [
+          "验光"
+        ]
+      },
+      "note": "\"prescription\" is not in the English matches because the site also uses it for medicine (\"prescription eye drops\").",
+      "where": [
+        "copy/en.json › steps",
+        "copy/zh-hans.json › steps",
+        "copy/zh-hant.json › steps",
+        "drafts/en.json › first-visit",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › ortho-k-age",
+        "drafts/en.json › ortho-k-for-adults",
+        "drafts/en.json › ortho-k-winter-break",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › ortho-k-age",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › ortho-k-winter-break",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › ortho-k-age",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › ortho-k-winter-break",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "diopter",
+      "en": {
+        "term": "Diopter",
+        "aka": [
+          "lens power",
+          "prescription strength"
+        ],
+        "short": "The unit used to measure lens strength. Many Chinese speakers call 1.00 diopter “100 degrees” (100度).",
+        "full": "A diopter is the unit that measures how strongly a lens bends light. A minus number means nearsightedness and a plus number means farsightedness; the bigger the number, the stronger the prescription. Many Chinese speakers describe prescriptions in “degrees” (度), where 1.00 diopter equals 100 degrees."
+      },
+      "zh-hant": {
+        "term": "屈光度（度數）",
+        "aka": [
+          "度數",
+          "D"
+        ],
+        "short": "衡量鏡片度數的單位。一般說的 100 度，等於 1.00 屈光度（1.00 D）。",
+        "full": "屈光度是衡量鏡片折射光線強弱的單位，也就是一般說的度數。負數代表近視，正數代表遠視，數字越大，度數越深。中文習慣說的 100 度，等於 1.00 屈光度（1.00 D）。"
+      },
+      "zh-hans": {
+        "term": "屈光度（度数）",
+        "aka": [
+          "度数",
+          "D"
+        ],
+        "short": "衡量镜片度数的单位。一般说的100度，相当于1.00屈光度（1.00D）。",
+        "full": "屈光度是衡量镜片折射光线强弱的单位，也就是一般说的度数。负数代表近视，正数代表远视，数字越大，度数越深。中文习惯说的100度，相当于1.00屈光度（1.00D）。"
+      },
+      "matches": {
+        "en": [
+          "diopter",
+          "diopters"
+        ],
+        "zh-hant": [
+          "屈光度",
+          "度數"
+        ],
+        "zh-hans": [
+          "屈光度",
+          "度数"
+        ]
+      },
+      "where": [
+        "copy/zh-hans.json › home",
+        "copy/zh-hant.json › home",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › kids-sunglasses",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › ortho-k-sports",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › screen-time-habits",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › kids-sunglasses",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › ortho-k-sports",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › screen-time-habits"
+      ]
+    },
+    {
+      "id": "dilation",
+      "en": {
+        "term": "Dilation (dilating drops)",
+        "aka": [
+          "dilating drops",
+          "dilated eye exam",
+          "eye drops that widen the pupils"
+        ],
+        "short": "Eye drops that widen the pupils, so the doctor can see inside the eye. Some also relax focusing for a truer prescription.",
+        "full": "Dilating drops widen the pupil, the black center of the eye, so the doctor can look at the back of the eye more completely. Some of these drops also relax the eye’s focusing muscle, which gives a more accurate prescription for children. For a while afterward, often several hours, bright light may bother the eyes and close-up vision may be blurry."
+      },
+      "zh-hant": {
+        "term": "散瞳",
+        "aka": [
+          "散瞳藥水",
+          "散瞳檢查",
+          "放大瞳孔"
+        ],
+        "short": "讓瞳孔放大的眼藥水，方便醫師看清眼睛內部；有些也能放鬆對焦，讓度數測得更準。",
+        "full": "散瞳藥水會讓瞳孔（眼睛中央黑色的部分）放大，方便醫師更完整地檢查眼睛後方。有些散瞳藥水也會放鬆眼睛的睫狀肌，讓孩子的度數測得更準確。點藥後的一段時間（通常是幾個小時），可能會怕光，看近的東西也可能模糊。"
+      },
+      "zh-hans": {
+        "term": "散瞳",
+        "aka": [
+          "散瞳药水",
+          "散瞳检查",
+          "放大瞳孔"
+        ],
+        "short": "让瞳孔放大的眼药水，方便医生看清眼睛内部；有些也能放松调节，让度数测得更准。",
+        "full": "散瞳药水会让瞳孔（眼睛中央黑色的部分）放大，方便医生更全面地检查眼睛后部。有些散瞳药水也会放松眼睛的睫状肌，让孩子的度数测得更准确。点药后的一段时间（通常是几个小时），可能会怕光，看近处也可能模糊。"
+      },
+      "matches": {
+        "en": [
+          "dilating drops",
+          "dilated eye exam",
+          "dilated exam",
+          "dilation",
+          "dilating",
+          "dilated",
+          "dilate"
+        ],
+        "zh-hant": [
+          "散瞳"
+        ],
+        "zh-hans": [
+          "散瞳"
+        ]
+      },
+      "where": [
+        "copy/en.json › steps",
+        "copy/zh-hans.json › steps",
+        "copy/zh-hant.json › steps",
+        "drafts/en.json › first-visit",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › ortho-k-age",
+        "drafts/en.json › ortho-k-for-adults",
+        "drafts/en.json › ortho-k-winter-break",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › ortho-k-age",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › ortho-k-winter-break",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › ortho-k-age",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › ortho-k-winter-break",
+        "drafts/zh-hant.json › school-screening",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "focusing-muscle",
+      "en": {
+        "term": "Focusing muscle (ciliary muscle)",
+        "aka": [
+          "ciliary muscle",
+          "focusing muscles"
+        ],
+        "short": "A tiny ring of muscle inside the eye that changes the shape of the eye’s lens so you can focus up close.",
+        "full": "The ciliary muscle is a small ring of muscle inside the eye. When it tightens, the lens inside the eye changes shape so the eye can focus on close things. Children’s focusing muscles are very strong, so eye doctors often relax them with eye drops to measure the true prescription."
+      },
+      "zh-hant": {
+        "term": "睫狀肌",
+        "aka": [
+          "調節肌肉",
+          "對焦肌肉"
+        ],
+        "short": "眼睛內一圈細小的肌肉，能改變水晶體的形狀，讓眼睛看近時能對焦。",
+        "full": "睫狀肌是眼睛內一圈細小的肌肉。睫狀肌收縮時，眼睛內的水晶體會改變形狀，讓眼睛能對焦看近的東西。孩子的睫狀肌力量很強，所以醫師常會用眼藥水讓它放鬆，才能測出真正的度數。"
+      },
+      "zh-hans": {
+        "term": "睫状肌",
+        "aka": [
+          "调节肌肉",
+          "对焦肌肉"
+        ],
+        "short": "眼睛内一圈细小的肌肉，能改变晶状体的形状，让眼睛看近时能对焦。",
+        "full": "睫状肌是眼睛内一圈细小的肌肉。睫状肌收缩时，眼内的晶状体会改变形状，让眼睛能对焦看近处的东西。孩子的睫状肌力量很强，所以医生常会用眼药水让它放松，才能测出真正的度数。"
+      },
+      "matches": {
+        "en": [
+          "ciliary muscle",
+          "focusing muscles",
+          "focusing muscle"
+        ],
+        "zh-hant": [
+          "睫狀肌"
+        ],
+        "zh-hans": [
+          "睫状肌"
+        ]
+      },
+      "where": [
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › school-screening",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "slit-lamp",
+      "en": {
+        "term": "Slit lamp",
+        "aka": [
+          "slit-lamp exam",
+          "eye microscope"
+        ],
+        "short": "A microscope with a bright, thin beam of light that lets the doctor look closely at the eye. It doesn’t touch the eye.",
+        "full": "A slit lamp is a microscope with a bright light that can be narrowed to a thin beam. The patient rests their chin on a support while the doctor looks closely at the eyelids, cornea, lens and other parts of the eye. It does not touch the eye and does not hurt."
+      },
+      "zh-hant": {
+        "term": "裂隙燈",
+        "aka": [
+          "裂隙燈顯微鏡",
+          "裂隙燈檢查"
+        ],
+        "short": "附有明亮細光束的顯微鏡，讓醫師仔細檢查眼睛，不會碰到眼睛。",
+        "full": "裂隙燈是一種附有明亮光源的顯微鏡，光線可以調成一道細細的光束。受檢者把下巴靠在支架上，醫師就能仔細檢查眼瞼、角膜、水晶體等部位。檢查時儀器不會碰到眼睛，也不會痛。"
+      },
+      "zh-hans": {
+        "term": "裂隙灯",
+        "aka": [
+          "裂隙灯显微镜",
+          "裂隙灯检查"
+        ],
+        "short": "带有明亮细光束的显微镜，让医生仔细检查眼睛，不会碰到眼睛。",
+        "full": "裂隙灯是一种带有明亮光源的显微镜，光线可以调成一道细细的光束。受检者把下巴靠在支架上，医生就能仔细检查眼睑、角膜、晶状体等部位。检查时仪器不会碰到眼睛，也不会痛。"
+      },
+      "matches": {
+        "en": [
+          "slit lamp",
+          "slit-lamp"
+        ],
+        "zh-hant": [
+          "裂隙燈"
+        ],
+        "zh-hans": [
+          "裂隙灯"
+        ]
+      },
+      "where": [
+        "copy/en.json › steps",
+        "copy/zh-hans.json › steps",
+        "copy/zh-hant.json › steps",
+        "drafts/en.json › calcium-deposits",
+        "drafts/en.json › first-visit",
+        "drafts/en.json › ortho-k-age",
+        "drafts/en.json › ortho-k-first-weeks",
+        "drafts/en.json › ortho-k-for-adults",
+        "drafts/en.json › ortho-k-winter-break",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/en.json › something-in-eye",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › ortho-k-age",
+        "drafts/zh-hans.json › ortho-k-first-weeks",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › ortho-k-winter-break",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hans.json › something-in-eye",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › ortho-k-age",
+        "drafts/zh-hant.json › ortho-k-first-weeks",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › ortho-k-winter-break",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "drafts/zh-hant.json › something-in-eye",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "corneal-topography",
+      "en": {
+        "term": "Corneal topography (map of the eye)",
+        "aka": [
+          "map of the eye",
+          "corneal map",
+          "corneal mapping"
+        ],
+        "short": "A quick, painless scan that makes a detailed map of the shape of the clear front surface of the eye.",
+        "full": "Corneal topography is a quick, painless scan that makes a color map of the shape of the cornea, the clear front surface of the eye. Nothing touches the eye during the scan. Eye doctors use the map to custom-design Ortho-K lenses and to see how the cornea’s shape changes over time."
+      },
+      "zh-hant": {
+        "term": "角膜地形圖",
+        "aka": [
+          "眼睛地形圖",
+          "角膜地圖"
+        ],
+        "short": "快速、不會痛的掃描，能把眼睛前方透明表面的形狀畫成詳細的地圖。",
+        "full": "角膜地形圖是一種快速、不會痛的掃描，會把角膜（眼睛前方透明的表面）的形狀畫成彩色地圖。掃描時沒有任何東西碰到眼睛。醫師會用這份地圖量身設計角膜塑型鏡片，並觀察角膜形狀隨時間的變化。"
+      },
+      "zh-hans": {
+        "term": "角膜地形图",
+        "aka": [
+          "眼睛地形图",
+          "角膜地图"
+        ],
+        "short": "快速、无痛的扫描，能把眼睛前部透明表面的形状画成详细的地图。",
+        "full": "角膜地形图是一种快速、无痛的扫描，会把角膜（眼睛前部透明的表面）的形状画成彩色地图。扫描时没有任何东西碰到眼睛。医生会用这份地图量身设计角膜塑形镜，并观察角膜形状随时间的变化。"
+      },
+      "matches": {
+        "en": [
+          "corneal topography",
+          "map of the eye",
+          "map of the front of the eye"
+        ],
+        "zh-hant": [
+          "角膜地形圖",
+          "地形圖"
+        ],
+        "zh-hans": [
+          "角膜地形图",
+          "地形图"
+        ]
+      },
+      "where": [
+        "copy/en.json › how",
+        "copy/zh-hans.json › how",
+        "copy/zh-hant.json › how",
+        "drafts/en.json › ortho-k-age",
+        "drafts/zh-hans.json › ortho-k-age",
+        "drafts/zh-hant.json › ortho-k-age"
+      ]
+    },
+    {
+      "id": "optometrist",
+      "en": {
+        "term": "Optometrist (Doctor of Optometry)",
+        "aka": [
+          "eye doctor",
+          "OD",
+          "Doctor of Optometry"
+        ],
+        "short": "An eye doctor who gives eye exams, prescribes glasses and contact lenses, and diagnoses and treats many eye conditions.",
+        "full": "An optometrist is an eye doctor with a Doctor of Optometry (OD) degree, which takes four years of study after college. Optometrists give eye exams, prescribe glasses and contact lenses (including Ortho-K), and find and treat many eye problems. They do not do major eye surgery and send patients to an ophthalmologist when surgery is needed."
+      },
+      "zh-hant": {
+        "term": "視光醫師（Optometrist）",
+        "aka": [
+          "視光學博士",
+          "OD"
+        ],
+        "short": "負責眼睛檢查、開立眼鏡和隱形眼鏡處方，並診斷、治療多種眼睛問題的醫師。",
+        "full": "在美國，視光醫師（Optometrist）是取得視光學博士（Doctor of Optometry，OD）學位的醫師，這是大學畢業後再修讀四年的專業學位。視光醫師負責眼睛檢查、開立眼鏡和隱形眼鏡（包括角膜塑型鏡片）處方，並診斷、治療多種眼睛問題。視光醫師不做大型眼科手術，需要手術時會轉介給眼科醫師。"
+      },
+      "zh-hans": {
+        "term": "视光医生（Optometrist）",
+        "aka": [
+          "视光学博士",
+          "OD"
+        ],
+        "short": "负责眼睛检查、开具眼镜和隐形眼镜处方，并诊断、治疗多种眼睛问题的医生。",
+        "full": "在美国，视光医生（Optometrist）是获得视光学博士（Doctor of Optometry，OD）学位的医生，这是大学毕业后再修读四年的专业学位。视光医生负责眼睛检查、开具眼镜和隐形眼镜（包括角膜塑形镜）处方，并诊断、治疗多种眼睛问题。视光医生不做大型眼科手术，需要手术时会转诊给眼科医生。"
+      },
+      "matches": {
+        "en": [
+          "optometrist",
+          "optometrists",
+          "Doctor of Optometry"
+        ],
+        "zh-hant": [
+          "視光醫師",
+          "視光學博士"
+        ],
+        "zh-hans": [
+          "视光医生",
+          "视光学博士"
+        ]
+      },
+      "note": "Chinese rendering is a choice to confirm: 視光醫師 / 视光医生 is the usual name for a US OD in Chinese-American usage. Taiwan's licensed 驗光師 is a narrower profession (no diagnosis or treatment), so it is deliberately not offered as an aka. The site itself only has 視光學博士 and 胡醫師（Dr. Paul T. Woo, Optometrist）.",
+      "where": [
+        "copy/en.json › about",
+        "copy/zh-hans.json › about",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hant.json › about",
+        "copy/zh-hant.json › metaDesc",
+        "drafts/en.json › dr-woo"
+      ]
+    },
+    {
+      "id": "ophthalmologist",
+      "en": {
+        "term": "Ophthalmologist",
+        "aka": [
+          "eye surgeon",
+          "eye MD"
+        ],
+        "short": "A medical doctor (MD or DO) who specializes in eye diseases and eye surgery.",
+        "full": "An ophthalmologist is a medical doctor (MD or DO) who went to medical school and then trained in eye care. Ophthalmologists treat eye diseases, prescribe glasses and medicine, and do eye surgery. Optometrists and ophthalmologists often work together, and an optometrist may send a patient to one when needed."
+      },
+      "zh-hant": {
+        "term": "眼科醫師",
+        "aka": [
+          "眼科醫生",
+          "眼科專科醫師"
+        ],
+        "short": "受過醫學院訓練、專精眼睛疾病和眼科手術的醫師（MD 或 DO）。",
+        "full": "眼科醫師是讀完醫學院、再接受眼科專科訓練的醫師（MD 或 DO）。眼科醫師負責診斷、治療眼睛疾病，可以開立眼鏡和藥物處方，也會進行眼科手術。視光醫師和眼科醫師常常互相合作，視光醫師在需要時會把病人轉介給眼科醫師。"
+      },
+      "zh-hans": {
+        "term": "眼科医生",
+        "aka": [
+          "眼科医师",
+          "眼科专科医生"
+        ],
+        "short": "受过医学院训练、专精眼部疾病和眼科手术的医生（MD或DO）。",
+        "full": "眼科医生是读完医学院、再接受眼科专科培训的医生（MD或DO）。眼科医生负责诊断、治疗眼部疾病，可以开具眼镜和药物处方，也会进行眼科手术。视光医生和眼科医生常常相互合作，视光医生在需要时会把病人转诊给眼科医生。"
+      },
+      "matches": {
+        "en": [
+          "ophthalmologist",
+          "ophthalmologists"
+        ],
+        "zh-hant": [
+          "眼科醫師",
+          "眼科醫生"
+        ],
+        "zh-hans": [
+          "眼科医生",
+          "眼科医师"
+        ]
+      },
+      "where": [
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hant.json › calcium-deposits"
+      ]
+    },
+    {
+      "id": "atropine",
+      "en": {
+        "term": "Atropine eye drops",
+        "aka": [
+          "atropine",
+          "low-dose atropine"
+        ],
+        "short": "A prescription eye-drop medicine that relaxes the eye’s focusing muscle and widens the pupil.",
+        "full": "Atropine is a medicine that, as an eye drop, relaxes the eye’s focusing muscle and widens the pupil. Eye doctors use it in different strengths for different purposes, and very low-dose drops are one option they may discuss for nearsighted children. It needs a prescription, and side effects such as light sensitivity or blurry near vision depend on the strength."
+      },
+      "zh-hant": {
+        "term": "阿托品",
+        "aka": [
+          "低濃度阿托品",
+          "Atropine"
+        ],
+        "short": "需要處方的眼藥水，會放鬆眼睛的睫狀肌，並讓瞳孔放大。",
+        "full": "阿托品點在眼睛裡，會放鬆眼睛的睫狀肌，並讓瞳孔放大。醫師會依不同用途使用不同濃度，極低濃度的阿托品是醫師可能和近視孩子的家長討論的選項之一。阿托品需要醫師處方，怕光或看近模糊等副作用和濃度有關。"
+      },
+      "zh-hans": {
+        "term": "阿托品",
+        "aka": [
+          "低浓度阿托品",
+          "Atropine"
+        ],
+        "short": "需要处方的眼药水，会放松眼睛的睫状肌，并让瞳孔放大。",
+        "full": "阿托品滴在眼睛里，会放松眼睛的睫状肌，并让瞳孔放大。医生会根据不同用途使用不同浓度，低浓度阿托品是医生可能和近视孩子的家长讨论的选项之一。阿托品需要医生处方，怕光或看近模糊等副作用和浓度有关。"
+      },
+      "matches": {
+        "en": [
+          "atropine"
+        ],
+        "zh-hant": [
+          "阿托品"
+        ],
+        "zh-hans": [
+          "阿托品"
+        ]
+      },
+      "note": "Atropine for myopia is efficacy-claim territory (the site's own myopia copy is waiting on [ATTORNEY: Q6]). The definition says only that low-dose drops are an option doctors may discuss — no claim that it slows or controls myopia. Have the attorney or owner confirm, or drop the entry.",
+      "where": [
+        "copy/en.json › metaDesc",
+        "copy/en.json › services",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › alhambra",
+        "drafts/en.json › ortho-k-vs-options"
+      ]
+    },
+    {
+      "id": "vision-therapy",
+      "en": {
+        "term": "Vision therapy",
+        "aka": [
+          "eye exercises",
+          "eye-muscle training",
+          "flipper training"
+        ],
+        "short": "A program of eye exercises, guided by an eye doctor, to help the eyes focus, track or work together.",
+        "full": "Vision therapy is a program of eye exercises, guided by an eye doctor, that trains skills such as focusing, eye teaming and eye tracking. One common tool is a flipper, a handheld holder with two pairs of lenses that a child flips back and forth to practice changing focus. How long it takes depends on the child and the problem being treated."
+      },
+      "zh-hant": {
+        "term": "視覺訓練",
+        "aka": [
+          "眼肌力訓練",
+          "反轉拍訓練",
+          "Flipper Vision Therapy"
+        ],
+        "short": "在醫師指導下進行的眼睛訓練，幫助雙眼對焦、追視或彼此合作。",
+        "full": "視覺訓練是在醫師指導下進行的一系列眼睛練習，訓練對焦、雙眼合作和眼球追視等能力。常見的工具之一是反轉拍（Flipper），這是一種裝有兩組鏡片的手持器材，孩子來回翻轉，練習切換對焦。訓練所需時間因孩子和問題而異。"
+      },
+      "zh-hans": {
+        "term": "视觉训练",
+        "aka": [
+          "眼肌训练",
+          "翻转拍训练",
+          "Flipper Vision Therapy"
+        ],
+        "short": "在医生指导下进行的眼睛训练，帮助双眼对焦、追视或相互配合。",
+        "full": "视觉训练是在医生指导下进行的一系列眼睛练习，训练对焦、双眼配合和眼球追视等能力。常见的工具之一是翻转拍（Flipper），这是一种装有两组镜片的手持器材，孩子来回翻转，练习切换对焦。训练所需时间因孩子和问题而异。"
+      },
+      "matches": {
+        "en": [
+          "vision therapy"
+        ],
+        "zh-hant": [
+          "視覺訓練",
+          "眼肌力訓練"
+        ],
+        "zh-hans": [
+          "视觉训练",
+          "眼肌力训练"
+        ]
+      },
+      "where": [
+        "copy/en.json › metaDesc",
+        "copy/en.json › services",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › alhambra"
+      ]
+    },
+    {
+      "id": "cornea",
+      "en": {
+        "term": "Cornea",
+        "aka": [
+          "front of the eye",
+          "clear window of the eye"
+        ],
+        "short": "The clear, dome-shaped window at the front of the eye. It does most of the eye’s focusing.",
+        "full": "The cornea is the clear, dome-shaped window that covers the front of the eye, over the colored iris and the pupil. It bends light as it enters the eye and does most of the eye’s focusing. Ortho-K lenses work by gently reshaping the cornea overnight."
+      },
+      "zh-hant": {
+        "term": "角膜",
+        "aka": [
+          "黑眼珠表面"
+        ],
+        "short": "眼睛最前方透明、像圓頂的窗口，負責眼睛大部分的對焦工作。",
+        "full": "角膜是覆蓋在眼睛最前方、透明而呈圓頂狀的組織，位於虹膜和瞳孔前面。光線進入眼睛時，角膜會讓光線折射，負責眼睛大部分的對焦工作。角膜塑型鏡片就是在夜間輕柔地改變角膜的形狀。"
+      },
+      "zh-hans": {
+        "term": "角膜",
+        "aka": [
+          "黑眼珠表面"
+        ],
+        "short": "眼睛最前部透明、像圆顶的窗口，负责眼睛大部分的对焦工作。",
+        "full": "角膜是覆盖在眼睛最前部、透明而呈圆顶状的组织，位于虹膜和瞳孔前面。光线进入眼睛时，角膜会让光线折射，负责眼睛大部分的对焦工作。角膜塑形镜就是在夜间温和地改变角膜的形状。"
+      },
+      "matches": {
+        "en": [
+          "cornea",
+          "corneal"
+        ],
+        "zh-hant": [
+          "角膜"
+        ],
+        "zh-hans": [
+          "角膜"
+        ]
+      },
+      "note": "角膜 is a prefix of 角膜塑型 / 角膜塑形镜 / 角膜地形圖. The matcher must try longer strings (including matchRules.exclude) first, or every Ortho-K mention gets a cornea underline.",
+      "where": [
+        "copy/en.json › aftercare",
+        "copy/en.json › home",
+        "copy/en.json › metaDesc",
+        "copy/zh-hans.json › aftercare",
+        "copy/zh-hans.json › home",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hant.json › aftercare",
+        "copy/zh-hant.json › home",
+        "copy/zh-hant.json › metaDesc",
+        "drafts/en.json › calcium-deposits",
+        "drafts/en.json › ectropion",
+        "drafts/en.json › eye-rubbing",
+        "drafts/en.json › ingrown-eyelashes",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › ortho-k-age",
+        "drafts/en.json › ortho-k-first-weeks",
+        "drafts/en.json › ortho-k-for-adults",
+        "drafts/en.json › ortho-k-sports",
+        "drafts/en.json › ortho-k-stopping",
+        "drafts/en.json › ortho-k-teens",
+        "drafts/en.json › ortho-k-travel",
+        "drafts/en.json › ortho-k-vs-options",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/en.json › something-in-eye",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › ectropion",
+        "drafts/zh-hans.json › eye-rubbing",
+        "drafts/zh-hans.json › ingrown-eyelashes",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › ortho-k-age",
+        "drafts/zh-hans.json › ortho-k-first-weeks",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › ortho-k-sports",
+        "drafts/zh-hans.json › ortho-k-stopping",
+        "drafts/zh-hans.json › ortho-k-teens",
+        "drafts/zh-hans.json › ortho-k-travel",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hans.json › something-in-eye",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › ectropion",
+        "drafts/zh-hant.json › eye-rubbing",
+        "drafts/zh-hant.json › ingrown-eyelashes",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › ortho-k-age",
+        "drafts/zh-hant.json › ortho-k-first-weeks",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › ortho-k-sports",
+        "drafts/zh-hant.json › ortho-k-stopping",
+        "drafts/zh-hant.json › ortho-k-teens",
+        "drafts/zh-hant.json › ortho-k-travel",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "drafts/zh-hant.json › something-in-eye",
+        "old-pages.json › eye-exams",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "retina",
+      "en": {
+        "term": "Retina",
+        "aka": [],
+        "short": "The thin, light-sensing layer at the back of the eye. It turns light into signals that go to the brain.",
+        "full": "The retina is a thin layer of tissue lining the back of the eye. It senses light and turns it into signals that travel through the optic nerve to the brain, which lets us see. Eye doctors check the retina for disease, often after dilating the pupils."
+      },
+      "zh-hant": {
+        "term": "視網膜",
+        "aka": [],
+        "short": "眼睛後方一層薄薄的感光組織，會把光線轉換成訊號傳到大腦。",
+        "full": "視網膜是貼在眼睛後方內側的一層薄薄組織。它能感應光線，並把光線轉換成訊號，經由視神經傳到大腦，讓我們看得見。醫師常在散瞳後檢查視網膜，看是否有疾病。"
+      },
+      "zh-hans": {
+        "term": "视网膜",
+        "aka": [],
+        "short": "眼睛后部一层薄薄的感光组织，会把光线转换成信号传到大脑。",
+        "full": "视网膜是贴在眼睛后部内侧的一层薄薄组织。它能感应光线，并把光线转换成信号，经由视神经传到大脑，让我们看得见。医生常在散瞳后检查视网膜，看是否有疾病。"
+      },
+      "matches": {
+        "en": [
+          "retina",
+          "retinal"
+        ],
+        "zh-hant": [
+          "視網膜"
+        ],
+        "zh-hans": [
+          "视网膜"
+        ]
+      },
+      "where": [
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › school-screening",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "conjunctiva",
+      "en": {
+        "term": "Conjunctiva",
+        "aka": [
+          "lining of the eyelid"
+        ],
+        "short": "The thin, clear layer that covers the white of the eye and lines the inside of the eyelids.",
+        "full": "The conjunctiva is a thin, clear layer of tissue that covers the white part of the eye and lines the inside of the eyelids. It helps protect the eye and keep it moist. When it gets inflamed, the eye looks pink or red, which is called conjunctivitis."
+      },
+      "zh-hant": {
+        "term": "結膜",
+        "aka": [
+          "眼瞼結膜"
+        ],
+        "short": "覆蓋眼白、並襯在眼瞼內側的一層薄而透明的組織。",
+        "full": "結膜是一層薄而透明的組織，覆蓋在眼白表面，也襯在眼瞼內側。它能保護眼睛，並幫助眼睛保持濕潤。結膜發炎時，眼睛會變成粉紅色或紅色，稱為結膜炎。"
+      },
+      "zh-hans": {
+        "term": "结膜",
+        "aka": [
+          "眼睑结膜"
+        ],
+        "short": "覆盖眼白、并衬在眼睑内侧的一层薄而透明的组织。",
+        "full": "结膜是一层薄而透明的组织，覆盖在眼白表面，也衬在眼睑内侧。它能保护眼睛，并帮助眼睛保持湿润。结膜发炎时，眼睛会变成粉红色或红色，称为结膜炎。"
+      },
+      "matches": {
+        "en": [
+          "conjunctiva",
+          "conjunctival"
+        ],
+        "zh-hant": [
+          "結膜"
+        ],
+        "zh-hans": [
+          "结膜"
+        ]
+      },
+      "where": [
+        "copy/en.json › ortho",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › calcium-deposits",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/zh-hans.json › blocked-tear-ducts",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › dry-eyes-winter",
+        "drafts/zh-hans.json › ectropion",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hant.json › blocked-tear-ducts",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › dry-eyes-winter",
+        "drafts/zh-hant.json › ectropion",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "tear-film",
+      "en": {
+        "term": "Tear film",
+        "aka": [
+          "layer of tears"
+        ],
+        "short": "The thin layer of tears that coats the front of the eye and keeps it smooth, wet and comfortable.",
+        "full": "The tear film is the very thin layer of tears that covers the front of the eye. It has oily, watery and mucus parts that work together to keep the eye moist, wash away dust and help give clear vision. A tear film stability test checks how long this layer stays even before it breaks up."
+      },
+      "zh-hant": {
+        "term": "淚膜",
+        "aka": [
+          "淚液層"
+        ],
+        "short": "覆蓋在眼睛表面的一層薄薄淚水，讓眼睛保持平滑、濕潤又舒適。",
+        "full": "淚膜是覆蓋在眼睛表面、非常薄的一層淚水，由油脂、水分和黏液三種成分共同組成，能讓眼睛保持濕潤、沖走灰塵，並幫助看得清楚。淚膜破裂測試是檢查這層淚水能維持均勻多久才散開。"
+      },
+      "zh-hans": {
+        "term": "泪膜",
+        "aka": [
+          "泪液层"
+        ],
+        "short": "覆盖在眼睛表面的一层薄薄泪水，让眼睛保持平滑、湿润又舒适。",
+        "full": "泪膜是覆盖在眼睛表面、非常薄的一层泪水，由油脂、水分和黏液三种成分共同组成，能让眼睛保持湿润、冲走灰尘，并帮助看得清楚。泪膜破裂测试是检查这层泪水能保持均匀多久才散开。"
+      },
+      "matches": {
+        "en": [
+          "tear film"
+        ],
+        "zh-hant": [
+          "淚膜"
+        ],
+        "zh-hans": [
+          "泪膜"
+        ]
+      },
+      "where": [
+        "copy/en.json › services",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › dry-eyes-winter",
+        "drafts/zh-hans.json › dry-eyes-winter",
+        "drafts/zh-hant.json › dry-eyes-winter"
+      ]
+    },
+    {
+      "id": "ocular-surface",
+      "en": {
+        "term": "Eye surface (ocular surface)",
+        "aka": [
+          "ocular surface",
+          "front surface of the eye"
+        ],
+        "short": "The front of the eye that meets the air: the cornea, the conjunctiva and the tear film that coats them.",
+        "full": "The eye surface, or ocular surface, is the part of the eye that meets the air. It includes the cornea, the conjunctiva and the tear film that keeps them moist, with the eyelids protecting them. Dry eye, foreign bodies, ingrown eyelashes and calcium deposits are all eye-surface problems."
+      },
+      "zh-hant": {
+        "term": "眼表",
+        "aka": [
+          "眼睛表面",
+          "眼球表面"
+        ],
+        "short": "眼睛接觸空氣的部分，包括角膜、結膜，以及覆蓋在上面的淚膜。",
+        "full": "眼表就是眼睛表面，指眼睛接觸空氣的部分，包括角膜、結膜，以及讓它們保持濕潤的淚膜，並由眼瞼保護。乾眼症、異物、倒睫和眼結石都屬於眼表問題。"
+      },
+      "zh-hans": {
+        "term": "眼表",
+        "aka": [
+          "眼睛表面",
+          "眼球表面"
+        ],
+        "short": "眼睛接触空气的部分，包括角膜、结膜，以及覆盖在上面的泪膜。",
+        "full": "眼表就是眼睛表面，指眼睛接触空气的部分，包括角膜、结膜，以及让它们保持湿润的泪膜，并由眼睑保护。干眼症、异物、倒睫和眼结石都属于眼表问题。"
+      },
+      "matches": {
+        "en": [
+          "ocular surface"
+        ],
+        "zh-hant": [
+          "眼表"
+        ],
+        "zh-hans": [
+          "眼表"
+        ]
+      },
+      "note": "English site copy says \"eye's surface\" in plain words, so nothing currently matches in English; the entry exists for the Chinese 眼表 (page name 眼表治療 and 眼表問題). Keep the 眼表治療 page title itself un-underlined (it is in matchRules.exclude).",
+      "where": [
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hant.json › metaDesc",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › ingrown-eyelashes",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › ingrown-eyelashes",
+        "drafts/zh-hant.json › red-irritated-eyes"
+      ]
+    },
+    {
+      "id": "glaucoma",
+      "en": {
+        "term": "Glaucoma",
+        "aka": [],
+        "short": "A group of eye diseases that damage the optic nerve, the cable that carries signals from the eye to the brain.",
+        "full": "Glaucoma is a group of eye diseases that damage the optic nerve, which carries signals from the eye to the brain. It is often linked to high pressure inside the eye and is more common in older adults. Early glaucoma usually has no symptoms, so it is often found at a routine eye exam, and vision it takes cannot be brought back."
+      },
+      "zh-hant": {
+        "term": "青光眼",
+        "aka": [],
+        "short": "一群會損傷視神經的眼睛疾病。視神經負責把眼睛的訊號傳到大腦。",
+        "full": "青光眼是一群會損傷視神經的眼睛疾病，視神經負責把眼睛的訊號傳到大腦。青光眼常和眼睛內的壓力（眼壓）過高有關，年長者較常見。早期青光眼通常沒有症狀，所以常在例行眼睛檢查時發現，而它造成的視力損失無法恢復。"
+      },
+      "zh-hans": {
+        "term": "青光眼",
+        "aka": [],
+        "short": "一组会损伤视神经的眼部疾病。视神经负责把眼睛的信号传到大脑。",
+        "full": "青光眼是一组会损伤视神经的眼部疾病，视神经负责把眼睛的信号传到大脑。青光眼常和眼内压力（眼压）过高有关，老年人较常见。早期青光眼通常没有症状，所以常在常规眼睛检查时发现，而它造成的视力损失无法恢复。"
+      },
+      "matches": {
+        "en": [
+          "glaucoma"
+        ],
+        "zh-hant": [
+          "青光眼"
+        ],
+        "zh-hans": [
+          "青光眼"
+        ]
+      },
+      "note": "Owner-required. Not in any visible site text: the only hit is the image file name checkup-glaucoma.webp on the old Children's Eye Exams page, so \"where\" is empty.",
+      "where": []
+    },
+    {
+      "id": "cataract",
+      "en": {
+        "term": "Cataract",
+        "aka": [],
+        "short": "A cloudy area in the clear lens inside the eye, which makes vision blurry or dim. Some babies are born with one.",
+        "full": "A cataract is a cloudy area in the lens, the clear part inside the eye that helps focus light. It can make vision blurry, dim or full of glare. Cataracts are most common in older adults, but a child can be born with one or develop one, and in a child it can block the clear images needed for vision to develop."
+      },
+      "zh-hant": {
+        "term": "白內障",
+        "aka": [],
+        "short": "眼睛內透明的水晶體變得混濁，讓視力模糊或昏暗。有些嬰兒一出生就有白內障。",
+        "full": "白內障是指水晶體（眼睛內幫助聚焦光線的透明構造）出現混濁，可能讓視力模糊、昏暗或容易覺得刺眼。白內障最常見於年長者，但孩子也可能天生就有或後來發生；在孩子身上，白內障可能擋住視力發育所需的清晰影像。"
+      },
+      "zh-hans": {
+        "term": "白内障",
+        "aka": [],
+        "short": "眼内透明的晶状体变得混浊，让视力模糊或昏暗。有些婴儿一出生就有白内障。",
+        "full": "白内障是指晶状体（眼睛内帮助聚焦光线的透明结构）出现混浊，可能让视力模糊、昏暗或容易觉得刺眼。白内障最常见于老年人，但孩子也可能天生就有或后来发生；在孩子身上，白内障可能挡住视力发育所需的清晰图像。"
+      },
+      "matches": {
+        "en": [
+          "cataract",
+          "cataracts"
+        ],
+        "zh-hant": [
+          "白內障"
+        ],
+        "zh-hans": [
+          "白内障"
+        ]
+      },
+      "where": [
+        "copy/en.json › documents",
+        "copy/zh-hans.json › documents",
+        "copy/zh-hant.json › documents",
+        "drafts/en.json › how-often-eye-exams",
+        "drafts/en.json › lazy-eye",
+        "drafts/en.json › myopia-in-children",
+        "drafts/en.json › school-screening",
+        "drafts/en.json › strabismus-in-children",
+        "drafts/zh-hans.json › how-often-eye-exams",
+        "drafts/zh-hans.json › lazy-eye",
+        "drafts/zh-hans.json › school-screening",
+        "drafts/zh-hans.json › strabismus-in-children",
+        "drafts/zh-hant.json › how-often-eye-exams",
+        "drafts/zh-hant.json › lazy-eye",
+        "drafts/zh-hant.json › school-screening",
+        "drafts/zh-hant.json › strabismus-in-children",
+        "old-pages.json › eye-exams"
+      ]
+    },
+    {
+      "id": "dry-eye",
+      "en": {
+        "term": "Dry eye",
+        "aka": [
+          "dry eyes",
+          "dry eye disease"
+        ],
+        "short": "When tears don’t keep the eyes wet enough, they can feel dry, gritty, burning or tired.",
+        "full": "Dry eye happens when the eyes don’t make enough tears, or the tears dry up too fast. The eyes may feel dry, gritty, burning, itchy or tired, and they may even water a lot. Screens, dry or windy air and some medicines can make it worse, and it can affect both children and adults."
+      },
+      "zh-hant": {
+        "term": "乾眼症",
+        "aka": [
+          "乾眼",
+          "眼睛乾澀"
+        ],
+        "short": "淚水不足以讓眼睛保持濕潤，眼睛可能乾澀、有沙沙感、灼熱或疲勞。",
+        "full": "乾眼症是指眼睛分泌的淚水不夠，或淚水蒸發得太快。眼睛可能覺得乾澀、有沙沙的感覺、灼熱、發癢或疲勞，有時反而會一直流淚。長時間看螢幕、乾燥或多風的環境，以及某些藥物都可能讓症狀加重，兒童和成人都可能發生。"
+      },
+      "zh-hans": {
+        "term": "干眼症",
+        "aka": [
+          "干眼",
+          "眼睛干涩"
+        ],
+        "short": "泪水不足以让眼睛保持湿润，眼睛可能干涩、有沙沙感、灼热或疲劳。",
+        "full": "干眼症是指眼睛分泌的泪水不够，或泪水蒸发得太快。眼睛可能觉得干涩、有沙沙的感觉、灼热、发痒或疲劳，有时反而会一直流泪。长时间看屏幕、干燥或多风的环境，以及某些药物都可能让症状加重，儿童和成人都可能发生。"
+      },
+      "matches": {
+        "en": [
+          "dry eye disease",
+          "dry eye",
+          "dry eyes"
+        ],
+        "zh-hant": [
+          "乾眼症",
+          "乾眼"
+        ],
+        "zh-hans": [
+          "干眼症",
+          "干眼"
+        ]
+      },
+      "where": [
+        "copy/en.json › metaDesc",
+        "copy/en.json › services",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › services",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › services",
+        "drafts/en.json › alhambra",
+        "drafts/en.json › blocked-tear-ducts",
+        "drafts/en.json › calcium-deposits",
+        "drafts/en.json › dry-eyes-winter",
+        "drafts/en.json › eye-rubbing",
+        "drafts/en.json › ortho-k-for-adults",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/zh-hans.json › blocked-tear-ducts",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › dry-eyes-winter",
+        "drafts/zh-hans.json › eye-rubbing",
+        "drafts/zh-hans.json › ortho-k-for-adults",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hant.json › blocked-tear-ducts",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › dry-eyes-winter",
+        "drafts/zh-hant.json › eye-rubbing",
+        "drafts/zh-hant.json › ortho-k-for-adults",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "conjunctivitis",
+      "en": {
+        "term": "Conjunctivitis (pink eye)",
+        "aka": [
+          "pink eye"
+        ],
+        "short": "Redness and swelling of the eye’s thin outer layer, from germs, allergies or irritation. Some types spread easily.",
+        "full": "Conjunctivitis, or pink eye, is inflammation of the conjunctiva, the thin layer over the white of the eye and inside the eyelids. It can be caused by viruses, bacteria, allergies or irritants, and it may bring redness, itching, tearing or sticky discharge. Some types spread easily from person to person, so red, sticky eyes are worth having checked."
+      },
+      "zh-hant": {
+        "term": "結膜炎",
+        "aka": [
+          "紅眼症",
+          "過敏性結膜炎"
+        ],
+        "short": "結膜發紅、發炎，可能由病菌、過敏或刺激引起，有些類型很容易傳染。",
+        "full": "結膜炎（俗稱「紅眼症」）是結膜（覆蓋眼白和眼瞼內側的薄膜）發炎。原因可能是病毒、細菌、過敏或刺激物，症狀包括發紅、發癢、流淚或黏黏的分泌物。有些類型很容易在人與人之間傳染，所以眼睛又紅又有分泌物時，值得檢查。"
+      },
+      "zh-hans": {
+        "term": "结膜炎",
+        "aka": [
+          "红眼病",
+          "过敏性结膜炎"
+        ],
+        "short": "结膜发红、发炎，可能由病菌、过敏或刺激引起，有些类型很容易传染。",
+        "full": "结膜炎（俗称“红眼病”）是结膜（覆盖眼白和眼睑内侧的薄膜）发炎。原因可能是病毒、细菌、过敏或刺激物，症状包括发红、发痒、流泪或黏黏的分泌物。有些类型很容易在人与人之间传染，所以眼睛又红又有分泌物时，值得检查。"
+      },
+      "matches": {
+        "en": [
+          "conjunctivitis",
+          "pink eye"
+        ],
+        "zh-hant": [
+          "結膜炎",
+          "紅眼症"
+        ],
+        "zh-hans": [
+          "结膜炎",
+          "红眼病"
+        ]
+      },
+      "where": [
+        "drafts/en.json › calcium-deposits",
+        "drafts/en.json › dry-eyes-winter",
+        "drafts/en.json › eye-rubbing",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › dry-eyes-winter",
+        "drafts/zh-hans.json › eye-rubbing",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › dry-eyes-winter",
+        "drafts/zh-hant.json › eye-rubbing",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "foreign-body",
+      "en": {
+        "term": "Foreign body (in the eye)",
+        "aka": [
+          "something in the eye",
+          "speck in the eye"
+        ],
+        "short": "Anything that gets into the eye and doesn’t belong there, such as dust, sand, an eyelash or a speck of metal.",
+        "full": "In eye care, a foreign body is anything on or in the eye that doesn’t belong there, such as dust, sand, an eyelash, a bit of plant or a speck of metal. It can cause pain, tearing, redness and a feeling that something is stuck. If blinking or rinsing with clean water doesn’t remove it, or it hit the eye at high speed, such as from hammering or grinding, see an eye doctor right away."
+      },
+      "zh-hant": {
+        "term": "異物",
+        "aka": [
+          "眼睛異物",
+          "角膜異物"
+        ],
+        "short": "跑進眼睛、不屬於眼睛的東西，例如灰塵、沙子、睫毛或金屬碎屑。",
+        "full": "在眼科，異物是指沾在眼睛上或跑進眼睛裡、不屬於眼睛的東西，例如灰塵、沙子、睫毛、植物碎屑或金屬碎屑。異物可能造成疼痛、流淚、發紅，以及有東西卡住的感覺。如果眨眼或用乾淨的水沖洗後仍無法清除，或是在敲打、研磨時高速彈進眼睛，請立即就醫。"
+      },
+      "zh-hans": {
+        "term": "异物",
+        "aka": [
+          "眼睛异物",
+          "角膜异物"
+        ],
+        "short": "进入眼睛、不属于眼睛的东西，例如灰尘、沙子、睫毛或金属碎屑。",
+        "full": "在眼科，异物是指沾在眼睛上或进入眼睛里、不属于眼睛的东西，例如灰尘、沙子、睫毛、植物碎屑或金属碎屑。异物可能造成疼痛、流泪、发红，以及有东西卡住的感觉。如果眨眼或用干净的水冲洗后仍无法清除，或是在敲打、打磨时高速弹进眼睛，请立即就医。"
+      },
+      "matches": {
+        "en": [
+          "foreign body",
+          "foreign bodies"
+        ],
+        "zh-hant": [
+          "異物"
+        ],
+        "zh-hans": [
+          "异物"
+        ]
+      },
+      "note": "異物感 / 异物感 (\"feels like something is in the eye\") is common in the guides and is in matchRules.exclude, so only the noun 異物 is underlined.",
+      "where": [
+        "copy/en.json › metaDesc",
+        "copy/en.json › ortho",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › ortho",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › ortho",
+        "drafts/en.json › eye-rubbing",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/en.json › something-in-eye",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › eye-rubbing",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hans.json › something-in-eye",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › eye-rubbing",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "drafts/zh-hant.json › something-in-eye",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "ingrown-eyelashes",
+      "en": {
+        "term": "Ingrown eyelashes (trichiasis)",
+        "aka": [
+          "trichiasis",
+          "inward-growing eyelashes"
+        ],
+        "short": "Eyelashes that grow toward the eye instead of away from it, so they scratch the eye with every blink.",
+        "full": "An ingrown eyelash grows inward toward the eye instead of outward, so it rubs the cornea or the white of the eye each time you blink. It can cause pain, redness, tearing and a feeling that something is in the eye. Doctors call it trichiasis, and causes include an eyelid that turns inward (entropion), injury and long-lasting irritation of the eyelid."
+      },
+      "zh-hant": {
+        "term": "倒睫",
+        "aka": [
+          "倒睫毛",
+          "睫毛倒插"
+        ],
+        "short": "睫毛往眼睛的方向生長，每次眨眼都會刮到眼睛。",
+        "full": "倒睫是指睫毛往眼睛的方向生長，而不是向外，所以每次眨眼都會摩擦角膜或眼白，可能造成疼痛、發紅、流淚，以及眼睛裡有東西的感覺。原因包括眼瞼內翻、受傷，以及眼瞼長期受到刺激。"
+      },
+      "zh-hans": {
+        "term": "倒睫",
+        "aka": [
+          "倒睫毛",
+          "睫毛倒长"
+        ],
+        "short": "睫毛朝眼睛的方向生长，每次眨眼都会刮到眼睛。",
+        "full": "倒睫是指睫毛朝眼睛的方向生长，而不是向外，所以每次眨眼都会摩擦角膜或眼白，可能造成疼痛、发红、流泪，以及眼睛里有东西的感觉。原因包括眼睑内翻、受伤，以及眼睑长期受到刺激。"
+      },
+      "matches": {
+        "en": [
+          "ingrown eyelashes",
+          "ingrown eyelash",
+          "trichiasis"
+        ],
+        "zh-hant": [
+          "倒睫毛",
+          "倒睫"
+        ],
+        "zh-hans": [
+          "倒睫毛",
+          "倒睫"
+        ]
+      },
+      "where": [
+        "copy/en.json › metaDesc",
+        "copy/en.json › ortho",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › ortho",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › ortho",
+        "drafts/en.json › eye-rubbing",
+        "drafts/en.json › ingrown-eyelashes",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/zh-hans.json › eye-rubbing",
+        "drafts/zh-hans.json › ingrown-eyelashes",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hant.json › eye-rubbing",
+        "drafts/zh-hant.json › ingrown-eyelashes",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "entropion",
+      "en": {
+        "term": "Entropion",
+        "aka": [
+          "inward-turning eyelid"
+        ],
+        "short": "The eyelid turns inward, so the lashes rub against the eye. It is the opposite of ectropion.",
+        "full": "Entropion is when an eyelid, usually the lower one, turns inward toward the eye. The eyelashes then rub against the eye, causing irritation, redness, tearing and a feeling that something is stuck in it. It is most common in older adults, and correcting the eyelid’s position is what keeps the lashes from rubbing."
+      },
+      "zh-hant": {
+        "term": "眼瞼內翻",
+        "aka": [
+          "眼皮內翻"
+        ],
+        "short": "眼瞼往內翻，讓睫毛摩擦眼睛，和眼瞼外翻正好相反。",
+        "full": "眼瞼內翻是指眼瞼（通常是下眼瞼）往眼睛的方向翻進去，讓睫毛摩擦眼睛，造成刺激、發紅、流淚，以及有東西卡住的感覺。眼瞼內翻在年長者身上最常見，必須矯正眼瞼的位置，睫毛才不會再摩擦眼睛。"
+      },
+      "zh-hans": {
+        "term": "眼睑内翻",
+        "aka": [
+          "眼皮内翻"
+        ],
+        "short": "眼睑向内翻，让睫毛摩擦眼睛，和眼睑外翻正好相反。",
+        "full": "眼睑内翻是指眼睑（通常是下眼睑）朝眼睛的方向翻进去，让睫毛摩擦眼睛，造成刺激、发红、流泪，以及有东西卡住的感觉。眼睑内翻在老年人中最常见，必须矫正眼睑的位置，睫毛才不会再摩擦眼睛。"
+      },
+      "matches": {
+        "en": [
+          "entropion"
+        ],
+        "zh-hant": [
+          "眼瞼內翻"
+        ],
+        "zh-hans": [
+          "眼睑内翻"
+        ]
+      },
+      "where": [
+        "drafts/en.json › ectropion",
+        "drafts/zh-hans.json › ectropion",
+        "drafts/zh-hans.json › ingrown-eyelashes",
+        "drafts/zh-hant.json › ectropion",
+        "drafts/zh-hant.json › ingrown-eyelashes"
+      ]
+    },
+    {
+      "id": "ectropion",
+      "en": {
+        "term": "Ectropion",
+        "aka": [
+          "outward-turning eyelid",
+          "droopy lower eyelid"
+        ],
+        "short": "The lower eyelid sags or turns outward, away from the eye, which can leave the eye dry, red and watery.",
+        "full": "Ectropion is when the lower eyelid sags or turns outward, away from the eye, so its pink inner lining may show. Because the lid no longer rests against the eye, tears can’t drain properly and part of the eye is left open to the air, which can cause dryness, redness and watering. It is most common in older adults, as eyelid tissue loosens with age."
+      },
+      "zh-hant": {
+        "term": "眼瞼外翻",
+        "aka": [
+          "眼皮外翻"
+        ],
+        "short": "下眼瞼鬆弛或往外翻、離開眼睛，可能讓眼睛乾澀、發紅又流淚。",
+        "full": "眼瞼外翻是指下眼瞼鬆弛或往外翻、離開眼睛，可能露出眼瞼內側粉紅色的結膜。因為眼瞼不再貼著眼睛，淚水無法正常排出，部分眼睛表面也會暴露在空氣中，造成乾澀、發紅和流淚。眼瞼外翻在年長者身上最常見，因為眼瞼組織會隨年齡變得鬆弛。"
+      },
+      "zh-hans": {
+        "term": "眼睑外翻",
+        "aka": [
+          "眼皮外翻"
+        ],
+        "short": "下眼睑松弛或向外翻、离开眼睛，可能让眼睛干涩、发红又流泪。",
+        "full": "眼睑外翻是指下眼睑松弛或向外翻、离开眼睛，可能露出眼睑内侧粉红色的结膜。因为眼睑不再贴着眼睛，泪水无法正常排出，部分眼睛表面也会暴露在空气中，造成干涩、发红和流泪。眼睑外翻在老年人中最常见，因为眼睑组织会随年龄变得松弛。"
+      },
+      "matches": {
+        "en": [
+          "ectropion"
+        ],
+        "zh-hant": [
+          "眼瞼外翻"
+        ],
+        "zh-hans": [
+          "眼睑外翻"
+        ]
+      },
+      "where": [
+        "drafts/en.json › ectropion",
+        "drafts/zh-hans.json › blocked-tear-ducts",
+        "drafts/zh-hans.json › ectropion",
+        "drafts/zh-hant.json › blocked-tear-ducts",
+        "drafts/zh-hant.json › ectropion"
+      ]
+    },
+    {
+      "id": "calcium-deposits",
+      "en": {
+        "term": "Calcium deposits (conjunctival concretions)",
+        "aka": [
+          "eye stones",
+          "conjunctival concretions",
+          "conjunctival stones"
+        ],
+        "short": "Tiny white or yellow spots under the inner eyelid. Most cause no trouble, but some feel like sand in the eye.",
+        "full": "Calcium deposits are tiny white or yellow spots that form under the conjunctiva, the thin lining inside the eyelids, after long-term irritation. Despite the name, they are usually made mostly of fats and proteins rather than calcium. Most cause no symptoms, but one that pokes through the surface can feel like sand in the eye and may need to be removed by an eye doctor."
+      },
+      "zh-hant": {
+        "term": "眼結石",
+        "aka": [
+          "結膜結石",
+          "鈣質沉積"
+        ],
+        "short": "眼瞼內側細小的白色或黃色顆粒。多數沒有症狀，有些會讓眼睛像有沙子。",
+        "full": "眼結石是眼瞼內側結膜底下細小的白色或黃色顆粒，通常是結膜長期受到刺激後形成的。雖然叫做結石，眼結石通常不是鈣質形成的，主要成分是脂肪和蛋白質。多數眼結石沒有症狀，但突出結膜表面時，可能讓眼睛像有沙子一樣不舒服，需要由醫師挑除。"
+      },
+      "zh-hans": {
+        "term": "眼结石",
+        "aka": [
+          "结膜结石",
+          "钙质沉积"
+        ],
+        "short": "眼睑内侧细小的白色或黄色颗粒。多数没有症状，有些会让眼睛像进了沙子。",
+        "full": "眼结石是眼睑内侧结膜下面细小的白色或黄色颗粒，通常是结膜长期受到刺激后形成的。虽然叫做结石，眼结石通常不是钙质形成的，主要成分是脂肪和蛋白质。多数眼结石没有症状，但突出结膜表面时，可能让眼睛像进了沙子一样不舒服，需要由医生挑除。"
+      },
+      "matches": {
+        "en": [
+          "calcium deposits",
+          "calcium deposit",
+          "conjunctival concretions"
+        ],
+        "zh-hant": [
+          "眼結石",
+          "結膜結石",
+          "鈣質沉積"
+        ],
+        "zh-hans": [
+          "眼结石",
+          "结膜结石",
+          "钙质沉积"
+        ]
+      },
+      "where": [
+        "copy/en.json › metaDesc",
+        "copy/en.json › ortho",
+        "copy/zh-hans.json › metaDesc",
+        "copy/zh-hans.json › ortho",
+        "copy/zh-hant.json › metaDesc",
+        "copy/zh-hant.json › ortho",
+        "drafts/en.json › calcium-deposits",
+        "drafts/en.json › red-irritated-eyes",
+        "drafts/zh-hans.json › calcium-deposits",
+        "drafts/zh-hans.json › red-irritated-eyes",
+        "drafts/zh-hant.json › calcium-deposits",
+        "drafts/zh-hant.json › red-irritated-eyes",
+        "old-pages.json › eye-surface"
+      ]
+    },
+    {
+      "id": "blocked-tear-duct",
+      "en": {
+        "term": "Blocked tear duct",
+        "aka": [
+          "tear duct blockage",
+          "watery eye",
+          "nasolacrimal duct obstruction"
+        ],
+        "short": "When the tiny drain that carries tears from the eye into the nose is narrow or blocked, so tears spill over.",
+        "full": "Tears normally drain through tiny openings at the inner corners of the eyelids, then through small canals and a duct into the nose. When any part of this drain is narrow or blocked, tears pool and spill onto the cheek, and the eye can get sticky or infected more easily. It is common in newborns and often clears up on its own, and in adults it often comes with age."
+      },
+      "zh-hant": {
+        "term": "淚管阻塞",
+        "aka": [
+          "鼻淚管阻塞",
+          "淚道阻塞"
+        ],
+        "short": "把淚水從眼睛排到鼻子的細小管道變窄或阻塞，淚水就會流出眼外。",
+        "full": "淚水平常會從眼瞼內角的細小開口排出，經過小管和鼻淚管流進鼻子。這條排水管道任何一段變窄或阻塞，淚水就會積在眼睛裡、流到臉頰上，眼睛也比較容易黏黏的或受到感染。淚管阻塞在新生兒很常見，常會自行改善；成人則常和年齡增長有關。"
+      },
+      "zh-hans": {
+        "term": "泪管阻塞",
+        "aka": [
+          "鼻泪管阻塞",
+          "泪道阻塞"
+        ],
+        "short": "把泪水从眼睛排到鼻子的细小管道变窄或堵塞，泪水就会流出眼外。",
+        "full": "泪水平时会从眼睑内角的细小开口排出，经过小管和鼻泪管流进鼻子。这条排水管道任何一段变窄或堵塞，泪水就会积在眼睛里、流到脸颊上，眼睛也比较容易黏黏的或受到感染。泪管阻塞在新生儿中很常见，常会自行好转；成人则常和年龄增长有关。"
+      },
+      "matches": {
+        "en": [
+          "blocked tear duct",
+          "blocked tear ducts"
+        ],
+        "zh-hant": [
+          "淚管阻塞",
+          "鼻淚管阻塞"
+        ],
+        "zh-hans": [
+          "泪管阻塞",
+          "鼻泪管阻塞"
+        ]
+      },
+      "note": "\"Tear duct blockage procedure\" / 淚管阻塞術 / 泪管阻塞术 on How it works is a treatment, not the condition (it may mean deliberately plugging the drain for dry eye). It is in matchRules.exclude so it does not get this definition; confirm with the practice what that service is.",
+      "where": [
+        "drafts/en.json › blocked-tear-ducts",
+        "drafts/zh-hans.json › blocked-tear-ducts",
+        "drafts/zh-hant.json › blocked-tear-ducts",
+        "old-pages.json › eye-surface"
+      ]
+    }
+  ]
+}
