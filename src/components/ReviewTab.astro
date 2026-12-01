@@ -55,6 +55,7 @@ const CSS = `
             <ul>{items.pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
           </details>
         </li>
+        <li data-rt-item="log"><a href={items.log.href}>{items.log.label}</a><span class="c-rt-note">{items.log.note}</span></li>
       </ul>
     </div>
   </div>

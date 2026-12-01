@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Feedback log</title>
+  <style>
+    body{margin:0;background:#fafafa;color:#222;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+    h1{margin:0 0 4px;font-size:26px}
+    .lead{margin:0 0 20px;color:#444}
+    .counts{margin:0 0 16px;font-weight:600}
+    .state{padding:12px;border:1px solid #ddd;border-radius:8px;background:#fff}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ddd}
+    th,td{padding:10px 12px;border-bottom:1px solid #e5e5e5;text-align:left;vertical-align:top}
+    th{font-size:14px;background:#f1eef6;color:#3d1d5c}
+    td.text{white-space:pre-wrap;overflow-wrap:anywhere}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+    .open{background:#fff4d6;color:#7a4b00}
+    .done{background:#e3f4ea;color:#1d6b3c}
+    .note{display:block;margin-top:4px;font-size:14px;color:#444}
+    .pin{font-size:13px;color:#5b2a86}
+    tr.addressed td{color:#555}
+    a{color:#5b2a86}
+    @media (max-width:700px){
+      table,thead,tbody,tr,th,td{display:block}
+      thead{position:absolute;left:-9999px}
+      tr{border-bottom:1px solid #ddd;padding:8px 0}
+      td{border:0;padding:4px 12px}
+      td::before{content:attr(data-label) ": ";font-weight:600;color:#3d1d5c}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Feedback log</h1>
+    <p class="lead">Every comment left with the purple Feedback tab, on every page. Once we fix something, its comment
+      disappears from the page and stays here, marked “Addressed” with the date. <a href="/en/">Back to the site</a></p>
+    <p class="counts" id="log-counts" hidden></p>
+    <p class="state" id="log-state">Loading comments…</p>
+    <table id="log-table" hidden>
+      <thead><tr><th scope="col">Page</th><th scope="col">Comment</th><th scope="col">Made</th><th scope="col">Status</th></tr></thead>
+      <tbody id="log-body"></tbody>
+    </table>
+  </main>
+  <script type="module" src="/_review/comments-log.js"></script>
+</body>
+</html>

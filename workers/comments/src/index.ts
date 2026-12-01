@@ -5,6 +5,9 @@ export interface Env {
   ALLOWED_ORIGIN: string;
   // "true" turns booking requests on. Off while the site books by phone only (N-24).
   BOOKING_ENABLED?: string;
+  // Secret (wrangler secret put RESOLVE_TOKEN): lets us, not reviewers, mark a comment addressed.
+  // Unset means POST /comments/resolve always answers 401.
+  RESOLVE_TOKEN?: string;
 }
 
 interface Comment {
@@ -12,6 +15,27 @@ interface Comment {
   createdAt: string;
   xPercent?: number;
   yPercent?: number;
+  // Set once the comment has been addressed (POST /comments/resolve). Never removed; the comment stays in KV.
+  resolvedAt?: string;
+  resolvedNote?: string;
+}
+
+// The questions page's answers thread holds Dr. Woo's answers, not feedback: never marked addressed.
+const ANSWERS_PAGE = 'en/questions/answers';
+const MAX_NOTE = 500;
+
+function json(body: unknown, status: number, headers: Record<string, string>) {
+  return new Response(JSON.stringify(body), { status, headers: { ...headers, 'Content-Type': 'application/json' } });
+}
+
+// Constant-time comparison, so the token can't be guessed a character at a time from response timings.
+export function tokenMatches(given: string | null, expected: string | undefined): boolean {
+  if (!given || !expected) return false;
+  const a = new TextEncoder().encode(given);
+  const b = new TextEncoder().encode(expected);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a[i] ?? 0) ^ (b[i] ?? 0);
+  return diff === 0;
 }
 
 // Comment keys are `<concept folder>:<page>`; concept folders start with A–E. Anything else
@@ -90,6 +114,60 @@ export default {
         status: 200,
         headers: { ...headers, 'Content-Type': 'application/json' },
       });
+    }
+
+    // Every comment in one concept, across all its pages, newest first, each with its page:
+    // the review copy's comments log (public/_review/comments.html). Read-only, like GET /comments.
+    if (request.method === 'GET' && url.pathname === '/comments/all') {
+      const concept = url.searchParams.get('concept');
+      if (!concept || !CONCEPT.test(concept)) return json({ error: 'concept query param is required' }, 400, headers);
+      const all: (Comment & { page: string })[] = [];
+      let cursor: string | undefined;
+      do {
+        const listed = await env.COMMENTS_KV.list({ prefix: `${concept}:`, cursor });
+        for (const { name } of listed.keys) {
+          const raw = await env.COMMENTS_KV.get(name);
+          const page = name.slice(concept.length + 1);
+          for (const c of raw ? (JSON.parse(raw) as Comment[]) : []) all.push({ ...c, page });
+        }
+        cursor = listed.list_complete ? undefined : listed.cursor;
+      } while (cursor);
+      all.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      return json({ comments: all }, 200, headers);
+    }
+
+    // Marks one comment addressed (or open again, with reopen: true). Ours only: needs the RESOLVE_TOKEN secret
+    // as a Bearer token (scripts/review-comments.mjs). The comment is found by its page and createdAt and kept.
+    if (request.method === 'POST' && url.pathname === '/comments/resolve') {
+      const auth = request.headers.get('Authorization');
+      if (!tokenMatches(auth?.startsWith('Bearer ') ? auth.slice(7) : null, env.RESOLVE_TOKEN)) {
+        return json({ error: 'unauthorized' }, 401, headers);
+      }
+      const body = await request.json<{ concept?: string; page?: string; createdAt?: string; note?: string; reopen?: boolean }>();
+      const concept = body.concept?.trim();
+      const page = body.page?.trim();
+      const createdAt = body.createdAt?.trim();
+      if (!concept || !page || !createdAt || !CONCEPT.test(concept)) {
+        return json({ error: 'concept, page, and createdAt are required' }, 400, headers);
+      }
+      if (page === ANSWERS_PAGE) return json({ error: 'the answers thread is not feedback' }, 400, headers);
+      const key = `${concept}:${page}`;
+      const raw = await env.COMMENTS_KV.get(key);
+      const comments: Comment[] = raw ? JSON.parse(raw) : [];
+      const matches = comments.filter((c) => c.createdAt === createdAt);
+      if (matches.length !== 1) return json({ error: matches.length ? 'more than one comment has that time' : 'comment not found' }, 404, headers);
+      const target = matches[0];
+      if (body.reopen) {
+        delete target.resolvedAt;
+        delete target.resolvedNote;
+      } else {
+        target.resolvedAt = new Date().toISOString();
+        const note = body.note?.trim().slice(0, MAX_NOTE);
+        if (note) target.resolvedNote = note;
+        else delete target.resolvedNote;
+      }
+      await env.COMMENTS_KV.put(key, JSON.stringify(comments));
+      return json(target, 200, headers);
     }
 
     if (request.method === 'POST' && url.pathname === '/booking') {
