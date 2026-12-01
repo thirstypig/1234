@@ -8,7 +8,7 @@
       "metaTitle": "Ortho-K for kids: answers to parents’ questions · 1234 Ortho-K Vision Care",
       "description": "Answers to the questions parents ask about Ortho-K for children at 1234 Ortho-K Vision Care in Alhambra: age, lenses, cost and safety.",
       "summary": "A full page of parent questions about Ortho-K, for Google searches and phone calls.",
-      "check": "Does each answer match what you tell parents on the phone? Six of the seven answers need a detail from you.",
+      "check": "Does each answer match what you tell parents on the phone? Six of the seven answers need a detail from you. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Parents ask us many good questions before their child starts Ortho-K. Here are answers to some of them.",
       "sections": [
         {
@@ -90,6 +90,14 @@
         "Q4",
         "Q5",
         "Q6"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-faq.svg",
+          "alt": {
+            "en": "Drawing of a girl raising her hand next to a question mark"
+          }
+        }
       ]
     },
     {
@@ -179,6 +187,12 @@
         "Q7",
         "Q8",
         "Q9"
+      ],
+      "images": [
+        {
+          "src": "legacy:1234orthok-com-043.jpg",
+          "altKey": "ortho.examAlt"
+        }
       ]
     },
     {
@@ -189,7 +203,7 @@
       "metaTitle": "Ortho-K cost and insurance in Alhambra, CA · 1234 Ortho-K Vision Care",
       "description": "Ortho-K cost and insurance in Alhambra: what a fitting includes, follow-up visits, replacement lenses, and what to ask about insurance and payment.",
       "summary": "What a fitting includes, replacement lenses, insurance and payment.",
-      "check": "A note for Dr. Woo: the insurance and payment-plan sentence was removed from the site earlier. Parents often search for cost and insurance before they call, so please look at the topic again. First, whether you want cost and insurance on the site at all. If yes, the fee details in Q3, Q4 and Q10 to Q12. Nothing here goes live unless you approve it.",
+      "check": "A note for Dr. Woo: the insurance and payment-plan sentence was removed from the site earlier. Parents often search for cost and insurance before they call, so please look at the topic again. First, whether you want cost and insurance on the site at all. If yes, the fee details in Q3, Q4 and Q10 to Q12. Nothing here goes live unless you approve it. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Here’s what an Ortho-K fitting includes, how follow-up visits and replacement lenses work, and what to ask about insurance and payment before you book.",
       "sections": [
         {
@@ -261,6 +275,14 @@
         "Q10",
         "Q11",
         "Q12"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-cost-insurance.svg",
+          "alt": {
+            "en": "Drawing of a calendar and a phone"
+          }
+        }
       ]
     },
     {
@@ -345,6 +367,12 @@
       "questions": [
         "Q13",
         "Q14"
+      ],
+      "images": [
+        {
+          "src": "legacy:1234orthok-com-011.jpg",
+          "altKey": "about.gallery.frontDesk"
+        }
       ]
     },
     {
@@ -355,7 +383,7 @@
       "metaTitle": "Our Walnut, CA eye clinic: address and how to book · 1234 Ortho-K Vision Care",
       "description": "Our Walnut eye clinic is at 20265 Valley Blvd., #E, Walnut, CA 91789. Booking is by phone: call (800) 991-8881 and ask for the Walnut clinic.",
       "summary": "A page for the Walnut clinic: address, phone, booking by phone, and services.",
-      "check": "Parking at Valley Blvd., and which services families can book at Walnut.",
+      "check": "Parking at Valley Blvd., and which services families can book at Walnut. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Visit us at 20265 Valley Blvd., #E, in Walnut. Call (800) 991-8881 to book.",
       "sections": [
         {
@@ -418,6 +446,14 @@
       "questions": [
         "Q15",
         "Q16"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-walnut.svg",
+          "alt": {
+            "en": "Drawing of a small clinic building with a map pin"
+          }
+        }
       ]
     },
     {
@@ -516,6 +552,16 @@
         "Q18",
         "Q19",
         "Q20"
+      ],
+      "images": [
+        {
+          "src": "legacy:1234orthok-com-003.jpg",
+          "altKey": "doctor.photoAlt"
+        },
+        {
+          "src": "legacy:1234orthok-com-074.jpg",
+          "altKey": "about.teamAlt"
+        }
       ]
     },
     {
@@ -618,6 +664,14 @@
         "Q6",
         "Q21",
         "Q22"
+      ],
+      "images": [
+        {
+          "src": "art:type-refractive.webp",
+          "alt": {
+            "en": "Drawing from our amblyopia poster: a boy squints through strong glasses"
+          }
+        }
       ]
     },
     {
@@ -831,6 +885,12 @@
         "Q4",
         "Q25",
         "Q26"
+      ],
+      "images": [
+        {
+          "src": "art:aftercare-flyer-zh-hant.webp",
+          "altKey": "aftercare.flyerAlt"
+        }
       ]
     },
     {
@@ -993,6 +1053,16 @@
         "Q27",
         "Q28",
         "Q29"
+      ],
+      "images": [
+        {
+          "src": "art:checkup-yearly.webp",
+          "alt": {
+            "en": "Drawing from our amblyopia poster: a boy covers one eye while a doctor points to an eye chart",
+            "zh-hant": "插圖（取自本診所的弱視海報）：男孩遮住一隻眼睛，醫師指著視力表",
+            "zh-hans": "插图（取自本诊所的弱视海报）：男孩遮住一只眼睛，医生指着视力表"
+          }
+        }
       ]
     },
     {
@@ -1131,6 +1201,12 @@
         "Q2",
         "Q27",
         "Q30"
+      ],
+      "images": [
+        {
+          "src": "legacy:1234orthok-com-043.jpg",
+          "altKey": "ortho.examAlt"
+        }
       ]
     },
     {
@@ -1144,7 +1220,7 @@
       "metaTitle": "How long does Ortho-K last? What happens if you stop · 1234 Ortho-K Vision Care",
       "description": "Why Ortho-K lenses are worn every night, what a missed night means, how long children stay on Ortho-K, and how to stop with Dr. Woo’s help.",
       "summary": "Ortho-K track: why the effect is temporary and the lenses are worn nightly, what a missed night means, how long families keep going, and how to stop with Dr. Woo’s help.",
-      "check": "Are the answers on missed nights and stopping how you explain them (Q5)? How long do children usually stay on Ortho-K (Q31, new)? Nothing here says how a prescription changes after stopping; that waits on the attorney (Q6).",
+      "check": "Are the answers on missed nights and stopping how you explain them (Q5)? How long do children usually stay on Ortho-K (Q31, new)? Nothing here says how a prescription changes after stopping; that waits on the attorney (Q6). Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Ortho-K gives clear vision through the day, but only while your child keeps wearing the lenses at night. Here’s what that means day to day, over the years, and if your family decides to stop.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -1263,6 +1339,16 @@
         "Q6",
         "Q27",
         "Q31"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-stopping.svg",
+          "alt": {
+            "en": "Drawing of a girl holding a lens case next to a calendar",
+            "zh-hant": "插圖：女孩拿著鏡片盒，站在月曆旁",
+            "zh-hans": "插图：女孩拿着镜片盒，站在日历旁"
+          }
+        }
       ]
     },
     {
@@ -1276,7 +1362,7 @@
       "metaTitle": "Ortho-K for teens: what to know before starting · 1234 Ortho-K Vision Care",
       "description": "Teens can take on more of the Ortho-K routine themselves. What changes for teens: lens care, sleep, makeup, sleepovers, sports and driving.",
       "summary": "Ortho-K track: what changes when a teen starts Ortho-K: who does the lens care, sleep schedules, makeup and late nights, sleepovers and sports, and the driver’s license vision test.",
-      "check": "Is it right that teens can usually handle their own lenses (Q2)? How many hours of sleep with the lenses in are needed (Q33, new)? What should a teen do about the driver’s license vision test (Q32, new)?",
+      "check": "Is it right that teens can usually handle their own lenses (Q2)? How many hours of sleep with the lenses in are needed (Q33, new)? What should a teen do about the driver’s license vision test (Q32, new)? Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Teens can start Ortho-K too, and they can do more of the work themselves. That’s a plus, but teen life brings its own challenges: late nights, sleepovers and busy schedules. Here’s what to expect.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -1388,6 +1474,16 @@
         "Q27",
         "Q32",
         "Q33"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-teens.svg",
+          "alt": {
+            "en": "Drawing of a teenager holding a phone",
+            "zh-hant": "插圖：拿著手機的青少年",
+            "zh-hans": "插图：拿着手机的青少年"
+          }
+        }
       ]
     },
     {
@@ -1401,7 +1497,7 @@
       "metaTitle": "Ortho-K at summer camp, sleepovers and on trips · 1234 Ortho-K Vision Care",
       "description": "A packing list and simple rules for Ortho-K away from home: sleepovers, summer camp, flights and time zones, and what to do if something goes wrong.",
       "summary": "Ortho-K track: keeping the routine going away from home, a packing list, sleepovers, summer camp, flights and time zones, and what to do if a lens is lost or an eye gets red on a trip.",
-      "check": "Should a child keep wearing the lenses at camp, or may they take a break; is skipping one night at a sleepover fine; when do lenses go in after a time-zone change (Q34, new)? Does the office give travel-size solutions (Q34)? Q4 and Q5 are shared.",
+      "check": "Should a child keep wearing the lenses at camp, or may they take a break; is skipping one night at a sleepover fine; when do lenses go in after a time-zone change (Q34, new)? Does the office give travel-size solutions (Q34)? Q4 and Q5 are shared. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "A night away doesn’t have to break your child’s Ortho-K routine. With a little packing and planning, the lenses can come along to sleepovers, summer camp and family trips.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -1522,6 +1618,16 @@
         "Q5",
         "Q27",
         "Q34"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-travel.svg",
+          "alt": {
+            "en": "Drawing of a boy with a backpack and a lens case next to a tent at night",
+            "zh-hant": "插圖：男孩背著背包、拿著鏡片盒，站在夜晚的帳篷旁",
+            "zh-hans": "插图：男孩背着背包、拿着镜片盒，站在夜晚的帐篷旁"
+          }
+        }
       ]
     },
     {
@@ -1644,6 +1750,12 @@
         "Q9",
         "Q27",
         "Q35"
+      ],
+      "images": [
+        {
+          "src": "legacy:1234orthok-com-043.jpg",
+          "altKey": "ortho.examAlt"
+        }
       ]
     },
     {
@@ -1657,7 +1769,7 @@
       "metaTitle": "Ortho-K for sports and swimming: what parents should know · 1234 Ortho-K Vision Care",
       "description": "Ortho-K lenses are worn at night, so no lenses are in the eyes during daytime sports. Tips on swimming, eye protection, and what to do after a hit to the eye.",
       "summary": "Ortho-K track: why daytime sports involve no lenses, swimming and the corneal care drops, protecting the eyes, what to do after a hit to the eye, and game days with short nights.",
-      "check": "Is the swimming advice right, and do you recommend swim goggles or sports goggles (Q36, new)? After a hit to the eye, should the lenses stay out until the family has talked with you (Q36)? Q33 (hours of sleep) is shared with the teen guide.",
+      "check": "Is the swimming advice right, and do you recommend swim goggles or sports goggles (Q36, new)? After a hit to the eye, should the lenses stay out until the family has talked with you (Q36)? Q33 (hours of sleep) is shared with the teen guide. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Ortho-K lenses are worn at night and taken out in the morning. That means there are no lenses in your child’s eyes during the school day, at practice or at the game. Here’s what still matters for sports and swimming.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -1780,6 +1892,16 @@
         "Q27",
         "Q33",
         "Q36"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-sports.svg",
+          "alt": {
+            "en": "Drawing of a boy with swim goggles on his head, holding a ball",
+            "zh-hant": "插圖：頭戴泳鏡的男孩拿著一顆球",
+            "zh-hans": "插图：头戴泳镜的男孩拿着一个球"
+          }
+        }
       ]
     },
     {
@@ -1793,7 +1915,7 @@
       "metaTitle": "Ortho-K red eye, pain or blurry vision: when to call · 1234 Ortho-K Vision Care",
       "description": "The warning signs that mean your child should take out their Ortho-K lenses and call us, what to do step by step, and what to tell us when you call.",
       "summary": "Ortho-K track: the warning signs that mean stop and call, what to do step by step, a lens that won’t come out, what to do when the office is closed, and what to tell us on the phone. It doesn’t repeat the care routine.",
-      "check": "Is each step after a warning sign right: keep the lenses out, bring them and the case, no other drops (Q37)? What should families do when the office is closed (Q38)? What should parents do about a lens that won’t come out (Q39)? All three are new.",
+      "check": "Is each step after a warning sign right: keep the lenses out, bring them and the case, no other drops (Q37)? What should families do when the office is closed (Q38)? What should parents do about a lens that won’t come out (Q39)? All three are new. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Ortho-K is a safe choice for children when an eye doctor fits the lenses and your family cares for them exactly as instructed. Still, every parent should know the warning signs, and what to do in the first minutes.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -1919,6 +2041,26 @@
         "Q37",
         "Q38",
         "Q39"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-warning-signs.svg",
+          "alt": {
+            "en": "Drawing of a boy on the phone, calling for help",
+            "zh-hans": "插图：男孩正在打电话求助"
+          },
+          "langs": [
+            "en",
+            "zh-hans"
+          ]
+        },
+        {
+          "src": "art:aftercare-flyer-zh-hant.webp",
+          "altKey": "aftercare.flyerAlt",
+          "langs": [
+            "zh-hant"
+          ]
+        }
       ]
     },
     {
@@ -1932,7 +2074,7 @@
       "metaTitle": "Starting Ortho-K over winter break: how to plan ahead · 1234 Ortho-K Vision Care",
       "description": "Why winter break can be a good time to start Ortho-K: time for the first visits and the adjusting weeks before school, and how to plan ahead.",
       "summary": "Ortho-K track: why winter break can suit a start, the steps before lenses and how to plan them around the holidays, what to do during the break, and what to expect when school starts again.",
-      "check": "How long after the eye exam are lenses ready, how far ahead should families book, and is the office open over the holidays (Q40, new)? Q9, Q12, Q33 and Q35 are shared with other pages.",
+      "check": "How long after the eye exam are lenses ready, how far ahead should families book, and is the office open over the holidays (Q40, new)? Q9, Q12, Q33 and Q35 are shared with other pages. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Starting Ortho-K takes some time: an eye exam, custom lenses, lessons and a few early checks. Winter break gives your family that time without missing school. Here’s how to plan it.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -2042,6 +2184,16 @@
         "Q33",
         "Q35",
         "Q40"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-winter-break.svg",
+          "alt": {
+            "en": "Drawing of a girl in a scarf next to a calendar, with snowflakes",
+            "zh-hant": "插圖：圍著圍巾的女孩站在月曆旁，周圍飄著雪花",
+            "zh-hans": "插图：围着围巾的女孩站在日历旁，周围飘着雪花"
+          }
+        }
       ]
     },
     {
@@ -2203,6 +2355,16 @@
         "Q28",
         "Q38",
         "Q50"
+      ],
+      "images": [
+        {
+          "src": "art:cause-strabismus.webp",
+          "alt": {
+            "en": "Drawing from our amblyopia poster: a magnifying glass looks closely at a girl’s face",
+            "zh-hant": "插圖（取自本診所的弱視海報）：放大鏡仔細查看女孩的臉",
+            "zh-hans": "插图（取自本诊所的弱视海报）：放大镜仔细查看女孩的脸"
+          }
+        }
       ]
     },
     {
@@ -2337,6 +2499,16 @@
         "Q27",
         "Q51",
         "Q52"
+      ],
+      "images": [
+        {
+          "src": "art:type-strabismic.webp",
+          "alt": {
+            "en": "Drawing from our amblyopia poster: a boy whose eyes point in slightly different directions",
+            "zh-hant": "插圖（取自本診所的弱視海報）：男孩的兩隻眼睛看向略微不同的方向",
+            "zh-hans": "插图（取自本诊所的弱视海报）：男孩的两只眼睛看向略微不同的方向"
+          }
+        }
       ]
     },
     {
@@ -2350,7 +2522,7 @@
       "metaTitle": "Screen time and kids’ eyes: habits that help · 1234 Ortho-K Vision Care",
       "description": "Simple habits that make screen time easier on children’s eyes, such as regular breaks, a comfortable distance and good light, plus signs to mention at the exam.",
       "summary": "Children’s vision track: everyday habits that make screen time more comfortable for children’s eyes, ideas for a family plan, and signs to bring up at the yearly exam. No claims about screens and nearsightedness.",
-      "check": "Are you comfortable recommending the “20-20-20” break rule and the other habits? Is there anything you’d add about screens and nearsightedness? One question is new (Q53); Q22, Q27 and Q50 are shared.",
+      "check": "Are you comfortable recommending the “20-20-20” break rule and the other habits? Is there anything you’d add about screens and nearsightedness? One question is new (Q53); Q22, Q27 and Q50 are shared. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Screens are part of school and play. You don’t have to ban them, but a few simple habits can make screen time more comfortable for your child’s eyes.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -2486,6 +2658,16 @@
         "Q27",
         "Q50",
         "Q53"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-screen-time-habits.svg",
+          "alt": {
+            "en": "Drawing of a boy with a tablet next to a window with the sun and a tree",
+            "zh-hant": "插圖：男孩拿著平板電腦，旁邊的窗外有太陽和樹",
+            "zh-hans": "插图：男孩拿着平板电脑，旁边的窗外有太阳和树"
+          }
+        }
       ]
     },
     {
@@ -2499,7 +2681,7 @@
       "metaTitle": "Do kids need sunglasses? UV protection for children’s eyes · 1234 Ortho-K Vision Care",
       "description": "How to choose sunglasses that protect children’s eyes from UV light, plus hats, shade and other simple sun-safety habits for kids of every age.",
       "summary": "Children’s vision track: why children’s eyes need sun protection, what to look for in kids’ sunglasses, other sun-safety habits, and notes for children who wear glasses or Ortho-K lenses. General guidance, no brands.",
-      "check": "Is this sun-safety guidance what you’d tell parents, and does the practice offer prescription sunglasses for children? One question is new (Q54), and Q38 (urgent and after-hours problems) is shared; Q27 is shared.",
+      "check": "Is this sun-safety guidance what you’d tell parents, and does the practice offer prescription sunglasses for children? One question is new (Q54), and Q38 (urgent and after-hours problems) is shared; Q27 is shared. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Children spend a lot of time outside, and their eyes need sun protection just like their skin. Here’s what to look for in kids’ sunglasses, and other simple ways to protect their eyes.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -2626,6 +2808,16 @@
         "Q27",
         "Q38",
         "Q54"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-kids-sunglasses.svg",
+          "alt": {
+            "en": "Drawing of a girl wearing sunglasses and waving under the sun",
+            "zh-hant": "插圖：戴著太陽眼鏡的女孩在陽光下揮手",
+            "zh-hans": "插图：戴着太阳镜的女孩在阳光下挥手"
+          }
+        }
       ]
     },
     {
@@ -2763,6 +2955,16 @@
         "Q27",
         "Q29",
         "Q55"
+      ],
+      "images": [
+        {
+          "src": "art:amblyopia-check.webp",
+          "alt": {
+            "en": "Drawing from our amblyopia poster: a boy covers one eye in front of an eye chart",
+            "zh-hant": "插圖（取自本診所的弱視海報）：男孩在視力表前遮住一隻眼睛",
+            "zh-hans": "插图（取自本诊所的弱视海报）：男孩在视力表前遮住一只眼睛"
+          }
+        }
       ]
     },
     {
@@ -2893,6 +3095,23 @@
         "Q27",
         "Q28",
         "Q56"
+      ],
+      "images": [
+        {
+          "src": "art:poster-causes-en.webp",
+          "altKey": "documents.causesAlt",
+          "langs": [
+            "en"
+          ]
+        },
+        {
+          "src": "art:poster-causes-zh-hant.webp",
+          "altKey": "documents.causesAlt",
+          "langs": [
+            "zh-hant",
+            "zh-hans"
+          ]
+        }
       ]
     },
     {
@@ -2906,7 +3125,7 @@
       "metaTitle": "Why does my child rub their eyes so much? · 1234 Ortho-K Vision Care",
       "description": "Why children rub their eyes, from tiredness and allergies to dry eyes and trouble seeing, what helps at home, and when to book an exam or call right away.",
       "summary": "Children’s vision track: common reasons children rub their eyes, why frequent rubbing is worth stopping (including for Ortho-K wearers), what helps at home, and when to book an exam or call right away.",
-      "check": "Are these the reasons and warning signs you want parents to know, and what should parents do first for itchy, allergic eyes? One question is new (Q57), and Q38 (urgent and after-hours problems) is shared; Q22 and Q27 are shared.",
+      "check": "Are these the reasons and warning signs you want parents to know, and what should parents do first for itchy, allergic eyes? One question is new (Q57), and Q38 (urgent and after-hours problems) is shared; Q22 and Q27 are shared. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Every child rubs their eyes sometimes, especially when tired. But frequent rubbing can be a sign of itchy, dry or irritated eyes, or of a vision problem. Here’s what can cause it and when to have it checked.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3041,6 +3260,16 @@
         "Q27",
         "Q38",
         "Q57"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-eye-rubbing.svg",
+          "alt": {
+            "en": "Drawing of a boy rubbing one eye with his hand",
+            "zh-hant": "插圖：男孩用手揉一隻眼睛",
+            "zh-hans": "插图：男孩用手揉一只眼睛"
+          }
+        }
       ]
     },
     {
@@ -3054,7 +3283,7 @@
       "metaTitle": "Dry, itchy eyes in winter: causes and what to try at home · 1234 Ortho-K Vision Care",
       "description": "Why eyes feel dry and itchy in winter, simple things to try at home, signs it’s time for an eye exam, and how we check for dry eye.",
       "summary": "Family eye health guide: why eyes get dry and itchy in winter, home tips, when to book a visit, and the dry eye services listed on How it works.",
-      "check": "Are the home tips and the “when to get checked” signs ones you’re comfortable giving? Two questions are new (Q70, Q76).",
+      "check": "Are the home tips and the “when to get checked” signs ones you’re comfortable giving? Two questions are new (Q70, Q76). Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Cold, windy air outside and heated air inside can leave eyes dry, gritty and itchy. Here’s why it happens, simple things to try at home, and when it’s time to have your eyes checked.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3210,6 +3439,16 @@
         "Q27",
         "Q70",
         "Q76"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-dry-eyes-winter.svg",
+          "alt": {
+            "en": "Drawing of a man holding an eye-drop bottle, with snowflakes around him",
+            "zh-hant": "插圖：手拿眼藥水的男士，周圍飄著雪花",
+            "zh-hans": "插图：手拿眼药水的男士，周围飘着雪花"
+          }
+        }
       ]
     },
     {
@@ -3223,7 +3462,7 @@
       "metaTitle": "Ingrown eyelashes: symptoms, causes and when to get checked · 1234 Ortho-K Vision Care",
       "description": "What ingrown eyelashes are, why they hurt, signs in adults and children, what not to do at home, and when to have them checked.",
       "summary": "Family eye health guide: ingrown eyelashes (one of the eye-surface problems on Eye Surface Therapy), their causes and signs, and when to call us.",
-      "check": "Is the treatment section right for how you handle ingrown eyelashes, and do you want the paragraph on young children kept? Two questions are new (Q71, Q79).",
+      "check": "Is the treatment section right for how you handle ingrown eyelashes, and do you want the paragraph on young children kept? Two questions are new (Q71, Q79). Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "An eyelash that grows toward the eye instead of away from it can scratch the eye with every blink. Here’s what causes it, the signs to watch for in adults and children, and when to have it checked.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3365,6 +3604,16 @@
         "Q27",
         "Q71",
         "Q79"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ingrown-eyelashes.svg",
+          "alt": {
+            "en": "Drawing of a doctor using a magnifying glass to look at a girl’s eye",
+            "zh-hant": "插圖：醫師用放大鏡查看女孩的眼睛",
+            "zh-hans": "插图：医生用放大镜查看女孩的眼睛"
+          }
+        }
       ]
     },
     {
@@ -3378,7 +3627,7 @@
       "metaTitle": "Something in your eye that won’t come out: what to do · 1234 Ortho-K Vision Care",
       "description": "What to do when something gets in your eye: when to call 911, how to rinse a chemical splash, what not to do, and when to see us.",
       "summary": "Family eye health guide, safety first: emergencies and chemical splashes, what not to do, how to rinse out dust or an eyelash, and when to call us.",
-      "check": "Is the emergency advice (911, rinsing, Poison Control) what you want families to follow, and what should they do after hours? One question is new (Q73), and Q38 (urgent and after-hours problems) is shared.",
+      "check": "Is the emergency advice (911, rinsing, Poison Control) what you want families to follow, and what should they do after hours? One question is new (Q73), and Q38 (urgent and after-hours problems) is shared. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Dust, an eyelash or a bit of sand in the eye is common and usually washes out. Here’s what to do first, what not to do, and when to call us or get emergency care.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3521,6 +3770,16 @@
         "Q27",
         "Q38",
         "Q73"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-something-in-eye.svg",
+          "alt": {
+            "en": "Drawing of a woman squinting and shielding her eyes from wind and dust",
+            "zh-hant": "插圖：女士瞇著眼，用手擋住吹來的風沙",
+            "zh-hans": "插图：女士眯着眼，用手挡住吹来的风沙"
+          }
+        }
       ]
     },
     {
@@ -3534,7 +3793,7 @@
       "metaTitle": "Red, irritated eyes that won’t go away: when to get checked · 1234 Ortho-K Vision Care",
       "description": "Common causes of red, irritated eyes, warning signs that need care right away, how to keep pink eye from spreading, and when to book an exam.",
       "summary": "Family eye health guide: why eyes turn red, red-eye warning signs, pink eye hygiene, and when redness that won’t clear up needs an exam.",
-      "check": "Are the warning signs right, and does the practice see red eyes and pink eye? Two questions are new (Q74, Q79); Q38 is shared with the “something in my eye” guide.",
+      "check": "Are the warning signs right, and does the practice see red eyes and pink eye? Two questions are new (Q74, Q79); Q38 is shared with the “something in my eye” guide. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Many red eyes get better in a day or two. When the redness lasts, keeps coming back, or comes with pain or blurry vision, it’s time for an eye exam. Here’s what can cause it and what to watch for.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3678,6 +3937,16 @@
         "Q38",
         "Q74",
         "Q79"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-red-irritated-eyes.svg",
+          "alt": {
+            "en": "Drawing of a man holding a tissue to one eye",
+            "zh-hant": "插圖：男士拿著面紙按著一隻眼睛",
+            "zh-hans": "插图：男士拿着纸巾按着一只眼睛"
+          }
+        }
       ]
     },
     {
@@ -3691,7 +3960,7 @@
       "metaTitle": "Eyelid calcium deposits: why your eye feels gritty · 1234 Ortho-K Vision Care",
       "description": "What calcium deposits under the eyelid are, who gets them, why many cause no symptoms, how they are treated, and how to help prevent them.",
       "summary": "Family eye health guide: calcium deposits under the eyelid, based on the Eye Surface Therapy page, minus its statistics: who gets them, symptoms, treatment and prevention.",
-      "check": "This guide follows the Eye Surface Therapy page. Is the treatment description right for your office? One question is new (Q75).",
+      "check": "This guide follows the Eye Surface Therapy page. Is the treatment description right for your office? One question is new (Q75). Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Calcium deposits are tiny white or yellow spots that form under the inside of the eyelid. Many cause no trouble at all. When one grows and rubs the eye, it can feel like sand that won’t wash out.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3838,6 +4107,16 @@
       "questions": [
         "Q27",
         "Q75"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-calcium-deposits.svg",
+          "alt": {
+            "en": "Drawing of a woman blinking, with small specks around her",
+            "zh-hant": "插圖：女士眨著眼，周圍有小顆粒",
+            "zh-hans": "插图：女士眨着眼，周围有小颗粒"
+          }
+        }
       ]
     },
     {
@@ -3851,7 +4130,7 @@
       "metaTitle": "Blocked tear ducts in babies and adults: watery eyes explained · 1234 Ortho-K Vision Care",
       "description": "How tears drain, signs of a blocked tear duct in babies and adults, when it needs care right away, and how blocked tear ducts are treated.",
       "summary": "Family eye health guide: blocked tear ducts in babies and adults, using the tear-duct services on How it works and the treatments on Eye Surface Therapy.",
-      "check": "Which tear-duct treatments are done at the office, and do you see babies for this? One question is new (Q76, shared with the dry eye guide); Q28 is shared with the children’s exam guide, and Q79 with other family guides.",
+      "check": "Which tear-duct treatments are done at the office, and do you see babies for this? One question is new (Q76, shared with the dry eye guide); Q28 is shared with the children’s exam guide, and Q79 with other family guides. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Tears are supposed to drain away. When the drain is narrow or blocked, tears spill over onto the cheek. Here’s how blocked tear ducts show up in babies and adults, and when to have them checked.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -3991,6 +4270,16 @@
         "Q28",
         "Q76",
         "Q79"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-blocked-tear-ducts.svg",
+          "alt": {
+            "en": "Drawing of a mother holding a baby with a tear on its cheek",
+            "zh-hant": "插圖：媽媽抱著臉頰上有淚珠的寶寶",
+            "zh-hans": "插图：妈妈抱着脸颊上有泪珠的宝宝"
+          }
+        }
       ]
     },
     {
@@ -4004,7 +4293,7 @@
       "metaTitle": "Ortho-K for adults: can grown-ups wear overnight lenses? · 1234 Ortho-K Vision Care",
       "description": "How Ortho-K works for adults: lenses worn while you sleep for clear vision during the day, who it may suit, the steps, and how to stay safe.",
       "summary": "Family eye health guide: Ortho-K for parents and other adults, at the Home page’s ages 5–45, with the treatment steps and safety advice from How it works.",
-      "check": "Do you fit Ortho-K for adults, and up to what age? Is the “who it may suit” section right? One question is new (Q77); Q5 is shared with the parent questions, and Q79 with other family guides. The site gives two Ortho-K age ranges (5–45 on Home, 7–18 on How it works); this guide no longer quotes either. Q30 and Q77 settle what it should say.",
+      "check": "Do you fit Ortho-K for adults, and up to what age? Is the “who it may suit” section right? One question is new (Q77); Q5 is shared with the parent questions, and Q79 with other family guides. The site gives two Ortho-K age ranges (5–45 on Home, 7–18 on How it works); this guide no longer quotes either. Q30 and Q77 settle what it should say. Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "Ortho-K isn’t only for children: adults can ask about it too. Here’s how it works for a grown-up, what to expect, and how to find out if it could suit you.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -4139,6 +4428,16 @@
         "Q27",
         "Q77",
         "Q79"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ortho-k-for-adults.svg",
+          "alt": {
+            "en": "Drawing of a mother and her son standing side by side",
+            "zh-hant": "插圖：媽媽和兒子並肩站著",
+            "zh-hans": "插图：妈妈和儿子并肩站着"
+          }
+        }
       ]
     },
     {
@@ -4152,7 +4451,7 @@
       "metaTitle": "Ectropion (eyelid turning outward): signs and treatment · 1234 Ortho-K Vision Care",
       "description": "What ectropion is, the signs of a lower eyelid that sags or turns outward, what causes it, how it’s treated, and when to have it checked.",
       "summary": "Family eye health guide: ectropion (an outward-turning eyelid, listed on Eye Surface Therapy), its signs and causes, and the usual treatments.",
-      "check": "Is eyelid surgery done at the office, or do you refer? Is the treatment section how you’d explain it? Two questions are new (Q78, Q79).",
+      "check": "Is eyelid surgery done at the office, or do you refer? Is the treatment section how you’d explain it? Two questions are new (Q78, Q79). Proposed drawing: the picture on this page is new art drawn in the style of our amblyopia poster. Is it OK to use?",
       "lead": "When a lower eyelid sags or turns outward, it can leave the eye dry, red and watery. Here’s what ectropion is, what causes it, how it’s treated, and when to have it checked.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
@@ -4296,6 +4595,16 @@
         "Q27",
         "Q78",
         "Q79"
+      ],
+      "images": [
+        {
+          "src": "proposal:guide-art-ectropion.svg",
+          "alt": {
+            "en": "Drawing of an older man in glasses next to an eye chart",
+            "zh-hant": "插圖：戴眼鏡的長者站在視力表旁",
+            "zh-hans": "插图：戴眼镜的长者站在视力表旁"
+          }
+        }
       ]
     }
   ],

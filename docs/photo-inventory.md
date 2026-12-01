@@ -118,6 +118,46 @@ The poster's 13 drawings are also on Children's Eye Exams, as cards beside the m
 
 **Logo proposals (review copy only, 2026-11-30).** `assets/client/logo-option-a.svg`, `logo-option-b.svg` and `logo-option-c.svg` (in `art.json`, marked `"proposal": true`) are three candidate logos for "1234 Ortho-K Vision Care" on a light background: A, the sign badge with its colors turned around (white circle, navy lettering, the sign's blue ORTHO, red -K box and red Chinese line 兒童視力矯正中心); B, a horizontal lockup (eye mark and 1234, ORTHO-K over VISION CARE, the Chinese line below); C, a wordmark (eye mark, 1234 ORTHO-K, VISION CARE, no Chinese). They are made only from the practice's own artwork: the eye mark and the numerals traced to vectors from `1234orthok-com-051.png`, the Chinese line traced from `logo-sign.webp` (cut from `1234orthok-com-055.jpg`); ORTHO, -K and VISION CARE are live text in embedded subsets of M PLUS Rounded 1c and Montserrat (Google Fonts, OFL), chosen to match the sign's lettering. Each is under 100 KB. Proposal, review copy only: shown on `/en/logo-options/` and (option B) in the review copy's header; the live build cannot load them (`@proposal-art`, `scripts/draft-guard.mjs`).
 
+**Draft pages and eye care guides (review copy only, 2026-12-01).** Every guide's "Reviewed by" line shows Dr. Woo's portrait (`1234orthok-com-003.jpg`, 56px, round) in all three languages. The pictures below are listed in each entry's `images` in `src/content/drafts/en.json` and checked by `validateDrafts` (approved legacy photos, the practice's poster and flyer art, or proposed drawings; never patient photos). The 20 proposed drawings, `assets/client/guide-art-*.svg` (in `art.json`, `"proposal": true`), were drawn by Claude on 2026-12-01 in the style of the amblyopia poster, as hand-authored SVG with no text, for Dr. Woo to approve; they reach pages only through `@proposal-art` and never build live (`scripts/draft-guard.mjs`). Pages without a fitting picture stay text only (Ortho-K and other options).
+
+| Image | Source | Where |
+|---|---|---|
+| `guide-art-faq.svg` | proposal | `faq` (draft page; en) |
+| `1234orthok-com-043.jpg` | legacy | `first-visit` (draft page; en) |
+| `guide-art-cost-insurance.svg` | proposal | `cost-insurance` (draft page; en) |
+| `1234orthok-com-011.jpg` | legacy | `alhambra` (draft page; en) |
+| `guide-art-walnut.svg` | proposal | `walnut` (draft page; en) |
+| `1234orthok-com-003.jpg` | legacy | `dr-woo` (draft page; en) |
+| `1234orthok-com-074.jpg` | legacy | `dr-woo` (draft page; en) |
+| `type-refractive.webp` | art | `myopia-in-children` (draft page; en) |
+| `aftercare-flyer-zh-hant.webp` | art | `lens-care` (draft page; en) |
+| `checkup-yearly.webp` | art | `how-often-eye-exams` (guide; all) |
+| `1234orthok-com-043.jpg` | legacy | `ortho-k-age` (guide; all) |
+| `guide-art-ortho-k-stopping.svg` | proposal | `ortho-k-stopping` (guide; all) |
+| `guide-art-ortho-k-teens.svg` | proposal | `ortho-k-teens` (guide; all) |
+| `guide-art-ortho-k-travel.svg` | proposal | `ortho-k-travel` (guide; all) |
+| `1234orthok-com-043.jpg` | legacy | `ortho-k-first-weeks` (guide; all) |
+| `guide-art-ortho-k-sports.svg` | proposal | `ortho-k-sports` (guide; all) |
+| `guide-art-ortho-k-warning-signs.svg` | proposal | `ortho-k-warning-signs` (guide; en, zh-hans) |
+| `aftercare-flyer-zh-hant.webp` | art | `ortho-k-warning-signs` (guide; zh-hant) |
+| `guide-art-ortho-k-winter-break.svg` | proposal | `ortho-k-winter-break` (guide; all) |
+| `cause-strabismus.webp` | art | `signs-child-eye-exam` (guide; all) |
+| `type-strabismic.webp` | art | `strabismus-in-children` (guide; all) |
+| `guide-art-screen-time-habits.svg` | proposal | `screen-time-habits` (guide; all) |
+| `guide-art-kids-sunglasses.svg` | proposal | `kids-sunglasses` (guide; all) |
+| `amblyopia-check.webp` | art | `school-screening` (guide; all) |
+| `poster-causes-en.webp` | art | `lazy-eye` (guide; en) |
+| `poster-causes-zh-hant.webp` | art | `lazy-eye` (guide; zh-hant, zh-hans) |
+| `guide-art-eye-rubbing.svg` | proposal | `eye-rubbing` (guide; all) |
+| `guide-art-dry-eyes-winter.svg` | proposal | `dry-eyes-winter` (guide; all) |
+| `guide-art-ingrown-eyelashes.svg` | proposal | `ingrown-eyelashes` (guide; all) |
+| `guide-art-something-in-eye.svg` | proposal | `something-in-eye` (guide; all) |
+| `guide-art-red-irritated-eyes.svg` | proposal | `red-irritated-eyes` (guide; all) |
+| `guide-art-calcium-deposits.svg` | proposal | `calcium-deposits` (guide; all) |
+| `guide-art-blocked-tear-ducts.svg` | proposal | `blocked-tear-ducts` (guide; all) |
+| `guide-art-ortho-k-for-adults.svg` | proposal | `ortho-k-for-adults` (guide; all) |
+| `guide-art-ectropion.svg` | proposal | `ectropion` (guide; all) |
+
 | Document | Where | Why |
 |---|---|---|
 | `amblyopia-poster-en.png` (`1234 OrthoK BACK 240130.png`) | Site — Children's Eye Exams, download | Practice's own amblyopia and check-up poster, English |

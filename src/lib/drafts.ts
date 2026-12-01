@@ -2,6 +2,8 @@ import drafts from '../content/drafts/en.json';
 import guidesZhHant from '../content/drafts/zh-hant.json';
 import guidesZhHans from '../content/drafts/zh-hans.json';
 import guideWordsZh from '../content/drafts/guide-words.json';
+import catalog from '../../assets/legacy/catalog.json';
+import art from '../../assets/client/art.json';
 import { makeT } from '../i18n/t';
 import { PAGES, pathFor, type Lang } from '../i18n/locales';
 
@@ -27,7 +29,66 @@ export type DraftPage = {
   plannedDate?: string;
   /** A line under the title, e.g. "Reviewed by Dr. Paul T. Woo, Optometrist, [PRACTICE: Q27]"; markers allowed. */
   byline?: string;
+  /** Pictures shown after the lead (2026-12-01). See DraftImage. */
+  images?: DraftImage[];
 };
+/** A picture on a draft page or guide. `src` is "legacy:<file>" (an approved old-site photo, via legacyImage),
+ *  "art:<file>" (the practice's own poster or flyer art, via clientArt) or "proposal:<file>" (a new drawing for
+ *  Dr. Woo to approve: assets/client/guide-art-*.svg, "proposal": true in art.json, review copy only via
+ *  @proposal-art). Alt text is `altKey` (a key in the live copy files, read in each language) or `alt` per
+ *  language. `langs` limits the picture to some of the page's languages (a Chinese-only flyer, say). */
+export type DraftImage = { src: string; altKey?: string; alt?: Partial<Record<Lang, string>>; langs?: Lang[] };
+export type DraftImageSource = { kind: 'legacy' | 'art' | 'proposal'; file: string };
+const PROPOSAL_ART = /^guide-art-[a-z0-9-]+\.svg$/;
+
+export function parseImageSrc(src: string): DraftImageSource | null {
+  const m = /^(legacy|art|proposal):([A-Za-z0-9._-]+)$/.exec(src);
+  return m ? { kind: m[1] as DraftImageSource['kind'], file: m[2] } : null;
+}
+
+/** The languages a draft page renders in: guides in all three, the nine draft pages in English only. */
+export const pageLangs = (p: DraftPage): Lang[] => (p.guide ? ['en', ...GUIDE_LANGS] : ['en']);
+
+/** A page's pictures in one language, each with its alt text resolved. */
+export function imagesIn(p: DraftPage, lang: Lang): { source: DraftImageSource; alt: string }[] {
+  const t = makeT(lang);
+  return (p.images ?? []).filter((i) => !i.langs || i.langs.includes(lang)).map((i) => ({
+    source: parseImageSrc(i.src)!,
+    alt: i.altKey ? t(i.altKey) : (i.alt?.[lang] ?? ''),
+  }));
+}
+
+/** Whether a page shows a proposed drawing in any language (its `check` must then ask Dr. Woo to approve it). */
+export const hasProposalArt = (p: DraftPage) => (p.images ?? []).some((i) => parseImageSrc(i.src)?.kind === 'proposal');
+
+function validateImages(p: DraftPage): string[] {
+  const errs: string[] = [];
+  const langs = pageLangs(p);
+  for (const img of p.images ?? []) {
+    const src = parseImageSrc(img.src);
+    if (!src) { errs.push(`${p.slug}: image "${img.src}" must be legacy:<file>, art:<file> or proposal:<file>`); continue; }
+    if (src.kind === 'legacy') {
+      const e = (catalog as { file: string; tag: string | null; approved: boolean }[]).find((c) => c.file === src.file);
+      if (!e) errs.push(`${p.slug}: legacy image "${src.file}" is not in the catalog`);
+      else if (e.tag === 'patient-photo') errs.push(`${p.slug}: "${src.file}" is a patient photo; patient photos stay on Stories and Community`);
+      else if (e.tag !== 'practice-photo' && !e.approved) errs.push(`${p.slug}: legacy image "${src.file}" is not approved`);
+    } else {
+      const e = (art as { file: string; proposal?: boolean }[]).find((a) => a.file === src.file);
+      if (!e) errs.push(`${p.slug}: "${src.file}" is not listed in assets/client/art.json`);
+      else if (src.kind === 'art' && e.proposal) errs.push(`${p.slug}: "${src.file}" is a proposal; use proposal:${src.file}`);
+      else if (src.kind === 'proposal' && (!e.proposal || !PROPOSAL_ART.test(src.file))) errs.push(`${p.slug}: "${src.file}" is not a proposed guide drawing (guide-art-*.svg, "proposal": true)`);
+    }
+    const shown = img.langs ?? langs;
+    for (const l of shown) {
+      if (!langs.includes(l)) { errs.push(`${p.slug}: image "${img.src}" lists ${l}, a language the page doesn't render in`); continue; }
+      if (img.altKey) {
+        try { makeT(l)(img.altKey); } catch { errs.push(`${p.slug}: image "${img.src}" altKey "${img.altKey}" not found in copy/${l}.json`); }
+      } else if (!img.alt?.[l]?.trim()) errs.push(`${p.slug}: image "${img.src}" has no ${l} alt text`);
+    }
+  }
+  if (hasProposalArt(p) && !/Proposed drawing/.test(p.check)) errs.push(`${p.slug}: shows a proposed drawing, so its check line must ask Dr. Woo to approve it ("Proposed drawing: …")`);
+  return errs;
+}
 /** The guides' three tracks, in the order /en/guides/ shows them. Family eye health covers only what the
  *  practice treats (eye-surface problems such as dry eye, adult eye exams, Ortho-K at the ages the live site gives). */
 const GUIDE_TRACKS_BASE = [
@@ -105,6 +166,7 @@ export function validateDrafts(d: DraftData, tr: GuideTranslations = d === DRAFT
     if (!p.guide && p.track) errs.push(`${p.slug}: only guides have a track`);
     if (p.guide && !isIsoDate(p.plannedDate)) errs.push(`${p.slug}: a guide needs a plannedDate (YYYY-MM-DD)`);
     if (!p.guide && p.plannedDate) errs.push(`${p.slug}: only guides have a plannedDate`);
+    errs.push(...validateImages(p));
     for (const id of p.questions) {
       used.add(id);
       if (!qIds.has(id)) errs.push(`${p.slug}: lists question "${id}" that does not exist`);
@@ -266,7 +328,7 @@ export function plannedLabel(iso: string, lang: Lang): string {
 }
 
 /** The words guide pages and the index show in each language. */
-type GuideWords = { title: string; lead: string; description: string; status: string; toConfirm: string; question: string; planned: string; tracks: Record<GuideTrack, { title: string; line: string }> };
+type GuideWords = { title: string; lead: string; description: string; status: string; toConfirm: string; question: string; planned: string; proposedDrawing: string; tracks: Record<GuideTrack, { title: string; line: string }> };
 type ZhWords = GuideWords & { date: string };
 // The Chinese words live in src/content/drafts/guide-words.json, so the live font subset (which skips
 // src/content/drafts/ and src/features/drafts/) never picks them up; see scripts/fonts/chars.mjs.
@@ -280,6 +342,7 @@ export const GUIDE_WORDS: Record<Lang, GuideWords> = {
     toConfirm: 'to confirm',
     question: 'question',
     planned: 'Planned for',
+    proposedDrawing: 'Proposed drawing',
     tracks: Object.fromEntries(GUIDE_TRACKS_BASE.map((t) => [t.id, { title: t.title, line: t.line }])) as Record<GuideTrack, { title: string; line: string }>,
   },
   'zh-hant': ZH_WORDS['zh-hant'],
