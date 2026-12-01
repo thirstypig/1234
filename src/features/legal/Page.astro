@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BookingBand from '../../components/BookingBand.astro';
 import Hero from '../../components/Hero.astro';
 import { HTML_LANG, type Lang, type LegalId } from '../../i18n/locales';
+import { makeT } from '../../i18n/t';
+import { BRAND } from '../../lib/brand';
 
 interface Block { type: string; text: string }
 interface Doc { title: string; effective: string; blocks: Block[] }
@@ -11,6 +13,7 @@ const docs = import.meta.glob<{ default: Record<Lang, Doc> }>('../../content/leg
 /** Required notices (privacy, NPP, accessibility, terms, nondiscrimination) in all three languages. */
 interface Props { lang: Lang; slug: LegalId }
 const { lang, slug } = Astro.props;
+const t = makeT(lang);
 const mod = docs[`../../content/legal/${slug}.json`];
 if (!mod) throw new Error(`Missing src/content/legal/${slug}.json`);
 const doc = mod.default[lang];
@@ -22,7 +25,7 @@ for (const b of doc.blocks) {
   else groups.push({ type: b.type, items: [b.text] });
 }
 ---
-<BaseLayout lang={lang} page={slug} title={`${doc.title} · 1234 Ortho-K Vision Care`}>
+<BaseLayout lang={lang} page={slug} title={`${doc.title} · ${BRAND[lang]}`} description={t(`metaDesc.${slug}`)}>
   <main>
     <Hero lang={lang} short title={doc.title} />
     <section class="ui-section c-paper">

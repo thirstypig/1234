@@ -15,8 +15,9 @@ test('serialized JSON-LD is valid JSON and round-trips', () => {
   assert.ok(!serializeJsonLd({ a: '</script>' }).includes('</script>'));
 });
 
-test('only Home and About emit data', () => {
-  for (const p of ['contact', 'ortho-k', 'privacy', 'testimonials']) assert.strictEqual(buildStructuredData({ page: p, ...args }), null);
+test('only Home, About and Contact emit practice data; Contact matches Home', () => {
+  assert.deepStrictEqual(buildStructuredData({ page: 'contact', ...args }), home);
+  for (const p of ['ortho-k', 'privacy', 'testimonials']) assert.strictEqual(buildStructuredData({ page: p, ...args }), null);
 });
 
 test('Organization uses the copy names and url', () => {
