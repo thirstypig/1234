@@ -9,6 +9,8 @@ import { bookHref, MESSAGE_HREF } from '../lib/cta';
 import { legacyImage } from '../lib/images';
 import { draftHeaderNav, draftNav } from '../lib/drafts';
 import { REVIEW } from '../lib/site-mode';
+import { proposalNav } from '../lib/proposals';
+import { HEADER_LOGO, proposalLogo } from '@proposal-art';
 
 interface Props {
   lang: Lang;
@@ -22,13 +24,19 @@ const NAV: PageId[] = ['about', 'ortho-k', 'testimonials', 'contact'];
 const current = draftPath ? undefined : (PARENT[page] ?? page);
 // Review copy, English only: the draft pages join the menu. Both lists are empty in production.
 const draftHeader = draftHeaderNav(REVIEW && lang === 'en');
-const draftMenu = draftNav(REVIEW && lang === 'en');
+const draftMenu = [...draftNav(REVIEW && lang === 'en'), ...proposalNav(REVIEW && lang === 'en')];
 const menuId = `ui-menu-${lang}`;
+const logoAlt = lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`;
+// Review copy only: the proposed logo (option B, /en/logo-options/) replaces the live header logo so the owner sees it in place.
+const reviewLogo = REVIEW ? proposalLogo(HEADER_LOGO) : null;
+// About 62px tall on desktop and 47px below 1024px (option B is wider than the 051 logo for its height).
+const REVIEW_LOGO_CSS = '.c-brand-logo img.c-proposal-logo{width:224px!important}@media (max-width:1023px){.c-brand-logo img.c-proposal-logo{width:168px!important}}';
 ---
 <div class="ui-utility"><div class="ui-wrap ui-utility-in"><LanguageSwitcher lang={lang} page={page} /></div></div>
 <header class="ui-header">
   <div class="ui-wrap ui-header-in">
-    <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}><Image src={legacyImage('1234orthok-com-051.png')} alt={lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" /></a>
+    <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}>{reviewLogo ? <img class="c-proposal-logo" src={reviewLogo.src} width={reviewLogo.width} height={reviewLogo.height} alt={logoAlt} data-proposal-logo={HEADER_LOGO} /> : <Image src={legacyImage('1234orthok-com-051.png')} alt={logoAlt} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" />}</a>
+    {reviewLogo && <style is:inline set:html={REVIEW_LOGO_CSS} />}
     <nav class="ui-nav" aria-label="Main">
       {NAV.map((p) => <a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}</a>)}
       {draftHeader.map((l) => <a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}</a>)}

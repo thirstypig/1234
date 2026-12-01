@@ -15,7 +15,8 @@
 #     /_review/                  review gate + comments scripts
 #
 # The production build runs scripts/draft-guard.mjs and fails the deploy if any draft page, the questions page,
-# a link to them, a "to confirm" highlight or a [PRACTICE:]/[ATTORNEY:] marker leaks.
+# a link to them, a "to confirm" highlight or a [PRACTICE:]/[ATTORNEY:] marker leaks, or any review-copy
+# proposal (the proposed Home hero, /en/logo-options/, a logo-option-* file).
 # Nothing under design/concepts/ is modified.
 set -euo pipefail
 MODE="${SITE_MODE:-production}"

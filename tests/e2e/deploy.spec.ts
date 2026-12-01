@@ -2,6 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 import en from '../../src/content/copy/en.json' with { type: 'json' };
+import zhHant from '../../src/content/copy/zh-hant.json' with { type: 'json' };
+import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
+import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 
 test('concept homepage keeps its old URL and still loads the review script and gate', async ({ page }) => {
   await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
@@ -343,5 +346,114 @@ test.describe('answer form on /en/questions/', () => {
     await link.click();
     await expect(page).toHaveURL(new RegExp(`${QUESTIONS_PATH}#${id}$`));
     await inView(id);
+  });
+});
+
+// Review-copy proposals (src/content/proposals/en.json, src/lib/proposals.ts): the proposed Home hero on
+// /en/ only, the logo options page and option B in the review header. The live build is checked in launch.spec.ts.
+test.describe('review-copy proposals', () => {
+  const LOGO_PAGE = `/en/${PROPOSALS.logos.slug}/`;
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
+      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
+  });
+
+  test('/en/ shows the proposed hero and intro, and none of the live hero and intro', async ({ page }) => {
+    await page.goto('/en/');
+    const hero = page.locator('.ui-hero');
+    await expect(hero.locator('.ui-eyebrow')).toHaveText(PROPOSALS.hero.eyebrow);
+    await expect(hero.locator('h1')).toContainText(PROPOSALS.hero.title);
+    await expect(hero.locator('h1 .ui-mark')).toHaveText(PROPOSALS.hero.mark);
+    await expect(hero.locator('p.ui-lead')).toHaveText(PROPOSALS.hero.lead);
+    await expect(page.locator('main h2').first()).toHaveText(PROPOSALS.hero.introTitle);
+    await expect(page.locator('main')).toContainText(PROPOSALS.hero.introLead);
+    // Buttons and trust line stay as live.
+    await expect(hero.locator('[data-cta="book"]')).toHaveText(en.cta.book);
+    // The proposed hero's trust chip is the name only: no "30 years" anywhere in the hero (N-27).
+    await expect(hero.locator('.c-trust-chip')).toHaveText(en.home.trust);
+    expect(await hero.innerText()).not.toMatch(/30 years/i);
+    const text = await page.locator('main').innerText();
+    for (const k of ['eyebrow', 'title', 'mark', 'lead', 'introTitle', 'introLead'] as const) expect(text, k).not.toContain(en.home[k]);
+  });
+
+  test('the Chinese home pages keep the live hero and intro', async ({ page }) => {
+    for (const [path, copy] of [['/zh-hant/', zhHant], ['/zh-hans/', zhHans]] as const) {
+      await page.goto(path);
+      await expect(page.locator('.ui-hero h1')).toContainText(copy.home.title);
+      await expect(page.locator('.ui-hero h1 .ui-mark')).toHaveText(copy.home.mark);
+      await expect(page.locator('.ui-hero p.ui-lead')).toHaveText(copy.home.lead);
+      await expect(page.locator('main h2').first()).toHaveText(copy.home.introTitle);
+      expect(await page.locator('main').innerText()).not.toContain(PROPOSALS.hero.title);
+    }
+  });
+
+  test('/en/ with the proposed hero passes axe and fits 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/en/');
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  test('the review header shows logo option B, in English and Chinese', async ({ page }) => {
+    for (const path of ['/en/', '/zh-hant/', '/en/about/']) {
+      await page.goto(path);
+      const logo = page.locator('.ui-header .c-brand-logo img');
+      await expect(logo).toHaveCount(1);
+      await expect(logo).toHaveAttribute('data-proposal-logo', 'logo-option-b.svg');
+      expect(await logo.getAttribute('src')).toMatch(/\/_astro\/logo-option-b\.[^/]+\.svg$/);
+      expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      const box = await logo.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+      expect(box!.height).toBeLessThanOrEqual(64);
+    }
+  });
+
+  test('/en/logo-options/ shows three labelled options, each large, in the header, on a phone and in the footer', async ({ page }) => {
+    const res = await page.goto(LOGO_PAGE);
+    expect(res?.status()).toBe(200);
+    await expect(page).toHaveTitle(PROPOSALS.logos.metaTitle);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText(PROPOSALS.logos.title);
+    const sections = page.locator('[data-logo-option]');
+    await expect(sections).toHaveCount(3);
+    for (const [i, o] of PROPOSALS.logos.options.entries()) {
+      const s = sections.nth(i);
+      await expect(s.locator('h2')).toHaveText(`Option ${o.id.toUpperCase()}: ${o.name}`);
+      await expect(s).toContainText(o.line);
+      await expect(s.locator('figcaption')).toHaveText(Object.values(PROPOSALS.logos.views));
+      const imgs = s.locator('img');
+      await expect(imgs).toHaveCount(4);
+      for (const img of await imgs.all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toHaveAttribute('alt', o.alt);
+        expect(await img.getAttribute('src')).toContain(`logo-option-${o.id}.`);
+        expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      }
+    }
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://1234.pasadenaworks.com${LOGO_PAGE}`);
+    await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  });
+
+  test('/en/logo-options/ passes axe and fits 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(LOGO_PAGE);
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  test('the "Learn more" rows link the logo options page on English pages only, and it is not in the sitemap', async ({ page, request }) => {
+    await page.goto('/en/');
+    await expect(page.locator(`.ui-sheet ul[aria-label="Learn more"] a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
+    const learn = page.locator('.ui-footer h3', { hasText: 'Learn more' }).locator('..');
+    await expect(learn.locator(`a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
+    await page.goto(LOGO_PAGE);
+    await expect(page.locator(`.ui-footer a[href="${LOGO_PAGE}"]`)).toHaveAttribute('aria-current', 'page');
+    await page.goto('/zh-hant/');
+    await expect(page.locator(`a[href="${LOGO_PAGE}"]`)).toHaveCount(0);
+    const sitemap = await request.get('/sitemap.xml');
+    if (sitemap.ok()) expect(await sitemap.text()).not.toContain(PROPOSALS.logos.slug);
   });
 });

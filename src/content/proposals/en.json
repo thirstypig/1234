@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "Ortho-K for children and adults in Alhambra",
+    "title": "Clear vision all day, without glasses.",
+    "mark": "Special lenses your child wears only while sleeping.",
+    "lead": "Your child puts the lenses in at bedtime and takes them out in the morning. Then they can see clearly at school, at play and on the field, with no glasses or daytime contacts. Dr. Woo checks their eyes at every follow-up visit.",
+    "introTitle": "Glasses getting in the way?",
+    "introLead": "Many kids find glasses hard to manage at sports, swimming and play. Ortho-K is another option to talk about with Dr. Woo."
+  },
+  "logos": {
+    "slug": "logo-options",
+    "navLabel": "Logo options",
+    "title": "Three logo options",
+    "metaTitle": "Logo options · 1234 Ortho-K Vision Care",
+    "description": "Three proposed logos for 1234 Ortho-K Vision Care, made from the practice’s own sign and logo, shown large, in the header, on a phone and in the footer.",
+    "lead": "Three ideas for a logo on a light background, all made from the practice’s own office sign and current logo. This review copy shows option B in its header; the live site keeps the current logo until Dr. Woo chooses.",
+    "views": {
+      "large": "Large, on white",
+      "header": "In the header, at actual size",
+      "phone": "On a phone",
+      "footer": "In the footer"
+    },
+    "footerNote": "The footer is navy, so a light logo sits on a white card there.",
+    "options": [
+      {
+        "id": "a",
+        "file": "logo-option-a.svg",
+        "name": "Light badge",
+        "line": "The office sign’s circle with the colors turned around: white where the sign is navy, navy where it is white, and the blue, red and Chinese line as on the sign.",
+        "alt": "Option A, light badge: 1234 Ortho-K Vision Care, 1234兒童視力矯正中心"
+      },
+      {
+        "id": "b",
+        "file": "logo-option-b.svg",
+        "name": "Horizontal lockup",
+        "line": "The eye mark and 1234 on the left, ORTHO-K over VISION CARE on the right and the Chinese name below, about as wide as the current logo. Shown in this review copy’s header.",
+        "alt": "Option B, horizontal lockup: 1234 Ortho-K Vision Care, 兒童視力矯正中心"
+      },
+      {
+        "id": "c",
+        "file": "logo-option-c.svg",
+        "name": "Wordmark",
+        "line": "The eye mark with 1234 ORTHO-K large and VISION CARE small, without the Chinese line. Wider and shorter than the others.",
+        "alt": "Option C, wordmark: 1234 Ortho-K Vision Care"
+      }
+    ]
+  }
+}

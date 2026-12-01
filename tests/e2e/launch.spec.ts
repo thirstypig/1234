@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
+import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
+import en from '../../src/content/copy/en.json' with { type: 'json' };
 
 // The default build is the live site (1234orthok.com): indexable, no review overlay.
 test('live pages have no noindex, no review overlay, and a canonical on www.1234orthok.com', async ({ page }) => {
@@ -74,4 +76,30 @@ test('/en/about/ has the Person and /en/contact/ has none', async ({ page }) => 
   expect(blocks[0].alumniOf).toHaveLength(2);
   await page.goto('/en/contact/');
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+});
+
+// Review-copy proposals (src/content/proposals/en.json) stay off the live site: the live hero, the
+// old-site header logo, no logo options page and no proposal logo anywhere (scripts/draft-guard.mjs too).
+test('the live /en/ keeps the live hero and intro, with none of the proposed wording', async ({ page }) => {
+  await page.goto('/en/');
+  await expect(page.locator('.ui-hero .ui-eyebrow')).toHaveText(en.home.eyebrow);
+  await expect(page.locator('.ui-hero h1')).toContainText(en.home.title);
+  await expect(page.locator('.ui-hero h1 .ui-mark')).toHaveText(en.home.mark);
+  await expect(page.locator('.ui-hero p.ui-lead')).toHaveText(en.home.lead);
+  await expect(page.locator('main h2').first()).toHaveText(en.home.introTitle);
+  const html = await page.content();
+  for (const s of Object.values(PROPOSALS.hero)) expect(html).not.toContain(s);
+});
+
+test('the logo options page is not built, nothing links to it, and no page loads a proposal logo', async ({ page, request }) => {
+  expect((await request.get(`/en/${PROPOSALS.logos.slug}/`)).status()).toBe(404);
+  for (const path of ['/en/', '/zh-hant/', '/en/about/']) {
+    await page.goto(path);
+    const logo = page.locator('.ui-header .c-brand-logo img');
+    expect(await logo.getAttribute('src')).toMatch(/1234orthok-com-051/);
+    await expect(page.locator('[data-proposal-logo]')).toHaveCount(0);
+    const html = await page.content();
+    expect(html, path).not.toContain('logo-option-');
+    expect(html, path).not.toContain(`/en/${PROPOSALS.logos.slug}`);
+  }
 });

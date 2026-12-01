@@ -8,18 +8,27 @@ import Locations from '../../components/Locations.astro';
 import { makeT } from '../../i18n/t';
 import type { Lang } from '../../i18n/locales';
 import { isApproved } from '../../lib/claims';
+import { heroProposal } from '../../lib/proposals';
+import { REVIEW } from '../../lib/site-mode';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = makeT(lang);
-const trust = isApproved('F-home-1') ? `${t('home.trust')} · ${t('doctor.years')}` : t('home.trust');
+const proposal = heroProposal(REVIEW && lang === 'en');
+// The proposed hero's trust chip drops "Over 30 years" (N-27); the live chip keeps it while F-home-1 is approved.
+const trust = isApproved('F-home-1') && !proposal ? `${t('home.trust')} · ${t('doctor.years')}` : t('home.trust');
+// Review copy, English only: the proposed hero and intro (src/content/proposals/en.json) for the owner to approve.
+const hero = proposal ?? {
+  eyebrow: t('home.eyebrow'), title: t('home.title'), mark: t('home.mark'), lead: t('home.lead'),
+  introTitle: t('home.introTitle'), introLead: t('home.introLead'),
+};
 ---
 <BaseLayout lang={lang} page="home" title={t('meta.home')}>
   <main>
-    <Hero lang={lang} eyebrow={t('home.eyebrow')} title={t('home.title')} mark={t('home.mark')} lead={t('home.lead')} trust={trust} />
+    <Hero lang={lang} eyebrow={hero.eyebrow} title={hero.title} mark={hero.mark} lead={hero.lead} trust={trust} />
     <section class="ui-section c-paper">
       <div class="ui-wrap ui-grid">
-        <div class="ui-span-6"><h2 class="ui-h1">{t('home.introTitle')}</h2></div>
-        <p class="ui-lead ui-at-8">{t('home.introLead')}</p>
+        <div class="ui-span-6"><h2 class="ui-h1">{hero.introTitle}</h2></div>
+        <p class="ui-lead ui-at-8">{hero.introLead}</p>
       </div>
     </section>
     <HowItWorks lang={lang} />

@@ -6,6 +6,7 @@ import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
 import { draftNav } from '../lib/drafts';
 import { REVIEW } from '../lib/site-mode';
+import { proposalNav } from '../lib/proposals';
 
 interface Props {
   lang: Lang;
@@ -16,7 +17,7 @@ interface Props {
 const { lang, page, draftPath } = Astro.props;
 const t = makeT(lang);
 // Review copy, English only: a "Learn more" row of draft-page links. Empty in production.
-const learnMore = draftNav(REVIEW && lang === 'en');
+const learnMore = [...draftNav(REVIEW && lang === 'en'), ...proposalNav(REVIEW && lang === 'en')];
 ---
 <footer class="ui-footer">
   <div class="ui-wrap">
