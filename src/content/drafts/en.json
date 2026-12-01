@@ -865,6 +865,3309 @@
         "Q28",
         "Q29"
       ]
+    },
+    {
+      "slug": "ortho-k-age",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-01-19",
+      "title": "Is my child old enough for Ortho-K?",
+      "metaTitle": "Is my child old enough for Ortho-K? · 1234 Ortho-K Vision Care",
+      "description": "Age is only part of the answer. What Dr. Woo looks at, signs your child may be ready for Ortho-K, and how parents help at the start.",
+      "summary": "Ortho-K track: what decides whether a child is ready for Ortho-K besides age, signs of readiness at home, and what parents do. The guide states no age; that is a question for you.",
+      "check": "The site shows two age ranges (5–45 on Home, 7–18 on How it works), so this guide states no age and asks you what it should say (Q30, new). Do you agree with the readiness signs? Q2 and Q27 are shared.",
+      "lead": "Parents often ask us what age is right for Ortho-K. The honest answer: age is only part of it. Here’s what else matters, signs your child may be ready, and how you can help.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "The short answer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "There’s no single age that is right for every child. Whether Ortho-K fits your child depends on their eyes, and on whether your family can keep up a nightly routine. Dr. Woo decides after a full eye exam. [PRACTICE: Q30]"
+            },
+            {
+              "type": "p",
+              "text": "Ortho-K lenses are semi-hard lenses your child wears while sleeping. They gently reshape the clear front surface of the eye (the cornea) overnight. In the morning, your child takes them out and sees clearly through the day without glasses. The effect is temporary, so the lenses are worn every night."
+            }
+          ]
+        },
+        {
+          "heading": "What Dr. Woo looks at",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Before anyone talks about lenses, your child has a full eye exam. You fill in a medical history form, and we measure your child’s eyes with computerized refraction. Then comes a slit-lamp exam and a dilated eye exam. We also make a map of the front of the eye, so lenses can be custom made for your child."
+            },
+            {
+              "type": "p",
+              "text": "After the exam, Dr. Woo talks with you about what he found and whether Ortho-K is a good fit. If it isn’t, or not yet, he’ll talk with you about other ways to help your child see clearly."
+            }
+          ]
+        },
+        {
+          "heading": "Signs your child may be ready",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Habits matter as much as age. A child may be ready for Ortho-K when they:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Want to try it, and aren’t afraid of having their eyes touched",
+                "Can wash their hands well and follow steps in order",
+                "Have a regular bedtime on school nights",
+                "Will tell you when an eye hurts, itches or looks red",
+                "Can stay still for a minute while a lens goes in or comes out"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Your child doesn’t have to do all of this alone. Younger children often need a parent’s help at first. We’ll go over who does what with you. [PRACTICE: Q30] [PRACTICE: Q2]"
+            }
+          ]
+        },
+        {
+          "heading": "What parents do",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K is a team effort, especially for younger children. Before treatment begins, our team teaches eye and lens hygiene. Like any new skill, it takes practice at first. [PRACTICE: Q2]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Help with, or watch, putting the lenses in at night and taking them out in the morning",
+                "Make sure hands are washed, and that only the solutions we give you are used, never tap water",
+                "Bring your child to every follow-up visit, so Dr. Woo can check their eyes",
+                "Know the warning signs below, and call us if you see one"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In the first months, plan a few extra minutes at bedtime and in the morning. Keep the lens kit in one clean, dry place, and keep the bathroom sink dry and clean."
+            }
+          ]
+        },
+        {
+          "heading": "Questions to ask yourself",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Will someone be home at bedtime and in the morning to help, at least at first?",
+                "Is our evening routine steady enough to add a few minutes of lens care?",
+                "Is my child interested, or am I the only one who wants this?",
+                "Can we come to the routine checks during the correction phase, which lasts three to six months?",
+                "Does my child have a good place to handle the lenses, with a clean sink and good light?"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you answered yes, that’s a good sign. If not yet, that’s fine too. Your child can keep having a yearly eye exam, and we can talk about Ortho-K again later."
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If you’re wondering whether Ortho-K fits your child, call to book a full eye exam. Our How it works page shows each step of treatment. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If your child already wears Ortho-K lenses and has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q2",
+        "Q27",
+        "Q30"
+      ]
+    },
+    {
+      "slug": "ortho-k-stopping",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-03-02",
+      "title": "How long does Ortho-K last, and what happens if we stop?",
+      "metaTitle": "How long does Ortho-K last, and what happens if we stop? · 1234 Ortho-K Vision Care",
+      "description": "Why Ortho-K lenses are worn every night, what a missed night means, how long children stay on Ortho-K, and how to stop with Dr. Woo’s help.",
+      "summary": "Ortho-K track: why the effect is temporary and the lenses are worn nightly, what a missed night means, how long families keep going, and how to stop with Dr. Woo’s help.",
+      "check": "Are the answers on missed nights and stopping how you explain them (Q5)? How long do children usually stay on Ortho-K (Q31, new)? Nothing here says how a prescription changes after stopping; that waits on the attorney (Q6).",
+      "lead": "Ortho-K gives clear vision through the day, but only while your child keeps wearing the lenses at night. Here’s what that means day to day, over the years, and if your family decides to stop.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Two kinds of “how long”",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Parents usually mean one of two things. How long does clear vision last after the lenses come out each morning? And how many years does a child keep wearing Ortho-K? The answers are different, so we take them one at a time."
+            },
+            {
+              "type": "p",
+              "text": "Neither answer is the same for every child. Use this guide as a starting point, and ask Dr. Woo about your own child."
+            }
+          ]
+        },
+        {
+          "heading": "Each day: why the lenses go in every night",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K lenses are semi-hard lenses that gently reshape the clear front surface of the eye (the cornea) while your child sleeps. When the lenses come out in the morning, the eye keeps that shape for a while, so your child sees clearly through the day without glasses."
+            },
+            {
+              "type": "p",
+              "text": "The change is temporary. Without the lenses, the cornea gradually goes back toward its natural shape. That’s why Ortho-K works as a nightly habit, like brushing teeth. [PRACTICE: Q5]"
+            }
+          ]
+        },
+        {
+          "heading": "If your child misses a night",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Life happens: a sleepover, a late night, a lost lens. After a missed night, vision may be less sharp the next day, and how long it stays clear varies from child to child. [PRACTICE: Q5]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Don’t worry about one missed night. Go back to the usual routine the next night.",
+                "If your child has a test, a game or a long day of reading the board, ask us whether a pair of glasses would help on days like that. [PRACTICE: Q5]",
+                "If nights are being missed often, tell us at the next visit. It helps Dr. Woo understand how your child is seeing.",
+                "If a lens is lost or damaged, call us at (800) 991-8881. [PRACTICE: Q4]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Over the years: how long children stay on Ortho-K",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "There’s no fixed end date. The correction phase lasts three to six months, with routine checks to adjust the lenses. After that, we book regular follow-up visits to keep track of your child’s eyes. At these visits, Dr. Woo checks how your child sees and how healthy the eyes are, and talks with you about whether to keep going. [PRACTICE: Q31]"
+            },
+            {
+              "type": "p",
+              "text": "Lenses are also replaced on a schedule, so staying on Ortho-K includes new lenses from time to time. We’ll tell you when. [PRACTICE: Q4]"
+            }
+          ]
+        },
+        {
+          "heading": "If you decide to stop",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Families stop for different reasons: a child loses interest, a new school schedule, a move or a change in plans. Whatever the reason, it’s your family’s choice, and we’re here to help you do it safely."
+            },
+            {
+              "type": "p",
+              "text": "When the lenses stop, the cornea gradually returns to its natural shape, and the daytime blur comes back. Your child will then need another way to see clearly, such as glasses. [PRACTICE: Q5]"
+            },
+            {
+              "type": "p",
+              "text": "Talk with Dr. Woo before you stop, so he can check your child’s eyes and plan the next step with you. [PRACTICE: Q5] [ATTORNEY: Q6]"
+            },
+            {
+              "type": "p",
+              "text": "It also helps to think ahead about what your child will use instead, for school and for sports, and when you’ll book the next eye exam. A yearly eye exam is still important after Ortho-K ends."
+            },
+            {
+              "type": "p",
+              "text": "If your child has stopped for a while and wants to start again, call us first. Don’t simply put the old lenses back in. They may need to be checked or replaced. [PRACTICE: Q5]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us if you’re thinking about stopping, if your child is missing nights often, or if a lens is lost or damaged. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q27",
+        "Q31"
+      ]
+    },
+    {
+      "slug": "ortho-k-teens",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-04-20",
+      "title": "Starting Ortho-K as a teen: what’s different",
+      "metaTitle": "Starting Ortho-K as a teen: what’s different · 1234 Ortho-K Vision Care",
+      "description": "Teens can take on more of the Ortho-K routine themselves. What changes for teens: lens care, sleep, makeup, sleepovers, sports and driving.",
+      "summary": "Ortho-K track: what changes when a teen starts Ortho-K: who does the lens care, sleep schedules, makeup and late nights, sleepovers and sports, and the driver’s license vision test.",
+      "check": "Is it right that teens can usually handle their own lenses (Q2)? How many hours of sleep with the lenses in are needed (Q33, new)? What should a teen do about the driver’s license vision test (Q32, new)?",
+      "lead": "Teens can start Ortho-K too, and they can do more of the work themselves. That’s a plus, but teen life brings its own challenges: late nights, sleepovers and busy schedules. Here’s what to expect.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Teens can do more themselves",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Younger children often need a parent’s help at bedtime and in the morning. Teens can usually learn to put in, take out and clean their own lenses. Before treatment begins, our team teaches eye and lens hygiene, and it takes some practice at first. [PRACTICE: Q2]"
+            },
+            {
+              "type": "p",
+              "text": "A parent’s role doesn’t end, though. Check in now and then. Are hands washed first? Are only the solutions we give you being used, never tap water? Is the lens case replaced on schedule? Shortcuts in lens care raise the risk of eye infection, which can be serious."
+            }
+          ]
+        },
+        {
+          "heading": "Sleep: the lenses work while your teen sleeps",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K lenses are semi-hard lenses that gently reshape the clear front surface of the eye (the cornea) during sleep. Your teen takes them out in the morning and sees clearly through the day without glasses. The effect is temporary, so the lenses are worn every night."
+            },
+            {
+              "type": "p",
+              "text": "Teens often stay up late on school nights and sleep in on weekends. A short night may mean less clear vision the next day. Ask Dr. Woo how many hours of sleep with the lenses in your teen needs. [PRACTICE: Q33]"
+            },
+            {
+              "type": "p",
+              "text": "Before a big test or a game, a regular bedtime the night before gives the lenses their full night."
+            }
+          ]
+        },
+        {
+          "heading": "Makeup, late nights and good habits",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Take off all eye makeup, and wash hands, before the lenses go in at night.",
+                "On late nights, don’t skip the cleaning steps. A tired shortcut is still a shortcut.",
+                "Never share lenses or lens cases with friends, even for a minute.",
+                "Never rub your eyes. If they itch, use the corneal care drops for quick relief.",
+                "Keep moisturizing eye drops and lip balm in your bag, and drink plenty of water.",
+                "Set a phone reminder for bedtime lens care, and for the date to replace the lens case."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Sleepovers, sports and school trips",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For a sleepover or a school trip, pack the lens case, the solutions we give you, and glasses if your teen has a pair, so the routine doesn’t break. Our guide on summer camp, sleepovers and travel has a full packing list. On an overnight school trip, tell the adult in charge that your teen wears lenses at night."
+            },
+            {
+              "type": "p",
+              "text": "Because the lenses are worn at night, there are no lenses in the eyes during daytime sports. After swimming, always use the corneal care drops to moisten the cornea and help it recover. Our guide on sports and swimming has more."
+            }
+          ]
+        },
+        {
+          "heading": "Getting a driver’s license",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Many teens will take a vision test for a learner’s permit or a driver’s license while on Ortho-K. Ask Dr. Woo well before the test whether your teen should wear glasses for it, and what to do if vision isn’t sharp that day. [PRACTICE: Q32]"
+            },
+            {
+              "type": "p",
+              "text": "Halos or glare at night are on our office’s list of things that are common while the eyes adjust. If your teen notices them while learning to drive at night, tell Dr. Woo. [PRACTICE: Q32]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If your teen is interested in Ortho-K, call to book a full eye exam. Dr. Woo decides after the exam whether it fits. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If your teen has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "p",
+              "text": "Teens should know they can tell a parent, or call us, without getting in trouble. Speaking up early is what keeps their eyes safe."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q2",
+        "Q27",
+        "Q32",
+        "Q33"
+      ]
+    },
+    {
+      "slug": "ortho-k-travel",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-06-01",
+      "title": "Summer camp, sleepovers and travel with Ortho-K",
+      "metaTitle": "Summer camp, sleepovers and travel with Ortho-K · 1234 Ortho-K Vision Care",
+      "description": "A packing list and simple rules for Ortho-K away from home: sleepovers, summer camp, flights and time zones, and what to do if something goes wrong.",
+      "summary": "Ortho-K track: keeping the routine going away from home, a packing list, sleepovers, summer camp, flights and time zones, and what to do if a lens is lost or an eye gets red on a trip.",
+      "check": "Should a child keep wearing the lenses at camp, or may they take a break; is skipping one night at a sleepover fine; when do lenses go in after a time-zone change (Q34, new)? Does the office give travel-size solutions (Q34)? Q4 and Q5 are shared.",
+      "lead": "A night away doesn’t have to break your child’s Ortho-K routine. With a little packing and planning, the lenses can come along to sleepovers, summer camp and family trips.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Keep the routine, wherever you sleep",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K lenses work while your child sleeps, and the effect is temporary, so the lenses are worn every night. Away from home, your child follows the same routine our team teaches, with clean hands and only the solutions we give you, never tap water."
+            },
+            {
+              "type": "p",
+              "text": "If your child misses a night, vision may be less sharp the next day. [PRACTICE: Q5]"
+            },
+            {
+              "type": "p",
+              "text": "A little planning saves worry later. Start packing a few days before you leave, and check that nothing is running low."
+            }
+          ]
+        },
+        {
+          "heading": "Packing list",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "The lens case, plus a spare case",
+                "The solutions we give you, in their own bottles. Don’t pour solution into other bottles.",
+                "The corneal care drops and moisturizing eye drops",
+                "Enough supplies for a few extra days, in case plans change",
+                "Glasses, if your child has a pair, in case the lenses need to come out",
+                "A small mirror, and a flashlight for camp",
+                "Our phone number: (800) 991-8881"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Before a long trip, ask us whether to bring anything else. [PRACTICE: Q34]"
+            }
+          ]
+        },
+        {
+          "heading": "Sleepovers",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For one night at a friend’s house, pack the kit in a zip bag. Remind your child to wash hands with soap first, and never to rinse the lenses or the case with tap water. Ask them to keep everything in one place and bring it all home."
+            },
+            {
+              "type": "p",
+              "text": "If your child isn’t ready to handle the lenses away from you, ask us whether it’s fine to skip that night and go back to the routine the next. [PRACTICE: Q34]"
+            }
+          ]
+        },
+        {
+          "heading": "Summer camp",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Day camp changes nothing: the lenses stay home, and your child wears them at night as usual. For overnight camp, call us before camp to decide together whether your child keeps wearing the lenses there or takes a break. [PRACTICE: Q34]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Tell the camp nurse or counselor that your child wears lenses overnight, and where the kit is kept.",
+                "Make sure your child can wash hands with soap and clean water before handling the lenses.",
+                "Label the kit with your child’s name, and pack it in a bag that stays dry.",
+                "Pack sunglasses. Our office suggests sunglasses that block blue light when you go out.",
+                "After swimming in a pool or lake, use the corneal care drops to moisten the cornea and help it recover.",
+                "If an eye gets red, painful or blurry, your child should take the lenses out and ask the camp to call you. Then call us."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Flights and time zones",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Pack the lens kit in your carry-on bag, so it isn’t lost with checked luggage. Check your airline’s rules for liquids.",
+                "Air on a plane is dry. Moisturizing eye drops and plenty of water help.",
+                "In a new time zone, ask us when the lenses should go in, and whether your child may sleep in them on a long flight. [PRACTICE: Q34]",
+                "Use only the solutions we give you. Never use tap water or bottled drinking water on the lenses or the case."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us before camp or a long trip, or if a lens is lost or damaged while you’re away. [PRACTICE: Q4] If you’ll be away for several weeks, tell us, so we can plan checks around the trip. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881. Keep the lenses out until you’ve talked with us. If you’re far from home and the signs are severe, get care nearby. Don’t wait until you’re back."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q4",
+        "Q5",
+        "Q27",
+        "Q34"
+      ]
+    },
+    {
+      "slug": "ortho-k-first-weeks",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-07-06",
+      "title": "The first weeks of Ortho-K: what’s normal and what each check is for",
+      "metaTitle": "The first weeks of Ortho-K: what’s normal and what each check is for · 1234 Ortho-K Vision Care",
+      "description": "What to expect in the first weeks of Ortho-K: what’s common while the eyes adjust, what isn’t, and what each follow-up check during the correction phase is for.",
+      "summary": "Ortho-K track: the first weeks after the lenses are fitted: vision while the eyes adjust, what’s common and what isn’t, and what the routine checks during the correction phase are for.",
+      "check": "Is the order and purpose of the checks right, and does the child come in wearing the lenses for the first one (Q9)? Is it normal for vision to fade later in the day in the first weeks, and what should a child wear for school meanwhile (Q35, new)?",
+      "lead": "The first weeks of Ortho-K are a time of change. Your child’s eyes are adjusting, and so is your family’s routine. Here’s what’s common, what isn’t, and why each check matters.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "The first weeks in short",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "After the lenses are fitted, the correction phase begins. It lasts three to six months, with routine checks to adjust the lenses. The first weeks are when your child’s eyes and the lenses get used to each other, and when your family learns the routine."
+            },
+            {
+              "type": "p",
+              "text": "Putting lenses in and taking them out may feel awkward at first. Like any new skill, it gets easier with practice. For now, plan a few extra minutes at bedtime and in the morning, and write down questions as they come up."
+            }
+          ]
+        },
+        {
+          "heading": "Vision while the eyes adjust",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K lenses gently reshape the clear front surface of the eye (the cornea) overnight, and the effect is temporary. In the first weeks, clear vision may not last the whole day yet. Your child may see well in the morning and less well by evening. Ask Dr. Woo what your child should wear for school in the meantime. [PRACTICE: Q35]"
+            },
+            {
+              "type": "p",
+              "text": "Keep a simple note for your visits: how well your child sees in the morning, after school and at night. It helps Dr. Woo decide whether the lenses need adjusting. A day when vision fades early is worth writing down, but on its own it isn’t a warning sign. [PRACTICE: Q35]"
+            }
+          ]
+        },
+        {
+          "heading": "Common while the eyes adjust",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our office’s aftercare tips list a few things that are common at first, such as halos or glare at night, blinking more often, and itchy eyes. If the eyes itch, don’t rub them; use the corneal care drops for quick relief. Halos or glare may be easier to notice after dark, for example in a car at night. The full list of tips is on our Caring for Ortho-K lenses page."
+            },
+            {
+              "type": "p",
+              "text": "If something is bothering your child but it isn’t on that list, or it isn’t getting better, call us. It’s better to ask."
+            }
+          ]
+        },
+        {
+          "heading": "Not normal: take the lenses out and call",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some things are not part of adjusting. If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "p",
+              "text": "If the eyes look red or bloodshot, stop wearing the lenses right away, rest, and call us. Don’t put the lenses back in until you’ve talked with us. When in doubt, take the lenses out and call. Don’t wait for the next check."
+            }
+          ]
+        },
+        {
+          "heading": "What each check is for",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "During the correction phase, your child comes in for routine checks. Here’s what they are for. [PRACTICE: Q9]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "The first check, soon after the first night: to see how the lenses fit and how your child’s eyes responded overnight. [PRACTICE: Q9]",
+                "Checks in the following weeks: to measure how well your child sees, examine the health of the eyes with a slit lamp, and adjust or change the lenses if needed.",
+                "Toward the end of the correction phase: to check that your child sees clearly through the day, and to plan what comes next.",
+                "After that: regular follow-up visits to keep track of your child’s eyes."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "At each check, tell Dr. Woo about anything you’ve noticed, even small things like halos at night or how long clear vision lasts. Bring your notes and your questions."
+            },
+            {
+              "type": "p",
+              "text": "Please come to every follow-up visit, even when everything seems fine. Some eye problems have no obvious signs at first."
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us at (800) 991-8881 if you’re not sure whether something is normal, if a lens is lost or damaged, or if you need to move a check. Our How it works page shows each step of treatment. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q9",
+        "Q27",
+        "Q35"
+      ]
+    },
+    {
+      "slug": "ortho-k-sports",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-08-17",
+      "title": "Sports, swimming and Ortho-K",
+      "metaTitle": "Sports, swimming and Ortho-K · 1234 Ortho-K Vision Care",
+      "description": "Ortho-K lenses are worn at night, so no lenses are in the eyes during daytime sports. Tips on swimming, eye protection, and what to do after a hit to the eye.",
+      "summary": "Ortho-K track: why daytime sports involve no lenses, swimming and the corneal care drops, protecting the eyes, what to do after a hit to the eye, and game days with short nights.",
+      "check": "Is the swimming advice right, and do you recommend swim goggles or sports goggles (Q36, new)? After a hit to the eye, should the lenses stay out until the family has talked with you (Q36)? Q33 (hours of sleep) is shared with the teen guide.",
+      "lead": "Ortho-K lenses are worn at night and taken out in the morning. That means there are no lenses in your child’s eyes during the school day, at practice or at the game. Here’s what still matters for sports and swimming.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "No lenses during the day",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "With Ortho-K, your child wears semi-hard lenses while sleeping. They gently reshape the clear front surface of the eye (the cornea) overnight. In the morning, your child takes them out and sees clearly through the day without glasses or contact lenses."
+            },
+            {
+              "type": "p",
+              "text": "So during soccer, basketball, dance or swim practice, there are no glasses to fog up or slip and no lenses to lose on the field. The effect is temporary, so the lenses go back in every night."
+            },
+            {
+              "type": "p",
+              "text": "Whether Ortho-K fits your child depends on their eyes, not on the sport they play. Dr. Woo decides after a full eye exam."
+            }
+          ]
+        },
+        {
+          "heading": "Swimming",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Water in pools, lakes, the ocean and hot tubs can carry germs. The lenses are out during the day, so your child doesn’t swim with them in. A few habits still help:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "After swimming, always use the corneal care drops to moisten the cornea and help it recover.",
+                "Wear swim goggles to help keep water out of the eyes. [PRACTICE: Q36]",
+                "Shower after swimming, and wash hands well with soap before touching the lenses at night.",
+                "Never rinse the lenses or the case with pool water, tap water or any other water.",
+                "If an eye is red or irritated, skip the swim and call us. [PRACTICE: Q36]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Protecting the eyes",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Eye injuries can happen in any sport with balls, sticks, rackets or elbows. Sports goggles or a face guard, where the sport allows one, protect the eyes whether or not a child wears Ortho-K. [PRACTICE: Q36]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Outdoors, wear sunglasses. Our office suggests sunglasses that block blue light when you go out.",
+                "Wind, dust and sand can irritate the eyes. Never rub your eyes. Moisturizing drops help keep the cornea moist.",
+                "Keep moisturizing eye drops and lip balm in the sports bag, and drink plenty of water.",
+                "If your child already has prescription sports goggles, ask Dr. Woo whether they still need a prescription. [PRACTICE: Q36]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "If an eye gets hit or something gets in it",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Because there’s no lens in the eye during the day, a hit to the eye is treated like any other eye injury. Don’t let your child rub the eye."
+            },
+            {
+              "type": "ul",
+              "items": [
+                "If your child has eye pain, redness, sensitivity to light, or blurry vision that doesn’t clear after a hit, call us right away at (800) 991-8881.",
+                "Don’t put the lenses in that night until you’ve talked with us. [PRACTICE: Q36]",
+                "For a serious injury, such as a cut to the eye or something stuck in it, get emergency care right away."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Game days and short nights",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tournaments and away games can mean early mornings and short nights. A short night may mean less clear vision the next day, so keep bedtime as steady as you can and pack the lens kit for overnight trips. [PRACTICE: Q33]"
+            },
+            {
+              "type": "p",
+              "text": "On a tournament weekend away, keep the same routine at the hotel, with the lens case, the solutions we give you and the corneal care drops. Tell the adult in charge of an overnight trip that your child wears lenses at night."
+            },
+            {
+              "type": "p",
+              "text": "Itchy eyes after a game outdoors? Don’t rub them. Use the corneal care drops for quick relief."
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us if you have questions about a sport, a swim season or eye protection for your child. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q33",
+        "Q36"
+      ]
+    },
+    {
+      "slug": "ortho-k-warning-signs",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-10-05",
+      "title": "Red eyes, pain or blur with Ortho-K: when to stop and call",
+      "metaTitle": "Red eyes, pain or blur with Ortho-K: when to stop and call · 1234 Ortho-K Vision Care",
+      "description": "The warning signs that mean your child should take out their Ortho-K lenses and call us, what to do step by step, and what to tell us when you call.",
+      "summary": "Ortho-K track: the warning signs that mean stop and call, what to do step by step, a lens that won’t come out, what to do when the office is closed, and what to tell us on the phone. It doesn’t repeat the care routine.",
+      "check": "Is each step after a warning sign right: keep the lenses out, bring them and the case, no other drops (Q37)? What should families do when the office is closed (Q38)? What should parents do about a lens that won’t come out (Q39)? All three are new.",
+      "lead": "Ortho-K is a safe choice for children when an eye doctor fits the lenses and your family cares for them exactly as instructed. Still, every parent should know the warning signs, and what to do in the first minutes.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "The short answer",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "p",
+              "text": "Like any contact lens worn overnight, Ortho-K carries a small risk of eye infection, which can be serious. Acting quickly matters. When in doubt, take the lenses out and call. You won’t be bothering us; we’d rather hear from you early."
+            }
+          ]
+        },
+        {
+          "heading": "The warning signs",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Eye pain",
+                "Redness, or eyes that look red or bloodshot",
+                "Sensitivity to light: your child squints or turns away from light that didn’t bother them before",
+                "Discharge: watery, sticky or yellow fluid from the eye, or crust on the lashes",
+                "Blurry vision that doesn’t clear",
+                "A white or gray spot on the clear front of the eye [PRACTICE: Q37]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A sign may show up in one eye only. Younger children may not say an eye hurts. They may rub it, keep it closed or cry instead, so watch for that too. Signs can start during the night or show up when the lenses come out in the morning."
+            },
+            {
+              "type": "p",
+              "text": "Halos at night or blinking more often can be part of adjusting in the first weeks. Redness with pain, light sensitivity or discharge is not."
+            }
+          ]
+        },
+        {
+          "heading": "What to do, step by step",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Wash your hands, then take the lenses out. If a lens won’t come out, don’t force it or pull at it. Call us. [PRACTICE: Q39]",
+                "Call us right away at (800) 991-8881. Don’t wait to see whether it gets better by tomorrow.",
+                "Keep the lenses out. Don’t put them back in until Dr. Woo says so. [PRACTICE: Q37]",
+                "Put the lenses in their case and bring the case and the lenses to the visit. [PRACTICE: Q37]",
+                "Don’t use eye drops other than the ones we gave you, or leftover medicine drops from an earlier problem, unless Dr. Woo tells you to. [PRACTICE: Q37]",
+                "Note when the signs started, and keep your child from rubbing the eye.",
+                "If your child has glasses, they can wear them until the visit."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When our office is closed",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our Alhambra clinic is open from noon on Monday, Tuesday, Wednesday, Friday and Saturday, and closed on Thursday and Sunday."
+            },
+            {
+              "type": "p",
+              "text": "If your child has a warning sign when we’re closed, take the lenses out and call (800) 991-8881. For severe eye pain, a sudden loss of vision, or an injury to the eye, go to an emergency room or urgent care right away. [PRACTICE: Q38]"
+            },
+            {
+              "type": "p",
+              "text": "The same applies when you’re traveling: take the lenses out, and if the signs are severe, get care nearby."
+            }
+          ]
+        },
+        {
+          "heading": "What to tell us when you call",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Which eye, or both",
+                "What you noticed, and when it started",
+                "Whether your child slept in the lenses last night, and when they came out",
+                "Anything that happened: a hit to the eye, swimming, something in the eye, a chipped or cracked lens",
+                "Any change in the routine: a different solution, tap water, a missed case change"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Have the lens case, the solutions you use and your child’s glasses nearby when you call. Please be honest about slips in the routine. We’re not here to judge. It helps Dr. Woo find the cause and treat it."
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us at (800) 991-8881 or (626) 282-5388 any time you’re unsure. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If the signs come back after a visit, call again, and don’t restart the lenses on your own. Please also come to every follow-up visit, even when everything seems fine, so Dr. Woo can check your child’s eyes."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q37",
+        "Q38",
+        "Q39"
+      ]
+    },
+    {
+      "slug": "ortho-k-winter-break",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "ortho-k",
+      "plannedDate": "2027-12-07",
+      "title": "Winter break: a good time to start Ortho-K",
+      "metaTitle": "Winter break: a good time to start Ortho-K · 1234 Ortho-K Vision Care",
+      "description": "Why winter break can be a good time to start Ortho-K: time for the first visits and the adjusting weeks before school, and how to plan ahead.",
+      "summary": "Ortho-K track: why winter break can suit a start, the steps before lenses and how to plan them around the holidays, what to do during the break, and what to expect when school starts again.",
+      "check": "How long after the eye exam are lenses ready, how far ahead should families book, and is the office open over the holidays (Q40, new)? Q9, Q12, Q33 and Q35 are shared with other pages.",
+      "lead": "Starting Ortho-K takes some time: an eye exam, custom lenses, lessons and a few early checks. Winter break gives your family that time without missing school. Here’s how to plan it.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Why winter break",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The first weeks of Ortho-K are when your child’s eyes adjust and your family learns the routine. Over the break, there’s no early bus to catch and no test the next morning. Your child can practice putting in and taking out the lenses without rushing, and come to the first checks without missing class."
+            },
+            {
+              "type": "p",
+              "text": "It isn’t the only good time. Summer works too, and so does any stretch when your family’s schedule is calm. What matters is time to settle in."
+            },
+            {
+              "type": "p",
+              "text": "The break also lets parents share the job: one parent can learn the routine with your child over the holidays, then show the other. By the time the break ends, the routine will feel more familiar."
+            }
+          ]
+        },
+        {
+          "heading": "Plan ahead: the steps before lenses",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K starts with a full eye exam. Here are the first steps of our treatment plan:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Screening: you fill in a full medical history form, and we measure your child’s eyes with computerized refraction.",
+                "Full eye exam: a slit-lamp exam and a dilated eye exam. Dr. Woo talks with you about your needs and sets the direction of treatment.",
+                "Your results: you go over the report with our consultant and settle the treatment plan and fees.",
+                "Getting ready: lenses custom-designed for your child, and lessons in eye and lens hygiene."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Custom lenses take time to make, and the holidays are busy. Book the eye exam well before the break, so the lenses can be ready when it starts. Call us to ask how far ahead to book. [PRACTICE: Q40]"
+            },
+            {
+              "type": "p",
+              "text": "The dilating drops can make things up close look blurry for a while, so pick an exam day without a test the next morning. If your family has a Flexible Spending Account (FSA) or Health Savings Account (HSA), ask the office about it. [PRACTICE: Q12]"
+            }
+          ]
+        },
+        {
+          "heading": "During the break",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Practice the routine with your child every night and morning, until it feels easy.",
+                "Keep a note of how well your child sees in the morning, after lunch and in the evening, and bring it to each check.",
+                "Come to every check. The first checks are when Dr. Woo sees how the lenses fit and adjusts them. [PRACTICE: Q9]",
+                "Make lens care part of bedtime, like brushing teeth, so the habit sticks once school starts.",
+                "Keep bedtimes steady, even on holidays. A late or short night may mean less clear vision the next day. [PRACTICE: Q33]",
+                "Traveling for the holidays? Pack the lens kit, and ask us whether to start before the trip or after. [PRACTICE: Q40]"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When school starts again",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The correction phase lasts three to six months, with routine checks to adjust the lenses. So your child may still be adjusting when school starts again, and clear vision may not last the whole day yet. Ask Dr. Woo what your child should wear for school in the meantime. [PRACTICE: Q35]"
+            },
+            {
+              "type": "p",
+              "text": "Let the teacher know your child is starting Ortho-K, so they can tell you if your child has trouble seeing the board. Keep the routine on school nights, and pack the lens kit for any overnight trip. Checks continue after the break; ask us about after-school times. If your child plays a winter sport, our guide on sports and swimming has tips."
+            }
+          ]
+        },
+        {
+          "heading": "Book a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call (800) 991-8881 to book a full eye exam before the break. If summer suits your family better, the same planning applies. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "p",
+              "text": "If your child has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q9",
+        "Q12",
+        "Q27",
+        "Q33",
+        "Q35",
+        "Q40"
+      ]
+    },
+    {
+      "slug": "signs-child-eye-exam",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-02-16",
+      "title": "Signs your child may need an eye exam",
+      "metaTitle": "Signs your child may need an eye exam · 1234 Ortho-K Vision Care",
+      "description": "Signs that your child may not be seeing well or may have an eye problem, from squinting and head tilting to an eye that turns, and when to call us.",
+      "summary": "Children’s vision track: the signs parents can watch for at home and at school that mean it’s time for an eye exam, and the ones that mean calling right away.",
+      "check": "Are these the signs you want parents to watch for, and is the “shouldn’t wait” list right? One question is new (Q50), and Q38 (urgent and after-hours problems) is shared; Q22, Q27 and Q28 are shared with other pages.",
+      "lead": "Children rarely say they can’t see well. They often think everyone sees the way they do. Here are the signs parents and teachers can notice, and what to do about them.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Why children don’t tell you",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A child who has always seen a blurry board may not know it should look sharp. Young children also don’t have the words to describe what they see. So it’s up to the adults around them to notice the signs."
+            },
+            {
+              "type": "p",
+              "text": "Children also adapt. A child who can’t see the board may just move closer, copy from a friend or lose interest, without ever saying why."
+            },
+            {
+              "type": "p",
+              "text": "Some eye problems have no signs at all. Good eyesight doesn’t always mean healthy eyes. That’s why we recommend a routine eye exam once a year starting at age 3, even when everything seems fine."
+            }
+          ]
+        },
+        {
+          "heading": "Signs you may notice at home",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Watch how your child looks at things. Call us to book an eye exam if your child often does any of these:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Looks at the TV out of the corner of the eye, or tilts their head to see it",
+                "Squints, sits very close to the TV, holds a book or tablet close to the face, or rubs their eyes often [PRACTICE: Q22]",
+                "Closes or covers one eye to see better, or blinks a lot [PRACTICE: Q50]",
+                "Says things look blurry, or that they see two of something",
+                "Has headaches or tired eyes after reading or other close work [PRACTICE: Q50]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "One of these on its own, once in a while, may be nothing. A sign that keeps coming back is worth a check."
+            }
+          ]
+        },
+        {
+          "heading": "Signs at school",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Your child didn’t pass a vision screening at school.",
+                "Your child says the board is hard to see. [PRACTICE: Q22]",
+                "Your child often loses their place when reading, or uses a finger to keep their place. [PRACTICE: Q50]",
+                "Your child avoids reading or close work, or has trouble paying attention in class. [PRACTICE: Q50]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Trouble in class has many possible causes. An eye exam can tell you whether vision is one of them. Teachers often notice these signs first, so ask your child’s teacher what they see."
+            },
+            {
+              "type": "p",
+              "text": "If your child didn’t pass a screening, book a full eye exam. A screening checks how well your child sees, but not the health of the eyes."
+            }
+          ]
+        },
+        {
+          "heading": "Signs that shouldn’t wait",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us right away, rather than waiting for the yearly exam, if you notice any of these:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "One eye turns in, out, up or down.",
+                "An eyelid droops over the eye.",
+                "The pupil looks white or cloudy, in person or in photos. [PRACTICE: Q50]",
+                "Eye pain, a red eye that doesn’t clear up, or an injury to the eye. [PRACTICE: Q38]",
+                "Vision that suddenly becomes blurry or double."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Don’t wait because your child is younger than 3. If you see one of these signs in a baby or toddler, call us. [PRACTICE: Q28]"
+            },
+            {
+              "type": "p",
+              "text": "If your child has a serious eye injury, or a chemical gets in the eye, rinse the eye with clean water and get emergency care right away."
+            }
+          ]
+        },
+        {
+          "heading": "Questions parents ask",
+          "blocks": [
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "My child has none of these signs. Do they still need an eye exam?",
+                  "a": "Yes. Many eye problems have no obvious signs at first. We recommend a routine eye exam once a year starting at age 3."
+                },
+                {
+                  "q": "Can a child see well and still have an eye problem?",
+                  "a": "Yes. A child can read the chart well and still have a problem with how the eyes line up, or with the health of the eyes. A full eye exam checks both."
+                },
+                {
+                  "q": "What if only one eye is weak?",
+                  "a": "A child may see clearly with the stronger eye and never notice that the other eye is weaker. That is one reason amblyopia (“lazy eye”) can go unnoticed without an eye exam."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Book an eye exam",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "If you notice any of these signs, call either of our clinics, in Alhambra or Walnut. Tell our staff what you’ve noticed and when, so we can plan the visit. To read more about what the exam checks, see our Children’s Eye Exams page."
+            },
+            {
+              "type": "p",
+              "text": "You don’t need to be sure there’s a problem before you call. If something seems off, that’s reason enough to have it checked."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q22",
+        "Q27",
+        "Q28",
+        "Q38",
+        "Q50"
+      ]
+    },
+    {
+      "slug": "strabismus-in-children",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-04-06",
+      "title": "Crossed or wandering eyes (strabismus) in children",
+      "metaTitle": "Crossed or wandering eyes (strabismus) in children · 1234 Ortho-K Vision Care",
+      "description": "What strabismus (crossed or wandering eyes) looks like in children, why it matters for vision, how we check for it, and how it’s treated.",
+      "summary": "Children’s vision track: what strabismus is, what causes it, how it can lead to amblyopia, the signs to watch for, and how it’s checked and treated. Built on the Children’s Eye Exams page.",
+      "check": "Is the treatment section right for what you do in the office, and is the line about babies’ eyes right? Two questions are new (Q51, Q52); Q27 is shared.",
+      "lead": "Strabismus means the two eyes don’t line up. Here’s what it looks like, why it matters for a child’s vision, how we check for it and how it’s treated.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "What strabismus is",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Strabismus means the two eyes are not aligned and point in different directions. One eye may turn inward (crossed eyes), outward (a wandering eye), up or down. The turn may be there all the time, or it may come and go, for example when a child is tired or unwell."
+            },
+            {
+              "type": "p",
+              "text": "You may hear it called a “squint” or a “turned eye.” Strabismus can show up in babies, toddlers or older children. It can affect one eye, or switch between the two eyes. Whatever the name, an eye that doesn’t line up is a reason for an eye exam."
+            }
+          ]
+        },
+        {
+          "heading": "What causes it",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Often, no cause is found. In children, some brain conditions can cause strabismus, such as cerebral palsy, Down syndrome, microcephaly and brain tumors. Eye conditions that affect vision, such as cataracts or an eye injury, can also cause it."
+            },
+            {
+              "type": "p",
+              "text": "Strabismus can run in families. Tell us if a parent, brother or sister had an eye turn or wore an eye patch as a child."
+            },
+            {
+              "type": "p",
+              "text": "A child can’t fix an eye turn by trying harder. An eye exam is the way to find out why it’s happening and what will help."
+            }
+          ]
+        },
+        {
+          "heading": "Why it matters: strabismus and lazy eye",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "When the two eyes don’t line up, the brain may ignore the image from the turned eye to avoid seeing double. Over time, vision in that eye may not develop well. This is called strabismic amblyopia, one type of “lazy eye.”"
+            },
+            {
+              "type": "p",
+              "text": "An eye turn can also make it harder for the two eyes to work together to judge depth and distance."
+            },
+            {
+              "type": "p",
+              "text": "The key years for vision development are from birth to about age four or five. That’s why an eye turn in a young child should be checked early, rather than waiting to see if it goes away."
+            },
+            {
+              "type": "p",
+              "text": "In the first months of life, a baby’s eyes may drift now and then. If an eye still turns after that, or turns all the time, call us. Don’t wait for the third birthday. [PRACTICE: Q52]"
+            }
+          ]
+        },
+        {
+          "heading": "Signs to watch for",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "One eye turns in, out, up or down, all the time or now and then",
+                "Your child tilts or turns their head to look at things",
+                "Your child says they see two of something",
+                "In photos, one eye often seems to look a different way from the other"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Some babies have a wide, flat bridge of the nose that can make the eyes look crossed when they aren’t. An eye exam can tell the difference."
+            }
+          ]
+        },
+        {
+          "heading": "How we check and treat it",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "At a children’s eye exam, a cover test shows how the eyes line up. We also check for refractive errors (nearsightedness, farsightedness and astigmatism) and for amblyopia, since strabismus can lead to amblyopia."
+            },
+            {
+              "type": "p",
+              "text": "Treatment depends on the kind of strabismus and how strong the turn is. Mild cases may be treated with prism lenses, special lenses that bend light so the eyes can work together more easily. More severe cases may need surgery to adjust the strength and position of the eye muscles so that the eyes line up. If amblyopia has developed, it is treated too, based on its cause."
+            },
+            {
+              "type": "p",
+              "text": "Our services include treatment for strabismus (crossed eyes) and amblyopia (lazy eye) in young children. If your child needs surgery, we’ll explain the next steps and who would do it. [PRACTICE: Q51]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, if you notice an eye that turns, even if it happens only now and then. Tell our staff what you’ve seen and when. A photo or short video of the eye turn can help, too."
+            },
+            {
+              "type": "p",
+              "text": "An early exam means that, if treatment is needed, it can start while your child’s vision is still developing. If your child is already being treated, keep up with the visits Dr. Woo recommends. To read more about strabismus and amblyopia, see our Children’s Eye Exams page."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q51",
+        "Q52"
+      ]
+    },
+    {
+      "slug": "screen-time-habits",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-05-18",
+      "title": "Screen time and children’s eyes: habits that help",
+      "metaTitle": "Screen time and children’s eyes: habits that help · 1234 Ortho-K Vision Care",
+      "description": "Simple habits that make screen time easier on children’s eyes, such as regular breaks, a comfortable distance and good light, plus signs to mention at the exam.",
+      "summary": "Children’s vision track: everyday habits that make screen time more comfortable for children’s eyes, ideas for a family plan, and signs to bring up at the yearly exam. No claims about screens and nearsightedness.",
+      "check": "Are you comfortable recommending the “20-20-20” break rule and the other habits? Is there anything you’d add about screens and nearsightedness? One question is new (Q53); Q22, Q27 and Q50 are shared.",
+      "lead": "Screens are part of school and play. You don’t have to ban them, but a few simple habits can make screen time more comfortable for your child’s eyes.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "How long screen time can feel",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "When children look at a screen for a long time, they tend to blink less. Their eyes can feel dry, tired or sore, and things may look blurry for a moment when they look up. Some children get headaches."
+            },
+            {
+              "type": "p",
+              "text": "Screens aren’t the only cause. Hours of reading a book or doing homework can tire the eyes too, because the eyes work hard to focus up close."
+            },
+            {
+              "type": "p",
+              "text": "These problems usually ease with rest. If they keep coming back, they can also be a sign that your child needs glasses or a change in prescription, so mention them at the eye exam."
+            }
+          ]
+        },
+        {
+          "heading": "Habits that help",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Take regular breaks. One easy rule to remember is “20-20-20”: every 20 minutes, look at something about 20 feet away for 20 seconds. [PRACTICE: Q53]",
+                "Get up and move. After a longer stretch of screen time, have your child stand up, move around and look out a window.",
+                "Keep a comfortable distance. Hold phones and tablets farther from the face, not right up close. Set a computer screen about an arm’s length away and a little below eye level.",
+                "Blink often. Children blink less during games and videos. Remind them now and then to blink fully.",
+                "Get the light right. Use screens in a well-lit room, not in the dark, and set the screen’s brightness to match the room.",
+                "Cut the glare. Place screens so that windows and lamps don’t reflect off them.",
+                "Make text bigger. Zoom in or raise the text size, so your child doesn’t lean in to read."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A plan that works for your family",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "How much screen time is right depends on your child’s age, school work and family routine. A few ideas that help many families:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Keep some times screen-free, such as meals and car rides.",
+                "Mix in play away from screens, indoors and outdoors.",
+                "Use a timer as a reminder to take breaks.",
+                "Set an example. Children notice how the adults around them use screens."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Younger children need more help with breaks, because they get absorbed in a game or show and won’t stop on their own. Older children can learn to set their own reminders."
+            },
+            {
+              "type": "p",
+              "text": "Dr. Woo can talk with you about your child’s screen habits at the eye exam."
+            }
+          ]
+        },
+        {
+          "heading": "Questions parents ask",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our Children’s Eye Exams page lists heavy use of computers, phones and other screens among the reasons to keep up with regular eye check-ups. We recommend a routine eye exam once a year for young children, starting at age 3."
+            },
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "Do screens cause nearsightedness?",
+                  "a": "Parents often ask us this. The habits in this guide are about comfort. They aren’t a treatment for nearsightedness. If you’re worried about your child’s eyesight, the yearly eye exam is the place to ask, and Dr. Woo can explain what he finds. [PRACTICE: Q53]"
+                },
+                {
+                  "q": "My child’s eyes look red after gaming. Is that normal?",
+                  "a": "Eyes can look a little red or feel dry after a long time on a screen, because children blink less. Rest and blinking usually help. If the redness doesn’t clear up, or comes with pain or discharge, call us."
+                },
+                {
+                  "q": "Does my child need glasses for the computer?",
+                  "a": "Some children need glasses for close work. A full eye exam tells you whether your child does."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Signs to mention at the eye exam",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Squinting at the screen or holding it very close [PRACTICE: Q22]",
+                "Rubbing the eyes often",
+                "Headaches or tired eyes after screen time or homework [PRACTICE: Q50]",
+                "Saying that things far away look blurry"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Book a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "To book your child’s yearly eye exam, call either of our clinics, in Alhambra or Walnut. If any of the signs above keep coming back, you don’t need to wait for the yearly exam."
+            },
+            {
+              "type": "p",
+              "text": "At the visit, tell us which devices your child uses and roughly how much time they spend on them. That helps Dr. Woo give advice that fits your child."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q22",
+        "Q27",
+        "Q50",
+        "Q53"
+      ]
+    },
+    {
+      "slug": "kids-sunglasses",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-06-15",
+      "title": "Sunglasses and sun safety for kids’ eyes",
+      "metaTitle": "Sunglasses and sun safety for kids’ eyes · 1234 Ortho-K Vision Care",
+      "description": "How to choose sunglasses that protect children’s eyes from UV light, plus hats, shade and other simple sun-safety habits for kids of every age.",
+      "summary": "Children’s vision track: why children’s eyes need sun protection, what to look for in kids’ sunglasses, other sun-safety habits, and notes for children who wear glasses or Ortho-K lenses. General guidance, no brands.",
+      "check": "Is this sun-safety guidance what you’d tell parents, and does the practice offer prescription sunglasses for children? One question is new (Q54), and Q38 (urgent and after-hours problems) is shared; Q27 is shared.",
+      "lead": "Children spend a lot of time outside, and their eyes need sun protection just like their skin. Here’s what to look for in kids’ sunglasses, and other simple ways to protect their eyes.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Why children’s eyes need protection",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Sunlight contains ultraviolet (UV) light, which you can’t see or feel. Too much UV over the years can harm the eyes, just as it can harm the skin. Children spend a lot of time outdoors, so sun protection is a good habit to start early."
+            },
+            {
+              "type": "p",
+              "text": "UV is strongest around midday and in summer, but it’s there on cloudy days too. Water, sand and snow reflect sunlight, so a day at the beach or in the mountains means more UV for the eyes. Children often play outside when UV is strong, at recess, at lunch and during afternoon sports."
+            }
+          ]
+        },
+        {
+          "heading": "What to look for in kids’ sunglasses",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "UV protection. Look for a label that says the lenses block UVA and UVB, or “UV400.” This matters more than the price or how dark the lenses are.",
+                "Real lenses, not toy ones. Toy sunglasses may not block UV. Check the label before you buy.",
+                "Comfortable tint. Dark lenses without UV protection can do more harm than good, because the pupils open wider behind them and let more UV in.",
+                "Good coverage. Lenses should be big enough to cover the eyes. A wraparound shape also blocks light from the sides.",
+                "Tough lenses. For active kids, choose impact-resistant lenses, such as polycarbonate, that are hard to break.",
+                "A good fit. Sunglasses shouldn’t pinch or slide down the nose. A soft strap can help keep them on babies and toddlers."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "More ways to protect their eyes",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Add a hat. A wide-brimmed hat or a cap with a brim blocks sunlight from above.",
+                "Look for shade, especially around midday.",
+                "Protect babies. Keep babies under 6 months out of direct sun. Use shade, a stroller canopy and a hat.",
+                "Never look straight at the sun, including during an eclipse. Ordinary sunglasses aren’t safe for looking at the sun.",
+                "Make it a routine. Keep the sunglasses with the sunscreen, so they go on together.",
+                "Pack a spare pair. Children lose and break sunglasses, so a backup pair in the car or bag helps."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "If your child wears glasses or Ortho-K lenses",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Children who wear glasses can use prescription sunglasses, or lenses that darken outdoors. Ask us which would suit your child. [PRACTICE: Q54]"
+            },
+            {
+              "type": "p",
+              "text": "If your child wears Ortho-K lenses at night, our aftercare tips for Ortho-K also say to wear sunglasses that block blue light when going out."
+            }
+          ]
+        },
+        {
+          "heading": "Questions parents ask",
+          "blocks": [
+            {
+              "type": "faq",
+              "items": [
+                {
+                  "q": "At what age can my child start wearing sunglasses?",
+                  "a": "Any age, as long as the sunglasses fit and block UV. For babies under 6 months, shade and a hat come first. [PRACTICE: Q54]"
+                },
+                {
+                  "q": "Are expensive sunglasses better?",
+                  "a": "Not necessarily. The price doesn’t tell you how much UV the lenses block. The label does."
+                },
+                {
+                  "q": "Does my child need sunglasses on cloudy days?",
+                  "a": "UV passes through clouds, so sunglasses are a good idea on bright, cloudy days too, especially near water, sand or snow."
+                },
+                {
+                  "q": "My child won’t keep sunglasses on. Any tips?",
+                  "a": "Let your child pick the color or style, make sure the pair fits comfortably, and wear yours too. A strap helps younger children keep them on."
+                },
+                {
+                  "q": "Are polarized lenses worth it?",
+                  "a": "Polarized lenses cut glare from water and roads, which can make bright days more comfortable. They don’t replace UV protection, so still check the label."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us if your child’s eyes are red, painful or watery, or if bright light suddenly bothers them, especially after a long day in strong sun, on the water or in the snow. Too much UV can burn the surface of the eye, much like a sunburn on the skin. [PRACTICE: Q38]"
+            },
+            {
+              "type": "p",
+              "text": "If sand or something else gets in your child’s eye, rinse it gently with clean water. Call us if it still hurts or looks red afterward."
+            },
+            {
+              "type": "p",
+              "text": "For questions about sunglasses, or to book your child’s yearly eye exam, call either of our clinics, in Alhambra or Walnut. You can also bring your child’s sunglasses to the exam and ask us about them."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q38",
+        "Q54"
+      ]
+    },
+    {
+      "slug": "school-screening",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-08-03",
+      "title": "Back to school: why a school screening isn’t a full eye exam",
+      "metaTitle": "Back to school: why a school screening isn’t a full eye exam · 1234 Ortho-K Vision Care",
+      "description": "What a school vision screening checks, what it can miss, how a full eye exam is different, and what to do if your child didn’t pass or did pass.",
+      "summary": "Children’s vision track: a back-to-school guide on what a vision screening can and can’t tell parents, how it compares with a full eye exam, and what to bring to the exam. Goes deeper than the screening section of the first guide.",
+      "check": "Is the comparison between a screening and a full exam fair, and is the “what to bring” list right? One question is new (Q55); Q27 and Q29 are shared.",
+      "lead": "Many schools check children’s vision. That’s a helpful first step, but it isn’t the same as a full eye exam. Here’s what a screening can and can’t tell you, and what to do with the result.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "What a school screening is",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A vision screening is a quick check, often done at school by a nurse, staff or volunteers. Usually your child reads letters or shapes on a chart across the room, one eye at a time. Some screenings use a handheld device that looks like a camera."
+            },
+            {
+              "type": "p",
+              "text": "Screenings are a good way to find children who need a closer look. Our own team has helped at children’s vision screenings with Lions Club volunteers. But a screening is a filter, not a diagnosis."
+            },
+            {
+              "type": "p",
+              "text": "Schools often screen only in certain grades, not every year, so a lot can change between one screening and the next."
+            }
+          ]
+        },
+        {
+          "heading": "What a screening can miss",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Eye health. A vision test measures only central vision. It doesn’t check the health of the eyes.",
+                "Close-up vision. A chart across the room tests distance vision. A farsighted child may read it well and still struggle with books and close work.",
+                "How the eyes line up and work together. A small eye turn, or eyes that don’t team up well, can be missed in a quick check.",
+                "A weaker eye. A child may peek with the stronger eye, or may have learned to get by with it, so a difference between the eyes can slip through.",
+                "Changes after the screening. Eyes can change during the school year."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "So passing a screening doesn’t mean your child’s eyes are healthy."
+            }
+          ]
+        },
+        {
+          "heading": "How a full eye exam is different",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Who does it: a screening is often done by school staff or volunteers. A full eye exam is done by an eye doctor.",
+                "What it checks: a screening checks how well your child reads a chart. A full exam also checks focusing, how the eyes line up, and the health of the eyes, inside and out.",
+                "Eye drops: at a full exam, drops relax the eye’s focusing muscles so the prescription we measure is accurate, and widen the pupils so we can see the back of the eye. [PRACTICE: Q29]",
+                "The result: a screening says “pass” or “refer.” A full exam tells you what, if anything, is wrong and what to do about it, such as glasses or treatment."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "If your child didn’t pass",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Book a full eye exam soon. Not passing doesn’t always mean something is wrong, but it does mean your child needs a closer look. Possible causes include refractive errors (nearsightedness, farsightedness and astigmatism), strabismus, amblyopia, childhood cataracts and retinal disease."
+            },
+            {
+              "type": "p",
+              "text": "What to bring:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "The screening result or letter from the school",
+                "Your child’s glasses or contact lenses, if they have them",
+                "Any school forms that need an eye doctor to fill them in [PRACTICE: Q55]",
+                "Notes on any signs you or the teacher have noticed, such as squinting or tilting the head"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The eye drops make close-up vision blurry for about eight hours. If your child has a test coming up, please tell our staff when you book."
+            }
+          ]
+        },
+        {
+          "heading": "If your child passed",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "That’s good news, but keep the yearly exam. We recommend a routine eye exam once a year for young children, starting at age 3. Many eye problems have no obvious signs at first."
+            },
+            {
+              "type": "p",
+              "text": "Some children pass a screening and still find reading tiring, because the chart tests distance vision and reading is close up."
+            },
+            {
+              "type": "p",
+              "text": "Booking the yearly exam before school starts gives time to get new glasses if your child needs them. And if a teacher mentions that your child squints at the board or loses their place when reading, call us. You don’t need to wait for the next screening."
+            }
+          ]
+        },
+        {
+          "heading": "Book a back-to-school eye exam",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, to book a children’s eye exam. Let our staff know if your child has a school form or a test date coming up. To read more about what the exam includes, see our Children’s Eye Exams page."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q29",
+        "Q55"
+      ]
+    },
+    {
+      "slug": "lazy-eye",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-09-21",
+      "title": "Lazy eye (amblyopia): why early exams matter",
+      "metaTitle": "Lazy eye (amblyopia): why early exams matter · 1234 Ortho-K Vision Care",
+      "description": "What amblyopia (lazy eye) is, what causes it, why it’s easy to miss, and why finding it early, while a child’s vision is still developing, matters.",
+      "summary": "Children’s vision track: what amblyopia is, its causes and types, why parents often can’t tell, and how it’s treated. Built on the Children’s Eye Exams page; the vision cutoffs (0.7 and 0.8) are left out until N-17 is settled.",
+      "check": "Is the treatment section right, including the line about patching? Is there anything to tell parents of older children? One question is new (Q56); Q27 and Q28 are shared.",
+      "lead": "Amblyopia, or “lazy eye,” is vision that doesn’t develop normally in childhood. It often has no outward signs, which is why finding it in the early years matters.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "What amblyopia is",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Amblyopia (“lazy eye”) means vision that glasses can’t correct to normal, even though a detailed eye exam finds nothing physically wrong with the eye. It usually affects one eye, but it can affect both."
+            },
+            {
+              "type": "p",
+              "text": "The eye itself isn’t lazy. The problem is that the eye and the brain didn’t learn to work together to see clearly while vision was developing."
+            },
+            {
+              "type": "p",
+              "text": "Amblyopia and strabismus are sometimes confused. Strabismus is about how the eyes line up. Amblyopia is about how well an eye sees. A child can have one, the other or both."
+            }
+          ]
+        },
+        {
+          "heading": "Why the early years matter",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The key period for vision development is from birth to about age four or five. During these years, the eyes and the brain’s visual centers need clear images to develop fully. If something keeps a clear image from forming in one or both eyes, vision may not develop normally."
+            },
+            {
+              "type": "p",
+              "text": "Think of these years as a window. While the window is open, the brain is still learning to see, and clear images help it learn."
+            },
+            {
+              "type": "p",
+              "text": "That’s why timing matters. The sooner amblyopia is found, the sooner treatment can start, while vision is still developing. [PRACTICE: Q56]"
+            }
+          ]
+        },
+        {
+          "heading": "What causes it",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Strabismus (a turned eye): when the two eyes don’t line up, the brain ignores the turned eye to avoid double vision.",
+                "A large difference between the two eyes: when the two eyes’ prescriptions are very different, vision in one eye may not develop well.",
+                "High refractive error: high nearsightedness, farsightedness or astigmatism keeps light from focusing properly in the eye.",
+                "Something blocking the light: a drooping eyelid, a cataract present at birth or a scar on the cornea (the clear front of the eye) can keep a clear image from reaching the back of the eye."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Why you may not notice it",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A child with one weaker eye sees clearly with the other eye, so they may not notice anything is wrong, and neither may you. There may be no squinting, no head tilt and no complaints."
+            },
+            {
+              "type": "p",
+              "text": "When both eyes are affected, a child may simply think that’s how the world looks."
+            },
+            {
+              "type": "p",
+              "text": "A school screening may catch it, but not always. A full eye exam tests each eye on its own, with and without glasses, before and after the eye’s focusing muscles are relaxed."
+            },
+            {
+              "type": "p",
+              "text": "We recommend a routine eye exam once a year starting at age 3. If you notice a sign such as an eye that turns or an eyelid that droops, don’t wait for the third birthday. [PRACTICE: Q28]"
+            }
+          ]
+        },
+        {
+          "heading": "How it’s treated",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Treatment depends on the cause. If a refractive error is the cause, the first step is glasses of the right strength, which correct the error and encourage vision to develop. Amblyopia caused by a cataract present at birth or by a drooping eyelid needs surgery first, to remove the cataract or correct the eyelid. Amblyopia caused by strabismus is treated with surgery or glasses, depending on the strabismus."
+            },
+            {
+              "type": "p",
+              "text": "For some children, glasses alone are enough. Others also need treatment that makes the weaker eye work harder, such as wearing a patch over the stronger eye for part of the day. Dr. Woo will explain the plan for your child. [PRACTICE: Q56]"
+            },
+            {
+              "type": "p",
+              "text": "Treatment takes time and regular visits, so we can check how your child’s vision is changing. Your part matters too: if glasses are prescribed, help your child wear them as Dr. Woo advises."
+            }
+          ]
+        },
+        {
+          "heading": "Book an eye exam",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our services include treatment for amblyopia and strabismus in young children. To book a children’s eye exam, call either of our clinics, in Alhambra or Walnut. If your child is already in treatment, keep every follow-up visit, even when things seem to be going well. To read more about the causes and types of amblyopia, see our Children’s Eye Exams page."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q28",
+        "Q56"
+      ]
+    },
+    {
+      "slug": "eye-rubbing",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "children",
+      "plannedDate": "2027-11-02",
+      "title": "My child rubs their eyes a lot: when to get it checked",
+      "metaTitle": "My child rubs their eyes a lot: when to get it checked · 1234 Ortho-K Vision Care",
+      "description": "Why children rub their eyes, from tiredness and allergies to dry eyes and trouble seeing, what helps at home, and when to book an exam or call right away.",
+      "summary": "Children’s vision track: common reasons children rub their eyes, why frequent rubbing is worth stopping (including for Ortho-K wearers), what helps at home, and when to book an exam or call right away.",
+      "check": "Are these the reasons and warning signs you want parents to know, and what should parents do first for itchy, allergic eyes? One question is new (Q57), and Q38 (urgent and after-hours problems) is shared; Q22 and Q27 are shared.",
+      "lead": "Every child rubs their eyes sometimes, especially when tired. But frequent rubbing can be a sign of itchy, dry or irritated eyes, or of a vision problem. Here’s what can cause it and when to have it checked.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Common reasons children rub their eyes",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Tiredness. Rubbing is common at bedtime and after a long day.",
+                "Itchy eyes from allergies. Allergic conjunctivitis can make the eyes itchy, red and watery. It may come and go with the seasons, or flare up around pets or dust.",
+                "An eye infection. Pink eye (conjunctivitis) can make the eyes red, itchy and sticky. Some kinds spread easily between children.",
+                "Dry eyes. Long screen time and dry or windy air can make the eyes feel dry or gritty. We evaluate and treat dry eye in children and adults.",
+                "Something on the eye. Dust, a loose eyelash or an eyelash that grows inward can irritate the surface of the eye.",
+                "Trouble seeing. A child who strains to see may rub their eyes often. [PRACTICE: Q22]",
+                "Habit. Some children rub their eyes out of habit, or when they’re bored or upset."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Why frequent rubbing is worth stopping",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Rubbing may feel good for a moment, but it can make itching worse and irritate the surface of the eye. It can turn into a cycle: the eye itches, rubbing irritates it, and the irritation makes it itch more. Hands also carry germs, which can spread to the eyes."
+            },
+            {
+              "type": "p",
+              "text": "If your child wears Ortho-K lenses, rubbing can also move a lens off center. Our aftercare tips for Ortho-K say it plainly: never rub your eyes."
+            },
+            {
+              "type": "p",
+              "text": "Gentle reminders work better than scolding. Try giving your child something else to do with their hands, or a cool, damp cloth to hold over the eyes instead."
+            }
+          ]
+        },
+        {
+          "heading": "What helps at home",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Wash your child’s hands often, and teach them to keep their hands away from their eyes.",
+                "For itchy eyes, place a tissue dampened with water or ice water over the closed eyes.",
+                "Take screen breaks, and remind your child to blink fully.",
+                "Rinse your child’s face and hands after outdoor play, to wash away dust and pollen.",
+                "Keep your child’s nails short, so rubbing does less harm.",
+                "Don’t use leftover eye drops, or drops meant for someone else. Ask us first. [PRACTICE: Q57]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If your child wears Ortho-K lenses, our aftercare tips suggest the corneal care drops for quick relief of itchy eyes."
+            }
+          ]
+        },
+        {
+          "heading": "When to book an eye exam",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "The rubbing goes on for more than a few days, or keeps coming back.",
+                "Your child also squints, sits close to the TV or says things look blurry. [PRACTICE: Q22]",
+                "The eyes are often itchy, red or watery. [PRACTICE: Q57]",
+                "Your child says something feels stuck in the eye, even after blinking or rinsing."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "An exam can find the cause, whether it’s allergies, dry eye, something on the eye or trouble seeing, so the right treatment can start. Problems on the surface of the eye, such as a foreign body, ingrown eyelashes or dry eye, are treated according to their cause. Our Eye Surface Therapy page explains more."
+            }
+          ]
+        },
+        {
+          "heading": "When to call right away",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Eye pain, or a red eye with yellow or green discharge",
+                "Swollen eyelids",
+                "Bright light suddenly bothers your child",
+                "Vision suddenly changes",
+                "An injury to the eye"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Call us right away if you notice any of these. [PRACTICE: Q38] If your child wears Ortho-K lenses and the eyes look red or bloodshot, stop wearing the lenses right away, rest, and call us."
+            },
+            {
+              "type": "p",
+              "text": "Don’t try to remove something stuck in the eye with fingers, tweezers or a cotton swab. Rinse with clean water and call us. If a chemical gets in the eye, rinse it with plenty of clean, lukewarm water right away and get emergency care."
+            }
+          ]
+        },
+        {
+          "heading": "Book a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "To have your child’s eyes checked, call either of our clinics, in Alhambra or Walnut. Tell our staff how long the rubbing has been going on and anything else you’ve noticed."
+            },
+            {
+              "type": "p",
+              "text": "If you can, note when the rubbing happens: at bedtime, after screen time, outdoors or around pets. That can help us find the cause. Bring any eye drops your child has used, so we can see what’s been tried."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q22",
+        "Q27",
+        "Q38",
+        "Q57"
+      ]
+    },
+    {
+      "slug": "dry-eyes-winter",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-02-02",
+      "title": "Dry, itchy eyes in winter: causes and when to get them checked",
+      "metaTitle": "Dry, itchy eyes in winter: causes and when to get them checked · 1234 Ortho-K Vision Care",
+      "description": "Why eyes feel dry and itchy in winter, simple things to try at home, signs it’s time for an eye exam, and how we check for dry eye.",
+      "summary": "Family eye health guide: why eyes get dry and itchy in winter, home tips, when to book a visit, and the dry eye services listed on How it works.",
+      "check": "Are the home tips and the “when to get checked” signs ones you’re comfortable giving? Two questions are new (Q70, Q76).",
+      "lead": "Cold, windy air outside and heated air inside can leave eyes dry, gritty and itchy. Here’s why it happens, simple things to try at home, and when it’s time to have your eyes checked.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Why eyes feel drier in winter",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tears are made by the tear glands under the eyelids. They flow across the surface of the eye, and each blink pushes them into the tear ducts to drain. This thin layer of tears keeps the front of the eye smooth, wet and comfortable."
+            },
+            {
+              "type": "p",
+              "text": "In winter, that layer of tears dries out faster. Common reasons:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Heaters and car vents blow warm, dry air across your face.",
+                "Cold, windy days pull moisture from the eyes. Santa Ana winds can be very dry and dusty.",
+                "Short days mean more hours indoors, often in dry rooms.",
+                "We blink less when we stare at phones, tablets and computers, so tears dry before the next blink spreads them again.",
+                "Many of us drink less water when it’s cold."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What dry eye can feel like",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Burning, stinging or itching",
+                "A gritty feeling, as if there’s sand in the eye",
+                "Red eyes",
+                "Blurry vision that clears when you blink",
+                "Eyes that feel tired by the end of the day",
+                "Contact lenses that feel uncomfortable by evening",
+                "Watery eyes"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "That last one surprises people. When the eye gets too dry, it can make a rush of watery tears to protect itself. Those tears don’t stay on the eye long, so the dry feeling comes back."
+            },
+            {
+              "type": "p",
+              "text": "Itchy eyes can also be an allergy. Allergic conjunctivitis often comes with sneezing or a runny nose. Dry eye and allergies can happen at the same time, which is one reason an exam helps."
+            },
+            {
+              "type": "p",
+              "text": "Children get dry eyes too. A child may rub their eyes, blink a lot, or say their eyes hurt after screen time."
+            }
+          ]
+        },
+        {
+          "heading": "Things to try at home",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Run a humidifier in the bedroom at night.",
+                "Point car and heater vents away from your face.",
+                "Take screen breaks: every 20 minutes, look at something far away for about 20 seconds, and blink fully.",
+                "Drink plenty of water. When your lips feel dry, your body is starting to run short of water.",
+                "Wear sunglasses or wraparound glasses on windy days.",
+                "Try not to rub your eyes. Rubbing makes irritation worse and can bring germs to the eye.",
+                "Lubricating eye drops, sometimes called artificial tears, can ease dryness. Ask us which kind suits your eyes before you start using drops every day. [PRACTICE: Q70]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you or your child wears Ortho-K lenses, follow the care steps we gave you. If the eyes look red or bloodshot, stop wearing the lenses right away, rest, and call us."
+            }
+          ]
+        },
+        {
+          "heading": "When to get your eyes checked",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Book a visit if:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Dryness or itching lasts more than a week or two, even with home care.",
+                "You use eye drops several times a day and still feel uncomfortable.",
+                "Your eyes are often red, or your vision stays blurry.",
+                "Dry eyes make it hard to read, drive or use a screen comfortably.",
+                "Your child keeps rubbing their eyes or complains about them."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Call us right away, or get urgent care, if you have eye pain, strong sensitivity to light, discharge or a sudden change in vision, or if you wear contact lenses and your eye is red and painful."
+            }
+          ]
+        },
+        {
+          "heading": "How we check for dry eye",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Our office offers dry eye evaluation and treatment for children and adults. It can include:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "A tear film stability test, which checks how long your tears stay spread evenly over the eye",
+                "Flushing the tear ducts and the area under the eyelids",
+                "A tear duct blockage procedure [PRACTICE: Q76]"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Dry eye has different causes, so it is treated based on its cause. Dr. Woo will look at your eyes, ask about your symptoms and tell you what he recommends. [PRACTICE: Q70]"
+            },
+            {
+              "type": "p",
+              "text": "Tell us about any eye drops and medicines you use. Some medicines, such as allergy pills, can make eyes drier."
+            }
+          ]
+        },
+        {
+          "heading": "Book a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, to book a dry eye evaluation. To read more about tears and the surface of the eye, see our Eye Surface Therapy page."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How it works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q70",
+        "Q76"
+      ]
+    },
+    {
+      "slug": "ingrown-eyelashes",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-03-16",
+      "title": "Ingrown eyelashes: why they hurt and when to have them checked",
+      "metaTitle": "Ingrown eyelashes: why they hurt and when to have them checked · 1234 Ortho-K Vision Care",
+      "description": "What ingrown eyelashes are, why they hurt, signs in adults and children, what not to do at home, and when to have them checked.",
+      "summary": "Family eye health guide: ingrown eyelashes (one of the eye-surface problems on Eye Surface Therapy), their causes and signs, and when to call us.",
+      "check": "Is the treatment section right for how you handle ingrown eyelashes, and do you want the paragraph on young children kept? Two questions are new (Q71, Q79).",
+      "lead": "An eyelash that grows toward the eye instead of away from it can scratch the eye with every blink. Here’s what causes it, the signs to watch for in adults and children, and when to have it checked.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "What is an ingrown eyelash?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Eyelashes normally grow outward, away from the eye. They catch dust and help protect the eye. An ingrown eyelash grows inward instead. It rubs against the cornea, the clear front window of the eye, or against the white of the eye. Doctors call this trichiasis."
+            },
+            {
+              "type": "p",
+              "text": "It may be one lash or several. Because it rubs every time you blink or move your eye, even one lash can be very uncomfortable."
+            },
+            {
+              "type": "p",
+              "text": "It can happen at any age. In adults it becomes more common as the eyelids change with age. In young children it often has a different cause, described below."
+            }
+          ]
+        },
+        {
+          "heading": "Signs to watch for",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "A feeling that something is in your eye that won’t go away",
+                "Scratching or stinging that gets worse when you blink",
+                "Red, watery eyes",
+                "Sensitivity to light",
+                "In children: rubbing one eye often, blinking a lot, or not wanting to open the eye in bright light"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A lash that rubs the eye for a long time can scratch the cornea. A scratch can hurt and can let germs in, so don’t ignore a gritty feeling that keeps coming back."
+            },
+            {
+              "type": "p",
+              "text": "Sometimes you can see the lash yourself in a mirror, but often it is too fine or too short to spot."
+            }
+          ]
+        },
+        {
+          "heading": "What causes it",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Long-term irritation or swelling along the edge of the eyelid",
+                "An injury, burn or surgery near the eyelid that leaves a scar",
+                "An eyelid that turns inward and pushes healthy lashes toward the eye",
+                "Some long-term eye infections, such as trachoma",
+                "Aging, as the skin and muscles of the eyelid loosen"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In some young children, especially children of East Asian descent, an extra fold of skin on the lower eyelid can turn the lashes so they touch the eye. Many children outgrow it as their face grows. It still needs to be checked, because lashes rubbing the cornea can scratch it. [PRACTICE: Q71]"
+            }
+          ]
+        },
+        {
+          "heading": "What not to do at home",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Don’t pull out the lash with tweezers yourself. It’s easy to poke the eye, and a lash that breaks off can leave a sharp stub that grows back.",
+                "Don’t rub the eye. Rubbing makes the scratching worse.",
+                "If you or your child wears contact lenses or Ortho-K lenses and the eye is red or painful, take the lenses out and call us."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Lubricating eye drops (artificial tears) can ease the scratchy feeling for a short time, but they don’t fix the cause. Wearing glasses outdoors can keep wind and dust from making the irritation worse."
+            }
+          ]
+        },
+        {
+          "heading": "How ingrown eyelashes are treated",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Problems on the eye’s surface, including ingrown eyelashes, are treated according to their cause. The first step is an eye exam to find which lashes are turned in, and why."
+            },
+            {
+              "type": "p",
+              "text": "A common first step is for the doctor to remove the lash. This usually brings quick relief. The lash often grows back in a few weeks, so it may need to be removed again."
+            },
+            {
+              "type": "p",
+              "text": "When lashes keep coming back, or many lashes are turned in, there are longer-lasting treatments that stop the lash from growing back or correct the position of the eyelid. If an eyelid that turns inward is the cause, correcting the eyelid is what stops the lashes from rubbing. These treatments may be done by an eyelid specialist. We can check it and tell you your options. [PRACTICE: Q71]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us to book a visit if:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "The gritty feeling lasts more than a day or two.",
+                "The eye stays red or very watery.",
+                "It keeps happening.",
+                "Your child keeps rubbing one eye.",
+                "You can see a lash touching the eye."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Get care right away if the pain is strong, your vision gets blurry, or light hurts your eye. These can be signs that the cornea is scratched or infected."
+            },
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut. Ingrown eyelashes are one of the eye-surface problems on our Eye Surface Therapy page. [PRACTICE: Q79]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q71",
+        "Q79"
+      ]
+    },
+    {
+      "slug": "something-in-eye",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-05-04",
+      "title": "Something in my eye won’t come out: what to do and when to see us",
+      "metaTitle": "Something in my eye won’t come out: what to do and when to see us · 1234 Ortho-K Vision Care",
+      "description": "What to do when something gets in your eye: when to call 911, how to rinse a chemical splash, what not to do, and when to see us.",
+      "summary": "Family eye health guide, safety first: emergencies and chemical splashes, what not to do, how to rinse out dust or an eyelash, and when to call us.",
+      "check": "Is the emergency advice (911, rinsing, Poison Control) what you want families to follow, and what should they do after hours? One question is new (Q73), and Q38 (urgent and after-hours problems) is shared.",
+      "lead": "Dust, an eyelash or a bit of sand in the eye is common and usually washes out. Here’s what to do first, what not to do, and when to call us or get emergency care.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "First: is this an emergency?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call 911 or go to the nearest emergency room right away if:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "A chemical splashed into the eye: a cleaner, bleach, pool chemicals, glue, or anything from work or the garage. Start rinsing right away (see below) while someone else calls.",
+                "Something hit the eye hard, or something sharp or fast went into it, such as metal from grinding or hammering, glass, or a stick.",
+                "You can see something stuck in the eye.",
+                "There is bleeding, a cut on the eye or eyelid, or a sudden change in vision."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "For any chemical in the eye, you can also call Poison Control at 1-800-222-1222 for advice while you rinse."
+            },
+            {
+              "type": "p",
+              "text": "Don’t drive yourself if an eye is hurt or you can’t see well. Ask someone to drive you, or call 911."
+            }
+          ]
+        },
+        {
+          "heading": "A chemical splash: rinse right away",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Rinse the eye with clean, lukewarm running water right away. Keep rinsing for at least 15 minutes.",
+                "Hold the eyelids open with your fingers so the water reaches the whole eye.",
+                "Tilt the head so the water runs away from the other eye.",
+                "If you wear contact lenses or Ortho-K lenses, take them out if they come out easily, but don’t stop rinsing to do it.",
+                "Then get emergency care, even if the eye feels better."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "To prevent splashes, keep cleaners and chemicals in their original containers, out of children’s reach, and wear safety glasses for yard work, power tools and home projects."
+            }
+          ]
+        },
+        {
+          "heading": "Something stuck in the eye: what not to do",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Don’t rub the eye. Rubbing can scratch the cornea, the clear front of the eye, or push the object in deeper.",
+                "Don’t try to pull out anything stuck in the eye. Never use tweezers, cotton swabs or fingernails on the eye.",
+                "Don’t press on the eye. If something is sticking out, tape a paper cup over the eye so nothing touches it, and get emergency care."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Dust, an eyelash or sand: what to do",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For small, loose things that aren’t sharp:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Wash your hands first.",
+                "Blink several times. Tears may carry it out.",
+                "Don’t use redness-relief eye drops to rinse the eye. Use plain clean water or saline.",
+                "Rinse the eye with clean water or a saline eyewash. A gentle stream from a cup or a faucet works.",
+                "For a child, have them lie down, and pour water gently from the inner corner of the eye toward the outer corner.",
+                "If it feels like it’s under the upper eyelid, look down and gently pull the upper lid out and over the lower lid. The lower lashes may sweep it out."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you or your child wears Ortho-K lenses and dust or a tissue fiber gets in the eye, take the lens out and clean it again."
+            }
+          ]
+        },
+        {
+          "heading": "When the feeling won’t go away",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Sometimes the object is gone but the eye still feels scratchy. A scratch on the cornea can feel just like something is still there. Other times, a tiny piece stays stuck to the surface of the eye. A scratch usually heals in a few days, but it should be checked so it doesn’t get infected."
+            },
+            {
+              "type": "p",
+              "text": "Call us if, after rinsing:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "It still feels like something is in the eye.",
+                "The eye stays red, watery or painful.",
+                "Light hurts, or vision is blurry.",
+                "Your child won’t open the eye."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Removing a foreign body is one of the eye-surface treatments on our Eye Surface Therapy page. At our office, Dr. Woo can look at the eye with a slit lamp, a microscope with a bright light, to check for anything stuck on the surface and for scratches. [PRACTICE: Q73]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, during office hours. If it’s after hours, or the injury is serious, go to urgent care or an emergency room, or call 911. [PRACTICE: Q38]"
+            },
+            {
+              "type": "p",
+              "text": "When you call, tell us what got into the eye, when it happened, and whether you wear contact lenses or Ortho-K lenses."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Call our clinics"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q38",
+        "Q73"
+      ]
+    },
+    {
+      "slug": "red-irritated-eyes",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-07-20",
+      "title": "Red, irritated eyes that won’t clear up: when to get checked",
+      "metaTitle": "Red, irritated eyes that won’t clear up: when to get checked · 1234 Ortho-K Vision Care",
+      "description": "Common causes of red, irritated eyes, warning signs that need care right away, how to keep pink eye from spreading, and when to book an exam.",
+      "summary": "Family eye health guide: why eyes turn red, red-eye warning signs, pink eye hygiene, and when redness that won’t clear up needs an exam.",
+      "check": "Are the warning signs right, and does the practice see red eyes and pink eye? Two questions are new (Q74, Q79); Q38 is shared with the “something in my eye” guide.",
+      "lead": "Many red eyes get better in a day or two. When the redness lasts, keeps coming back, or comes with pain or blurry vision, it’s time for an eye exam. Here’s what can cause it and what to watch for.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Why eyes turn red",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The white of the eye is covered by a thin, clear layer called the conjunctiva. It has tiny blood vessels. When the eye is irritated, those vessels widen and the eye looks red or bloodshot."
+            },
+            {
+              "type": "p",
+              "text": "Common causes include:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Dry eye, especially in dry or windy weather or after long screen time",
+                "Allergies, often with itching and sneezing",
+                "Pink eye (conjunctivitis) from a virus or bacteria, often with discharge or lashes stuck together in the morning",
+                "Something on the surface of the eye, such as a speck of dust, an ingrown eyelash or a calcium deposit under the eyelid",
+                "Contact lens problems, such as wearing lenses too long, or lenses or cases that aren’t cleaned well",
+                "Using redness-relief eye drops often: when they wear off, the redness can come back"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "A bright red patch on the white of the eye, with no pain, is often a small broken blood vessel. It can look alarming, but it usually fades on its own in a week or two. If it happens after an injury, or keeps happening, have it checked."
+            }
+          ]
+        },
+        {
+          "heading": "Red eyes that need care right away",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us right away, or go to urgent care or an emergency room, if a red eye comes with any of these:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Eye pain, not just itching or a scratchy feeling",
+                "Sensitivity to light",
+                "Blurry vision that doesn’t clear when you blink",
+                "Thick yellow or green discharge",
+                "An injury, or a chemical in the eye",
+                "A bad headache or nausea along with eye pain"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you or your child wears Ortho-K or other contact lenses and has eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881. Don’t put the lenses back in until we’ve checked the eye. [PRACTICE: Q38]"
+            }
+          ]
+        },
+        {
+          "heading": "Red eyes that won’t clear up",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Even without those warning signs, book a visit if:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "The redness lasts more than a few days.",
+                "It keeps coming back.",
+                "Your eyes feel gritty, itchy or burn day after day.",
+                "One eye is red much more often than the other.",
+                "Your eyelids are red, swollen or crusty along the edges.",
+                "Your child keeps rubbing their eyes."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Redness that lingers is often a sign of a problem on the surface of the eye that needs its own treatment. Drops from the store may make the eye look better for a while without fixing the cause."
+            }
+          ]
+        },
+        {
+          "heading": "Pink eye: keep it from spreading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Pink eye caused by allergies isn’t contagious, but it can look the same, so it helps to have it checked. Some kinds of pink eye spread easily, especially among children. While the eye is red:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Wash hands often, especially after touching the eyes.",
+                "Don’t share towels, pillowcases or eye makeup.",
+                "Use a clean tissue for each eye, and throw it away.",
+                "Stop wearing contact lenses until the eye has healed and the doctor says it’s OK.",
+                "Ask your child’s doctor or school when your child can go back to class."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What we check",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "At the visit, Dr. Woo will ask about your symptoms and look closely at the surface of the eye and under the eyelids with a slit lamp, a microscope with a bright light. It helps to tell us how long the redness has lasted, what makes it better or worse, and which eye drops you’ve tried."
+            },
+            {
+              "type": "p",
+              "text": "Problems on the eye’s surface are treated according to their cause. Treatments listed on our Eye Surface Therapy page include removing a foreign body, medication for keratoconjunctivitis (swelling of the cornea and the conjunctiva), and treating dry eye based on its cause. Our office also offers dry eye evaluation and treatment for children and adults. [PRACTICE: Q74]"
+            },
+            {
+              "type": "p",
+              "text": "If the cause is something we don’t treat here, we’ll tell you."
+            }
+          ]
+        },
+        {
+          "heading": "Book a visit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, to book an exam for red eyes that won’t clear up, for you or your child. [PRACTICE: Q79]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q38",
+        "Q74",
+        "Q79"
+      ]
+    },
+    {
+      "slug": "calcium-deposits",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-09-07",
+      "title": "Calcium deposits: what that gritty feeling in your eye is",
+      "metaTitle": "Calcium deposits: what that gritty feeling in your eye is · 1234 Ortho-K Vision Care",
+      "description": "What calcium deposits under the eyelid are, who gets them, why many cause no symptoms, how they are treated, and how to help prevent them.",
+      "summary": "Family eye health guide: calcium deposits under the eyelid, based on the Eye Surface Therapy page, minus its statistics: who gets them, symptoms, treatment and prevention.",
+      "check": "This guide follows the Eye Surface Therapy page. Is the treatment description right for your office? One question is new (Q75).",
+      "lead": "Calcium deposits are tiny white or yellow spots that form under the inside of the eyelid. Many cause no trouble at all. When one grows and rubs the eye, it can feel like sand that won’t wash out.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "What are calcium deposits?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Calcium deposits are a very common eye condition. They form mainly under the conjunctiva, the thin layer that lines the inside of the eyelids, and look like tiny white or yellow dots. They can form in one or both eyes, on the upper or the lower lid."
+            },
+            {
+              "type": "p",
+              "text": "Despite the name, they usually aren’t made of calcium. They form when the lining of the eyelid is irritated or inflamed over a long time. Cells on the surface multiply, the tiny glands in the lining change, and shed cells mix with mucus to form small clumps. That’s why these deposits are made mostly of fats and proteins, unlike other deposits in the body, which contain a lot of calcium."
+            }
+          ]
+        },
+        {
+          "heading": "Who is more likely to get them?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "People whose eyes are often irritated by wind, dust or particles are more likely to get calcium deposits, including:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "People who work outdoors or ride a motorcycle or scooter",
+                "People who live in windy or dusty areas",
+                "People who wear contact lenses often or lose eyelashes easily"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "These groups are also at higher risk:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "People with allergic conjunctivitis, trachoma or dry eye",
+                "People who use eye drops for a long time",
+                "Older adults"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What it feels like",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Deposits that stay under the lining of the eyelid, without breaking through the surface, can’t be felt. Many people have them and never know. They don’t necessarily need treatment."
+            },
+            {
+              "type": "p",
+              "text": "When a deposit grows and pokes through the surface, it rubs against the cornea, the clear front of the eye, every time you blink. Then you may notice:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Stinging",
+                "A feeling that something is in your eye",
+                "Irritation that tears and rinsing can’t wash away",
+                "Redness"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In severe cases, a deposit can scratch the cornea."
+            },
+            {
+              "type": "p",
+              "text": "You usually can’t see deposits yourself, because they sit under the eyelid. A doctor finds them by gently turning the eyelid out and looking with a slit lamp, a microscope with a bright light."
+            }
+          ]
+        },
+        {
+          "heading": "How they’re treated",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "When a deposit causes symptoms, an eye doctor can remove it with a fine needle. After that, you use the prescribed medication and come back for follow-up visits."
+            },
+            {
+              "type": "p",
+              "text": "Before removing a deposit, the doctor considers its size and whether it is suitable to remove. This avoids a large wound that could scar and leave the surface of the eyelid lining uneven. Deposits that cause no symptoms are often left alone. Removing a deposit doesn’t stop new ones from forming, which is why prevention matters."
+            },
+            {
+              "type": "p",
+              "text": "If a deposit is bothering you, Dr. Woo can check it and tell you your options. [PRACTICE: Q75]"
+            },
+            {
+              "type": "p",
+              "text": "Please don’t try to scrape or pick at a deposit yourself. You could scratch your eye or cause an infection."
+            }
+          ]
+        },
+        {
+          "heading": "Prevention",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Calcium deposits are not a serious condition. But if they’re ignored, long-term inflammation can create a vicious cycle, so be sure to see a doctor when symptoms appear. Protecting your eyes from frequent irritation in daily life also helps prevent them:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Clean and care for contact lenses properly, including Ortho-K lenses.",
+                "Wear a full-face helmet with a clear visor when riding a motorcycle or scooter.",
+                "Treat eye conditions, such as allergies and dry eye, promptly.",
+                "Use eye drops only as your doctor directs.",
+                "Wear sunglasses or protective glasses on windy, dusty days.",
+                "Try not to rub your eyes."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, if you have a gritty or stinging feeling that doesn’t go away, or redness that keeps coming back. Calcium deposits are one of the eye-surface problems on our Eye Surface Therapy page."
+            },
+            {
+              "type": "p",
+              "text": "If you or your child wears Ortho-K lenses, tell us about any gritty feeling at your next follow-up visit. Call sooner if the eye is red or painful."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q75"
+      ]
+    },
+    {
+      "slug": "blocked-tear-ducts",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-10-19",
+      "title": "Watery eyes that won’t stop: blocked tear ducts in babies and adults",
+      "metaTitle": "Watery eyes that won’t stop: blocked tear ducts in babies and adults · 1234 Ortho-K Vision Care",
+      "description": "How tears drain, signs of a blocked tear duct in babies and adults, when it needs care right away, and how blocked tear ducts are treated.",
+      "summary": "Family eye health guide: blocked tear ducts in babies and adults, using the tear-duct services on How it works and the treatments on Eye Surface Therapy.",
+      "check": "Which tear-duct treatments are done at the office, and do you see babies for this? One question is new (Q76, shared with the dry eye guide); Q28 is shared with the children’s exam guide, and Q79 with other family guides.",
+      "lead": "Tears are supposed to drain away. When the drain is narrow or blocked, tears spill over onto the cheek. Here’s how blocked tear ducts show up in babies and adults, and when to have them checked.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "Where tears go",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tears are made by the tear glands under the eyelids. They flow across the surface of the eye, and each blink pushes them into the tear ducts to drain."
+            },
+            {
+              "type": "p",
+              "text": "The drain starts at a tiny opening at the inner corner of each upper and lower eyelid. From there, tears flow through small canals and down a duct into the nose. That’s why your nose runs when you cry."
+            },
+            {
+              "type": "p",
+              "text": "If any part of this drain is narrow or blocked, tears have nowhere to go, so they pool in the eye and spill over. Tears also wash away dust and germs, so when they can’t drain, the eye is more likely to get infected."
+            }
+          ]
+        },
+        {
+          "heading": "Blocked tear ducts in babies",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Some babies are born with a tear duct that hasn’t fully opened. Signs often start in the first weeks of life:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Tears that pool in the eye or run down the cheek, even when the baby isn’t crying",
+                "Sticky or crusty lashes, especially after sleep",
+                "Usually one eye, sometimes both"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "In many babies, the duct opens on its own during the first year. Your baby’s doctor may show you a gentle massage to help. To clean the eye, wipe from the inner corner outward with a clean, damp cotton ball, using a fresh one for each eye."
+            },
+            {
+              "type": "p",
+              "text": "Have your baby seen promptly if the area between the eye and the nose becomes red, swollen or tender, if there is a lot of yellow or green discharge, if the white of the eye turns red, or if your baby has a fever. Also have the eyes checked if your baby seems bothered by light or an eye looks cloudy. Call us or your baby’s doctor. [PRACTICE: Q28]"
+            }
+          ]
+        },
+        {
+          "heading": "Watery eyes in adults",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "In adults, watery eyes have more possible causes:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Tear-duct openings or canals that narrow with age",
+                "Swelling or infection in the tear duct",
+                "An injury to the nose or face, or sinus problems",
+                "An eyelid that turns outward, so the tear-duct opening no longer rests against the eye",
+                "Dry eye: when the eye is too dry, it can make a rush of watery tears",
+                "Allergies, or irritation on the surface of the eye"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Signs of a blocked tear duct include tears running down the cheek, blurry vision from pooled tears, crusting on the lashes, eye infections that keep coming back, and a tender bump at the inner corner of the eye."
+            },
+            {
+              "type": "p",
+              "text": "Watery eyes are common in older adults, and more than one cause can be at work at once. That’s why the first step is an exam to find where the tears are getting stuck."
+            }
+          ]
+        },
+        {
+          "heading": "How blocked tear ducts are treated",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Treatment depends on where the blockage is and what’s causing it. If there is an infection, it may need to be treated first. Our office’s dry eye care, for children and adults, includes flushing the tear ducts and the area under the eyelids. [PRACTICE: Q76]"
+            },
+            {
+              "type": "p",
+              "text": "Our Eye Surface Therapy page describes other treatments for blocked tear ducts. A narrow tear-duct opening can be widened slightly with minor surgery. A narrowed tear canal or nasolacrimal duct (the duct that runs into the nose) is often treated by placing a thin silicone tube."
+            },
+            {
+              "type": "p",
+              "text": "Dr. Woo can check where the problem is and tell you your options, including whether you need to see another specialist. [PRACTICE: Q76]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us to book a visit if:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Your eyes have been watery for more than a few weeks.",
+                "Sticky discharge keeps coming back.",
+                "Watery eyes make your vision blurry.",
+                "One eye waters much more than the other."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Call right away, or get urgent care, if the inner corner of the eye becomes red, swollen and painful, or if you have a fever. These can be signs of an infection in the tear duct."
+            },
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, for yourself or your child. [PRACTICE: Q79]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How it works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q28",
+        "Q76",
+        "Q79"
+      ]
+    },
+    {
+      "slug": "ortho-k-for-adults",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-11-16",
+      "title": "Ortho-K for adults: overnight vision correction for parents too",
+      "metaTitle": "Ortho-K for adults: overnight vision correction for parents too · 1234 Ortho-K Vision Care",
+      "description": "How Ortho-K works for adults: lenses worn while you sleep for clear vision during the day, who it may suit, the steps, and how to stay safe.",
+      "summary": "Family eye health guide: Ortho-K for parents and other adults, at the Home page’s ages 5–45, with the treatment steps and safety advice from How it works.",
+      "check": "Do you fit Ortho-K for adults, and up to what age? Is the “who it may suit” section right? One question is new (Q77); Q5 is shared with the parent questions, and Q79 with other family guides.",
+      "lead": "Ortho-K isn’t only for children. Our Home page lists ages 5–45, for children and adults. Here’s how it works for a grown-up, what to expect, and how to find out if it could suit you.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "How Ortho-K works",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ortho-K lenses are custom-made, semi-hard contact lenses that you wear while you sleep. Overnight, they gently reshape the cornea, the clear front surface of the eye. In the morning, you take them out and see clearly through the day without glasses or daytime contact lenses."
+            },
+            {
+              "type": "p",
+              "text": "You put the lenses in at bedtime and take them out when you wake up. Because the lenses are made for your eyes, each pair is designed after your eye exam."
+            },
+            {
+              "type": "p",
+              "text": "The effect is temporary. It lasts while you keep wearing the lenses at night as Dr. Woo tells you. If you stop, your eyes go back to how they were, and so does your vision. [PRACTICE: Q5]"
+            }
+          ]
+        },
+        {
+          "heading": "Why some adults choose it",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "You’d rather not wear glasses or contact lenses during the day.",
+                "Glasses get in the way of your sports or hobbies, such as swimming or running.",
+                "You work in wind or dust, where daytime contact lenses can be uncomfortable.",
+                "You want lens-free days without surgery. Ortho-K involves no surgery, and if you stop, your eyes go back to how they were.",
+                "Your child wears Ortho-K, and you’d like to know whether it could work for you too."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ortho-K isn’t the only choice. Glasses and daytime contact lenses work well for many adults. The right choice depends on your eyes and your daily life."
+            }
+          ]
+        },
+        {
+          "heading": "Who it may suit",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Not everyone is a good fit. Whether Ortho-K can work for you depends on your prescription, the shape and health of your eyes, and how your eyes do with contact lenses. Dr. Woo decides after a full eye exam. [PRACTICE: Q77]"
+            },
+            {
+              "type": "p",
+              "text": "Ortho-K is also a commitment. It works only while you wear the lenses as directed and keep up with your follow-up visits."
+            },
+            {
+              "type": "p",
+              "text": "Our How it works page describes Ortho-K for children ages 7–18, and our Home page lists ages 5–45, for children and adults. If you’re an adult, call us and ask whether Ortho-K could suit you. [PRACTICE: Q77]"
+            },
+            {
+              "type": "p",
+              "text": "The full eye exam includes a slit-lamp exam, which looks closely at the surface of the eye. Problems there, such as dry eye, can affect whether lenses are comfortable and safe for you."
+            }
+          ]
+        },
+        {
+          "heading": "What the steps look like",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The treatment steps on our How it works page are written for children. For adults, they look like this: [PRACTICE: Q77]"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Screening: you fill in a full medical history form, and we measure your eyes with computerized refraction.",
+                "Full eye exam: a slit-lamp exam and a dilated eye exam. Dr. Woo talks with you about your needs and sets the direction of treatment.",
+                "Your results: you go over the report with our consultant and settle the treatment plan and fees.",
+                "Getting ready: lenses custom-designed for your eyes, and lessons in eye and lens hygiene.",
+                "Treatment begins: the correction phase lasts three to six months, with routine checks to adjust the lenses.",
+                "After that: regular follow-up visits to keep track of your eyes."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Staying safe",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Like any contact lens worn overnight, Ortho-K carries a small risk of eye infection, which can be serious. You can keep that risk low:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "Wash your hands before touching the lenses.",
+                "Clean and store the lenses only with the solutions we give you, never with tap water.",
+                "Replace the case and lenses on schedule.",
+                "Come to every follow-up visit so Dr. Woo can check your eyes."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "If you have eye pain, redness, sensitivity to light, discharge, or blurry vision that doesn’t clear, take the lenses out and call us right away at (800) 991-8881."
+            }
+          ]
+        },
+        {
+          "heading": "Book a consultation",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, to ask about Ortho-K for yourself. To learn how Ortho-K works, see the page below. When you call, we can also talk you through the first visit, the cost and caring for the lenses."
+            },
+            {
+              "type": "p",
+              "text": "If your child already comes to us, you’re welcome to ask about your own eyes at your child’s next visit. [PRACTICE: Q79]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How it works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q5",
+        "Q27",
+        "Q77",
+        "Q79"
+      ]
+    },
+    {
+      "slug": "ectropion",
+      "batch": 3,
+      "status": "draft",
+      "guide": true,
+      "track": "family",
+      "plannedDate": "2027-12-21",
+      "title": "Eyelid turning outward (ectropion): signs and treatment",
+      "metaTitle": "Eyelid turning outward (ectropion): signs and treatment · 1234 Ortho-K Vision Care",
+      "description": "What ectropion is, the signs of a lower eyelid that sags or turns outward, what causes it, how it’s treated, and when to have it checked.",
+      "summary": "Family eye health guide: ectropion (an outward-turning eyelid, listed on Eye Surface Therapy), its signs and causes, and the usual treatments.",
+      "check": "Is eyelid surgery done at the office, or do you refer? Is the treatment section how you’d explain it? Two questions are new (Q78, Q79).",
+      "lead": "When a lower eyelid sags or turns outward, it can leave the eye dry, red and watery. Here’s what ectropion is, what causes it, how it’s treated, and when to have it checked.",
+      "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
+      "sections": [
+        {
+          "heading": "What is ectropion?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Normally, the lower eyelid rests snugly against the eye. With every blink, the eyelids spread tears across the eye and guide them toward the tear-duct opening at the inner corner, where they drain."
+            },
+            {
+              "type": "p",
+              "text": "In ectropion, the lower eyelid sags or turns outward, away from the eye. The pink lining on the inside of the lid may show. Because the lid no longer rests against the eye, tears can’t drain the way they should, and part of the eye’s surface is left open to the air."
+            },
+            {
+              "type": "p",
+              "text": "Ectropion can affect one eye or both. It is different from entropion, where the eyelid turns inward and the lashes rub the eye. Both are worth having checked."
+            }
+          ]
+        },
+        {
+          "heading": "Signs to watch for",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "A lower eyelid that sags or turns outward",
+                "Watery eyes, with tears spilling onto the cheek",
+                "A dry, gritty or burning feeling",
+                "Redness of the eye and the eyelid",
+                "Crusting or mucus on the lashes",
+                "Eyes that are bothered by wind or bright light",
+                "Tears that make your vision blurry",
+                "A lower eyelid that looks red and thick after being turned out for a long time"
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Watery and dry at the same time may sound odd. It happens because tears spill over the lid instead of spreading across the eye, so the eye itself stays dry."
+            },
+            {
+              "type": "p",
+              "text": "Look in a mirror in good light. If you can see the pink inside of your lower lid, or a gap between the lid and the eye, it’s worth a visit."
+            }
+          ]
+        },
+        {
+          "heading": "What causes it",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                "Aging: the muscles and tissues of the eyelid loosen over time. This is a common cause, so ectropion is seen mostly in older adults.",
+                "Weakness of the nerve that controls the face, as in Bell’s palsy",
+                "Scars from burns, injuries, sun damage or earlier surgery that pull the skin of the lid down",
+                "A growth or bump on the eyelid that pulls it out of place",
+                "Rarely, a baby is born with it."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ectropion usually develops slowly, so people often don’t notice it in themselves. If you see it in a parent or grandparent, encourage them to have it checked."
+            }
+          ]
+        },
+        {
+          "heading": "Why it’s worth treating",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Over time, an eye that stays partly open to the air can become very dry and irritated. The cornea, the clear front of the eye, can get scratched or infected, and that can affect vision. Early care keeps the eye comfortable and protected."
+            },
+            {
+              "type": "p",
+              "text": "Ectropion caused by aging usually doesn’t go away on its own, and it can slowly get worse over time. Watery eyes can also blur vision and make reading, driving or walking outdoors harder."
+            }
+          ]
+        },
+        {
+          "heading": "How it’s treated",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Lubricating eye drops during the day and ointment at night are often used to keep the eye moist and comfortable. They ease the symptoms but don’t change the position of the eyelid."
+            },
+            {
+              "type": "p",
+              "text": "A few habits help at home, too. Wipe tears gently upward and inward, toward the nose, instead of pulling down on the lower lid. Wear glasses or sunglasses outdoors to protect the eye from wind."
+            },
+            {
+              "type": "p",
+              "text": "For many people, the lasting fix is eyelid surgery to tighten the lid or release scar tissue. “Surgery to correct an outward-turning eyelid” is one of the treatments listed on our Eye Surface Therapy page. If a scar or a growth is the cause, treatment deals with that too."
+            },
+            {
+              "type": "p",
+              "text": "We can check it and tell you your options. [PRACTICE: Q78]"
+            }
+          ]
+        },
+        {
+          "heading": "When to call us",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Call us to book a visit if:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "A lower eyelid looks like it’s sagging or turning outward.",
+                "Watery or irritated eyes last more than a couple of weeks.",
+                "The eye feels dry or gritty day after day.",
+                "Eye drops don’t keep your eyes comfortable."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Get care right away if the eye becomes painful or very red, light hurts, or your vision changes."
+            },
+            {
+              "type": "p",
+              "text": "Call either of our clinics, in Alhambra or Walnut, for yourself or a family member. [PRACTICE: Q79]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-surface/",
+                  "label": "Eye Surface Therapy"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Q27",
+        "Q78",
+        "Q79"
+      ]
     }
   ],
   "questions": [
@@ -1070,6 +4373,202 @@
       "text": "The guide repeats the Children’s Eye Exams page on why the eye drops relax the focusing muscles and widen the pupils. Are the drops used at every yearly exam, or only at the first exam and when needed? Should the guide say which?",
       "for": "practice",
       "forNow": "The guide describes the drops as the Children’s Eye Exams page does and doesn’t say how often they’re used."
+    },
+    {
+      "id": "Q30",
+      "topic": "Age and readiness for Ortho-K",
+      "text": "The site gives two age ranges on purpose: Home says ages 5–45 (children and adults), and How it works says Ortho-K for children, ages 7–18. The guide “Is my child old enough for Ortho-K?” doesn’t pick one: it says there’s no single right age and that Dr. Woo decides after a full eye exam. What should it say about age: the youngest age at which Dr. Woo usually starts a child, a range, or nothing more? (Q1 asks the same for the FAQ, so one answer can serve both.) Please also check the readiness signs the guide lists: the child wants to try it and isn’t afraid of having their eyes touched; can wash hands well and follow steps in order; has a regular bedtime on school nights; will say when an eye hurts, itches or looks red; can stay still for a minute while a lens goes in or comes out. Should any be added or taken out?",
+      "for": "practice",
+      "forNow": "The guide states no age, says Dr. Woo decides after a full eye exam, and lists the readiness signs, marked for your check."
+    },
+    {
+      "id": "Q31",
+      "topic": "How long children stay on Ortho-K",
+      "text": "The guide on how long Ortho-K lasts says there’s no fixed end date, and that at follow-up visits Dr. Woo checks the child’s vision and eye health and talks with the family about whether to keep going. Is that right? Do children usually keep wearing Ortho-K until a certain age, or for a certain number of years? What leads Dr. Woo to suggest continuing or stopping? Please keep the answer to how long and why; what Ortho-K does to a prescription over time is with the attorney (Q6).",
+      "for": "practice",
+      "forNow": "The guide gives no age or number of years and says the decision is made with Dr. Woo at follow-up visits."
+    },
+    {
+      "id": "Q32",
+      "topic": "Driver’s license vision test",
+      "text": "Teens on Ortho-K will take the vision test for a learner’s permit or a driver’s license. What should the teen guide tell them: wear glasses for the test, or take it without glasses after a night of lens wear? Should a teen bring anything from the office? Should the guide say anything about driving at night, given the halos or glare at night that the aftercare flyer lists?",
+      "for": "practice",
+      "forNow": "The guide tells teens to ask Dr. Woo well before the test and says nothing about passing it."
+    },
+    {
+      "id": "Q33",
+      "topic": "Hours of sleep with the lenses in",
+      "text": "Several guides (teens, sports, winter break) say a short night may mean less clear vision the next day. Is that right? How many hours of overnight wear do the lenses need, and is it different in the first weeks? What should a child do after a short night, such as a late study night or an early tournament?",
+      "for": "practice",
+      "forNow": "The guides give no number of hours and ask families to check with Dr. Woo."
+    },
+    {
+      "id": "Q34",
+      "topic": "Camp, trips and nights away",
+      "text": "The travel guide asks families to call before camp or a long trip. What do you usually advise: keep wearing the lenses at camp, or take a break and wear glasses that week? Is it fine to skip a single night at a sleepover? After flying to a new time zone, should the lenses go in at the local bedtime? Does the office give travel-size solutions or a travel kit, and should families pack anything besides the guide’s list (lens case and a spare, the solutions in their own bottles, the corneal care drops and moisturizing drops, glasses, a small mirror, a flashlight for camp)?",
+      "for": "practice",
+      "forNow": "The guide gives the packing list, built from the site’s own tips, and asks families to call before camp, a long trip or skipping a night."
+    },
+    {
+      "id": "Q35",
+      "topic": "Vision in the first weeks",
+      "text": "The first-weeks and winter-break guides say that in the first weeks clear vision may not last the whole day yet, so a child may see well in the morning and less well by evening. Is that what families should expect? About how long until vision stays clear all day? What should a child wear for school in the meantime: their old glasses, another pair, or nothing?",
+      "for": "practice",
+      "forNow": "The guides say vision may not last the whole day yet, give no time frame, and ask families to check with Dr. Woo about what to wear."
+    },
+    {
+      "id": "Q36",
+      "topic": "Swimming and sports",
+      "text": "The sports guide tells families: use the corneal care drops after swimming (from the aftercare flyer); wear swim goggles to help keep water out of the eyes; wear sports goggles or a face guard where the sport allows; and after a hit to the eye, don’t put the lenses in that night until you’ve talked with the office. Is each tip right? Do you recommend swim goggles, or sports goggles for ball sports? Is there any reason a child on Ortho-K should skip a sport or a swim?",
+      "for": "practice",
+      "forNow": "Each tip is marked for your check. The guide makes no claim about Ortho-K and sports beyond the site’s own words: lenses worn at night, clear vision through the day."
+    },
+    {
+      "id": "Q37",
+      "topic": "What to do after a warning sign",
+      "text": "The warning-signs guide tells parents, after taking the lenses out: keep them out until Dr. Woo says otherwise; put them in their case and bring the case and lenses to the visit; and don’t use eye drops other than the ones the office gave, or leftover medicine drops, unless Dr. Woo says to. It also lists a white or gray spot on the clear front of the eye as a warning sign. Is each step right? Should the lenses be brought dry or in solution? Is there anything to add or take out?",
+      "for": "practice",
+      "forNow": "These steps are marked for your check. The guide’s main advice is the site’s own: take the lenses out and call right away."
+    },
+    {
+      "id": "Q38",
+      "topic": "Same-day and after-hours eye problems",
+      "text": "Several guides tell families to call right away for eye pain, a red eye that doesn’t clear up or has discharge, blurry or sudden changes in vision, something in the eye, or an eye injury. First: can a patient be seen the same day at either clinic for these? Second: what should families do when the office is closed, for example on a Thursday, a Sunday or at night? Is there an after-hours number? Third: for an Ortho-K wearer with a red, painful eye, eye pain or blurry vision, is (800) 991-8881 the right number to give, and does it reach someone after hours? Fourth: when should a family go to urgent care or an emergency room, or call 911, instead of waiting for the office? The guides now say to go right away for severe eye pain, a sudden loss of vision, a serious eye injury or a chemical in the eye.",
+      "for": "practice",
+      "forNow": "The guides say to call during office hours (Ortho-K wearers: take the lenses out first and call (800) 991-8881, as the safety FAQ says), to rinse with clean water if a chemical gets in the eye, and to go to urgent care or an emergency room, or call 911, for severe eye pain, a sudden loss of vision, a serious injury or a chemical in the eye."
+    },
+    {
+      "id": "Q39",
+      "topic": "A lens that won’t come out",
+      "text": "What should a parent do if an Ortho-K lens won’t come out in the morning or seems stuck to the eye? The aftercare flyer covers a lens that slides up or down (keep the eyes open, look down or up to find it, and take it out). Should parents put in a drop and wait, use a lens remover, or call? When is it urgent?",
+      "for": "practice",
+      "forNow": "The guide says not to force or pull at the lens, and to call the office."
+    },
+    {
+      "id": "Q40",
+      "topic": "Starting over winter break",
+      "text": "The winter-break guide suggests booking the eye exam well before the break, so the lenses are ready when it starts. How long after the eye exam are custom lenses usually ready? How far ahead should families book to start over winter break? Is the office open during the holidays, and are there dates it closes? Should a family that travels over the break start before the trip or after?",
+      "for": "practice",
+      "forNow": "The guide gives no lead time or holiday dates and asks families to call."
+    },
+    {
+      "id": "Q50",
+      "topic": "Signs that a child needs an eye exam",
+      "text": "The Signs guide repeats the signs already on the site (looking out of the corner of the eye, tilting the head, an eye that turns, a drooping eyelid, not passing a school screening) and the squinting and sitting-close signs from Q22. It adds signs that aren’t on the site yet: closing or covering one eye, blinking a lot, headaches or tired eyes after close work, losing their place when reading, avoiding reading or close work, and a pupil that looks white or cloudy in person or in photos (listed under “signs that shouldn’t wait”). The screen-time guide repeats the headaches sign. Are these right for parents to watch for? Should any be taken out, added, or moved between “book an exam” and “call right away”?",
+      "for": "practice",
+      "forNow": "The new signs are shown as ones a parent may notice, marked for your check, with no claim about how often they mean a problem."
+    },
+    {
+      "id": "Q51",
+      "topic": "Strabismus treatment and referrals",
+      "text": "The site says mild strabismus may be treated with prism lenses and more severe cases may need eye-muscle surgery, and our services list “treatment for strabismus (crossed eyes) and amblyopia (lazy eye) in young children.” What does Dr. Woo do in the office for strabismus (for example, prism lenses, glasses or eye-muscle training)? When a child needs surgery, who does it: does Dr. Woo refer families to an eye surgeon, and should the guide say so?",
+      "for": "practice",
+      "forNow": "The guide repeats the site’s treatment lines and says only that we’ll explain the next steps and who would do the surgery."
+    },
+    {
+      "id": "Q52",
+      "topic": "A baby’s eyes that drift",
+      "text": "The strabismus guide says a baby’s eyes may drift now and then in the first months of life, and that parents should call if an eye still turns after that, or turns all the time, without waiting for age 3. Is that how Dr. Woo wants it said? Is there an age, in months, after which any eye turn should be checked, and does the practice see babies for this (see also Q28)?",
+      "for": "practice",
+      "forNow": "The guide says “the first months of life,” with no exact age."
+    },
+    {
+      "id": "Q53",
+      "topic": "Screen-time advice",
+      "text": "The screen-time guide gives general comfort habits: the “20-20-20” break rule (every 20 minutes, look about 20 feet away for 20 seconds), a comfortable distance, good light, blinking and less glare. It sets no daily time limit and says the habits aren’t a treatment for nearsightedness. Is Dr. Woo comfortable recommending the 20-20-20 rule? Does he want the guide to say anything about daily screen-time limits, blue-light glasses for screens, or whether screens or time outdoors affect nearsightedness? We’d add only what he states.",
+      "for": "practice",
+      "forNow": "Comfort habits only: no time limits, nothing about blue-light glasses for screens, and no claim about screens, time outdoors and nearsightedness."
+    },
+    {
+      "id": "Q54",
+      "topic": "Sunglasses for children who wear glasses",
+      "text": "The sunglasses guide says children who wear glasses can use prescription sunglasses or lenses that darken outdoors, and repeats the aftercare tip that Ortho-K wearers should wear sunglasses that block blue light when going out. Does the practice offer prescription sunglasses or lenses that darken outdoors for children? Is there anything Dr. Woo would add, such as polarized lenses or an age to start wearing sunglasses?",
+      "for": "practice",
+      "forNow": "The guide invites parents to ask which option suits their child, and doesn’t say whether the practice provides them."
+    },
+    {
+      "id": "Q55",
+      "topic": "School forms and screening results",
+      "text": "The school-screening guide asks parents to bring the school’s screening result or letter, and any school forms that need an eye doctor to fill them in. Does the practice fill in school eye-exam forms, and is there a fee or a wait? Is there anything else parents should bring to a back-to-school exam?",
+      "for": "practice",
+      "forNow": "The guide lists school forms as something to bring, without saying how the practice handles them."
+    },
+    {
+      "id": "Q56",
+      "topic": "Amblyopia treatment and age",
+      "text": "The amblyopia guide repeats the site: treatment depends on the cause (glasses first for a refractive cause, surgery first for a cataract or drooping eyelid, surgery or glasses for strabismus), and the key years are from birth to about age four or five. It adds that some children also need treatment that makes the weaker eye work harder, such as a patch over the stronger eye for part of the day. Does Dr. Woo use patching or eye drops for amblyopia? Is there an age after which treatment is less likely to help, and what should the guide tell parents of older children? The guide leaves out the 0.7 and 0.8 cutoffs until N-17 is settled.",
+      "for": "practice",
+      "forNow": "Patching is described as something some children need, with no details on how long, and the guide says nothing about older children."
+    },
+    {
+      "id": "Q57",
+      "topic": "Itchy, allergic eyes in children",
+      "text": "The eye-rubbing guide names itchy eyes from allergies (allergic conjunctivitis) as a common reason children rub their eyes, and tells parents not to use leftover eye drops or someone else’s. Does the practice treat allergic eye itching in children (for example, with prescription drops), or would it send families to their pediatrician? What should the guide tell parents to do first?",
+      "for": "practice",
+      "forNow": "The guide says to book an exam if the eyes are often itchy, red or watery, and to ask us before using any drops, without naming a treatment."
+    },
+    {
+      "id": "Q70",
+      "topic": "Dry eye care and eye drops",
+      "text": "The dry eye guide repeats How it works: “Dry eye evaluation and treatment, for children and adults,” with a tear film stability test, flushing the tear ducts and under the eyelids, and a tear duct blockage procedure. Is that list complete and current, and is it offered at both clinics? The guide also mentions lubricating eye drops (artificial tears) and tells readers to ask us which kind to use. Is there a type of drop, or other home care (for example, warm compresses), that Dr. Woo usually recommends and wants the guide to name? We won’t name brands.",
+      "for": "practice",
+      "forNow": "The guide lists the three services as How it works does, gives general home tips (humidifier, screen breaks, water, sunglasses, no rubbing), and tells readers to ask us which drops to use."
+    },
+    {
+      "id": "Q71",
+      "topic": "Ingrown eyelashes",
+      "text": "Does Dr. Woo remove ingrown eyelashes at the office? When lashes keep growing back, does the practice offer a longer-lasting treatment, or refer to an eyelid specialist? The guide also has a paragraph on young children, especially of East Asian descent, whose lower-eyelid skin fold turns the lashes toward the eye and who often outgrow it. Should that paragraph stay, and how does Dr. Woo usually handle these children?",
+      "for": "practice",
+      "forNow": "The guide says removing the lash is a common first step, that longer-lasting treatments may be done by an eyelid specialist, and “We can check it and tell you your options,” without saying what the office does."
+    },
+    {
+      "id": "Q73",
+      "topic": "Removing something from the eye",
+      "text": "The Eye Surface Therapy page lists “Removing the foreign body” among eye-surface treatments. Does Dr. Woo remove foreign bodies (dust, a metal flake, an eyelash) from the eye at the office? Should the guide say so?",
+      "for": "practice",
+      "forNow": "The guide says Dr. Woo can look at the eye with a slit lamp to check for anything stuck on the surface and for scratches, and doesn’t say he removes it."
+    },
+    {
+      "id": "Q74",
+      "topic": "Red eyes and pink eye",
+      "text": "Does the practice see patients for red eyes and pink eye (conjunctivitis), including the contagious kind, and does Dr. Woo prescribe eye medication for it? The Eye Surface Therapy page lists “Medication for keratoconjunctivitis.” Is the list of warning signs that need care right away (pain, light sensitivity, blurry vision, thick discharge, injury or chemicals, headache or nausea with eye pain) the one you want?",
+      "for": "practice",
+      "forNow": "The guide repeats the treatments from Eye Surface Therapy and the dry eye services from How it works, and doesn’t say whether contagious pink eye is seen at the office."
+    },
+    {
+      "id": "Q75",
+      "topic": "Removing calcium deposits",
+      "text": "The Eye Surface Therapy page says a deposit that causes symptoms is removed by an eye doctor with a fine needle, followed by prescribed medication and follow-up visits. Does Dr. Woo remove calcium deposits at the office? If so, may the guide say numbing drops are used, and how many follow-up visits are usual? The guide leaves out that page’s Taiwan statistics.",
+      "for": "practice",
+      "forNow": "The guide describes removal as the Eye Surface Therapy page does and says “Dr. Woo can check it and tell you your options,” without saying it’s done at the office."
+    },
+    {
+      "id": "Q76",
+      "topic": "Tear duct procedures",
+      "text": "How it works lists “Flushing the tear ducts and under the eyelids” and “Tear duct blockage procedure” (淚管阻塞術) under dry eye care, and the Eye Surface Therapy page describes widening a narrow tear-duct opening with minor surgery and placing a silicone tube. Which of these are done at the practice? In plain words, what is the “tear duct blockage procedure”: treating a blocked tear duct, or placing small plugs that partly close the tear ducts to keep tears on the eye (a dry eye treatment)? Are any of these done for babies or young children?",
+      "for": "practice",
+      "forNow": "The dry eye guide lists “a tear duct blockage procedure” in the site’s words without explaining it. The tear-duct guide names only the flushing as part of the office’s care, describes the other treatments as the Eye Surface Therapy page does, and says Dr. Woo can tell you your options, including whether you need another specialist."
+    },
+    {
+      "id": "Q77",
+      "topic": "Ortho-K for adults",
+      "text": "The Home page says ages 5–45, for children and adults; How it works says “Ortho-K for children, ages 7–18.” The adult guide quotes both. Does Dr. Woo fit Ortho-K for adults, and up to what age? For what kinds of prescriptions (for example, how much nearsightedness or astigmatism)? Are there reasons he’d advise an adult against it (such as dry eye)? Do adults follow the same six treatment steps, including the three-to-six-month correction phase? We won’t change either age range on the site.",
+      "for": "practice",
+      "forNow": "The guide quotes the Home page’s 5–45, says Dr. Woo decides after a full eye exam, repeats the six steps from How it works, and makes no claims about results."
+    },
+    {
+      "id": "Q78",
+      "topic": "Eyelid surgery for ectropion",
+      "text": "The Eye Surface Therapy page lists “Surgery to correct an outward-turning eyelid.” Is eyelid surgery done at the practice, or does Dr. Woo refer patients to an eyelid surgeon? What does the office do for ectropion (exam, drops or ointment, follow-up)?",
+      "for": "practice",
+      "forNow": "The guide describes the signs, says surgery is the usual lasting fix, and says “We can check it and tell you your options,” without saying where surgery is done."
+    },
+    {
+      "id": "Q79",
+      "topic": "Adults and older adults as patients",
+      "text": "Several family eye health guides invite parents and grandparents to call about their own eyes: red eyes, ingrown eyelashes, watery eyes, a sagging eyelid. Apart from dry eye care (“for children and adults” on How it works) and Ortho-K, does the practice see adults and seniors for these problems? Can a parent book a visit for themselves at the same time as their child?",
+      "for": "practice",
+      "forNow": "The guides invite adults to call about the problems on the Eye Surface Therapy page and about dry eye, and don’t mention routine eye exams for adults."
     }
   ],
   "documents": [

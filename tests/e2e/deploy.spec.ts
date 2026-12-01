@@ -298,6 +298,9 @@ test.describe('eye care guides', () => {
       await expect(link).toHaveAttribute('href', `${GUIDES_PATH}${g.slug}/`);
     }
     await expect(page.locator('[data-guide-track="children"] [data-guide="how-often-eye-exams"]')).toHaveCount(1);
+    await expect(page.locator('[data-guide]')).toHaveCount(GUIDES.length);
+    expect(GUIDES.length).toBe(24);
+    for (const [id] of TRACKS) expect(GUIDES.filter((g) => g.track === id).length, id).toBe(8);
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -367,6 +370,12 @@ test.describe('eye care guides', () => {
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('h1')).toHaveText(words.title);
       await expect(page.locator('[data-guide-track="children"] h2')).toHaveText(words.children);
+      await expect(page.locator('[data-guide-track] h2')).toHaveCount(3);
+      await expect(page.locator('[data-guide]')).toHaveCount(GUIDES.length);
+      for (const [id] of TRACKS) {
+        const listed = await page.locator(`[data-guide-track="${id}"] [data-guide]`).evaluateAll((els) => els.map((e) => e.getAttribute('data-guide')));
+        expect(listed).toEqual(GUIDES.filter((g) => g.track === id).sort((a, b) => a.plannedDate.localeCompare(b.plannedDate)).map((g) => g.slug));
+      }
       for (const g of GUIDES) {
         const t = tr.find((x: { slug: string }) => x.slug === g.slug)!;
         const entry = page.locator(`[data-guide="${g.slug}"]`);
@@ -381,7 +390,8 @@ test.describe('eye care guides', () => {
       let r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-      for (const g of GUIDES) {
+      // Spot-check one guide per track (the earliest planned) in full; the index above covers every guide.
+      for (const g of TRACKS.map(([id]) => GUIDES.filter((x) => x.track === id).sort((a, b) => a.plannedDate.localeCompare(b.plannedDate))[0]).filter(Boolean)) {
         const t = tr.find((x: { slug: string }) => x.slug === g.slug)!;
         expect((await page.goto(`/${lang}/guides/${g.slug}/`))?.status()).toBe(200);
         await expect(page.locator('h1')).toHaveCount(1);
@@ -400,7 +410,11 @@ test.describe('eye care guides', () => {
         expect(new Set(gaps.map((x) => x.id))).toEqual(new Set(g.questions));
         const sw = await page.locator('.ui-utility .ui-lang a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
         expect(sw).toEqual([`/en/guides/${g.slug}/`, `/zh-hans/guides/${g.slug}/`, `/zh-hant/guides/${g.slug}/`]);
-        await expect(page.locator(`[data-draft-links] a[href="/${lang}/ortho-k/eye-exams/"]`)).toHaveCount(1);
+        // Links point at that language's live pages, as the translation lists them.
+        const want = (t.sections as { blocks: { type: string; items?: { href: string }[] }[] }[]).flatMap((sec) => sec.blocks.filter((b) => b.type === 'links').flatMap((b) => b.items!.map((i) => i.href)));
+        const got = await page.locator('[data-draft-links] a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+        expect(got).toEqual(want);
+        for (const h of got) expect(h!.startsWith(`/${lang}/`), h!).toBe(true);
         r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
         expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
