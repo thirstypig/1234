@@ -179,3 +179,15 @@ test('CLI exits 0 with no output on a clean dist', () => {
   assert.equal(r.status, 0);
   assert.equal(r.stdout + r.stderr, '');
 });
+
+// The review overlay's files and the feedback log (2026-12-01).
+test('any review overlay file, including the feedback log page, is a leak', () => {
+  const leaks = findDraftLeaks(dist({ '_review/comments.html': '<h1>Feedback log</h1>', '_review/site-review.js': 'x', 'en/index.html': '<p>ok</p>' }));
+  assert.deepEqual(leaks.sort(), ['_review/comments.html: review overlay file', '_review/site-review.js: review overlay file']);
+});
+
+test('a link to the feedback log or the Worker listing is a leak', () => {
+  for (const html of ['<a href="/_review/comments.html">Feedback log</a>', '<script>fetch("https://w.dev/comments/all?concept=C-site")</script>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: feedback log link'], html);
+  }
+});
