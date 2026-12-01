@@ -229,3 +229,20 @@ test('a proposed guide drawing file or reference is a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ '_astro/guide-art-eye-rubbing.Ab12.svg': '<svg/>' })), ['_astro/guide-art-eye-rubbing.Ab12.svg: proposal art file']);
   assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<img src="/_astro/guide-art-faq.Cd34.svg">' })), ['en/index.html: proposal art reference']);
 });
+
+// The review copy's navigation and glossary (2026-12-01, N-30/N-31).
+test('the glossary page, links to it and its sitemap entries are leaks, in every language', () => {
+  for (const lang of ['en', 'zh-hant', 'zh-hans']) {
+    assert.deepStrictEqual(findDraftLeaks(dist({ [`${lang}/eye-care-terms/index.html`]: '<p>x</p>' })), [`${lang}/eye-care-terms/index.html: glossary page`]);
+    assert.deepStrictEqual(findDraftLeaks(dist({ [`${lang}/index.html`]: `<a href="/${lang}/eye-care-terms/#glaucoma">x</a>` })), [`${lang}/index.html: link to the glossary`]);
+  }
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'sitemap.xml': '<loc>https://www.1234orthok.com/zh-hans/eye-care-terms/</loc>' })), ['sitemap.xml: glossary URL in sitemap']);
+});
+
+test('the review header/footer markup and the term pop-up script are leaks', () => {
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': '<header class="ui-header" data-review-nav="header"></header>' })), ['en/index.html: review navigation or glossary']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ '_astro/glossary-client.abc.js': 'x' })), ['_astro/glossary-client.abc.js: review navigation or glossary script']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ '_astro/x.js': 'document.querySelector("[data-glossary]")' })), ['_astro/x.js: review navigation or glossary']);
+  // The live header (no data-review-nav) and a page that merely mentions "eye care" are fine.
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': '<header class="ui-header"><a href="/en/ortho-k/">How it works</a></header><p>eye care terms</p>' })), []);
+});

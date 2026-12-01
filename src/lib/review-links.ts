@@ -3,6 +3,7 @@
 // live build renders none of it; scripts/draft-guard.mjs fails the production deploy if any leaks.
 import { DRAFTS, QUESTIONS_PATH, draftNav, guidesNav, type DraftData, type NavLink } from './drafts';
 import { proposalNav } from './proposals';
+import { GLOSSARY, glossaryPath } from './glossary';
 
 export const VIPOK_URL = 'https://www.vipok.com';
 
@@ -33,6 +34,8 @@ export type ReviewTabItems = {
   pages: NavLink[];
   /** The eye care guides index, with a count (2026-12-01); null when there are no guides. */
   guides: (NavLink & { note: string }) | null;
+  /** The glossary (2026-12-01, N-31): the page and where its notes for Dr. Woo are. */
+  terms: NavLink & { note: string };
 };
 
 /** What the review copy's "Review" tab lists for Dr. Woo; null in production. */
@@ -45,6 +48,7 @@ export function reviewTabItems(review: boolean, d: DraftData = DRAFTS): ReviewTa
     pages: draftNav(true, d),
     seoPlan: { href: SEO_PLAN_PATH, label: 'SEO plan and next steps', note: 'What’s live, what’s next, and the 2027 guide calendar.' },
     log: { href: FEEDBACK_LOG_PATH, label: 'Feedback log', note: 'Every comment left with the Feedback tab, and what has been addressed.' },
+    terms: { href: glossaryPath('en'), label: 'Eye care terms', note: `${GLOSSARY.terms.length} words explained; notes for you are on the questions page.` },
     guides: (() => {
       const g = guidesNav(true, d);
       const n = d.pages.filter((p) => p.guide).length;

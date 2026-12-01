@@ -4,6 +4,9 @@ import { LOCALES, HTML_LANG, pathFor, type Lang, type PageId } from '../i18n/loc
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ReviewTab from '../components/ReviewTab.astro';
+import ReviewHeader from '../features/review-nav/ReviewHeader.astro';
+import ReviewFooter from '../features/review-nav/ReviewFooter.astro';
+import GlossaryTerms from '../features/glossary/GlossaryTerms.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
 import { BRAND } from '../lib/brand';
 import Analytics from '../components/Analytics.astro';
@@ -59,10 +62,12 @@ const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-h
   </head>
   <body>
     <div class="ui-page" lang={HTML_LANG[lang]}>
-      <SiteHeader lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
+      {/* Review copy: the redesigned header and footer (N-30) for the owner to approve; the live site keeps SiteHeader/SiteFooter. */}
+      {REVIEW ? <ReviewHeader lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} /> : <SiteHeader lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />}
       <slot />
-      <SiteFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
+      {REVIEW ? <ReviewFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} /> : <SiteFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />}
     </div>
     {REVIEW && <ReviewTab />}
+    {REVIEW && <GlossaryTerms lang={lang} />}
   </body>
 </html>

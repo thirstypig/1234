@@ -3,11 +3,14 @@ import Button from './Button.astro';
 import SchoolScene from './scenes/SchoolScene.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
-import { bookHref, BOOKING_FORM_ENABLED, MESSAGE_HREF } from '../lib/cta';
+import { bookHref, BOOKING_FORM_ENABLED, MESSAGE_HREF, reviewBook } from '../lib/cta';
+import { REVIEW } from '../lib/site-mode';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = makeT(lang);
+// Review copy: one call-to-book button (reviewBook, N-30) in place of Book + Call; the live site keeps both.
+const review = REVIEW ? reviewBook(lang) : null;
 ---
 <section class="ui-section ui-section--band c-paper" data-cta-bottom>
   <div class="ui-wrap">
@@ -15,8 +18,9 @@ const t = makeT(lang);
       <div class="c-band-art"><SchoolScene label={t('band.sceneLabel')} /></div>
       <div class="ui-band-text"><h2 class="ui-h2">{t('cta.book')}</h2><p class="ui-body ui-muted">{t(BOOKING_FORM_ENABLED ? 'band.body' : 'band.bodyCall')}</p></div>
       <div class="ui-btn-row">
-        <Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
-        <Button href={MESSAGE_HREF} variant="secondary" icon="phone" cta="message">{t('cta.message')}</Button>
+        {review ? <Button href={review.href} icon="phone" cta="book">{review.label}</Button> : (
+        <Fragment><Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
+        <Button href={MESSAGE_HREF} variant="secondary" icon="phone" cta="message">{t('cta.message')}</Button></Fragment>)}
       </div>
     </div>
   </div>

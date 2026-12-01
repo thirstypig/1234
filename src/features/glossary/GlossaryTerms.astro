@@ -1,0 +1,34 @@
+---
+// Review copy only (2026-12-01, N-31): the term pop-ups' styles and loader. BaseLayout renders this only when
+// REVIEW; the script imports glossary-client.ts behind import.meta.env.REVIEW_COPY, so the live build has none of it.
+import type { Lang } from '../../i18n/locales';
+import { WORDS } from '../../lib/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = WORDS[lang];
+const HTML_LANG: Record<Lang, string> = { en: 'en', 'zh-hant': 'zh-Hant', 'zh-hans': 'zh-Hans' };
+// The term looks like text with a dotted underline (no layout shift); the pop-up floats over the page.
+const CSS = `
+.c-term{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--primary,#1F3563)}
+.c-term:hover,.c-term[aria-expanded="true"]{text-decoration-style:solid;background:rgba(252,235,168,.55);border-radius:3px}
+.c-term:focus-visible{outline:3px solid var(--primary,#1F3563);outline-offset:2px;border-radius:3px}
+.c-term-pop{position:absolute;z-index:9990;box-sizing:border-box;padding:14px 40px 14px 16px;background:#fff;color:#22304A;border:1px solid #EADCC8;border-radius:14px;box-shadow:0 14px 34px rgba(31,53,99,.22);font:16px/1.55 Quicksand,system-ui,sans-serif;text-align:left}
+.c-term-pop[hidden]{display:none}
+.c-term-pop:lang(zh),:lang(zh) .c-term-pop{font-size:17px;line-height:1.7}
+.c-term-pop p{margin:0}
+.c-term-pop-name{font-weight:700;color:#1F3563}
+.c-term-pop-text{margin-top:4px!important}
+.c-term-pop-more{margin-top:8px!important}
+.c-term-pop-more a{color:#1F3563;font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.c-term-pop-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#1F3563;font:400 24px/1 sans-serif;cursor:pointer}
+.c-term-pop-x:hover{background:#F6EDDF}
+.c-term-pop a:focus-visible,.c-term-pop-x:focus-visible{outline:3px solid #1F3563;outline-offset:2px}
+`;
+---
+<div data-glossary data-lang={HTML_LANG[lang]} data-more={w.termMore} data-close={w.termClose} hidden></div>
+<style is:inline set:html={CSS} />
+<script>
+  // Review copy only: REVIEW_COPY is the constant false in the live build (astro.config.mjs), so this import is dropped there.
+  if (import.meta.env.REVIEW_COPY) import('./glossary-client');
+</script>

@@ -1,0 +1,103 @@
+---
+// The review copy's footer and phone sticky bar (2026-12-01, N-30), per the UI/UX review: Brand (labeled phones,
+// call to book, language), Visit (both clinics, Alhambra's hours, directions), "Ortho-K and eye care" and
+// "Learn and about us" (footerColumns, src/lib/nav.ts), then the legal row. BaseLayout renders it instead of
+// SiteFooter only when REVIEW. It reuses the live footer's .c-rf styles (src/styles/site.css) and adds is:inline
+// fixes from the review: the star dots kept off the text, 44px tap targets, no "Language" label, and room under
+// the sticky bar. The sticky bar is one call-to-book button plus Locations. VIPOK stays review-only (guard).
+import Icon from '../../components/Icon.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { pathFor, type Lang, type PageId } from '../../i18n/locales';
+import { makeT } from '../../i18n/t';
+import { reviewBook } from '../../lib/cta';
+import { draftLocationHref } from '../../lib/drafts';
+import { directionsHref, footerColumns, PHONE_MAIN, PHONE_TOLL_FREE, WORDS } from '../../lib/nav';
+import { vipokLink } from '../../lib/review-links';
+
+interface Props { lang: Lang; page: PageId; draftPath?: string; langPaths?: Record<Lang, string> }
+const { lang, page, draftPath, langPaths } = Astro.props;
+const t = makeT(lang);
+const w = WORDS[lang];
+const cols = footerColumns(lang, true);
+const vipok = vipokLink(true);
+const book = reviewBook(lang);
+// Keep the phone number on one line when the button wraps (the Chinese label is longer).
+const [bookBefore, bookAfter] = book.label.split(PHONE_MAIN.label);
+const en = lang === 'en';
+const alhambraHref = draftLocationHref(en, 'alhambra');
+const walnutHref = draftLocationHref(en, 'walnut');
+const here = draftPath ?? pathFor(lang, page);
+const current = (href: string) => (href === here ? 'page' : undefined);
+const CSS = `
+.c-rn-foot{background-image:radial-gradient(circle at calc(100% - 40px) 26px,#fceba8e6 0 2px,#0000 3px),radial-gradient(circle at calc(100% - 78px) 14px,#fceba8b3 0 1.5px,#0000 2.5px)!important}
+.c-rn-foot .c-rf-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+.c-rn-foot .c-rf-brand .ui-btn{max-width:100%;white-space:normal;text-align:left;height:auto;min-height:48px;padding-top:10px;padding-bottom:10px;line-height:1.3}
+.c-rn-foot .c-rf-phones li a{flex-wrap:wrap;column-gap:8px;min-height:44px}
+.c-rn-foot .c-rf-phones small{flex-basis:100%;margin-left:26px;margin-top:-6px;color:var(--footer-muted);font-size:13px}
+.c-rn-foot .c-rf-links a,.c-rn-foot .c-rf-call,.c-rn-foot .c-rn-dir{min-height:44px}
+.c-rn-foot .c-rf-place .c-rf-call,.c-rn-foot .c-rn-dir{display:flex;width:fit-content}
+.c-rn-foot .c-rn-dir{align-items:center;gap:8px;color:var(--footer-fg);text-underline-offset:4px}
+.c-rn-foot .c-rn-dir .ui-ico{width:18px;height:18px;color:var(--butter)}
+.c-rn-foot .c-rf-lang .ui-lang{margin-left:-10px}
+.c-rn-foot .c-rf-lang .ui-lang a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:1023px){.c-rn-foot .c-rf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c-rn-foot{padding-bottom:calc(var(--space-4) + 24px)}}
+@media (max-width:767px){.c-rn-foot .c-rf-grid{grid-template-columns:minmax(0,1fr)}}
+.c-rn-bar{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+.c-rn-bar .ui-btn{min-height:48px}
+`;
+---
+<footer class="ui-footer c-rf c-rn-foot" data-review-nav="footer">
+  <style is:inline set:html={CSS} />
+  <div class="ui-wrap">
+    <div class="c-rf-grid">
+      <div class="c-rf-brand" data-rf-col="brand">
+        <p class="ui-brand ui-brand--footer">{t('site.name')}</p>
+        <p lang="zh-Hant" class="ui-footer-zh">{t('site.nameZh')}</p>
+        <ul class="c-rf-links c-rf-phones">
+          <li><a href={PHONE_MAIN.tel}><Icon name="phone" />{PHONE_MAIN.label}<small>{w.phoneMain}</small></a></li>
+          <li><a href={PHONE_TOLL_FREE.tel}><Icon name="phone" />{PHONE_TOLL_FREE.label}<small>{w.phoneTollFree}</small></a></li>
+        </ul>
+        <a class="ui-btn ui-btn--primary" href={book.href} data-cta="book"><Icon name="phone" /><span>{bookBefore}<span style="white-space:nowrap">{PHONE_MAIN.label}</span>{bookAfter}</span></a>
+        <div class="c-rf-lang"><LanguageSwitcher lang={lang} page={page} langPaths={langPaths} /></div>
+      </div>
+      <div data-rf-col="visit">
+        <h2 class="c-rf-h">{w.groups.locations}</h2>
+        <div class="c-rf-place">
+          <h3 class="c-rf-sub">{alhambraHref ? <a href={alhambraHref} aria-current={current(alhambraHref)}>{t('locations.alhambra.name')}</a> : t('locations.alhambra.name')}</h3>
+          <p>{t('locations.alhambra.street')}<br />{t('locations.alhambra.city')}</p>
+          <p class="c-rf-hours" data-hours>{t('locations.alhambra.hoursWeekdays')}<br />{t('locations.alhambra.hoursSat')}<br />{t('locations.alhambra.hoursClosed')}</p>
+          <a class="c-rn-dir" href={directionsHref(t('locations.alhambra.street'), t('locations.alhambra.city'))} target="_blank" rel="noopener"><Icon name="map" />{w.directions}<span class="c-rf-sr"> ({t('locations.alhambra.name')}, opens Google Maps)</span></a>
+        </div>
+        <div class="c-rf-place">
+          <h3 class="c-rf-sub">{walnutHref ? <a href={walnutHref} aria-current={current(walnutHref)}>{t('locations.walnut.name')}</a> : t('locations.walnut.name')}</h3>
+          <p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p>
+          <a class="c-rf-call" href={PHONE_MAIN.tel}><Icon name="phone" />{t('cta.message')}</a>
+          <a class="c-rn-dir" href={directionsHref(t('locations.walnut.street'), t('locations.walnut.city'))} target="_blank" rel="noopener"><Icon name="map" />{w.directions}<span class="c-rf-sr"> ({t('locations.walnut.name')}, opens Google Maps)</span></a>
+        </div>
+      </div>
+      <div data-rf-col="care">
+        <h2 class="c-rf-h">{w.careCol}</h2>
+        <ul class="c-rf-links">{cols.care.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
+      <div data-rf-col="learn">
+        <h2 class="c-rf-h">{w.learnCol}</h2>
+        <ul class="c-rf-links">
+          {cols.learn.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+          {vipok && <li><a href={vipok.href} target="_blank" rel="noopener" lang="en" data-vipok>{vipok.label}<span class="c-rf-ext" aria-hidden="true">↗</span><span class="c-rf-sr"> (opens in a new tab)</span></a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="ui-footer-legal">
+      <span>{t('footer.copyright')}</span>
+      <a href={pathFor(lang, 'privacy')}>{t('footer.privacy')}</a>
+      <a href={pathFor(lang, 'notice-of-privacy-practices')}>{t('footer.privacyNotice')}</a>
+      <a href={pathFor(lang, 'accessibility')}>{t('footer.accessibility')}</a>
+      <a href={pathFor(lang, 'terms')}>{t('footer.terms')}</a>
+      <a href={pathFor(lang, 'nondiscrimination')}>{t('footer.nondiscrimination')}</a>
+    </div>
+  </div>
+</footer>
+<div class="ui-stickybar c-rn-bar" role="region" aria-label={book.label} data-sticky-bar>
+  <a class="ui-btn ui-btn--primary" href={book.href} data-cta="book"><Icon name="phone" /><span>{book.short}</span></a>
+  <a class="ui-btn ui-btn--secondary" href={`${pathFor(lang, 'contact')}#locations`} data-cta="locations"><Icon name="map" /><span>{w.locationsBtn}</span></a>
+</div>
