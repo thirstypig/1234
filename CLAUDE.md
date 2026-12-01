@@ -10,11 +10,12 @@ Rules:
 - EN / 简体 / 繁體 as separate pages with the switcher always visible.
 - Chinese body >= 17px, line height >= 1.7.
 - Header logo (2026-11-30): the circular logo cut from the office-sign photo
-  (`assets/client/logo-sign.webp`, via `clientArt()`; 72px desktop, 48px phones)
+  (`assets/client/logo-sign.webp`, via `clientArt()`; 100px desktop in a 125px header,
+  60px below 1024px; the circle fills its box)
   until the client supplies a vector file; the footer keeps the plain-text name.
   The old-site PNG (`1234orthok-com-051.png`, the legal entity's logo) is shown
   small on About (Our team) only, alt `about.legalLogoAlt`; it must not compete
-  with the header logo. Structured data `logo` still points at the old PNG.
+  with the header logo. Structured data `logo` is the header logo (built as PNG).
 - Use only client-provided copy. Exception (owner direction,
   2026-09-28): Claude drafted the Chinese translations of all site copy,
   the English and Simplified versions of the two eye-care pages, the

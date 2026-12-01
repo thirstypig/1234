@@ -55,6 +55,8 @@ test('/en/ has one JSON-LD script with an Organization, two Optometrists and Dr.
   expect(graph.filter((n: any) => n['@type'] === 'Optometrist')).toHaveLength(2);
   expect(graph.filter((n: any) => n['@type'] === 'Organization')).toHaveLength(1);
   expect(graph.find((n: any) => n['@type'] === 'Person').name).toBe('Dr. Paul T. Woo, Optometrist');
+  // Absolute URL to the built header logo (2026-11-30).
+  expect(graph.find((n: any) => n['@type'] === 'Organization').logo).toMatch(/^https:\/\/www\.1234orthok\.com\/_astro\/logo-sign\.[^/]+\.png$/);
 });
 
 test('/zh-hant/ also carries the Home graph', async ({ page }) => {

@@ -34,7 +34,7 @@ for (const path of ALL) {
       // The circular logo cut from the office sign (2026-11-30), not the old-site PNG.
       await expect(logo).toHaveAttribute('src', /logo-sign/);
       const box = (await logo.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(page.viewportSize()!.width < 768 ? 44 : 56);
+      expect(box.height).toBeGreaterThanOrEqual(page.viewportSize()!.width < 1024 ? 56 : 96);
       await expect(page.locator('header .ui-brand')).toHaveAttribute('href', `/${path.split('/')[1]}/`);
     });
 
