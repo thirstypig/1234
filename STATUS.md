@@ -32,6 +32,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - New practice name on all pages and notices (#42).
 - Structured data (JSON-LD, #45): Home gets an Organization, two Optometrist locations and Dr. Woo; About gets Dr. Woo. Only facts already on the site; no ratings or price range (Alhambra's hours added 2026-11-30).
 - Public name back to the DBA "1234 Ortho-K Vision Care"; notices and structured data `legalName` carry the legal name (2026-11-30).
+- New header logo: the office sign's circle, cut from the sign photo, 100px in a 125px header (60px on phones); taller header with larger nav links; sign photo off the location cards; old-site logo moved small to About (2026-11-30, N-26).
 - Alhambra opening hours on Contact, the location cards, every footer and the structured data, in all three languages; Walnut shows none (2026-11-30, N-25).
 
 ## In progress
@@ -42,7 +43,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - No online booking until the practice names a service covered by a BAA.
 - Google profile (2026-11-18): two old review replies to replace (one discusses a patient's payment); no Walnut listing; a duplicate "Paul T. Woo, OD" listing.
 - Confirm the §3078 permit covers the DBA "1234 Ortho-K Vision Care" (attorney checklist).
-- Abiliti logo file not yet supplied (N-13).
+- Abiliti logo file not yet supplied (N-13); no vector file of the practice logo yet (header uses a cut from the sign photo, N-26).
 - Amblyopia threshold (0.8 vs 0.7) waiting on the practice to confirm (N-17).
 - Attorney questions: VIPOK disclosure (N-7), testimonials (T-1).
 
@@ -57,4 +58,5 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Alhambra opening hours are back (owner, 2026-11-30, N-25; replaces the 2026-11-07 "no hours" decision): Mon, Tue, Wed, Fri 12–6 pm; Sat 12–4 pm; closed Thu and Sun. Walnut stays call-only with no hours. Chinese hours wording is Claude's draft for the practice to check.
 - Practice name: "1234 Ortho-K Vision Care" (registered DBA, on the office sign; the Google profile is to use it too) is the public name again; the legal name "1234 Eye Care Clinic & Optometric Center" appears only in the notices ("…, doing business as 1234 Ortho-K Vision Care") and structured data `legalName`. Replaces the 2026-11-18 switch to the legal name; Chinese name unchanged (2026-11-30).
 - Walnut no longer "Opening soon"; booking form disabled (2026-11-07); notices rewritten for phone-only booking rather than waiting for a booking service (2026-11-18).
+- Header logo is the circular logo cut from the office-sign photo (`assets/client/logo-sign.webp`), replacing the old-site "1234 Eyecare Clinic & Optometric Center" PNG, which now sits small on About; location cards no longer show the sign photo; the structured-data `logo` uses the new logo too. Still waiting on a vector logo file from the practice (2026-11-30).
 - The production deploy now runs a draft-leak guard (`scripts/draft-guard.mjs`, from `assemble.sh`): it fails the build if any draft page, the questions page, a link to either, a "to confirm" highlight or draft text reaches the live output (2026-11-30).

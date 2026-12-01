@@ -9,7 +9,7 @@ Every image from the old site (`assets/legacy/catalog.json`, 75) and every photo
 | Site | 59 |
 | **Total** | **86** |
 
-"Private page" means the password-protected patient-photos page (not part of this repo). Patient photos P-01 to P-23 and P-27 are on the Stories page and P-24 to P-26 on Community (owner confirmed permission 2026-09-29/30; P-27 2026-10-10; `assets/patients/`); the other patient photos stay off this repo. Every photo, stock image and logo is on the site or the private page; "Not used" is only duplicates, layout icons, a text graphic and the old intro-book PDF.
+"Private page" means the password-protected patient-photos page (not part of this repo). Patient photos P-01 to P-23 and P-27 are on the Stories page and P-24 to P-26 on Community (owner confirmed permission 2026-09-29/30; P-27 2026-10-10; `assets/patients/`); the other patient photos stay off this repo. Every photo, stock image and logo is on the site or the private page; "Not used" is only duplicates, layout icons, a text graphic, the old intro-book PDF and the office-sign photo the header logo is cut from.
 
 ## Old website images
 
@@ -64,11 +64,11 @@ Every image from the old site (`assets/legacy/catalog.json`, 75) and every photo
 | `1234orthok-com-048.png` | likely-stock | Private page — S-06 | Stock icon; license unknown |
 | `1234orthok-com-049.jpg` | needs-review | Site — Community page (H-03) | Owner approved 2026-09-29 |
 | `1234orthok-com-050.jpg` | patient-photo | Site — Stories gallery (P-18) | Owner confirmed permission 2026-09-29; `assets/patients/P-18.jpg` |
-| `1234orthok-com-051.png` | practice-logo | Site — header logo | Old-site logo; PNG until a vector file arrives |
+| `1234orthok-com-051.png` | practice-logo | Site — About (Our team), small | Old-site logo of the legal entity (1234 Eye Care Clinic & Optometric Center); the header uses `assets/client/logo-sign.webp` since 2026-11-30 |
 | `1234orthok-com-052.png` | decorative | Private page — L-06 | FDA logo; do not use |
 | `1234orthok-com-053.png` | decorative | Not used | Old-site layout icons (arrows, close, download) — not photos |
 | `1234orthok-com-054.jpg` | needs-review | Site — Community page | Events, captioned (owner approved 2026-09-28) |
-| `1234orthok-com-055.jpg` | practice-photo | Site — Alhambra location card | Clinic sign |
+| `1234orthok-com-055.jpg` | practice-photo | Not used (source of the header logo) | Clinic sign; off the location cards since 2026-11-30. The header logo `assets/client/logo-sign.webp` is cut from it |
 | `1234orthok-com-056.jpg` | needs-review | Site — Community page (P-24) | Owner confirmed permission 2026-09-30; `assets/patients/P-24.jpg` |
 | `1234orthok-com-057.jpg` | practice-photo | Site — About gallery | Staff and office, captioned |
 | `1234orthok-com-058.png` | third-party-logo | Site — How it works (The lenses we fit) | Paragon CRT logo; owner approved 2026-10-09 |
@@ -113,6 +113,8 @@ Every image from the old site (`assets/legacy/catalog.json`, 75) and every photo
 Downloadable files in `public/documents/`, listed in `src/content/documents.json` (a unit test enforces it), linked from Children's Eye Exams.
 
 The poster's 13 drawings are also on Children's Eye Exams, as cards beside the matching text: `assets/client/*.webp`, listed in `assets/client/art.json` and used only through `clientArt()` (a unit test enforces it). They were cut from `1234 poster.pdf` rendered with its text removed (Ghostscript `-dFILTERTEXT`), so they carry no words in any language; two empty labels were painted out. The practice supplied the poster as its own material (Dr. Woo and Elaine, 2026-10-28). Under the "Causes of amblyopia" heading the page also shows that panel of the poster as printed, words included: `poster-causes-en.webp` (from the English PNG) on the English page and `poster-causes-zh-hant.webp` (from the 繁體 PDF) on both Chinese pages, since there is no 简体 poster; its alt text gives the panel's words in the page's language. The 2024 flyers' photos (Dr. Woo outdoors, the clinic interiors) are too small to cut from the flyers; the originals have been requested. How it works shows the practice's Ortho-K aftercare flyer (繁體) beside its text in all three languages: `aftercare-flyer-zh-hant.webp`, from a phone photo of the printed flyer (owner direction, 2026-11-04), cropped above its footer (which lists the old Arcadia and Rowland Heights locations and phone numbers), with all metadata and GPS removed; the original print file has been requested.
+
+The header logo, `assets/client/logo-sign.webp` (600×600, transparent; in `art.json`, used through `clientArt()`), is the circle of the office sign cut from `1234orthok-com-055.jpg`: everything outside the circle (the handprint wall) is transparent, the photo's slight perspective and tilt are corrected and the navy background is evened out; the lettering is unchanged (2026-11-30). It stands in until the practice supplies a vector logo.
 
 | Document | Where | Why |
 |---|---|---|

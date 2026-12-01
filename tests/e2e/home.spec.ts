@@ -24,10 +24,10 @@ test('Dr. Woo photo comes from the approved legacy catalog', async ({ page }) =>
   await expect(page.locator('#doctor img')).toHaveAttribute('alt', /Dr\. .*Woo/);
 });
 
-test('the Walnut card shows its address and the clinic sign photo', async ({ page }) => {
+test('the Walnut card shows its address and no photo (text-only cards, 2026-11-30)', async ({ page }) => {
   await page.goto('/en/');
   const walnut = page.locator('#locations .ui-loc').nth(1);
   await expect(walnut).toContainText('20265 Valley Blvd., #E');
   await expect(walnut).toContainText('Walnut, CA 91789');
-  await expect(walnut.locator('img')).toHaveCount(1);
+  await expect(walnut.locator('img')).toHaveCount(0);
 });

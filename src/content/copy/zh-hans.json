@@ -31,7 +31,6 @@
       "name": "阿罕布拉诊所",
       "street": "1234 S. Garfield Ave., #105",
       "city": "Alhambra, CA 91801",
-      "photoAlt": "阿罕布拉诊所手印墙上的1234 Ortho-K Vision Care招牌",
       "hoursWeekdays": "周一、二、三、五 中午12时至下午6时",
       "hoursSat": "周六 中午12时至下午4时",
       "hoursClosed": "周四、周日休诊"
@@ -39,8 +38,7 @@
     "walnut": {
       "name": "核桃市诊所",
       "street": "20265 Valley Blvd., #E",
-      "city": "Walnut, CA 91789",
-      "photoAlt": "手印墙上的1234 Ortho-K Vision Care招牌"
+      "city": "Walnut, CA 91789"
     },
     "hoursTitle": "门诊时间",
     "title": "两家诊所均可预约",
@@ -117,6 +115,7 @@
     "bio4": "胡医生希望继续与其他医生合作，让角膜塑形镜得到更广泛的认可，也更加成功，能为更多近视患者保护好视力。",
     "staffTitle": "我们的团队",
     "staff": "我们的团队亲切、敬业、训练有素，始终乐于为患者服务，在每一个环节提供帮助。",
+    "legalLogoAlt": "1234 Eye Care Clinic & Optometric Center标志",
     "teamAlt": "1234儿童视力矫正中心团队在诊所外合影",
     "gallery": {
       "label": "阿罕布拉诊所照片",

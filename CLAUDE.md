@@ -9,8 +9,13 @@ truth is `concepts/<X>/project/` (`tokens.json`, `README.md`,
 Rules:
 - EN / 简体 / 繁體 as separate pages with the switcher always visible.
 - Chinese body >= 17px, line height >= 1.7.
-- Header logo: the old-site PNG (`1234orthok-com-051.png`) until the
-  client supplies a vector file; the footer keeps the plain-text name.
+- Header logo (2026-11-30): the circular logo cut from the office-sign photo
+  (`assets/client/logo-sign.webp`, via `clientArt()`; 100px desktop in a 125px header,
+  60px below 1024px; the circle fills its box)
+  until the client supplies a vector file; the footer keeps the plain-text name.
+  The old-site PNG (`1234orthok-com-051.png`, the legal entity's logo) is shown
+  small on About (Our team) only, alt `about.legalLogoAlt`; it must not compete
+  with the header logo. Structured data `logo` is the header logo (built as PNG).
 - Use only client-provided copy. Exception (owner direction,
   2026-09-28): Claude drafted the Chinese translations of all site copy,
   the English and Simplified versions of the two eye-care pages, the
@@ -72,16 +77,18 @@ Rules:
   same English legal name + DBA in parentheses after the Chinese name at the Chinese
   notices' first mention; and (b) as structured data `legalName` (`LEGAL_NAME` in
   `src/lib/structured-data.ts`). Reviews stay word for word (two say "1234 Eye Care
-  Clinic"); sign alt text (`photoAlt`, `p20`) already matches the DBA. The Chinese name
+  Clinic"); sign alt text (`p20`) already matches the DBA. Also (2026-11-30): the
+  old-site logo on About carries the legal name in its alt text ("1234 Eye Care Clinic
+  & Optometric Center logo"), because that is what the logo shows. The Chinese name
   (`site.nameZh`, 1234兒童視力矯正中心) and the domain (1234orthok.com) are unchanged.
   `&amp;` in raw HTML. Still to confirm (attorney checklist): the §3078 fictitious-name
   permit for the DBA.
-- Walnut: 20265 Valley Blvd., #E, Walnut, CA 91789, shown with the
-  Alhambra sign photo; a plain location with the office numbers and a
+- Walnut: 20265 Valley Blvd., #E, Walnut, CA 91789; a plain location with the office numbers and a
   Call button, never "Opening soon" (owner, 2026-11-07, N-24).
 - Opening hours: Alhambra only (owner, 2026-11-30, N-25; replaces the 2026-11-07
   "no hours" rule, N-23): Mon, Tue, Wed, Fri 12–6 pm; Sat 12–4 pm; closed Thu and Sun.
-  Shown on the Alhambra location card on Contact and Home (`LocationCard.astro`), in the footer under
+  Shown on the Alhambra location card on Contact and Home (`LocationCard.astro`; the
+  cards are text only, no photo, since 2026-11-30: name, address, hours, phones, buttons), in the footer under
   the Alhambra address (`SiteFooter.astro`), and as `openingHoursSpecification` on the
   Alhambra Optometrist node in `src/lib/structured-data.ts`. Copy keys
   `locations.hoursTitle` and `locations.alhambra.hours*`; the Chinese is Claude's draft.
