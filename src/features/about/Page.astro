@@ -41,7 +41,7 @@ const GALLERY = [
   [legacyImage('1234orthok-com-073.jpg'), 'teamBanner', 'center 30%'],
 ] as const;
 ---
-<BaseLayout lang={lang} page="about" title={t('meta.about')}>
+<BaseLayout lang={lang} page="about" title={t('meta.about')} description={t('metaDesc.about')}>
   <main>
     <Hero lang={lang} short eyebrow={t('about.eyebrow')} title={t('about.title')} lead={t('about.lead')} />
     <section class="ui-section c-paper" id="doctor">

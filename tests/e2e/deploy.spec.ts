@@ -71,6 +71,72 @@ test('site pages stay gated and, once unlocked, have the feedback sidebar with p
   await expect(page.locator('.review-pin-composer')).toBeVisible();
 });
 
+// Feedback instructions, addressed comments and the feedback log (2026-12-01). Mocked Worker only.
+test('the sidebar explains how to leave feedback, links the log, and hides addressed comments and pins', async ({ page }) => {
+  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [
+    { text: 'Still open, pinned', createdAt: '2026-11-20T18:00:00.000Z', xPercent: 30, yPercent: 10 },
+    { text: 'Fixed already', createdAt: '2026-11-10T18:00:00.000Z', xPercent: 50, yPercent: 20, resolvedAt: '2026-11-12T18:00:00.000Z' },
+  ] } }));
+  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await page.goto('/en/about/');
+  await page.click('#review-sidebar-toggle');
+  const help = page.locator('#review-instructions');
+  await expect(help).toHaveAttribute('open', '');
+  await expect(help).toContainText('Pin on page');
+  await expect(help).toContainText('Addressed');
+  await expect(page.locator('#review-log-link')).toHaveAttribute('href', '/_review/comments.html');
+  await expect(page.locator('#review-comment-list')).toContainText('Still open, pinned');
+  await expect(page.locator('#review-comment-list')).not.toContainText('Fixed already');
+  await expect(page.locator('.review-pin')).toHaveCount(1);
+  await expect(page.locator('#review-sidebar-toggle')).toHaveCount(1);
+  // Closing the instructions is remembered.
+  await help.locator('summary').click();
+  // The sidebar stays open across the reload (its own saved state).
+  await page.reload();
+  await expect(page.locator('#review-sidebar')).toBeVisible();
+  await expect(page.locator('#review-instructions')).not.toHaveAttribute('open', '');
+});
+
+test('the feedback log is gated and lists every comment, open first, addressed with dates, without the answers thread', async ({ page }) => {
+  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => {
+    expect(new URL(route.request().url()).pathname).toBe('/comments/all');
+    return route.fulfill({ json: { comments: [
+      { page: 'en/questions/answers', text: 'Q1 · Age\nUsually 7.', createdAt: '2026-11-25T18:00:00.000Z' },
+      { page: 'zh-hant', text: '<img src=x onerror=alert(1)>字太小', createdAt: '2026-11-21T18:00:00.000Z' },
+      { page: 'en/about', text: 'Typo in bio', createdAt: '2026-11-02T18:00:00.000Z', resolvedAt: '2026-11-10T18:00:00.000Z', resolvedNote: 'Fixed the spelling.' },
+      { page: 'en', text: 'Bigger photo', createdAt: '2026-11-01T18:00:00.000Z', xPercent: 10, yPercent: 20 },
+    ] } });
+  });
+  await page.goto('/_review/comments.html');
+  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await page.reload();
+  const rows = page.locator('#log-body tr');
+  await expect(rows).toHaveCount(3);
+  await expect(page.locator('#log-counts')).toHaveText('3 comments: 2 open, 1 addressed');
+  await expect(rows.nth(0)).toHaveAttribute('data-status', 'open');
+  await expect(rows.nth(0)).toContainText('<img src=x onerror=alert(1)>字太小');
+  await expect(rows.nth(0).locator('img')).toHaveCount(0);
+  await expect(rows.nth(1).locator('a')).toHaveAttribute('href', '/en/');
+  await expect(rows.nth(1)).toContainText('Pinned on the page');
+  await expect(rows.nth(2)).toHaveAttribute('data-status', 'addressed');
+  await expect(rows.nth(2)).toContainText('Addressed Nov 10, 2026');
+  await expect(rows.nth(2)).toContainText('Fixed the spelling.');
+  await expect(rows.nth(2)).toContainText('Nov 2, 2026');
+  await expect(page.locator('body')).not.toContainText('Usually 7.');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('the feedback log says so when the Worker cannot be reached', async ({ page }) => {
+  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.abort('failed'));
+  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await page.goto('/_review/comments.html');
+  await expect(page.locator('#log-state')).toContainText('could not be loaded');
+  await expect(page.locator('#log-table')).toBeHidden();
+});
+
 test('the review copy does not load Google Analytics', async ({ request }) => {
   const html = await (await request.get('/en/')).text();
   expect(html).not.toContain('googletagmanager.com');
@@ -174,12 +240,12 @@ test.describe('draft pages', () => {
   test('the review copy\'s English footer links the parent drafts and location pages; the header adds only FAQ', async ({ page }) => {
     await page.goto('/en/');
     await expect(page.locator('.ui-nav a[href="/en/faq/"]')).toHaveText('FAQ');
-    const parents = page.locator('[data-review-footer] [data-rf-col="parents"] a');
+    const parents = page.locator('footer.ui-footer [data-rf-col="parents"] a');
     await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, 'Eye care guides', en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
-    await expect(page.locator(`[data-review-footer] [data-rf-col="parents"] a[href="${GUIDES_PATH}"]`)).toHaveText('Eye care guides');
-    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(2);
-    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
-    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
+    await expect(page.locator(`footer.ui-footer [data-rf-col="parents"] a[href="${GUIDES_PATH}"]`)).toHaveText('Eye care guides');
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(2);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
     // Dr. Woo's draft page and the questions page are not in the footer (the Review tab lists them).
     await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
   });
@@ -508,8 +574,8 @@ test.describe('review-copy proposals', () => {
   });
 });
 
-// The review copy's redesigned footer (src/components/ReviewFooter.astro) and "Review" tab
-// (src/components/ReviewTab.astro). The live build keeps the old footer and has no tab (launch.spec.ts).
+// The footer as the review copy shows it (src/components/SiteFooter.astro: draft links and the VIPOK link added)
+// and the "Review" tab (src/components/ReviewTab.astro). The live build has neither extra (launch.spec.ts).
 test.describe('review footer and Review tab', () => {
   const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
   const PRACTICE_COUNT = DRAFTS.questions.filter((q) => q.for === 'practice').length;
@@ -532,7 +598,7 @@ test.describe('review footer and Review tab', () => {
   for (const [path, copy] of [['/en/about/', en], ['/zh-hant/about/', zhHant], ['/zh-hans/about/', zhHans]] as const) {
     test(`${path} footer: four columns by purpose, the legal row, no "Learn more", Walnut without hours`, async ({ page }) => {
       await page.goto(path);
-      const f = page.locator('footer[data-review-footer]');
+      const f = page.locator('footer.ui-footer');
       await expect(f).toHaveCount(1);
       await expect(f.locator('[data-rf-col]')).toHaveCount(4);
       await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
@@ -566,10 +632,10 @@ test.describe('review footer and Review tab', () => {
     for (const [path, copy] of [['/zh-hant/', zhHant], ['/zh-hans/', zhHans]] as const) {
       await page.goto(path);
       const lang = path.slice(1, -1);
-      await expect(page.locator('[data-review-footer] [data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
-      await expect(page.locator('[data-review-footer] [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
       for (const h of [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH]) await expect(page.locator(`footer a[href="${h}"]`)).toHaveCount(0);
-      await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(0);
+      await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(0);
     }
   });
 
@@ -605,6 +671,7 @@ test.describe('review footer and Review tab', () => {
     await expect(panel.locator('[data-rt-item="logos"] a')).toHaveAttribute('href', `/en/${PROPOSALS.logos.slug}/`);
     await expect(panel.locator('[data-rt-item="home"] a')).toHaveAttribute('href', '/en/');
     await expect(panel.locator('[data-rt-item="home"]')).toContainText('The hero at the top of the home page is a proposed rewrite.');
+    await expect(panel.locator('[data-rt-item="log"] a')).toHaveAttribute('href', '/_review/comments.html');
     // The nine new pages, behind a keyboard-operable disclosure.
     const summary = panel.locator('summary');
     await expect(summary).toHaveText(`New pages (${NON_GUIDES.length})`);
@@ -665,7 +732,7 @@ test.describe('review footer and Review tab', () => {
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
         const last = await page.locator('.ui-footer-legal a').last().boundingBox();
         expect(last!.y + last!.height).toBeLessThanOrEqual(bar!.y);
-        for (const a of await page.locator('[data-review-footer] .c-rf-links a').all()) {
+        for (const a of await page.locator('footer.ui-footer .c-rf-links a').all()) {
           expect((await a.boundingBox())!.height, await a.innerText()).toBeGreaterThanOrEqual(44);
         }
       }

@@ -18,8 +18,12 @@ export function practiceQuestionIds(d: DraftData = DRAFTS): string[] {
   return d.questions.filter((q) => q.for === 'practice').map((q) => q.id);
 }
 
+/** The review copy's feedback log: every comment, open and addressed (public/_review/comments.html). */
+export const FEEDBACK_LOG_PATH = '/_review/comments.html';
+
 export type ReviewTabItems = {
   questions: NavLink & { ids: string[] };
+  log: NavLink & { note: string };
   logos: NavLink;
   home: NavLink & { note: string };
   pages: NavLink[];
@@ -35,6 +39,7 @@ export function reviewTabItems(review: boolean, d: DraftData = DRAFTS): ReviewTa
     logos: proposalNav(true)[0],
     home: { href: '/en/', label: 'New homepage wording', note: 'The hero at the top of the home page is a proposed rewrite.' },
     pages: draftNav(true, d),
+    log: { href: FEEDBACK_LOG_PATH, label: 'Feedback log', note: 'Every comment left with the Feedback tab, and what has been addressed.' },
     guides: (() => {
       const g = guidesNav(true, d);
       const n = d.pages.filter((p) => p.guide).length;

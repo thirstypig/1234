@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import en from '../../src/content/copy/en.json' with { type: 'json' };
+import zhHant from '../../src/content/copy/zh-hant.json' with { type: 'json' };
+import { LOCALES, PAGES, pathFor } from '../../src/i18n/locales';
 
 // The default build is the live site (1234orthok.com): indexable, no review overlay.
 test('live pages have no noindex, no review overlay, and a canonical on www.1234orthok.com', async ({ page }) => {
@@ -68,14 +70,14 @@ test('/zh-hant/ also carries the Home graph', async ({ page }) => {
   expect(blocks[0]['@graph'].filter((n: any) => n['@type'] === 'Optometrist')).toHaveLength(2);
 });
 
-test('/en/about/ has the Person and /en/contact/ has none', async ({ page }) => {
+test('/en/about/ has the Person and a breadcrumb trail; /en/contact/ has only the trail', async ({ page }) => {
   await page.goto('/en/about/');
   const blocks = await ld(page);
-  expect(blocks).toHaveLength(1);
-  expect(blocks[0]['@type']).toBe('Person');
+  expect(blocks.map((b) => b['@type'])).toEqual(['Person', 'BreadcrumbList']);
   expect(blocks[0].alumniOf).toHaveLength(2);
+  expect(blocks[1].itemListElement.map((i) => i.name)).toEqual([en.nav.home, en.nav.about]);
   await page.goto('/en/contact/');
-  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+  expect((await ld(page)).map((b) => b['@type'])).toEqual(['BreadcrumbList']);
 });
 
 // Review-copy proposals (src/content/proposals/en.json) stay off the live site: the live hero, the
@@ -104,21 +106,22 @@ test('the logo options page is not built, nothing links to it, and no page loads
   }
 });
 
-// The review copy's redesigned footer, its VIPOK link and the Review tab stay off the live site
-// (src/components/ReviewFooter.astro, ReviewTab.astro; scripts/draft-guard.mjs too).
-test('the live footer is the old one: four columns, Contact phones, the legal row, no review footer', async ({ page }) => {
-  for (const path of ['/en/', '/zh-hant/about/']) {
+// The live footer (src/components/SiteFooter.astro, live 2026-12-01): four columns by purpose and the legal row,
+// with no draft links and no VIPOK link (that waits on the attorney; scripts/draft-guard.mjs too).
+test('the live footer: four columns by purpose, no draft or location-page links, no VIPOK link', async ({ page }) => {
+  for (const [path, copy] of [['/en/', en], ['/zh-hant/about/', zhHant]] as const) {
     await page.goto(path);
-    await expect(page.locator('footer.ui-footer')).toHaveCount(1);
-    await expect(page.locator('[data-review-footer]')).toHaveCount(0);
-    await expect(page.locator('footer .ui-footer-grid > div')).toHaveCount(4);
-    await expect(page.locator('footer .ui-footer-grid h3')).toHaveCount(4);
-    await expect(page.locator('footer .ui-footer-legal a')).toHaveCount(5);
-    await expect(page.locator('footer h3', { hasText: 'Learn more' })).toHaveCount(0);
-    await expect(page.locator('footer h2')).toHaveCount(0);
+    const f = page.locator('footer.ui-footer');
+    await expect(f).toHaveCount(1);
+    await expect(f.locator('[data-rf-col]')).toHaveCount(4);
+    await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
+    await expect(f.locator('[data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
+    await expect(f.locator('[data-rf-col="practice"] a')).toHaveText([copy.nav.about, copy.nav['ortho-k'], copy.nav.testimonials, copy.nav.community]);
+    await expect(f.locator('[data-rf-col="visit"] h3 a')).toHaveCount(0);
+    await expect(f.locator('a[data-vipok]')).toHaveCount(0);
+    await expect(f.locator('[data-rf-col="brand"] a[href="tel:18009918881"]')).toHaveCount(1);
+    await expect(f.locator('.ui-footer-legal a')).toHaveCount(5);
   }
-  await page.goto('/en/');
-  await expect(page.locator('footer .ui-footer-grid h3')).toHaveText([en.nav.language, en.locations.alhambra.name, en.locations.walnut.name, en.footer.contact]);
 });
 
 test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
@@ -137,4 +140,34 @@ test('the live mobile menu has Home and the four main pages only', async ({ page
   await page.goto('/en/');
   await page.click('[data-ui-menu]');
   await expect(page.locator('.ui-sheet-links a')).toHaveText([en.nav.home, en.nav.about, en.nav['ortho-k'], en.nav.testimonials, en.nav.contact]);
+});
+
+// Search and link-preview basics (2026-12-01): every live page (PAGES × LOCALES, as in the sitemap) has a unique title, a description
+// (except the five notices), link-preview tags and the share image; inner pages have a breadcrumb trail.
+test('every live page has a unique title, a description, link-preview tags and the share image', async ({ page, request }) => {
+  const paths = LOCALES.flatMap((l) => PAGES.map((p) => pathFor(l, p)));
+  expect(paths).toHaveLength(39);
+  const notices = /\/(privacy|notice-of-privacy-practices|accessibility|terms|nondiscrimination)\/$/;
+  const titles = new Set<string>();
+  for (const path of paths) {
+    await page.goto(path);
+    const title = await page.title();
+    expect(title, path).toBeTruthy();
+    expect(titles.has(title), `${path} duplicate title: ${title}`).toBe(false);
+    titles.add(title);
+    const desc = page.locator('meta[name="description"]');
+    if (notices.test(path)) continue;
+    const content = await desc.getAttribute('content');
+    expect(content, path).toBeTruthy();
+    expect(content!.length, `${path} description length`).toBeGreaterThanOrEqual(path.startsWith('/en/') ? 70 : 25);
+    expect(content!.length, `${path} description length`).toBeLessThanOrEqual(170);
+    await expect(page.locator('meta[property="og:title"]'), path).toHaveAttribute('content', title);
+    await expect(page.locator('meta[property="og:description"]'), path).toHaveAttribute('content', content!);
+    await expect(page.locator('meta[property="og:url"]'), path).toHaveAttribute('content', `https://www.1234orthok.com${path}`);
+    await expect(page.locator('meta[property="og:image"]'), path).toHaveAttribute('content', 'https://www.1234orthok.com/og/share.png');
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const isHome = /^\/[a-z-]+\/$/.test(path);
+    expect(ld.some((s) => s.includes('"BreadcrumbList"')), `${path} breadcrumbs`).toBe(!isHome);
+  }
+  expect((await request.get('/og/share.png')).ok()).toBe(true);
 });

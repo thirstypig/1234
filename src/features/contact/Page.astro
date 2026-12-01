@@ -12,7 +12,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = makeT(lang);
 const f = (k: string) => t(`contact.form.${k}`);
 ---
-<BaseLayout lang={lang} page="contact" title={t('meta.contact')}>
+<BaseLayout lang={lang} page="contact" title={t('meta.contact')} description={t('metaDesc.contact')}>
   <main>
     <Hero lang={lang} short eyebrow={t('contact.eyebrow')} title={t('contact.title')} lead={t(BOOKING_FORM_ENABLED ? 'contact.lead' : 'contact.leadCall')} />
     <section class="ui-section c-dawn" id="call">

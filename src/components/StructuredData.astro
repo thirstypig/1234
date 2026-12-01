@@ -1,17 +1,23 @@
 ---
-// schema.org JSON-LD on Home and About (both copies; the review copy is noindex). See src/lib/structured-data.ts.
+// schema.org JSON-LD: the practice on Home and About, and a breadcrumb trail on the other live pages (not draft pages).
+// Both copies; the review copy is noindex. See src/lib/structured-data.ts.
 import { getImage } from 'astro:assets';
-import type { PageId } from '../i18n/locales';
-import { buildStructuredData, serializeJsonLd } from '../lib/structured-data';
+import type { Lang, PageId } from '../i18n/locales';
+import { makeT } from '../i18n/t';
+import { buildBreadcrumbs, buildStructuredData, serializeJsonLd } from '../lib/structured-data';
 import { legacyImage } from '../lib/images';
 import { SITE_ORIGIN } from '../lib/site-mode';
 import en from '../content/copy/en.json';
 
-interface Props { page: PageId }
-const { page } = Astro.props;
+interface Props { page: PageId; lang: Lang; draft?: boolean }
+const { page, lang, draft } = Astro.props;
+const t = makeT(lang);
+const label = (p: PageId) => (p === 'eye-exams' || p === 'eye-surface' ? t(`oldPages.${p}.title`) : t(`nav.${p}`));
 const origin = Astro.site?.origin ?? SITE_ORIGIN;
 // The header logo as built (same source file as SiteHeader).
 const logo = await getImage({ src: legacyImage('1234orthok-com-051.png') });
 const data = buildStructuredData({ page, copy: en, origin, logoUrl: origin + logo.src });
+const crumbs = draft ? null : buildBreadcrumbs({ lang, page, label, origin });
 ---
 {data && <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)}></script>}
+{crumbs && <script type="application/ld+json" is:inline set:html={serializeJsonLd(crumbs)}></script>}

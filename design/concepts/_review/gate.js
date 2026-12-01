@@ -1,5 +1,5 @@
 const STORAGE_KEY = '1234-review-unlocked';
-const PASSPHRASE = 'purplelantern';
+const PASSPHRASE = 'betsy'; // Matched case- and space-insensitively, so "Betsy" works (changed 2026-12-01).
 
 export function isUnlocked() {
   return localStorage.getItem(STORAGE_KEY) === 'true';
