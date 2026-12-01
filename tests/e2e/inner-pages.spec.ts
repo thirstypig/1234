@@ -129,6 +129,45 @@ for (const l of ['en', 'zh-hans', 'zh-hant']) {
     await expect(page.locator('footer [aria-disabled="true"]')).toHaveCount(0);
   });
 
+  // Alhambra hours (owner, 2026-11-30, replacing N-23); Walnut stays call-only with no hours.
+  const HOURS = {
+    en: ['Mon, Tue, Wed, Fri: 12–6 pm', 'Sat: 12–4 pm', 'Closed Thu and Sun'],
+    'zh-hans': ['周一、二、三、五 中午12时至下午6时', '周六 中午12时至下午4时', '周四、周日休诊'],
+    'zh-hant': ['週一、二、三、五 中午12時至下午6時', '週六 中午12時至下午4時', '週四、週日休診'],
+  }[l];
+  const NO_HOURS = /12[–-]|12时|12時|休诊|休診|Closed/;
+
+  for (const p of ['contact/', '']) {
+    test(`/${l}/${p} shows Alhambra's hours on its card and none on Walnut's`, async ({ page }) => {
+      await page.goto(`/${l}/${p}`);
+      const cards = page.locator('#locations .ui-loc');
+      await expect(cards).toHaveCount(2);
+      for (const h of HOURS) await expect(cards.nth(0).locator('[data-hours]')).toContainText(h);
+      await expect(cards.nth(1).locator('[data-hours]')).toHaveCount(0);
+      expect(await cards.nth(1).innerText()).not.toMatch(NO_HOURS);
+    });
+  }
+
+  for (const p of ['', 'terms/']) {
+    test(`/${l}/${p} footer shows Alhambra's hours under its address, none for Walnut`, async ({ page }) => {
+      await page.goto(`/${l}/${p}`);
+      const cols = page.locator('footer .ui-footer-grid > div');
+      await expect(page.locator('footer [data-hours]')).toHaveCount(1);
+      for (const h of HOURS) await expect(cols.nth(1).locator('[data-hours]')).toContainText(h);
+      expect(await cols.nth(2).innerText()).not.toMatch(NO_HOURS);
+    });
+  }
+
+  test(`/${l}/ footer hours fit at 390px with no sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${l}/`);
+    const hours = page.locator('footer [data-hours]');
+    await expect(hours).toBeVisible();
+    const box = await hours.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
   for (const slug of ['privacy', 'notice-of-privacy-practices', 'accessibility', 'terms', 'nondiscrimination']) {
     test(`/${l}/${slug}/ has real content`, async ({ page }) => {
       await page.goto(`/${l}/${slug}/`);

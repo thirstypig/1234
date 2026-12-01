@@ -11,10 +11,11 @@ test.beforeEach(async ({ page }) => {
 
 for (const l of LANGS) {
   for (const p of PAGES) {
-    test(`/${l}/${p} shows no hours, placeholder copy, insurance list or exact patient count`, async ({ page }) => {
+    // Hours were banned here until the owner added Alhambra's on 2026-11-30 (inner-pages.spec.ts checks them).
+    test(`/${l}/${p} shows no "coming soon", placeholder copy, insurance list or exact patient count`, async ({ page }) => {
       await page.goto(`/${l}/${p}`);
       const text = await page.locator('body').innerText();
-      expect(text).not.toMatch(/12–6|12 點|12点|coming soon|即將公布|即将公布/i);
+      expect(text).not.toMatch(/coming soon|即將公布|即将公布/i);
       expect(text).not.toMatch(/placeholder|暫定|暂定/i);
       expect(text).not.toMatch(/EyeMed|MES Vision|Allied Physicians/);
       expect(text).not.toContain('41,879');

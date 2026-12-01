@@ -6,7 +6,7 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
 ## Facts that differ from the client brief
 
 - Old site lists **Rowland Heights**; brief and Concept C say **Walnut**. Using Walnut.
-- Old site hours (Mon–Wed 12–6 …) differ from Concept C (Tue & Fri 12–6, Sat 12–4). Using Concept C.
+- Old site hours (Mon–Wed 12–6 …) differ from Concept C (Tue & Fri 12–6, Sat 12–4). Using Concept C. Superseded: hours were removed (N-23), then the owner set Alhambra's hours on 2026-11-30 (N-25).
 - Some testimonials may be copied from Yelp or Google reviews. Confirm the practice may republish them, and whether to show reviewers' names.
 
 ## home
@@ -186,7 +186,7 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
 ## Owner's comments, 2026-11-07 — applied in all three languages
 
 - [ ] **N-23 Owner's comments of 2026-11-07**:
-  - Opening hours are gone from both location cards and the footer, for both clinics, so the site stays vague about hours (the hours had been Dr. Woo's request).
+  - Opening hours are gone from both location cards and the footer, for both clinics, so the site stays vague about hours (the hours had been Dr. Woo's request). **Superseded for Alhambra on 2026-11-30 (N-25)**; Walnut still shows no hours.
   - Placeholder copy removed: the Home section "What happens at the first visit" (marked "Placeholder copy") and the three unanswered parent questions on How it works ("What age can my child start?", "Is it hard for kids to put in the lenses?", "How much does it cost?"). Only "Is Ortho-K safe for kids?" (answered, N-3) stays. The full list is in the PDF the user was given (`1234orthok-faq-placeholder-inventory.pdf`); a separate FAQ page for SEO is planned later.
   - About: "treated 41,879 patients" (N-16) is now "treated over 40,000 patients" (超過 40,000 名 / 超过40,000名).
   - The Home and How it works lead says the lenses are "semi-hard" (半硬式), not "semi-soft" (半軟 / 半软).
@@ -197,6 +197,10 @@ Mark each: **keep** (add its id to `src/content/approved-claims.json`), **cut**,
   - The booking form is hidden (`BOOKING_FORM_ENABLED` in `src/lib/cta.ts`) until requests reach the office through a service covered by a BAA. Every "Book a consultation" link goes to the Call section of the contact page. New call-only drafts: the contact lead "Call either clinic to book a consultation." (請來電預約諮詢，兩間診所皆可。/ 请来电预约咨询，两家诊所均可。), the locations line "Call either clinic to book" (來電預約，兩間診所皆可 / 来电预约，两家诊所均可) and the booking band "Call either clinic and we’ll find a time that works for your family." (請來電，我們會為您安排合適的時間。/ 请来电，我们会为您安排合适的时间。).
   - The terms notice now gives the Walnut address instead of "opening soon" (即將開幕 / 即将开业), and the notice of privacy practices covers "our Walnut office" instead of "when it opens" (即將開設 / 即将开设).
   - The notices now describe call-only booking (2026-11-18), in all three languages. Privacy: no forms and no personal information collected through the site; the form fields, Cloudflare, booking-request retention, form security, the children's form note and the form-related choices are removed. Terms: the "Booking requests" section is removed, and the emergency, doctor–patient and acceptable-use lines no longer mention the form. Accessibility: keyboard access covers pages and menus only. Notice of privacy practices: the last paragraph no longer gives "a booking request" as an example. When the form returns, restore the wording from git history and name the BAA-covered service in the privacy notice.
+
+## Owner decision, 2026-11-30 — please review the Chinese
+
+- [ ] **N-25 Alhambra opening hours** (owner Dr. Paul T. Woo, confirmed 2026-11-30; replaces the "no hours" part of N-23): the Alhambra clinic's hours are on the live site in all three languages, on the Contact page and Home location cards, in the footer of every page under the Alhambra address, and in the Home structured data (`openingHoursSpecification` on the Alhambra location only). Walnut shows no hours and stays a call-only location. The notices are unchanged: the terms notice already says to call "during office hours" (門診時間 / 门诊时间), which agrees. English: "Hours", "Mon, Tue, Wed, Fri: 12–6 pm", "Sat: 12–4 pm", "Closed Thu and Sun". Claude's Chinese drafts, for the practice to check: 繁體 門診時間；週一、二、三、五 中午12時至下午6時；週六 中午12時至下午4時；週四、週日休診. 简体 门诊时间；周一、二、三、五 中午12时至下午6时；周六 中午12时至下午4时；周四、周日休诊. The draft Alhambra page (`/en/alhambra/`) does not show the hours yet; it could, once Dr. Woo has reviewed it.
 
 ## Draft pages for review (2026-11-30)
 
@@ -230,7 +234,7 @@ Nine new pages, drafted by Claude, are on the review copy only (English, not on 
 - [ ] **Q12 FSA and HSA** (For Dr. Woo): whether families pay with FSA or HSA cards; the site would only say families can ask.
 - [ ] **Q13 Alhambra parking and transit** (For Dr. Woo): where to park, whether it is free, how to find suite #105, and nearby bus lines.
 - [ ] **Q14 Services at Alhambra** (For Dr. Woo): whether every service on How it works is offered at Alhambra.
-- [ ] **Q15 Services at Walnut** (For Dr. Woo): which services families can book at Walnut compared with Alhambra (the site still shows no hours).
+- [ ] **Q15 Services at Walnut** (For Dr. Woo): which services families can book at Walnut compared with Alhambra (the site still shows no Walnut hours; Alhambra's are live, N-25).
 - [ ] **Q16 Walnut parking** (For Dr. Woo): where to park at 20265 Valley Blvd., whether it is free, and how to find suite #E.
 - [ ] **Q17 Training and timeline** (For Dr. Woo): whether the order of events on the About page is right, and anything to add (graduation years, residency, fellowship, certification).
 - [ ] **Q18 California license number** (For Dr. Woo): his license number and whether he wants it shown.
