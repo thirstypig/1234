@@ -1,0 +1,36 @@
+---
+// /en/guides/ on the review copy (2026-12-01): the eye care guides, two a month, grouped by track as the index
+// would be live. Tracks with no guide yet are left out (no placeholder copy on the site).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import { GUIDES_PATH, GUIDES_TITLE, draftPath, guideGroups } from '../../lib/drafts';
+
+const groups = guideGroups();
+const LEAD = 'Plain answers to common questions about Ortho-K, children’s vision and eye health for the whole family. Each guide is reviewed by Dr. Paul T. Woo, Optometrist.';
+---
+<BaseLayout lang="en" page="home" title={`${GUIDES_TITLE} · 1234 Ortho-K Vision Care`} description="Plain answers about Ortho-K, children’s eye exams and eye health for the whole family, from 1234 Ortho-K Vision Care in Alhambra and Walnut, CA." draftPath={GUIDES_PATH}>
+  <main>
+    <Hero lang="en" short title={GUIDES_TITLE} lead={LEAD} />
+    {groups.map((g) => (
+      <section class="ui-section c-paper" data-guide-track={g.id}>
+        <div class="ui-wrap ui-stack-lg">
+          <div class="ui-stack">
+            <h2 class="ui-h2">{g.title}</h2>
+            <p class="ui-body">{g.line}</p>
+          </div>
+          <ul class="c-guides ui-stack-lg">
+            {g.guides.map((p) => (
+              <li class="ui-stack" data-guide={p.slug}>
+                <h3 class="ui-h3"><a href={draftPath(p.slug)}>{p.title}</a></h3>
+                <p class="ui-body">{p.lead}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+<style>
+  .c-guides { list-style: none; margin: 0; padding: 0; }
+</style>

@@ -78,7 +78,9 @@ test('the review copy does not load Google Analytics', async ({ request }) => {
 
 // src/lib/drafts.ts can't be imported here (extensionless JSON imports fail under Playwright's loader),
 // so these helpers mirror draftPath, QUESTIONS_PATH and stripMarkers there.
-const draftPath = (slug: string) => `/en/${slug}/`;
+const GUIDES_PATH = '/en/guides/';
+const draftPath = (slug: string) => (DRAFTS.pages.some((p) => p.slug === slug && (p as { guide?: boolean }).guide) ? `${GUIDES_PATH}${slug}/` : `/en/${slug}/`);
+const NON_GUIDES = DRAFTS.pages.filter((p) => !(p as { guide?: boolean }).guide);
 const QUESTIONS_PATH = '/en/questions/';
 const stripMarkers = (t: string) => t.replace(/\[(PRACTICE|ATTORNEY): (Q\d+)\]/g, '');
 // Mirrors PARENT_DRAFTS in src/lib/drafts.ts: the review footer's "For parents" drafts, in order.
@@ -173,7 +175,8 @@ test.describe('draft pages', () => {
     await page.goto('/en/');
     await expect(page.locator('.ui-nav a[href="/en/faq/"]')).toHaveText('FAQ');
     const parents = page.locator('[data-review-footer] [data-rf-col="parents"] a');
-    await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
+    await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, 'Eye care guides', en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
+    await expect(page.locator(`[data-review-footer] [data-rf-col="parents"] a[href="${GUIDES_PATH}"]`)).toHaveText('Eye care guides');
     await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(2);
     await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
     await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
@@ -183,9 +186,59 @@ test.describe('draft pages', () => {
 
   test('the review copy\'s Chinese pages show no draft links outside the Review tab', async ({ page }) => {
     await page.goto('/zh-hant/');
-    const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH];
+    const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH, GUIDES_PATH];
     for (const h of hrefs) await expect(page.locator(`a[href="${h}"]:not([data-review-tab] a)`)).toHaveCount(0);
     await expect(page.locator('.ui-footer h3', { hasText: 'Learn more' })).toHaveCount(0);
+  });
+});
+
+// Eye care guides (2026-12-01): /en/guides/ groups the guides by track; each guide is a draft page at
+// /en/guides/<slug>/ (its looks-live, axe and 390px checks run in the 'draft pages' loop above).
+test.describe('eye care guides', () => {
+  const GUIDES = DRAFTS.pages.filter((p) => (p as { guide?: boolean }).guide) as (typeof DRAFTS.pages[number] & { track: string; byline?: string })[];
+  const TRACKS = [['ortho-k', 'Ortho-K'], ['children', 'Children’s vision'], ['family', 'Family eye health']];
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
+      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
+  });
+
+  test('/en/guides/ lists every guide under its track, only tracks with guides, one h1, passes axe and fits 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const res = await page.goto(GUIDES_PATH);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('Eye care guides');
+    await expect(page).toHaveTitle('Eye care guides · 1234 Ortho-K Vision Care');
+    const used = TRACKS.filter(([id]) => GUIDES.some((g) => g.track === id));
+    await expect(page.locator('[data-guide-track]')).toHaveCount(used.length);
+    await expect(page.locator('[data-guide-track] h2')).toHaveText(used.map(([, t]) => t));
+    for (const g of GUIDES) {
+      const link = page.locator(`[data-guide-track="${g.track}"] [data-guide="${g.slug}"] a`);
+      await expect(link).toHaveText(g.title);
+      await expect(link).toHaveAttribute('href', `${GUIDES_PATH}${g.slug}/`);
+    }
+    await expect(page.locator('[data-guide-track="children"] [data-guide="how-often-eye-exams"]')).toHaveCount(1);
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://1234.pasadenaworks.com${GUIDES_PATH}`);
+  });
+
+  test('a guide shows its review byline with a "to confirm" date, links to live pages, and gaps that reach the questions page', async ({ page }) => {
+    const g = GUIDES.find((x) => x.slug === 'how-often-eye-exams')!;
+    await page.goto(`${GUIDES_PATH}${g.slug}/`);
+    const byline = page.locator('[data-draft-byline]');
+    await expect(byline).toContainText('Reviewed by Dr. Paul T. Woo, Optometrist');
+    await expect(byline.locator('[data-draft-gap]')).toHaveText('to confirm');
+    await expect(byline.locator('[data-draft-gap]')).toHaveAttribute('href', `${QUESTIONS_PATH}#Q27`);
+    await expect(page.locator('[data-draft-links] a[href="/en/ortho-k/eye-exams/"]')).toHaveText(en.oldPages['eye-exams'].title);
+    await expect(page.locator('[data-draft-links] a[href="/en/contact/#call"]')).toHaveText(en.cta.book);
+    const gaps = await page.$$eval('[data-draft-gap]', (els) => els.map((e) => e.getAttribute('data-draft-gap')));
+    expect(new Set(gaps)).toEqual(new Set(g.questions));
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator(`[data-draft-page="${g.slug}"] a[href="${GUIDES_PATH}${g.slug}/"]`)).toHaveText(g.title);
+    await expect(page.locator('h2', { hasText: 'Eye care guides' })).toHaveCount(1);
   });
 });
 
@@ -554,12 +607,14 @@ test.describe('review footer and Review tab', () => {
     await expect(panel.locator('[data-rt-item="home"]')).toContainText('The hero at the top of the home page is a proposed rewrite.');
     // The nine new pages, behind a keyboard-operable disclosure.
     const summary = panel.locator('summary');
-    await expect(summary).toHaveText(`New pages (${DRAFTS.pages.length})`);
+    await expect(summary).toHaveText(`New pages (${NON_GUIDES.length})`);
+    await expect(panel.locator('[data-rt-item="guides"] a')).toHaveAttribute('href', GUIDES_PATH);
+    await expect(panel.locator('[data-rt-item="guides"] a')).toHaveText('Eye care guides');
     await summary.focus();
     await page.keyboard.press('Enter');
     const pages = panel.locator('[data-rt-item="pages"] li a');
-    await expect(pages).toHaveText(DRAFTS.pages.map((p) => p.title));
-    for (const [i, p] of DRAFTS.pages.entries()) await expect(pages.nth(i)).toHaveAttribute('href', draftPath(p.slug));
+    await expect(pages).toHaveText(NON_GUIDES.map((p) => p.title));
+    for (const [i, p] of NON_GUIDES.entries()) await expect(pages.nth(i)).toHaveAttribute('href', draftPath(p.slug));
     // Esc closes and returns focus to the tab.
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();

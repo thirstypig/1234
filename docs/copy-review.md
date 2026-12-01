@@ -233,6 +233,12 @@ Nine new pages, drafted by Claude, are on the review copy only (English, not on 
 - [ ] **Ortho-K and other options** (`/en/ortho-k-vs-options/`, batch 2, draft): Q23, Q24.
 - [ ] **Caring for Ortho-K lenses** (`/en/lens-care/`, batch 2, draft): Q4, Q25, Q26.
 
+### Eye care guides (2026-12-01)
+
+Two guides a month, each drafted by Claude and reviewed by Dr. Woo, in three tracks: Ortho-K, Children's vision and Family eye health (only what the practice treats: eye-surface problems such as dry eye, adult eye exams, Ortho-K at the live site's ages). On the review copy they are listed at `https://1234.pasadenaworks.com/en/guides/`, grouped by track, and each guide is at `/en/guides/<slug>/` with a "Reviewed by Dr. Paul T. Woo, Optometrist" line whose date is "to confirm" until he signs off (Q27). Same questions page, same "to confirm" highlights, same approval and translation steps as the pages above.
+
+- [ ] **How often should children have eye exams?** (`/en/guides/how-often-eye-exams/`, Children's vision, draft): Q21, Q22, Q27, Q28, Q29.
+
 ### Questions
 
 - [ ] **Q1 Starting age** (For Dr. Woo): youngest age he usually starts a child, and anything that makes a parent wait. The site's two age ranges stay as they are.
@@ -261,3 +267,6 @@ Nine new pages, drafted by Claude, are on the review copy only (English, not on 
 - [ ] **Q24 Wording for designed daytime lenses and atropine** (For the attorney): may the site name products, say what these options are meant to do, or use the term "myopia-control lenses", and in what words.
 - [ ] **Q25 Lens-care routine and supplies** (For Dr. Woo): which solutions, drops and cases families get, and the night, morning and weekly steps word by word.
 - [ ] **Q26 Where the aftercare tips live** (For Dr. Woo): when the lens-care page goes live, should the tips on How it works stay, shrink to a link, or move.
+- [ ] **Q27 Review date on each guide** (For Dr. Woo): is he comfortable with "Reviewed by Dr. Paul T. Woo, Optometrist" and a date on each eye care guide, and what date the first guide should show once he has read it. For now: the line shows "to confirm".
+- [ ] **Q28 Eye exams before age 3** (For Dr. Woo): does the practice see babies and toddlers under 3, and is there an age before 3 when every child should be seen even with no signs. For now: first routine exam at age 3, earlier only if a parent notices a sign.
+- [ ] **Q29 Dilating drops at every exam** (For Dr. Woo): are the drops used at every yearly exam or only at the first exam and when needed, and should the guide say which. For now: the guide describes the drops as the Children's Eye Exams page does, without saying how often.

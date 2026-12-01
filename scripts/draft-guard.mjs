@@ -3,7 +3,8 @@
 // src/content/drafts/en.json) plus /en/questions/, so the guard fails on any of those pages, any
 // link to them (including the review copy's menu links), any sitemap entry for them, any
 // "to confirm" highlight (data-draft-gap), any raw [PRACTICE:/[ATTORNEY: marker and the questions
-// page's answer-form script (any file naming its thread, en/questions/answers).
+// page's answer-form script (any file naming its thread, en/questions/answers). The eye care guides
+// (/en/guides/ and /en/guides/<slug>/) are covered the same way.
 // It also covers the review-copy proposals (src/content/proposals/en.json): the logo options page
 // (/en/logo-options/, its links and sitemap entry), any proposal logo file (logo-option-*), and any
 // proposal string (the proposed Home hero, the logo page's wording) in any text file.
@@ -24,6 +25,8 @@ const VIPOK = /vipok\.com/i;
 const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
+// The eye care guides (2026-12-01): the index /en/guides/ and every guide under it (/en/guides/<slug>/).
+const GUIDES_SLUG = 'guides';
 
 export function draftSlugs() {
   const data = JSON.parse(readFileSync(new URL('../src/content/drafts/en.json', import.meta.url), 'utf8'));
@@ -72,7 +75,7 @@ function pagePatterns(slugs) {
 }
 
 export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = proposalData()) {
-  const draft = pagePatterns([...slugs, QUESTIONS_SLUG]);
+  const draft = pagePatterns([...slugs, QUESTIONS_SLUG, GUIDES_SLUG]);
   const proposal = pagePatterns(proposals.slugs);
   const strings = proposals.strings.map((s) => ({ s, forms: htmlForms(s) }));
   const leaks = [];

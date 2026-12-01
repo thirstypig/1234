@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-01
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -37,10 +37,12 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 ## In progress
 - Most `docs/copy-review.md` items await practice or attorney sign-off; the site launched with Claude-drafted notices, Chinese copy and FAQ answer (N-18).
-- Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site. Answer form (PR `review/answer-form`, awaiting merge): Dr. Woo answers his 24 questions in boxes on `/en/questions/`; drafts save in his browser and "Send answers" posts them to the comments Worker (thread `C-site:en/questions/answers`), with an "N of 24 answered" count. No Worker change.
+- Nine draft pages (parent questions, first visit, cost and insurance, both clinics, Dr. Woo, nearsightedness, Ortho-K options, lens care) are on the review copy at their real URLs (`/en/faq/`, `/en/alhambra/`, …) and in its menu, looking as they would live, with yellow "to confirm" highlights linking to `/en/questions/`. They await practice and attorney answers to Q1–Q26 (`docs/copy-review.md`). Not on the live site. Answer form (PR `review/answer-form`, awaiting merge): Dr. Woo answers his questions (27 with the eye care guide) in boxes on `/en/questions/`; drafts save in his browser and "Send answers" posts them to the comments Worker (thread `C-site:en/questions/answers`), with an "N of 24 answered" count. No Worker change.
 
 - Review-copy proposals (PR #51, merged; nothing changes on the live site): on the review copy's `/en/` only, a plainer Home hero and intro for Dr. Woo to approve (no "slows/stops the prescription", "30 years" or "best option" wording in them; N-27); three logo options built from the practice's own sign and logo on `/en/logo-options/` (light badge, horizontal lockup, wordmark), with option B in the review copy's header. Copy in `src/content/proposals/en.json`; the production deploy fails if any proposal string, logo file or the logo page leaks.
 - Review-copy footer and Review tab (PR `review/footer-and-review-tab`, awaiting merge; the live site is unchanged, its build output byte-identical): a calmer four-column footer (brand with phones, Book and language; Visit; For parents; Practice) on every review page in all three languages, without the old "Learn more" row, for Dr. Woo to approve (N-28; Chinese headings N-29). Its "VIPOK lenses ↗" link stays review-only until the attorney answers N-7. The review copy's menus now look like production plus "FAQ"; a green "Review" tab next to "Feedback" lists what Dr. Woo has to review (questions with an answered count, logo options, the new Home wording, the nine new pages). The production deploy fails if the new footer, the VIPOK link or the tab leaks.
+
+- Eye care guides (PR `review/parent-guides`; review copy only, live site unchanged): `/en/guides/` lists two-a-month guides for families in three tracks (Ortho-K, Children's vision, Family eye health), each reviewed by Dr. Woo. The first, "How often should children have eye exams?" (Children's vision), is drafted with "to confirm" highlights; new questions Q27–Q29 for Dr. Woo. The production deploy fails if any guide or the index leaks.
 
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.

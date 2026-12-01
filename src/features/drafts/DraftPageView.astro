@@ -14,6 +14,9 @@ const t = makeT('en');
 <BaseLayout lang="en" page="home" title={page.metaTitle} description={page.description} draftPath={draftPath(page.slug)}>
   <main>
     <Hero lang="en" short title={page.title} lead={page.lead} />
+    {page.byline && (
+      <div class="ui-wrap c-draft-byline"><p class="ui-body" data-draft-byline><Marked text={page.byline} /></p></div>
+    )}
     {page.sections.map((s) => {
       const faq = s.blocks.find((b) => b.type === 'faq');
       return faq && faq.type === 'faq' && s.blocks.length === 1 ? (
@@ -26,6 +29,7 @@ const t = makeT('en');
               b.type === 'p' ? <p class="ui-body"><Marked text={b.text} /></p>
               : b.type === 'ul' && 'copyKeys' in b ? <ul class="c-draft-list">{b.copyKeys.map((k) => <li>{t(k)}{b.tips?.[k] && <ul class="c-draft-list">{b.tips[k].map((tip) => <li>{t(tip)}</li>)}</ul>}</li>)}</ul>
               : b.type === 'ul' ? <ul class="c-draft-list">{b.items.map((i) => <li><Marked text={i} /></li>)}</ul>
+              : b.type === 'links' ? <ul class="c-draft-list" data-draft-links>{b.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
               : <DraftFaq title={s.heading} items={b.items.map((i) => ({ q: i.q, a: i.copyKey ? t(i.copyKey) : (i.a ?? '') }))} />
             )}
           </div>
@@ -36,4 +40,5 @@ const t = makeT('en');
 </BaseLayout>
 <style>
   .c-draft-list { margin: 0; padding-left: var(--space-4); }
+  .c-draft-byline { padding-top: var(--space-3); }
 </style>
