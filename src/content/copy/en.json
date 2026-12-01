@@ -31,7 +31,10 @@
       "name": "Alhambra",
       "street": "1234 S. Garfield Ave., #105",
       "city": "Alhambra, CA 91801",
-      "photoAlt": "The 1234 Ortho-K Vision Care sign on the handprint wall at the Alhambra clinic"
+      "photoAlt": "The 1234 Ortho-K Vision Care sign on the handprint wall at the Alhambra clinic",
+      "hoursWeekdays": "Mon, Tue, Wed, Fri: 12–6 pm",
+      "hoursSat": "Sat: 12–4 pm",
+      "hoursClosed": "Closed Thu and Sun"
     },
     "walnut": {
       "name": "Walnut",
@@ -39,6 +42,7 @@
       "city": "Walnut, CA 91789",
       "photoAlt": "The 1234 Ortho-K Vision Care sign on a handprint wall"
     },
+    "hoursTitle": "Hours",
     "title": "Book a visit at either clinic",
     "contactLead": "Book or call — whatever is easiest",
     "contactLeadCall": "Call either clinic to book",

@@ -72,8 +72,26 @@ test('phones equal what the live components show', () => {
   }
 });
 
-test('no hours, ratings, reviews, price range, geo or specialty', () => {
+test('Alhambra has its opening hours (owner, 2026-11-30); Walnut has none', () => {
+  const [alhambra, walnut] = node('Optometrist');
+  assert.ok(alhambra['@id'].endsWith('#alhambra'));
+  assert.deepStrictEqual(alhambra.openingHoursSpecification, [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Friday'], opens: '12:00', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '12:00', closes: '16:00' },
+  ]);
+  assert.ok(walnut['@id'].endsWith('#walnut'));
+  assert.ok(!serializeJsonLd(walnut).includes('"openingHours'));
+  // Hours appear exactly once, on the Alhambra node, and nowhere on About.
+  assert.strictEqual(serializeJsonLd(home).split('"openingHours').length - 1, 1);
+  assert.ok(!serializeJsonLd(about).includes('"openingHours'));
+  // Matches the hours the copy shows.
+  assert.strictEqual(en.locations.alhambra.hoursWeekdays, 'Mon, Tue, Wed, Fri: 12–6 pm');
+  assert.strictEqual(en.locations.alhambra.hoursSat, 'Sat: 12–4 pm');
+  assert.ok(!('hoursWeekdays' in en.locations.walnut));
+});
+
+test('no ratings, reviews, price range, geo or specialty', () => {
   const s = serializeJsonLd(home) + serializeJsonLd(about);
-  for (const k of ['openingHours', 'aggregateRating', 'review', 'priceRange', 'geo', 'medicalSpecialty'])
+  for (const k of ['aggregateRating', 'review', 'priceRange', 'geo', 'medicalSpecialty'])
     assert.ok(!s.includes(`"${k}`), k);
 });

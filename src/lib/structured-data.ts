@@ -1,6 +1,6 @@
 // schema.org JSON-LD for the live site. A pure function: every fact comes from the English copy
-// (src/content/copy/en.json) or the live components. Deliberately absent (owner rules): opening
-// hours, ratings/reviews, price range, geo coordinates, medical specialty claims.
+// (src/content/copy/en.json) or the live components. Deliberately absent (owner rules): ratings/reviews,
+// price range, geo coordinates, medical specialty claims, and Walnut's hours (call-only location).
 import type { PageId } from '../i18n/locales';
 
 export const PHONES = ['(800) 991-8881', '(626) 282-5388'] as const; // as LocationCard and SiteFooter show them
@@ -15,6 +15,12 @@ export interface Copy {
 }
 
 const LANGUAGES = ['English', 'Mandarin', 'Cantonese'];
+
+// Alhambra only (owner, 2026-11-30): as `locations.alhambra.hours*` in the copy. Walnut has none.
+export const ALHAMBRA_HOURS = [
+  { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Friday'], opens: '12:00', closes: '18:00' },
+  { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '12:00', closes: '16:00' },
+];
 
 function address(loc: Loc) {
   const m = loc.city.match(/^(.+), ([A-Z]{2}) (\d{5})$/);
@@ -51,6 +57,7 @@ export function buildStructuredData(opts: { page: PageId; copy: Copy; origin: st
     address: address(copy.locations[key]),
     telephone: [...PHONES],
     parentOrganization: { '@id': id('organization') },
+    ...(key === 'alhambra' ? { openingHoursSpecification: ALHAMBRA_HOURS } : {}),
   });
   return {
     '@context': 'https://schema.org',

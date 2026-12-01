@@ -79,7 +79,13 @@ Rules:
 - Walnut: 20265 Valley Blvd., #E, Walnut, CA 91789, shown with the
   Alhambra sign photo; a plain location with the office numbers and a
   Call button, never "Opening soon" (owner, 2026-11-07, N-24).
-- No opening hours anywhere, for either clinic (owner, 2026-11-07, N-23).
+- Opening hours: Alhambra only (owner, 2026-11-30, N-25; replaces the 2026-11-07
+  "no hours" rule, N-23): Mon, Tue, Wed, Fri 12–6 pm; Sat 12–4 pm; closed Thu and Sun.
+  Shown on the Alhambra location card on Contact and Home (`LocationCard.astro`), in the footer under
+  the Alhambra address (`SiteFooter.astro`), and as `openingHoursSpecification` on the
+  Alhambra Optometrist node in `src/lib/structured-data.ts`. Copy keys
+  `locations.hoursTitle` and `locations.alhambra.hours*`; the Chinese is Claude's draft.
+  Walnut gets no hours anywhere. Change the copy, card, footer, structured data and tests together.
 - When the owner changes or removes wording, grep `src/content/legal/` too:
   the five notices repeat site facts (Walnut "opening soon" survived there
   after the cards were fixed, 2026-11-07).

@@ -31,7 +31,10 @@
       "name": "阿罕布拉诊所",
       "street": "1234 S. Garfield Ave., #105",
       "city": "Alhambra, CA 91801",
-      "photoAlt": "阿罕布拉诊所手印墙上的1234 Ortho-K Vision Care招牌"
+      "photoAlt": "阿罕布拉诊所手印墙上的1234 Ortho-K Vision Care招牌",
+      "hoursWeekdays": "周一、二、三、五 中午12时至下午6时",
+      "hoursSat": "周六 中午12时至下午4时",
+      "hoursClosed": "周四、周日休诊"
     },
     "walnut": {
       "name": "核桃市诊所",
@@ -39,6 +42,7 @@
       "city": "Walnut, CA 91789",
       "photoAlt": "手印墙上的1234 Ortho-K Vision Care招牌"
     },
+    "hoursTitle": "门诊时间",
     "title": "两家诊所均可预约",
     "contactLead": "在线预约或来电，选择您方便的方式即可",
     "contactLeadCall": "来电预约，两家诊所均可",
