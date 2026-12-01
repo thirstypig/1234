@@ -5,6 +5,8 @@ import en from '../../src/content/copy/en.json' with { type: 'json' };
 import zhHant from '../../src/content/copy/zh-hant.json' with { type: 'json' };
 import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
+import GUIDES_ZH_HANT from '../../src/content/drafts/zh-hant.json' with { type: 'json' };
+import GUIDES_ZH_HANS from '../../src/content/drafts/zh-hans.json' with { type: 'json' };
 
 test('concept homepage keeps its old URL and still loads the review script and gate', async ({ page }) => {
   await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
@@ -144,7 +146,17 @@ test('the review copy does not load Google Analytics', async ({ request }) => {
 
 // src/lib/drafts.ts can't be imported here (extensionless JSON imports fail under Playwright's loader),
 // so these helpers mirror draftPath, QUESTIONS_PATH and stripMarkers there.
-const draftPath = (slug: string) => `/en/${slug}/`;
+const GUIDES_PATH = '/en/guides/';
+const draftPath = (slug: string) => (DRAFTS.pages.some((p) => p.slug === slug && (p as { guide?: boolean }).guide) ? `${GUIDES_PATH}${slug}/` : `/en/${slug}/`);
+const NON_GUIDES = DRAFTS.pages.filter((p) => !(p as { guide?: boolean }).guide);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Mirror plannedLabel in src/lib/drafts.ts.
+const plannedEn = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `Planned for ${MONTHS[m - 1]} ${d}, ${y}`; };
+const plannedZh = (iso: string, lang: string) => { const [y, m, d] = iso.split('-').map(Number); return `${lang === 'zh-hant' ? '預計發布' : '预计发布'}：${y}年${m}月${d}日`; };
+const ZH = {
+  hant: { title: '護眼指南', children: '兒童視力', status: '草稿・尚未發布・待審閱', gap: '待確認' },
+  hans: { title: '护眼指南', children: '儿童视力', status: '草稿・尚未发布・待审阅', gap: '待确认' },
+};
 const QUESTIONS_PATH = '/en/questions/';
 const stripMarkers = (t: string) => t.replace(/\[(PRACTICE|ATTORNEY): (Q\d+)\]/g, '');
 // Mirrors PARENT_DRAFTS in src/lib/drafts.ts: the review footer's "For parents" drafts, in order.
@@ -173,6 +185,9 @@ test.describe('draft pages', () => {
       await expect(page.locator('h1')).toHaveText(p.title);
       await expect(page).toHaveTitle(p.metaTitle);
       expect(await page.locator('body').innerText()).not.toMatch(/\bDRAFT\b/);
+      // Guides are the exception: they show a visible draft label and planned date. The nine draft pages show none.
+      await expect(page.locator('[data-guide-status]')).toHaveCount((p as { guide?: boolean }).guide ? 1 : 0);
+      if (!(p as { guide?: boolean }).guide) expect(await page.locator('main').innerText()).not.toMatch(/not published yet|Planned for/);
       await expect(page.locator('main')).not.toContainText(/\[(PRACTICE|ATTORNEY):/);
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -239,7 +254,8 @@ test.describe('draft pages', () => {
     await page.goto('/en/');
     await expect(page.locator('.ui-nav a[href="/en/faq/"]')).toHaveText('FAQ');
     const parents = page.locator('footer.ui-footer [data-rf-col="parents"] a');
-    await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
+    await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, 'Eye care guides', en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
+    await expect(page.locator(`footer.ui-footer [data-rf-col="parents"] a[href="${GUIDES_PATH}"]`)).toHaveText('Eye care guides');
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(2);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
@@ -249,10 +265,162 @@ test.describe('draft pages', () => {
 
   test('the review copy\'s Chinese pages show no draft links outside the Review tab', async ({ page }) => {
     await page.goto('/zh-hant/');
-    const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH];
+    const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH, GUIDES_PATH];
     for (const h of hrefs) await expect(page.locator(`a[href="${h}"]:not([data-review-tab] a)`)).toHaveCount(0);
     await expect(page.locator('.ui-footer h3', { hasText: 'Learn more' })).toHaveCount(0);
   });
+});
+
+// Eye care guides (2026-12-01): /en/guides/ groups the guides by track; each guide is a draft page at
+// /en/guides/<slug>/ (its looks-live, axe and 390px checks run in the 'draft pages' loop above).
+test.describe('eye care guides', () => {
+  const GUIDES = DRAFTS.pages.filter((p) => (p as { guide?: boolean }).guide) as (typeof DRAFTS.pages[number] & { track: string; plannedDate: string; byline?: string })[];
+  const TRACKS = [['ortho-k', 'Ortho-K'], ['children', 'Children’s vision'], ['family', 'Family eye health']];
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
+      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
+  });
+
+  test('/en/guides/ lists every guide under its track, only tracks with guides, one h1, passes axe and fits 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const res = await page.goto(GUIDES_PATH);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('Eye care guides');
+    await expect(page).toHaveTitle('Eye care guides · 1234 Ortho-K Vision Care');
+    const used = TRACKS.filter(([id]) => GUIDES.some((g) => g.track === id));
+    await expect(page.locator('[data-guide-track]')).toHaveCount(used.length);
+    await expect(page.locator('[data-guide-track] h2')).toHaveText(used.map(([, t]) => t));
+    for (const g of GUIDES) {
+      const link = page.locator(`[data-guide-track="${g.track}"] [data-guide="${g.slug}"] a`);
+      await expect(link).toHaveText(g.title);
+      await expect(link).toHaveAttribute('href', `${GUIDES_PATH}${g.slug}/`);
+    }
+    await expect(page.locator('[data-guide-track="children"] [data-guide="how-often-eye-exams"]')).toHaveCount(1);
+    await expect(page.locator('[data-guide]')).toHaveCount(GUIDES.length);
+    expect(GUIDES.length).toBe(24);
+    for (const [id] of TRACKS) expect(GUIDES.filter((g) => g.track === id).length, id).toBe(8);
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://1234.pasadenaworks.com${GUIDES_PATH}`);
+  });
+
+  test('a guide shows its review byline with a "to confirm" date, links to live pages, and gaps that reach the questions page', async ({ page }) => {
+    const g = GUIDES.find((x) => x.slug === 'how-often-eye-exams')!;
+    await page.goto(`${GUIDES_PATH}${g.slug}/`);
+    const byline = page.locator('[data-draft-byline]');
+    await expect(byline).toContainText('Reviewed by Dr. Paul T. Woo, Optometrist');
+    await expect(byline.locator('[data-draft-gap]')).toHaveText('to confirm');
+    await expect(byline.locator('[data-draft-gap]')).toHaveAttribute('href', `${QUESTIONS_PATH}#Q27`);
+    await expect(page.locator('[data-draft-links] a[href="/en/ortho-k/eye-exams/"]')).toHaveText(en.oldPages['eye-exams'].title);
+    await expect(page.locator('[data-draft-links] a[href="/en/contact/#call"]')).toHaveText(en.cta.book);
+    const gaps = await page.$$eval('[data-draft-gap]', (els) => els.map((e) => e.getAttribute('data-draft-gap')));
+    expect(new Set(gaps)).toEqual(new Set(g.questions));
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator(`[data-draft-page="${g.slug}"] a[href="${GUIDES_PATH}${g.slug}/"]`)).toHaveText(g.title);
+    await expect(page.locator('h2', { hasText: 'Eye care guides' })).toHaveCount(1);
+  });
+
+  test('guide pages and index entries show the draft label and the planned date; each track is in planned-date order', async ({ page }) => {
+    await page.goto(GUIDES_PATH);
+    for (const g of GUIDES) {
+      const entry = page.locator(`[data-guide="${g.slug}"]`);
+      await expect(entry.locator('[data-guide-draft]')).toHaveText('Draft · not published yet · up for review');
+      await expect(entry.locator('[data-guide-planned]')).toHaveText(plannedEn(g.plannedDate));
+    }
+    for (const [id] of TRACKS) {
+      const listed = await page.locator(`[data-guide-track="${id}"] [data-guide]`).evaluateAll((els) => els.map((e) => e.getAttribute('data-guide')));
+      const expected = GUIDES.filter((g) => g.track === id).sort((a, b) => a.plannedDate.localeCompare(b.plannedDate)).map((g) => g.slug);
+      expect(listed).toEqual(expected);
+    }
+    const g = GUIDES[0];
+    await page.goto(`${GUIDES_PATH}${g.slug}/`);
+    await expect(page.locator('[data-guide-draft]')).toHaveText('Draft · not published yet · up for review');
+    await expect(page.locator('[data-guide-planned]')).toHaveText(plannedEn(g.plannedDate));
+    await expect(page.locator('h1')).toHaveText('How often should my child get an eye exam?');
+  });
+
+  // The review copy uses its own Chinese subset (chiron-goround-tc-review, the @site-font alias), which has the
+  // guides' characters; the live subset doesn't. One Chinese font file per page, as chinese-font.spec.ts checks live.
+  for (const lang of ['zh-hant', 'zh-hans'] as const) {
+    test(`/${lang}/guides/<guide>/ loads only the review Chinese font, and it draws every character on the page`, async ({ page }) => {
+      const g = GUIDES[0];
+      const fonts: string[] = [];
+      page.on('request', (r) => { if (r.resourceType() === 'font') fonts.push(r.url()); });
+      await page.goto(`/${lang}/guides/${g.slug}/`, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const chinese = fonts.filter((u) => /chiron-goround-tc/.test(u));
+      expect(chinese).toHaveLength(1);
+      expect(chinese[0]).toMatch(/chiron-goround-tc-review\.[\w-]+\.woff2$/);
+      const text = await page.locator('main').innerText();
+      const han = [...new Set([...text].filter((c) => /[\u3400-\u9fff]/.test(c)))].join('');
+      expect(han.length).toBeGreaterThan(50);
+      expect(await page.evaluate((t) => document.fonts.check('400 20px "Chiron GoRound TC"', t), han)).toBe(true);
+    });
+  }
+
+  for (const [lang, words] of [['zh-hant', ZH.hant], ['zh-hans', ZH.hans]] as const) {
+    test(`/${lang}/guides/ and its guides: Chinese words, draft label, planned date, ${words.gap} links, switcher, axe, 390px`, async ({ page }) => {
+      const tr = (lang === 'zh-hant' ? GUIDES_ZH_HANT : GUIDES_ZH_HANS).guides;
+      await page.setViewportSize({ width: 390, height: 800 });
+      expect((await page.goto(`/${lang}/guides/`))?.status()).toBe(200);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang === 'zh-hant' ? 'zh-Hant' : 'zh-Hans');
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('h1')).toHaveText(words.title);
+      await expect(page.locator('[data-guide-track="children"] h2')).toHaveText(words.children);
+      await expect(page.locator('[data-guide-track] h2')).toHaveCount(3);
+      await expect(page.locator('[data-guide]')).toHaveCount(GUIDES.length);
+      for (const [id] of TRACKS) {
+        const listed = await page.locator(`[data-guide-track="${id}"] [data-guide]`).evaluateAll((els) => els.map((e) => e.getAttribute('data-guide')));
+        expect(listed).toEqual(GUIDES.filter((g) => g.track === id).sort((a, b) => a.plannedDate.localeCompare(b.plannedDate)).map((g) => g.slug));
+      }
+      for (const g of GUIDES) {
+        const t = tr.find((x: { slug: string }) => x.slug === g.slug)!;
+        const entry = page.locator(`[data-guide="${g.slug}"]`);
+        await expect(entry.locator('a')).toHaveText(t.title);
+        await expect(entry.locator('a')).toHaveAttribute('href', `/${lang}/guides/${g.slug}/`);
+        await expect(entry.locator('[data-guide-draft]')).toHaveText(words.status);
+        await expect(entry.locator('[data-guide-planned]')).toHaveText(plannedZh(g.plannedDate, lang));
+      }
+      // The switcher on the index goes to the guides index in each language.
+      const switcher = await page.locator('.ui-utility .ui-lang a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      expect(switcher).toEqual(['/en/guides/', '/zh-hans/guides/', '/zh-hant/guides/']);
+      let r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      // Spot-check one guide per track (the earliest planned) in full; the index above covers every guide.
+      for (const g of TRACKS.map(([id]) => GUIDES.filter((x) => x.track === id).sort((a, b) => a.plannedDate.localeCompare(b.plannedDate))[0]).filter(Boolean)) {
+        const t = tr.find((x: { slug: string }) => x.slug === g.slug)!;
+        expect((await page.goto(`/${lang}/guides/${g.slug}/`))?.status()).toBe(200);
+        await expect(page.locator('h1')).toHaveCount(1);
+        await expect(page.locator('h1')).toHaveText(t.title);
+        await expect(page).toHaveTitle(t.metaTitle);
+        await expect(page.locator('[data-guide-draft]')).toHaveText(words.status);
+        await expect(page.locator('[data-guide-planned]')).toHaveText(plannedZh(g.plannedDate, lang));
+        await expect(page.locator('main')).not.toContainText(/\[(PRACTICE|ATTORNEY):/);
+        const gaps = await page.$$eval('[data-draft-gap]', (els) => els.map((e) => ({ id: e.getAttribute('data-draft-gap'), href: e.getAttribute('href'), text: e.textContent, label: e.getAttribute('aria-label') })));
+        expect(gaps.length).toBeGreaterThan(0);
+        for (const x of gaps) {
+          expect(x.text).toBe(words.gap);
+          expect(x.href).toBe(`${QUESTIONS_PATH}#${x.id}`);
+          expect(x.label).toContain(words.gap);
+        }
+        expect(new Set(gaps.map((x) => x.id))).toEqual(new Set(g.questions));
+        const sw = await page.locator('.ui-utility .ui-lang a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+        expect(sw).toEqual([`/en/guides/${g.slug}/`, `/zh-hans/guides/${g.slug}/`, `/zh-hant/guides/${g.slug}/`]);
+        // Links point at that language's live pages, as the translation lists them.
+        const want = (t.sections as { blocks: { type: string; items?: { href: string }[] }[] }[]).flatMap((sec) => sec.blocks.filter((b) => b.type === 'links').flatMap((b) => b.items!.map((i) => i.href)));
+        const got = await page.locator('[data-draft-links] a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+        expect(got).toEqual(want);
+        for (const h of got) expect(h!.startsWith(`/${lang}/`), h!).toBe(true);
+        r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+        expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      }
+    });
+  }
 });
 
 // The answer form on /en/questions/ (src/features/drafts/answers-client.ts). The Worker is always
@@ -575,12 +743,13 @@ test.describe('review footer and Review tab', () => {
     });
   }
 
-  test('the Chinese footer lists only the live parent pages, no draft links', async ({ page }) => {
-    for (const [path, copy] of [['/zh-hant/', zhHant], ['/zh-hans/', zhHans]] as const) {
+  test('the Chinese footer lists the Chinese guides index and the live parent pages, no English draft links', async ({ page }) => {
+    for (const [path, copy, guides] of [['/zh-hant/', zhHant, '護眼指南'], ['/zh-hans/', zhHans, '护眼指南']] as const) {
       await page.goto(path);
       const lang = path.slice(1, -1);
-      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
-      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a')).toHaveText([guides, copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/guides/`);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').nth(1)).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
       for (const h of [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH]) await expect(page.locator(`footer a[href="${h}"]`)).toHaveCount(0);
       await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(0);
     }
@@ -621,12 +790,14 @@ test.describe('review footer and Review tab', () => {
     await expect(panel.locator('[data-rt-item="log"] a')).toHaveAttribute('href', '/_review/comments.html');
     // The nine new pages, behind a keyboard-operable disclosure.
     const summary = panel.locator('summary');
-    await expect(summary).toHaveText(`New pages (${DRAFTS.pages.length})`);
+    await expect(summary).toHaveText(`New pages (${NON_GUIDES.length})`);
+    await expect(panel.locator('[data-rt-item="guides"] a')).toHaveAttribute('href', GUIDES_PATH);
+    await expect(panel.locator('[data-rt-item="guides"] a')).toHaveText('Eye care guides');
     await summary.focus();
     await page.keyboard.press('Enter');
     const pages = panel.locator('[data-rt-item="pages"] li a');
-    await expect(pages).toHaveText(DRAFTS.pages.map((p) => p.title));
-    for (const [i, p] of DRAFTS.pages.entries()) await expect(pages.nth(i)).toHaveAttribute('href', draftPath(p.slug));
+    await expect(pages).toHaveText(NON_GUIDES.map((p) => p.title));
+    for (const [i, p] of NON_GUIDES.entries()) await expect(pages.nth(i)).toHaveAttribute('href', draftPath(p.slug));
     // Esc closes and returns focus to the tab.
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
@@ -665,6 +836,19 @@ test.describe('review footer and Review tab', () => {
         a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
       expect(overlap(review!, feedback!)).toBe(false);
       expect(review!.y + review!.height).toBeLessThan(feedback!.y);
+      // Both tabs at the karmart size: 19px bold (15px at ≤640px), and still clear with the longest Feedback label.
+      for (const sel of ['#review-tab', '#review-sidebar-toggle']) {
+        const st = await page.locator(sel).evaluate((e) => { const c = getComputedStyle(e); return { size: c.fontSize, weight: c.fontWeight }; });
+        expect(st, sel).toEqual({ size: w <= 640 ? '15px' : '19px', weight: '700' });
+      }
+      await page.locator('#review-sidebar-toggle').evaluate((e) => { e.textContent = 'Feedback (99)'; });
+      const longest = await page.locator('#review-sidebar-toggle').boundingBox();
+      expect(review!.y + review!.height).toBeLessThan(longest!.y);
+      expect(longest!.width).toBeGreaterThanOrEqual(w <= 640 ? 32 : 44);
+      if (w < 768) {
+        const bar = await page.locator('[data-sticky-bar]').boundingBox();
+        expect(overlap(longest!, bar!)).toBe(false);
+      }
       expect(review!.x + review!.width).toBeLessThanOrEqual(w);
       if (w < 768) {
         const bar = await page.locator('[data-sticky-bar]').boundingBox();

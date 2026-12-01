@@ -1,7 +1,7 @@
 // Review-copy-only links: the review footer's external VIPOK link and the "Review" tab's list
 // (src/components/ReviewTab.astro). Every function returns nothing unless `review` is true, so the
 // live build renders none of it; scripts/draft-guard.mjs fails the production deploy if any leaks.
-import { DRAFTS, QUESTIONS_PATH, draftNav, type DraftData, type NavLink } from './drafts';
+import { DRAFTS, QUESTIONS_PATH, draftNav, guidesNav, type DraftData, type NavLink } from './drafts';
 import { proposalNav } from './proposals';
 
 export const VIPOK_URL = 'https://www.vipok.com';
@@ -27,6 +27,8 @@ export type ReviewTabItems = {
   logos: NavLink;
   home: NavLink & { note: string };
   pages: NavLink[];
+  /** The eye care guides index, with a count (2026-12-01); null when there are no guides. */
+  guides: (NavLink & { note: string }) | null;
 };
 
 /** What the review copy's "Review" tab lists for Dr. Woo; null in production. */
@@ -38,5 +40,10 @@ export function reviewTabItems(review: boolean, d: DraftData = DRAFTS): ReviewTa
     home: { href: '/en/', label: 'New homepage wording', note: 'The hero at the top of the home page is a proposed rewrite.' },
     pages: draftNav(true, d),
     log: { href: FEEDBACK_LOG_PATH, label: 'Feedback log', note: 'Every comment left with the Feedback tab, and what has been addressed.' },
+    guides: (() => {
+      const g = guidesNav(true, d);
+      const n = d.pages.filter((p) => p.guide).length;
+      return g ? { ...g, note: `${n} drafted so far; two a month, each reviewed by Dr. Woo.` } : null;
+    })(),
   };
 }

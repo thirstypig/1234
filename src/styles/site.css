@@ -8,7 +8,8 @@
    Concept C's tokens pick it up unchanged. */
 @font-face {
   font-family: "Chiron GoRound TC";
-  src: url('../assets/fonts/chiron-goround-tc.woff2') format('woff2');
+  /* @site-font: the live subset, or the review copy's fuller one (astro.config.mjs). */
+  src: url('@site-font') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;

@@ -16,8 +16,10 @@ interface Props {
   page: PageId;
   /** Set on review-only draft pages (and /en/questions/): marks that menu link as current instead of a live page. */
   draftPath?: string;
+  /** Review-only guides: the language switcher's targets. */
+  langPaths?: Record<Lang, string>;
 }
-const { lang, page, draftPath } = Astro.props;
+const { lang, page, draftPath, langPaths } = Astro.props;
 const t = makeT(lang);
 const NAV: PageId[] = ['about', 'ortho-k', 'testimonials', 'contact'];
 const current = draftPath ? undefined : (PARENT[page] ?? page);
@@ -31,7 +33,7 @@ const reviewLogo = REVIEW ? proposalLogo(HEADER_LOGO) : null;
 // About 62px tall on desktop and 47px below 1024px (option B is wider than the 051 logo for its height).
 const REVIEW_LOGO_CSS = '.c-brand-logo img.c-proposal-logo{width:224px!important}@media (max-width:1023px){.c-brand-logo img.c-proposal-logo{width:168px!important}}';
 ---
-<div class="ui-utility"><div class="ui-wrap ui-utility-in"><LanguageSwitcher lang={lang} page={page} /></div></div>
+<div class="ui-utility"><div class="ui-wrap ui-utility-in"><LanguageSwitcher lang={lang} page={page} langPaths={langPaths} /></div></div>
 <header class="ui-header">
   <div class="ui-wrap ui-header-in">
     <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}>{reviewLogo ? <img class="c-proposal-logo" src={reviewLogo.src} width={reviewLogo.width} height={reviewLogo.height} alt={logoAlt} data-proposal-logo={HEADER_LOGO} /> : <Image src={legacyImage('1234orthok-com-051.png')} alt={logoAlt} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" />}</a>

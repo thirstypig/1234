@@ -38,6 +38,33 @@ test('the questions page is a leak', () => {
   assert.match(leaks[0], /en\/questions\/index\.html: draft page/);
 });
 
+// Eye care guides (2026-12-01): the index, each guide, links to them and sitemap entries.
+test('the guides index, a guide, a link to either and a sitemap entry are leaks', () => {
+  assert.deepEqual(findDraftLeaks(dist({ 'en/guides/index.html': '<p>x</p>' })), ['en/guides/index.html: draft page']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/guides/how-often-eye-exams/index.html': '<p>x</p>' })), ['en/guides/how-often-eye-exams/index.html: draft page']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<a href="/en/guides/">Eye care guides</a>' })), ['en/about/index.html: link to a draft page']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<a href="/en/guides/how-often-eye-exams/">x</a>' })), ['en/about/index.html: link to a draft page']);
+  assert.deepEqual(findDraftLeaks(dist({ 'sitemap.xml': '<loc>https://www.1234orthok.com/en/guides/how-often-eye-exams/</loc>' })), ['sitemap.xml: draft URL in sitemap']);
+});
+
+test('the Chinese guides, links to them and sitemap entries are leaks; live Chinese pages are not', () => {
+  for (const l of ['zh-hant', 'zh-hans']) {
+    assert.deepEqual(findDraftLeaks(dist({ [`${l}/guides/index.html`]: '<p>x</p>' })), [`${l}/guides/index.html: draft page`]);
+    assert.deepEqual(findDraftLeaks(dist({ [`${l}/guides/how-often-eye-exams/index.html`]: '<p>x</p>' })), [`${l}/guides/how-often-eye-exams/index.html: draft page`]);
+    assert.deepEqual(findDraftLeaks(dist({ [`${l}/about/index.html`]: `<a href="/${l}/guides/">x</a>` })), [`${l}/about/index.html: link to a draft page`]);
+    assert.deepEqual(findDraftLeaks(dist({ 'sitemap.xml': `<loc>https://www.1234orthok.com/${l}/guides/how-often-eye-exams/</loc>` })), ['sitemap.xml: draft URL in sitemap']);
+    assert.deepEqual(findDraftLeaks(dist({ [`${l}/about/index.html`]: `<a href="/${l}/ortho-k/eye-exams/">x</a>` })), []);
+  }
+  // The nine draft pages have no Chinese versions, so /zh-hant/faq/ is not a draft URL.
+  assert.deepEqual(findDraftLeaks(dist({ 'zh-hant/about/index.html': '<a href="/zh-hant/contact/">x</a>' })), []);
+});
+
+test('the review font, or a reference to it, is a leak; the live font is not', () => {
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/chiron-goround-tc-review.Ab12.woff2': 'x' })), ['_astro/chiron-goround-tc-review.Ab12.woff2: review font']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/t.css': "@font-face{src:url(/_astro/chiron-goround-tc-review.Ab12.woff2)}" })), ['_astro/t.css: review font reference']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/chiron-goround-tc.Ab12.woff2': 'x', '_astro/t.css': "@font-face{src:url(/_astro/chiron-goround-tc.Ab12.woff2)}" })), []);
+});
+
 test('live pages whose path starts like a slug are not leaks', () => {
   // ortho-k-vs-options is a draft slug; /en/ortho-k/ is a live page.
   assert.deepEqual(findDraftLeaks(dist({ 'en/ortho-k/index.html': '<a href="/en/ortho-k/eye-exams/">x</a>' })), []);

@@ -17,6 +17,8 @@ const URL = `https://github.com/google/fonts/raw/${COMMIT}/ofl/chirongoroundtc/C
 const SHA256 = '47cd5ff5153799d4c0d05bcc64da849e13b8eb842e46728a66bf2d52c480231f';
 const CACHE = 'node_modules/.cache/fonts/ChironGoRoundTC[wght].ttf';
 const OUT = 'src/assets/fonts/chiron-goround-tc.woff2';
+// The review copy's font: every character, including the review-only drafts and Chinese guides (chars.mjs).
+const OUT_REVIEW = 'src/assets/fonts/chiron-goround-tc-review.woff2';
 
 let source = existsSync(CACHE) ? readFileSync(CACHE) : null;
 if (!source) {
@@ -30,9 +32,11 @@ if (!source) {
 const sum = createHash('sha256').update(source).digest('hex');
 if (sum !== SHA256) throw new Error(`source font checksum mismatch: ${sum}`);
 
-const text = [...siteChars()].join('');
 // Keep the full weight axis: limiting it with `variationAxes` silently dropped the glyph variations
 // (gvar), so every weight rendered as regular. subset.test.mjs checks bold really is bolder.
-const out = await subsetFont(source, text, { targetFormat: 'woff2' });
-writeFileSync(OUT, out);
-console.log(`${OUT}: ${[...text].length} characters, ${Math.round(out.length / 1024)} KB`);
+for (const [file, review] of [[OUT, false], [OUT_REVIEW, true]]) {
+  const text = [...siteChars('.', { review })].join('');
+  const out = await subsetFont(source, text, { targetFormat: 'woff2' });
+  writeFileSync(file, out);
+  console.log(`${file}: ${[...text].length} characters, ${Math.round(out.length / 1024)} KB`);
+}

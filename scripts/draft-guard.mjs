@@ -3,10 +3,12 @@
 // src/content/drafts/en.json) plus /en/questions/, so the guard fails on any of those pages, any
 // link to them (including the review copy's menu links), any sitemap entry for them, any
 // "to confirm" highlight (data-draft-gap), any raw [PRACTICE:/[ATTORNEY: marker and the questions
-// page's answer-form script (any file naming its thread, en/questions/answers).
+// page's answer-form script (any file naming its thread, en/questions/answers). The eye care guides
+// (/en/guides/ and /en/guides/<slug>/) are covered the same way.
 // It also covers the review-copy proposals (src/content/proposals/en.json): the logo options page
 // (/en/logo-options/, its links and sitemap entry), any proposal logo file (logo-option-*), and any
 // proposal string (the proposed Home hero, the logo page's wording) in any text file.
+// And the review copy's Chinese font (chiron-goround-tc-review*, file or reference).
 // And the review copy's chrome (2026-11-30): the footer's VIPOK link (any vipok.com reference: it waits on the
 // attorney, N-7/N-28; the footer itself went live 2026-12-01) and the Review tab (data-review-tab, its title, its script or script file).
 // And the review overlay (2026-12-01): any file under _review/ (assemble.sh deletes it from the live build) and
@@ -25,6 +27,8 @@ const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. 
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
+// The eye care guides (2026-12-01): the index /<lang>/guides/ and every guide under it, in all three languages.
+const GUIDES_SLUG = 'guides';
 
 export function draftSlugs() {
   const data = JSON.parse(readFileSync(new URL('../src/content/drafts/en.json', import.meta.url), 'utf8'));
@@ -32,6 +36,8 @@ export function draftSlugs() {
 }
 
 const PROPOSAL_FILE = /logo-option-[a-z]/;
+// The review copy's Chinese font subset (2026-12-01): it carries the review-only drafts' characters.
+const REVIEW_FONT = /chiron-goround-tc-review/;
 // Shorter proposal strings ("Wordmark", "Logo options") are too generic to search for safely.
 const MIN_PROPOSAL_STRING = 16;
 
@@ -61,19 +67,21 @@ function* walk(dir) {
   }
 }
 
-// Page, link and sitemap patterns for review-only pages at /en/<slug>/.
-function pagePatterns(slugs) {
+// Page, link and sitemap patterns for review-only pages at /<lang>/<slug>/ (lang = 'en' unless given).
+function pagePatterns(slugs, lang = 'en') {
   const alt = slugs.map(escape).join('|');
   return {
-    page: new RegExp(`^en/(${alt})(/|\\.html?$)`),
+    page: new RegExp(`^${lang}/(${alt})(/|\\.html?$)`),
     // href="/en/faq/", href="https://…/en/faq", href='/en/questions/#Q3' — but not /en/ortho-k/ for slug ortho-k-vs-options.
-    link: new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/en/(${alt})(?=[/"'#?\\s>]|$)`),
-    sitemap: new RegExp(`/en/(${alt})(?=[/<?#\\s]|$)`),
+    link: new RegExp(`href=["']?(?:https?://[^"'\\s>]*)?/${lang}/(${alt})(?=[/"'#?\\s>]|$)`),
+    sitemap: new RegExp(`/${lang}/(${alt})(?=[/<?#\\s]|$)`),
   };
 }
 
 export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = proposalData()) {
-  const draft = pagePatterns([...slugs, QUESTIONS_SLUG]);
+  const draft = pagePatterns([...slugs, QUESTIONS_SLUG, GUIDES_SLUG]);
+  // The guides' Chinese versions (/zh-hant/guides/…, /zh-hans/guides/…); no other draft has one.
+  const zhGuides = pagePatterns([GUIDES_SLUG], '(?:zh-hant|zh-hans)');
   const proposal = pagePatterns(proposals.slugs);
   const strings = proposals.strings.map((s) => ({ s, forms: htmlForms(s) }));
   const leaks = [];
@@ -81,7 +89,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     const rel = relative(distDir, file).split(sep).join('/');
     const isHtml = /\.html?$/.test(rel);
     const isSitemap = /(^|\/)sitemap[^/]*\.xml$/.test(rel);
-    if (isHtml && draft.page.test(rel)) {
+    if (isHtml && (draft.page.test(rel) || zhGuides.page.test(rel))) {
       leaks.push(`${rel}: draft page`);
       continue;
     }
@@ -97,6 +105,10 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
       leaks.push(`${rel}: proposal logo file`);
       continue;
     }
+    if (REVIEW_FONT.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: review font`);
+      continue;
+    }
     if (REVIEW_TAB.test(rel.split('/').pop())) {
       leaks.push(`${rel}: Review tab script`);
       continue;
@@ -109,11 +121,12 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (VIPOK.test(text)) leaks.push(`${rel}: VIPOK link`);
     if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
-    if (isHtml && draft.link.test(text)) leaks.push(`${rel}: link to a draft page`);
-    if (isSitemap && draft.sitemap.test(text)) leaks.push(`${rel}: draft URL in sitemap`);
+    if (isHtml && (draft.link.test(text) || zhGuides.link.test(text))) leaks.push(`${rel}: link to a draft page`);
+    if (isSitemap && (draft.sitemap.test(text) || zhGuides.sitemap.test(text))) leaks.push(`${rel}: draft URL in sitemap`);
     if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);
     if (isSitemap && proposal.sitemap.test(text)) leaks.push(`${rel}: proposal URL in sitemap`);
     if (PROPOSAL_FILE.test(text)) leaks.push(`${rel}: proposal logo reference`);
+    if (REVIEW_FONT.test(text)) leaks.push(`${rel}: review font reference`);
     const hit = strings.find(({ forms }) => forms.some((f) => text.includes(f)));
     if (hit) leaks.push(`${rel}: proposal copy ("${hit.s.slice(0, 40)}${hit.s.length > 40 ? '…' : ''}")`);
   }

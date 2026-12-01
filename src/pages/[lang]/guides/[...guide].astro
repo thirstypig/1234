@@ -1,0 +1,15 @@
+---
+import { REVIEW } from '../../../lib/site-mode';
+import { guideIn, guideStaticPaths } from '../../../lib/drafts';
+import type { Lang } from '../../../i18n/locales';
+import GuidesIndex from '../../../features/drafts/GuidesIndex.astro';
+import DraftPageView from '../../../features/drafts/DraftPageView.astro';
+
+// Review copy only: the eye care guides index (/<lang>/guides/) and each guide (/<lang>/guides/<slug>/),
+// in English, Traditional and Simplified Chinese. Production builds get none of these routes
+// (scripts/draft-guard.mjs enforces it).
+export const getStaticPaths = () => guideStaticPaths(REVIEW);
+const lang = Astro.params.lang as Lang;
+const page = Astro.params.guide ? guideIn(Astro.params.guide, lang) : undefined;
+---
+{page ? <DraftPageView page={page} lang={lang} /> : <GuidesIndex lang={lang} />}

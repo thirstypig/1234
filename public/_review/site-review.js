@@ -49,7 +49,15 @@ function buildToggle() {
   toggle.textContent = 'Feedback';
   toggle.setAttribute('aria-controls', 'review-sidebar');
   // Vertical tab on the right edge, mid-height: clear of the header and of the mobile sticky Book bar.
-  toggle.style.cssText = 'position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;padding:14px 8px;background:#5b2a86;color:#fff;border:0;border-radius:0 8px 8px 0;font:600 14px/1 sans-serif;letter-spacing:.05em;cursor:pointer;z-index:9998;box-shadow:0 2px 8px rgba(0,0,0,.3);';
+  // Sized like the karmart review tab (2026-12-01): 19px bold, 26px × 15px padding; smaller on phones.
+  // A stylesheet, not inline styles, so the phone size can apply; the green Review tab sits above it.
+  const style = document.createElement('style');
+  style.id = 'review-sidebar-toggle-style';
+  style.textContent = '#review-sidebar-toggle{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;padding:26px 15px;min-width:44px;background:#5b2a86;color:#fff;border:0;border-radius:0 12px 12px 0;font:700 19px/1 sans-serif;letter-spacing:.03em;cursor:pointer;z-index:9998;box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}'
+    + '#review-sidebar-toggle:hover{background:#4a2270}'
+    + '#review-sidebar-toggle:focus-visible{outline:3px solid #1F3563;outline-offset:2px}'
+    + '@media (max-width:640px){#review-sidebar-toggle{padding:16px 9px;font-size:15px;border-radius:0 10px 10px 0}}';
+  document.head.appendChild(style);
   document.body.appendChild(toggle);
   return toggle;
 }

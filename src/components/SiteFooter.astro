@@ -9,7 +9,7 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { bookHref, MESSAGE_HREF } from '../lib/cta';
-import { draftLocationHref, parentDraftNav, type NavLink } from '../lib/drafts';
+import { GUIDE_WORDS, draftLocationHref, guidePath, guidesNav, parentDraftNav, type NavLink } from '../lib/drafts';
 import { vipokLink } from '../lib/review-links';
 import { REVIEW } from '../lib/site-mode';
 
@@ -18,13 +18,17 @@ interface Props {
   page: PageId;
   /** Set on review-only draft pages: marks that footer link as current. */
   draftPath?: string;
+  /** Review-only guides: the language switcher's targets. */
+  langPaths?: Record<Lang, string>;
 }
-const { lang, page, draftPath } = Astro.props;
+const { lang, page, draftPath, langPaths } = Astro.props;
 const t = makeT(lang);
 const en = REVIEW && lang === 'en';
-// Draft pages are English only, so the Chinese pages list just the live pages.
+// Draft pages are English only; on the review copy the Chinese pages add only the Chinese guides index.
 const parents: NavLink[] = [
   ...parentDraftNav(en),
+  // Review copy, Chinese pages: the guides are the only drafts with Chinese versions.
+  ...(REVIEW && lang !== 'en' && guidesNav(true) ? [{ href: guidePath(lang), label: GUIDE_WORDS[lang].title }] : []),
   ...(['eye-exams', 'eye-surface'] as const).map((p) => ({ href: pathFor(lang, p), label: t(`oldPages.${p}.title`) })),
 ];
 const practice: NavLink[] = (['about', 'ortho-k', 'testimonials', 'community'] as const).map((p) => ({ href: pathFor(lang, p), label: t(`nav.${p}`) }));
@@ -45,7 +49,7 @@ const current = (href: string) => (href === draftPath || href === livePath ? 'pa
           <li><a href="tel:16262825388"><Icon name="phone" />(626) 282-5388</a></li>
         </ul>
         <Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
-        <div class="c-rf-lang"><span class="c-rf-label" aria-hidden="true">{t('nav.language')}</span><LanguageSwitcher lang={lang} page={page} /></div>
+        <div class="c-rf-lang"><span class="c-rf-label" aria-hidden="true">{t('nav.language')}</span><LanguageSwitcher lang={lang} page={page} langPaths={langPaths} /></div>
       </div>
       <div data-rf-col="visit">
         <h2 class="c-rf-h">{t('footer.visit')}</h2>

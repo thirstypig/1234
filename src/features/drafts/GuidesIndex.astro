@@ -1,0 +1,43 @@
+---
+// /<lang>/guides/ on the review copy (2026-12-01): the eye care guides, two a month, grouped by track as the index
+// would be live, each track in planned-date order, in English, Traditional and Simplified Chinese. Every entry
+// shows its draft label and planned date. Tracks with no guide yet are left out (no placeholder copy on the site).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import GuideStatus from './GuideStatus.astro';
+import { GUIDE_WORDS, guideGroups, guideIn, guideLangPaths, guidePath } from '../../lib/drafts';
+import type { Lang } from '../../i18n/locales';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = GUIDE_WORDS[lang];
+const suffix = lang === 'en' ? '1234 Ortho-K Vision Care' : lang === 'zh-hant' ? '1234兒童視力矯正中心' : '1234儿童视力矫正中心';
+const groups = guideGroups().map((g) => ({ ...g, words: w.tracks[g.id], guides: g.guides.map((p) => guideIn(p.slug, lang) ?? p) }));
+---
+<BaseLayout lang={lang} page="home" title={`${w.title} · ${suffix}`} description={w.description} draftPath={guidePath(lang)} langPaths={guideLangPaths()}>
+  <main>
+    <Hero lang={lang} short title={w.title} lead={w.lead} />
+    {groups.map((g) => (
+      <section class="ui-section c-paper" data-guide-track={g.id}>
+        <div class="ui-wrap ui-stack-lg">
+          <div class="ui-stack">
+            <h2 class="ui-h2">{g.words.title}</h2>
+            <p class="ui-body">{g.words.line}</p>
+          </div>
+          <ul class="c-guides ui-stack-lg">
+            {g.guides.map((p) => (
+              <li class="ui-stack" data-guide={p.slug}>
+                <h3 class="ui-h3"><a href={guidePath(lang, p.slug)}>{p.title}</a></h3>
+                {p.plannedDate && <GuideStatus lang={lang} plannedDate={p.plannedDate} />}
+                <p class="ui-body">{p.lead}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+<style>
+  .c-guides { list-style: none; margin: 0; padding: 0; }
+</style>

@@ -8,7 +8,8 @@ import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
 import { BRAND } from '../lib/brand';
 import Analytics from '../components/Analytics.astro';
 import StructuredData from '../components/StructuredData.astro';
-import chironUrl from '../assets/fonts/chiron-goround-tc.woff2?url';
+// The Chinese font subset: the live one, or the review copy's fuller one (the @site-font alias, astro.config.mjs).
+import chironUrl from '@site-font?url';
 
 interface Props {
   lang: Lang;
@@ -17,8 +18,10 @@ interface Props {
   description?: string;
   /** Review-only draft pages: their own canonical, no hreflang (they have no translations), and their menu link marked current. */
   draftPath?: string;
+  /** Review-only guides: the language switcher's targets (the same guide in each language). */
+  langPaths?: Record<Lang, string>;
 }
-const { lang, page, title, description, draftPath } = Astro.props;
+const { lang, page, title, description, draftPath, langPaths } = Astro.props;
 const site = Astro.site?.origin ?? SITE_ORIGIN;
 const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-hant': 'zh_TW' };
 ---
@@ -56,9 +59,9 @@ const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-h
   </head>
   <body>
     <div class="ui-page" lang={HTML_LANG[lang]}>
-      <SiteHeader lang={lang} page={page} draftPath={draftPath} />
+      <SiteHeader lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
       <slot />
-      <SiteFooter lang={lang} page={page} draftPath={draftPath} />
+      <SiteFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
     </div>
     {REVIEW && <ReviewTab />}
   </body>
