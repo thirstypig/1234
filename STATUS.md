@@ -45,6 +45,8 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 - Eye care guides (PR #57, `review/parent-guides`; review copy only, live site unchanged: the review copy has its own Chinese font subset): 24 guides drafted, two a month from January 5 to December 21, 2027, eight per track (Ortho-K, Children's vision, Family eye health), each in English, Traditional and Simplified Chinese, at `/<lang>/guides/<slug>/`, listed on `/<lang>/guides/` by track in planned-date order, each marked "Draft · not published yet · up for review" with its planned date and "to confirm" highlights. Questions for Dr. Woo: Q27–Q29, Q30–Q40, Q50–Q57, Q70–Q79 (Q58 and Q72 merged into Q38). The green Review and purple Feedback tabs are larger (karmart size). The production deploy fails if any guide, index or the review font leaks.
 
+- SEO plan page for Dr. Woo on the review copy (PR `review/seo-plan-page`): "SEO plan and next steps" at `/_review/seo-plan.html`, first in the Review tab: what's live, the content gaps, why eye care guides, the four phases, the 2027 guide calendar (generated from the drafts file), and what we need from Dr. Woo. The questions page no longer names Elaine.
+
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.
 - Google profile (2026-11-18): two old review replies to replace (one discusses a patient's payment); no Walnut listing; a duplicate "Paul T. Woo, OD" listing.

@@ -28,4 +28,5 @@ test('reviewTabItems: null in production; questions, logos, home wording, the ni
   assert.deepEqual(r.guides, { href: '/en/guides/', label: 'Eye care guides', note: '24 drafted so far; two a month, each reviewed by Dr. Woo.' });
   assert.equal(r.log.href, '/_review/comments.html');
   assert.equal(r.log.label, 'Feedback log');
+  assert.deepEqual([r.seoPlan.href, r.seoPlan.label], ['/_review/seo-plan.html', 'SEO plan and next steps']);
 });
