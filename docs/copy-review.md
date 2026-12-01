@@ -264,6 +264,19 @@ Two guides a month (24 drafted, planned January to December 2027), each drafted 
 
 The Chinese versions of every guide are Claude's drafts for Paul and Elaine to check, like the rest of the site's Chinese. Two colloquial terms to check in particular: 鬥雞眼 / 斗鸡眼 for an inward-turning eye (the strabismus guide), and the tear-duct procedure wording 淚管阻塞術 / 泪管阻塞术 in the family guides (Q76 asks what the "tear duct blockage procedure" on How it works actually is).
 
+### Copy and SEO pass (2026-12-01)
+
+Every draft page and guide now reads as finished public copy; notes for Dr. Woo live in each page's "Please check" line (`check`) and here, never in the page text. Content only: titles, descriptions, leads, headings and links. Structured data for these pages is left for after they are published.
+
+- **All pages:** Google titles lead with what a parent would type (for example "What age can a child start Ortho-K?"), each unique; English descriptions are 120–160 characters with the page's main phrase.
+- **Cost and insurance:** the opening was a note to the practice; it is now an opening for parents ("Here's what an Ortho-K fitting includes…"), and the note moved to the page's check line. Headings are parents' questions ("Does insurance cover Ortho-K?").
+- **Parent questions:** the age answer no longer refers to "our How it works page"; it says the children's program covers ages 7–18 (the live How it works wording).
+- **Nearsightedness, Ortho-K and other options:** "listed on our How it works page" became "we offer" (same services, same wording).
+- **Ortho-K for adults (all three languages):** the opening and the "Who it may suit" and steps paragraphs no longer quote the Home and How it works age ranges; they say Ortho-K is offered for children and adults and Dr. Woo checks at a full eye exam (Q30, Q77 still open).
+- **First visit, Cost and insurance, both clinics, Nearsightedness, Lens care:** headings rephrased as parents' questions or with the page's main phrase ("Ortho-K and eye care in Alhambra").
+- **The nine draft pages:** each now ends with links to the live pages it relates to (How Ortho-K works, Children's Eye Exams, About Dr. Woo, Stories) and "Book a consultation".
+- **Chinese guides:** seven Google titles now use the phrases Chinese-speaking parents search (角膜塑型／角膜塑形镜, 夜戴型, 兒童斜視, 兒童弱視, 太陽眼鏡); the calcium-deposits description says 很多 instead of 大多, matching the English "many".
+
 ### Questions
 
 - [ ] **Q1 Starting age** (For Dr. Woo): youngest age he usually starts a child, and anything that makes a parent wait. The site's two age ranges stay as they are.

@@ -5,7 +5,7 @@
       "batch": 1,
       "status": "draft",
       "title": "Parent questions",
-      "metaTitle": "Ortho-K questions from parents · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K for kids: answers to parents’ questions · 1234 Ortho-K Vision Care",
       "description": "Answers to the questions parents ask about Ortho-K for children at 1234 Ortho-K Vision Care in Alhambra: age, lenses, cost and safety.",
       "summary": "A full page of parent questions about Ortho-K, for Google searches and phone calls.",
       "check": "Does each answer match what you tell parents on the phone? Six of the seven answers need a detail from you.",
@@ -19,7 +19,7 @@
               "items": [
                 {
                   "q": "What age can my child start Ortho-K?",
-                  "a": "Our How it works page describes Ortho-K for children, ages 7–18. Every child is different, so Dr. Woo decides after a full eye exam. [PRACTICE: Q1]"
+                  "a": "Our Ortho-K program for children covers ages 7–18. Every child is different, so Dr. Woo decides after a full eye exam. [PRACTICE: Q1]"
                 },
                 {
                   "q": "Is it hard for kids to put the lenses in?",
@@ -66,6 +66,19 @@
                   "a": "Talk with Dr. Woo before you stop, so he can check your child’s eyes and plan the next step with you. [PRACTICE: Q5] [ATTORNEY: Q6]"
                 }
               ]
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -84,14 +97,14 @@
       "batch": 1,
       "status": "draft",
       "title": "Your first visit",
-      "metaTitle": "Your child’s first Ortho-K visit · 1234 Ortho-K Vision Care",
+      "metaTitle": "Your child’s first Ortho-K visit in Alhambra: what to expect · 1234 Ortho-K Vision Care",
       "description": "What happens at your child’s first Ortho-K visit in Alhambra: the screening and full eye exam, what to bring, and the follow-up visits after fitting.",
       "summary": "What families can expect at the first visit, and the follow-up visits after the lenses are fitted.",
       "check": "Is the order of the visit right, and can you fill in the visit length, what to bring and the follow-up schedule?",
       "lead": "Here’s what to expect at your child’s first visit, from the eye exam to the follow-up visits after the lenses are fitted.",
       "sections": [
         {
-          "heading": "What happens",
+          "heading": "What happens at the first Ortho-K visit?",
           "blocks": [
             {
               "type": "p",
@@ -108,7 +121,7 @@
           ]
         },
         {
-          "heading": "How long it takes",
+          "heading": "How long does it take?",
           "blocks": [
             {
               "type": "p",
@@ -117,7 +130,7 @@
           ]
         },
         {
-          "heading": "What to bring",
+          "heading": "What should we bring?",
           "blocks": [
             {
               "type": "p",
@@ -126,7 +139,7 @@
           ]
         },
         {
-          "heading": "After the lenses are fitted",
+          "heading": "What happens after the lenses are fitted?",
           "blocks": [
             {
               "type": "p",
@@ -144,6 +157,19 @@
             {
               "type": "p",
               "text": "Call (800) 991-8881 to book a consultation. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -160,14 +186,14 @@
       "batch": 1,
       "status": "draft",
       "title": "Cost and insurance",
-      "metaTitle": "Ortho-K cost and insurance · 1234 Ortho-K Vision Care",
-      "description": "Questions about Ortho-K cost and insurance at 1234 Ortho-K Vision Care? Call (800) 991-8881 to ask about fees, follow-up visits, replacement lenses and payment.",
+      "metaTitle": "Ortho-K cost and insurance in Alhambra, CA · 1234 Ortho-K Vision Care",
+      "description": "Ortho-K cost and insurance in Alhambra: what a fitting includes, follow-up visits, replacement lenses, and what to ask about insurance and payment.",
       "summary": "What a fitting includes, replacement lenses, insurance and payment.",
-      "check": "First, whether you want cost and insurance on the site at all. If yes, the fee details in Q3, Q4 and Q10 to Q12.",
-      "lead": "A note for Dr. Woo and Elaine: you removed the insurance and payment-plan sentence from the site earlier. Parents often search for cost and insurance before they call, so this page asks you to look at the topic again. Nothing here goes live unless you approve it.",
+      "check": "A note for Dr. Woo: the insurance and payment-plan sentence was removed from the site earlier. Parents often search for cost and insurance before they call, so please look at the topic again. First, whether you want cost and insurance on the site at all. If yes, the fee details in Q3, Q4 and Q10 to Q12. Nothing here goes live unless you approve it.",
+      "lead": "Here’s what an Ortho-K fitting includes, how follow-up visits and replacement lenses work, and what to ask about insurance and payment before you book.",
       "sections": [
         {
-          "heading": "What a fitting includes",
+          "heading": "What does an Ortho-K fitting include?",
           "blocks": [
             {
               "type": "p",
@@ -176,7 +202,7 @@
           ]
         },
         {
-          "heading": "Follow-up visits",
+          "heading": "How do follow-up visits work?",
           "blocks": [
             {
               "type": "p",
@@ -185,7 +211,7 @@
           ]
         },
         {
-          "heading": "Replacement lenses",
+          "heading": "What if a lens needs replacing?",
           "blocks": [
             {
               "type": "p",
@@ -194,7 +220,7 @@
           ]
         },
         {
-          "heading": "Insurance",
+          "heading": "Does insurance cover Ortho-K?",
           "blocks": [
             {
               "type": "p",
@@ -203,7 +229,7 @@
           ]
         },
         {
-          "heading": "Paying for treatment",
+          "heading": "How can we pay for treatment?",
           "blocks": [
             {
               "type": "p",
@@ -212,6 +238,19 @@
             {
               "type": "p",
               "text": "Ask whether your family can use a Flexible Spending Account (FSA) or Health Savings Account (HSA). [PRACTICE: Q12]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -229,7 +268,7 @@
       "batch": 1,
       "status": "draft",
       "title": "Our Alhambra clinic",
-      "metaTitle": "Ortho-K in Alhambra, CA · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K and children’s eye care in Alhambra, CA · 1234 Ortho-K Vision Care",
       "description": "Visit 1234 Ortho-K Vision Care at 1234 S. Garfield Ave., #105, Alhambra, CA 91801. Call (800) 991-8881 to book an Ortho-K consultation.",
       "summary": "A page for the Alhambra clinic: address, phone, getting here, and services.",
       "check": "Parking and the entrance to #105, and which services are offered at Alhambra.",
@@ -257,7 +296,7 @@
           ]
         },
         {
-          "heading": "What we offer",
+          "heading": "Ortho-K and eye care in Alhambra",
           "blocks": [
             {
               "type": "p",
@@ -277,11 +316,28 @@
           ]
         },
         {
-          "heading": "Booking a visit",
+          "heading": "How to book a visit",
           "blocks": [
             {
               "type": "p",
               "text": "Call (800) 991-8881 to book a consultation. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -296,8 +352,8 @@
       "batch": 1,
       "status": "draft",
       "title": "Our Walnut clinic",
-      "metaTitle": "Our Walnut, CA clinic · 1234 Ortho-K Vision Care",
-      "description": "Visit our Walnut clinic at 20265 Valley Blvd., #E, Walnut, CA 91789. Call (800) 991-8881 to book.",
+      "metaTitle": "Our Walnut, CA eye clinic: address and how to book · 1234 Ortho-K Vision Care",
+      "description": "Our Walnut eye clinic is at 20265 Valley Blvd., #E, Walnut, CA 91789. Booking is by phone: call (800) 991-8881 and ask for the Walnut clinic.",
       "summary": "A page for the Walnut clinic: address, phone, booking by phone, and services.",
       "check": "Parking at Valley Blvd., and which services families can book at Walnut.",
       "lead": "Visit us at 20265 Valley Blvd., #E, in Walnut. Call (800) 991-8881 to book.",
@@ -324,7 +380,7 @@
           ]
         },
         {
-          "heading": "What we offer",
+          "heading": "Services at our Walnut clinic",
           "blocks": [
             {
               "type": "p",
@@ -333,7 +389,7 @@
           ]
         },
         {
-          "heading": "Booking a visit",
+          "heading": "How to book a visit",
           "blocks": [
             {
               "type": "p",
@@ -342,6 +398,19 @@
             {
               "type": "p",
               "text": "Dr. Woo speaks English, Mandarin and Cantonese. [PRACTICE: Q15]"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -356,7 +425,7 @@
       "batch": 1,
       "status": "draft",
       "title": "Dr. Paul T. Woo, Optometrist",
-      "metaTitle": "Dr. Paul T. Woo, Optometrist · 1234 Ortho-K Vision Care",
+      "metaTitle": "Dr. Paul T. Woo: Ortho-K optometrist in Alhambra, CA · 1234 Ortho-K Vision Care",
       "description": "Meet Dr. Paul T. Woo, Optometrist, in Alhambra: over 30 years of Ortho-K experience. He speaks English, Mandarin and Cantonese.",
       "summary": "A page about Dr. Woo, for parents who search for him by name.",
       "check": "Every sentence about Dr. Woo, the order of his training and years in Taiwan, his license number, other memberships, and a few words on why Ortho-K.",
@@ -421,6 +490,23 @@
             {
               "type": "p",
               "text": "Call (800) 991-8881 to book a consultation."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/testimonials/",
+                  "label": "Stories from families"
+                },
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -437,14 +523,14 @@
       "batch": 2,
       "status": "draft",
       "title": "Nearsightedness in children",
-      "metaTitle": "Nearsightedness (myopia) in children · 1234 Ortho-K Vision Care",
+      "metaTitle": "Nearsightedness (myopia) in children: signs and eye exams · 1234 Ortho-K Vision Care",
       "description": "What nearsightedness (myopia) is, signs parents may notice, and why regular children’s eye exams matter, from 1234 Ortho-K Vision Care in Alhambra.",
       "summary": "A general explanation of nearsightedness for parents, with signs to watch for and when to book an eye exam.",
       "check": "Is the explanation of nearsightedness right, are these the signs parents tell you about, and how often should a nearsighted child come in? One section waits on the attorney.",
       "lead": "Here’s what nearsightedness (myopia) is, signs you may notice at home or hear about from school, and why regular eye exams matter.",
       "sections": [
         {
-          "heading": "What nearsightedness is",
+          "heading": "What is nearsightedness (myopia)?",
           "blocks": [
             {
               "type": "p",
@@ -461,12 +547,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "At each eye exam, Dr. Woo checks your child’s prescription and keeps track of any change. Myopia tracking and light-wave imaging to measure the eye’s length are among the services listed on our How it works page. [ATTORNEY: Q6]"
+              "text": "At each eye exam, Dr. Woo checks your child’s prescription and keeps track of any change. Myopia tracking and light-wave imaging to measure the eye’s length are among the services we offer. [ATTORNEY: Q6]"
             }
           ]
         },
         {
-          "heading": "Signs parents may notice",
+          "heading": "What signs might parents notice?",
           "blocks": [
             {
               "type": "p",
@@ -485,7 +571,7 @@
           ]
         },
         {
-          "heading": "Why regular eye exams matter",
+          "heading": "Why do regular eye exams matter?",
           "blocks": [
             {
               "type": "p",
@@ -507,6 +593,23 @@
             {
               "type": "p",
               "text": "Call (800) 991-8881 to book an eye exam. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/eye-exams/",
+                  "label": "Children’s Eye Exams"
+                },
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -522,8 +625,8 @@
       "batch": 2,
       "status": "draft",
       "title": "Ortho-K and other options",
-      "metaTitle": "Ortho-K and other options for nearsighted children · 1234 Ortho-K Vision Care",
-      "description": "Glasses, daytime soft contact lenses, daytime soft lenses designed for nearsighted children, atropine eye drops and Ortho-K: how each one is worn or used, from 1234 Ortho-K Vision Care.",
+      "metaTitle": "Ortho-K vs. glasses, contacts and atropine for kids · 1234 Ortho-K Vision Care",
+      "description": "Ortho-K, glasses, daytime soft contacts and atropine eye drops for nearsighted children: how each is worn or used, so you can talk it over with Dr. Woo.",
       "summary": "A neutral description of the options for nearsighted children, in no order of preference.",
       "check": "Which of the five options you offer or prescribe, and whether each “may suit” line matches how Dr. Woo explains it to parents. The attorney checks how two of the options are described.",
       "lead": "There is more than one way to help a nearsighted child see clearly. Here is how each option is worn or used, in no order of preference. After a full eye exam, Dr. Woo talks with you about which one fits your child.",
@@ -560,7 +663,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Prescription eye drops. Our How it works page lists atropine as customized myopia management. If Dr. Woo recommends them, he explains how and when to use them. [PRACTICE: Q23] [ATTORNEY: Q24]"
+              "text": "Prescription eye drops. We offer atropine as customized myopia management. If Dr. Woo recommends them, he explains how and when to use them. [PRACTICE: Q23] [ATTORNEY: Q24]"
             }
           ]
         },
@@ -587,6 +690,19 @@
             {
               "type": "p",
               "text": "Call (800) 991-8881 to book a consultation. Dr. Woo speaks English, Mandarin and Cantonese."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -601,14 +717,14 @@
       "batch": 2,
       "status": "draft",
       "title": "Caring for Ortho-K lenses",
-      "metaTitle": "Caring for your child’s Ortho-K lenses · 1234 Ortho-K Vision Care",
-      "description": "How to care for your child’s Ortho-K lenses: the night and morning routine, tips from our office, and the signs that mean you should call us.",
+      "metaTitle": "How to clean and care for Ortho-K lenses · 1234 Ortho-K Vision Care",
+      "description": "How to clean and care for your child’s Ortho-K lenses: the night and morning routine, tips from our office, and the signs that mean you should call us.",
       "summary": "The daily lens-care routine, the office’s aftercare tips, and when to call.",
       "check": "The routine, the solutions you give families and the replacement schedule, and where the aftercare tips should live once this page is on the site.",
       "lead": "Here’s the daily routine for your child’s Ortho-K lenses, tips from our office, and the signs that mean you should call us.",
       "sections": [
         {
-          "heading": "The daily routine",
+          "heading": "The daily routine for cleaning Ortho-K lenses",
           "blocks": [
             {
               "type": "p",
@@ -694,6 +810,19 @@
             {
               "type": "p",
               "text": "Please come to every follow-up visit so Dr. Woo can check your child’s eyes."
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "/en/ortho-k/",
+                  "label": "How Ortho-K works"
+                },
+                {
+                  "href": "/en/contact/#call",
+                  "label": "Book a consultation"
+                }
+              ]
             }
           ]
         }
@@ -874,8 +1003,8 @@
       "track": "ortho-k",
       "plannedDate": "2027-01-19",
       "title": "Is my child old enough for Ortho-K?",
-      "metaTitle": "Is my child old enough for Ortho-K? · 1234 Ortho-K Vision Care",
-      "description": "Age is only part of the answer. What Dr. Woo looks at, signs your child may be ready for Ortho-K, and how parents help at the start.",
+      "metaTitle": "What age can a child start Ortho-K? · 1234 Ortho-K Vision Care",
+      "description": "What age can a child start Ortho-K? Age is only part of the answer: what Dr. Woo looks at, signs your child may be ready, and how parents help at the start.",
       "summary": "Ortho-K track: what decides whether a child is ready for Ortho-K besides age, signs of readiness at home, and what parents do. The guide states no age; that is a question for you.",
       "check": "The site shows two age ranges (5–45 on Home, 7–18 on How it works), so this guide states no age and asks you what it should say (Q30, new). Do you agree with the readiness signs? Q2 and Q27 are shared.",
       "lead": "Parents often ask us what age is right for Ortho-K. The honest answer: age is only part of it. Here’s what else matters, signs your child may be ready, and how you can help.",
@@ -1012,7 +1141,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-03-02",
       "title": "How long does Ortho-K last, and what happens if we stop?",
-      "metaTitle": "How long does Ortho-K last, and what happens if we stop? · 1234 Ortho-K Vision Care",
+      "metaTitle": "How long does Ortho-K last? What happens if you stop · 1234 Ortho-K Vision Care",
       "description": "Why Ortho-K lenses are worn every night, what a missed night means, how long children stay on Ortho-K, and how to stop with Dr. Woo’s help.",
       "summary": "Ortho-K track: why the effect is temporary and the lenses are worn nightly, what a missed night means, how long families keep going, and how to stop with Dr. Woo’s help.",
       "check": "Are the answers on missed nights and stopping how you explain them (Q5)? How long do children usually stay on Ortho-K (Q31, new)? Nothing here says how a prescription changes after stopping; that waits on the attorney (Q6).",
@@ -1144,7 +1273,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-04-20",
       "title": "Starting Ortho-K as a teen: what’s different",
-      "metaTitle": "Starting Ortho-K as a teen: what’s different · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K for teens: what to know before starting · 1234 Ortho-K Vision Care",
       "description": "Teens can take on more of the Ortho-K routine themselves. What changes for teens: lens care, sleep, makeup, sleepovers, sports and driving.",
       "summary": "Ortho-K track: what changes when a teen starts Ortho-K: who does the lens care, sleep schedules, makeup and late nights, sleepovers and sports, and the driver’s license vision test.",
       "check": "Is it right that teens can usually handle their own lenses (Q2)? How many hours of sleep with the lenses in are needed (Q33, new)? What should a teen do about the driver’s license vision test (Q32, new)?",
@@ -1269,7 +1398,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-06-01",
       "title": "Summer camp, sleepovers and travel with Ortho-K",
-      "metaTitle": "Summer camp, sleepovers and travel with Ortho-K · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K at summer camp, sleepovers and on trips · 1234 Ortho-K Vision Care",
       "description": "A packing list and simple rules for Ortho-K away from home: sleepovers, summer camp, flights and time zones, and what to do if something goes wrong.",
       "summary": "Ortho-K track: keeping the routine going away from home, a packing list, sleepovers, summer camp, flights and time zones, and what to do if a lens is lost or an eye gets red on a trip.",
       "check": "Should a child keep wearing the lenses at camp, or may they take a break; is skipping one night at a sleepover fine; when do lenses go in after a time-zone change (Q34, new)? Does the office give travel-size solutions (Q34)? Q4 and Q5 are shared.",
@@ -1403,7 +1532,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-07-06",
       "title": "The first weeks of Ortho-K: what’s normal and what each check is for",
-      "metaTitle": "The first weeks of Ortho-K: what’s normal and what each check is for · 1234 Ortho-K Vision Care",
+      "metaTitle": "First weeks of Ortho-K: what’s normal and follow-up checks · 1234 Ortho-K Vision Care",
       "description": "What to expect in the first weeks of Ortho-K: what’s common while the eyes adjust, what isn’t, and what each follow-up check during the correction phase is for.",
       "summary": "Ortho-K track: the first weeks after the lenses are fitted: vision while the eyes adjust, what’s common and what isn’t, and what the routine checks during the correction phase are for.",
       "check": "Is the order and purpose of the checks right, and does the child come in wearing the lenses for the first one (Q9)? Is it normal for vision to fade later in the day in the first weeks, and what should a child wear for school meanwhile (Q35, new)?",
@@ -1525,7 +1654,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-08-17",
       "title": "Sports, swimming and Ortho-K",
-      "metaTitle": "Sports, swimming and Ortho-K · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K for sports and swimming: what parents should know · 1234 Ortho-K Vision Care",
       "description": "Ortho-K lenses are worn at night, so no lenses are in the eyes during daytime sports. Tips on swimming, eye protection, and what to do after a hit to the eye.",
       "summary": "Ortho-K track: why daytime sports involve no lenses, swimming and the corneal care drops, protecting the eyes, what to do after a hit to the eye, and game days with short nights.",
       "check": "Is the swimming advice right, and do you recommend swim goggles or sports goggles (Q36, new)? After a hit to the eye, should the lenses stay out until the family has talked with you (Q36)? Q33 (hours of sleep) is shared with the teen guide.",
@@ -1661,7 +1790,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-10-05",
       "title": "Red eyes, pain or blur with Ortho-K: when to stop and call",
-      "metaTitle": "Red eyes, pain or blur with Ortho-K: when to stop and call · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K red eye, pain or blurry vision: when to call · 1234 Ortho-K Vision Care",
       "description": "The warning signs that mean your child should take out their Ortho-K lenses and call us, what to do step by step, and what to tell us when you call.",
       "summary": "Ortho-K track: the warning signs that mean stop and call, what to do step by step, a lens that won’t come out, what to do when the office is closed, and what to tell us on the phone. It doesn’t repeat the care routine.",
       "check": "Is each step after a warning sign right: keep the lenses out, bring them and the case, no other drops (Q37)? What should families do when the office is closed (Q38)? What should parents do about a lens that won’t come out (Q39)? All three are new.",
@@ -1800,7 +1929,7 @@
       "track": "ortho-k",
       "plannedDate": "2027-12-07",
       "title": "Winter break: a good time to start Ortho-K",
-      "metaTitle": "Winter break: a good time to start Ortho-K · 1234 Ortho-K Vision Care",
+      "metaTitle": "Starting Ortho-K over winter break: how to plan ahead · 1234 Ortho-K Vision Care",
       "description": "Why winter break can be a good time to start Ortho-K: time for the first visits and the adjusting weeks before school, and how to plan ahead.",
       "summary": "Ortho-K track: why winter break can suit a start, the steps before lenses and how to plan them around the holidays, what to do during the break, and what to expect when school starts again.",
       "check": "How long after the eye exam are lenses ready, how far ahead should families book, and is the office open over the holidays (Q40, new)? Q9, Q12, Q33 and Q35 are shared with other pages.",
@@ -2084,7 +2213,7 @@
       "track": "children",
       "plannedDate": "2027-04-06",
       "title": "Crossed or wandering eyes (strabismus) in children",
-      "metaTitle": "Crossed or wandering eyes (strabismus) in children · 1234 Ortho-K Vision Care",
+      "metaTitle": "Crossed eyes (strabismus) in children: signs and treatment · 1234 Ortho-K Vision Care",
       "description": "What strabismus (crossed or wandering eyes) looks like in children, why it matters for vision, how we check for it, and how it’s treated.",
       "summary": "Children’s vision track: what strabismus is, what causes it, how it can lead to amblyopia, the signs to watch for, and how it’s checked and treated. Built on the Children’s Eye Exams page.",
       "check": "Is the treatment section right for what you do in the office, and is the line about babies’ eyes right? Two questions are new (Q51, Q52); Q27 is shared.",
@@ -2218,7 +2347,7 @@
       "track": "children",
       "plannedDate": "2027-05-18",
       "title": "Screen time and children’s eyes: habits that help",
-      "metaTitle": "Screen time and children’s eyes: habits that help · 1234 Ortho-K Vision Care",
+      "metaTitle": "Screen time and kids’ eyes: habits that help · 1234 Ortho-K Vision Care",
       "description": "Simple habits that make screen time easier on children’s eyes, such as regular breaks, a comfortable distance and good light, plus signs to mention at the exam.",
       "summary": "Children’s vision track: everyday habits that make screen time more comfortable for children’s eyes, ideas for a family plan, and signs to bring up at the yearly exam. No claims about screens and nearsightedness.",
       "check": "Are you comfortable recommending the “20-20-20” break rule and the other habits? Is there anything you’d add about screens and nearsightedness? One question is new (Q53); Q22, Q27 and Q50 are shared.",
@@ -2367,7 +2496,7 @@
       "track": "children",
       "plannedDate": "2027-06-15",
       "title": "Sunglasses and sun safety for kids’ eyes",
-      "metaTitle": "Sunglasses and sun safety for kids’ eyes · 1234 Ortho-K Vision Care",
+      "metaTitle": "Do kids need sunglasses? UV protection for children’s eyes · 1234 Ortho-K Vision Care",
       "description": "How to choose sunglasses that protect children’s eyes from UV light, plus hats, shade and other simple sun-safety habits for kids of every age.",
       "summary": "Children’s vision track: why children’s eyes need sun protection, what to look for in kids’ sunglasses, other sun-safety habits, and notes for children who wear glasses or Ortho-K lenses. General guidance, no brands.",
       "check": "Is this sun-safety guidance what you’d tell parents, and does the practice offer prescription sunglasses for children? One question is new (Q54), and Q38 (urgent and after-hours problems) is shared; Q27 is shared.",
@@ -2507,7 +2636,7 @@
       "track": "children",
       "plannedDate": "2027-08-03",
       "title": "Back to school: why a school screening isn’t a full eye exam",
-      "metaTitle": "Back to school: why a school screening isn’t a full eye exam · 1234 Ortho-K Vision Care",
+      "metaTitle": "School vision screening vs. a full eye exam · 1234 Ortho-K Vision Care",
       "description": "What a school vision screening checks, what it can miss, how a full eye exam is different, and what to do if your child didn’t pass or did pass.",
       "summary": "Children’s vision track: a back-to-school guide on what a vision screening can and can’t tell parents, how it compares with a full eye exam, and what to bring to the exam. Goes deeper than the screening section of the first guide.",
       "check": "Is the comparison between a screening and a full exam fair, and is the “what to bring” list right? One question is new (Q55); Q27 and Q29 are shared.",
@@ -2644,7 +2773,7 @@
       "track": "children",
       "plannedDate": "2027-09-21",
       "title": "Lazy eye (amblyopia): why early exams matter",
-      "metaTitle": "Lazy eye (amblyopia): why early exams matter · 1234 Ortho-K Vision Care",
+      "metaTitle": "Lazy eye (amblyopia) in children: signs and early exams · 1234 Ortho-K Vision Care",
       "description": "What amblyopia (lazy eye) is, what causes it, why it’s easy to miss, and why finding it early, while a child’s vision is still developing, matters.",
       "summary": "Children’s vision track: what amblyopia is, its causes and types, why parents often can’t tell, and how it’s treated. Built on the Children’s Eye Exams page; the vision cutoffs (0.7 and 0.8) are left out until N-17 is settled.",
       "check": "Is the treatment section right, including the line about patching? Is there anything to tell parents of older children? One question is new (Q56); Q27 and Q28 are shared.",
@@ -2774,7 +2903,7 @@
       "track": "children",
       "plannedDate": "2027-11-02",
       "title": "My child rubs their eyes a lot: when to get it checked",
-      "metaTitle": "My child rubs their eyes a lot: when to get it checked · 1234 Ortho-K Vision Care",
+      "metaTitle": "Why does my child rub their eyes so much? · 1234 Ortho-K Vision Care",
       "description": "Why children rub their eyes, from tiredness and allergies to dry eyes and trouble seeing, what helps at home, and when to book an exam or call right away.",
       "summary": "Children’s vision track: common reasons children rub their eyes, why frequent rubbing is worth stopping (including for Ortho-K wearers), what helps at home, and when to book an exam or call right away.",
       "check": "Are these the reasons and warning signs you want parents to know, and what should parents do first for itchy, allergic eyes? One question is new (Q57), and Q38 (urgent and after-hours problems) is shared; Q22 and Q27 are shared.",
@@ -2922,7 +3051,7 @@
       "track": "family",
       "plannedDate": "2027-02-02",
       "title": "Dry, itchy eyes in winter: causes and when to get them checked",
-      "metaTitle": "Dry, itchy eyes in winter: causes and when to get them checked · 1234 Ortho-K Vision Care",
+      "metaTitle": "Dry, itchy eyes in winter: causes and what to try at home · 1234 Ortho-K Vision Care",
       "description": "Why eyes feel dry and itchy in winter, simple things to try at home, signs it’s time for an eye exam, and how we check for dry eye.",
       "summary": "Family eye health guide: why eyes get dry and itchy in winter, home tips, when to book a visit, and the dry eye services listed on How it works.",
       "check": "Are the home tips and the “when to get checked” signs ones you’re comfortable giving? Two questions are new (Q70, Q76).",
@@ -3091,7 +3220,7 @@
       "track": "family",
       "plannedDate": "2027-03-16",
       "title": "Ingrown eyelashes: why they hurt and when to have them checked",
-      "metaTitle": "Ingrown eyelashes: why they hurt and when to have them checked · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ingrown eyelashes: symptoms, causes and when to get checked · 1234 Ortho-K Vision Care",
       "description": "What ingrown eyelashes are, why they hurt, signs in adults and children, what not to do at home, and when to have them checked.",
       "summary": "Family eye health guide: ingrown eyelashes (one of the eye-surface problems on Eye Surface Therapy), their causes and signs, and when to call us.",
       "check": "Is the treatment section right for how you handle ingrown eyelashes, and do you want the paragraph on young children kept? Two questions are new (Q71, Q79).",
@@ -3246,7 +3375,7 @@
       "track": "family",
       "plannedDate": "2027-05-04",
       "title": "Something in my eye won’t come out: what to do and when to see us",
-      "metaTitle": "Something in my eye won’t come out: what to do and when to see us · 1234 Ortho-K Vision Care",
+      "metaTitle": "Something in your eye that won’t come out: what to do · 1234 Ortho-K Vision Care",
       "description": "What to do when something gets in your eye: when to call 911, how to rinse a chemical splash, what not to do, and when to see us.",
       "summary": "Family eye health guide, safety first: emergencies and chemical splashes, what not to do, how to rinse out dust or an eyelash, and when to call us.",
       "check": "Is the emergency advice (911, rinsing, Poison Control) what you want families to follow, and what should they do after hours? One question is new (Q73), and Q38 (urgent and after-hours problems) is shared.",
@@ -3402,7 +3531,7 @@
       "track": "family",
       "plannedDate": "2027-07-20",
       "title": "Red, irritated eyes that won’t clear up: when to get checked",
-      "metaTitle": "Red, irritated eyes that won’t clear up: when to get checked · 1234 Ortho-K Vision Care",
+      "metaTitle": "Red, irritated eyes that won’t go away: when to get checked · 1234 Ortho-K Vision Care",
       "description": "Common causes of red, irritated eyes, warning signs that need care right away, how to keep pink eye from spreading, and when to book an exam.",
       "summary": "Family eye health guide: why eyes turn red, red-eye warning signs, pink eye hygiene, and when redness that won’t clear up needs an exam.",
       "check": "Are the warning signs right, and does the practice see red eyes and pink eye? Two questions are new (Q74, Q79); Q38 is shared with the “something in my eye” guide.",
@@ -3559,7 +3688,7 @@
       "track": "family",
       "plannedDate": "2027-09-07",
       "title": "Calcium deposits: what that gritty feeling in your eye is",
-      "metaTitle": "Calcium deposits: what that gritty feeling in your eye is · 1234 Ortho-K Vision Care",
+      "metaTitle": "Eyelid calcium deposits: why your eye feels gritty · 1234 Ortho-K Vision Care",
       "description": "What calcium deposits under the eyelid are, who gets them, why many cause no symptoms, how they are treated, and how to help prevent them.",
       "summary": "Family eye health guide: calcium deposits under the eyelid, based on the Eye Surface Therapy page, minus its statistics: who gets them, symptoms, treatment and prevention.",
       "check": "This guide follows the Eye Surface Therapy page. Is the treatment description right for your office? One question is new (Q75).",
@@ -3719,7 +3848,7 @@
       "track": "family",
       "plannedDate": "2027-10-19",
       "title": "Watery eyes that won’t stop: blocked tear ducts in babies and adults",
-      "metaTitle": "Watery eyes that won’t stop: blocked tear ducts in babies and adults · 1234 Ortho-K Vision Care",
+      "metaTitle": "Blocked tear ducts in babies and adults: watery eyes explained · 1234 Ortho-K Vision Care",
       "description": "How tears drain, signs of a blocked tear duct in babies and adults, when it needs care right away, and how blocked tear ducts are treated.",
       "summary": "Family eye health guide: blocked tear ducts in babies and adults, using the tear-duct services on How it works and the treatments on Eye Surface Therapy.",
       "check": "Which tear-duct treatments are done at the office, and do you see babies for this? One question is new (Q76, shared with the dry eye guide); Q28 is shared with the children’s exam guide, and Q79 with other family guides.",
@@ -3872,11 +4001,11 @@
       "track": "family",
       "plannedDate": "2027-11-16",
       "title": "Ortho-K for adults: overnight vision correction for parents too",
-      "metaTitle": "Ortho-K for adults: overnight vision correction for parents too · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ortho-K for adults: can grown-ups wear overnight lenses? · 1234 Ortho-K Vision Care",
       "description": "How Ortho-K works for adults: lenses worn while you sleep for clear vision during the day, who it may suit, the steps, and how to stay safe.",
       "summary": "Family eye health guide: Ortho-K for parents and other adults, at the Home page’s ages 5–45, with the treatment steps and safety advice from How it works.",
-      "check": "Do you fit Ortho-K for adults, and up to what age? Is the “who it may suit” section right? One question is new (Q77); Q5 is shared with the parent questions, and Q79 with other family guides.",
-      "lead": "Ortho-K isn’t only for children. Our Home page lists ages 5–45, for children and adults. Here’s how it works for a grown-up, what to expect, and how to find out if it could suit you.",
+      "check": "Do you fit Ortho-K for adults, and up to what age? Is the “who it may suit” section right? One question is new (Q77); Q5 is shared with the parent questions, and Q79 with other family guides. The site gives two Ortho-K age ranges (5–45 on Home, 7–18 on How it works); this guide no longer quotes either. Q30 and Q77 settle what it should say.",
+      "lead": "Ortho-K isn’t only for children: adults can ask about it too. Here’s how it works for a grown-up, what to expect, and how to find out if it could suit you.",
       "byline": "Reviewed by Dr. Paul T. Woo, Optometrist, on [PRACTICE: Q27]",
       "sections": [
         {
@@ -3928,7 +4057,7 @@
             },
             {
               "type": "p",
-              "text": "Our How it works page describes Ortho-K for children ages 7–18, and our Home page lists ages 5–45, for children and adults. If you’re an adult, call us and ask whether Ortho-K could suit you. [PRACTICE: Q77]"
+              "text": "Ortho-K is offered for children and adults. Whether it suits you depends on your eyes, so call us and ask; Dr. Woo checks at a full eye exam. [PRACTICE: Q77]"
             },
             {
               "type": "p",
@@ -3941,7 +4070,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "The treatment steps on our How it works page are written for children. For adults, they look like this: [PRACTICE: Q77]"
+              "text": "For adults, the treatment steps look like this: [PRACTICE: Q77]"
             },
             {
               "type": "ul",
@@ -4020,7 +4149,7 @@
       "track": "family",
       "plannedDate": "2027-12-21",
       "title": "Eyelid turning outward (ectropion): signs and treatment",
-      "metaTitle": "Eyelid turning outward (ectropion): signs and treatment · 1234 Ortho-K Vision Care",
+      "metaTitle": "Ectropion (eyelid turning outward): signs and treatment · 1234 Ortho-K Vision Care",
       "description": "What ectropion is, the signs of a lower eyelid that sags or turns outward, what causes it, how it’s treated, and when to have it checked.",
       "summary": "Family eye health guide: ectropion (an outward-turning eyelid, listed on Eye Surface Therapy), its signs and causes, and the usual treatments.",
       "check": "Is eyelid surgery done at the office, or do you refer? Is the treatment section how you’d explain it? Two questions are new (Q78, Q79).",
