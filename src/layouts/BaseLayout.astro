@@ -5,6 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ReviewTab from '../components/ReviewTab.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
+import { BRAND } from '../lib/brand';
 import Analytics from '../components/Analytics.astro';
 import StructuredData from '../components/StructuredData.astro';
 import chironUrl from '../assets/fonts/chiron-goround-tc.woff2?url';
@@ -20,7 +21,6 @@ interface Props {
 const { lang, page, title, description, draftPath } = Astro.props;
 const site = Astro.site?.origin ?? SITE_ORIGIN;
 const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-hant': 'zh_TW' };
-const OG_SITE_NAME: Record<Lang, string> = { en: '1234 Ortho-K Vision Care', 'zh-hans': '1234儿童视力矫正中心', 'zh-hant': '1234兒童視力矯正中心' };
 ---
 <!doctype html>
 <html lang={HTML_LANG[lang]}>
@@ -33,7 +33,7 @@ const OG_SITE_NAME: Record<Lang, string> = { en: '1234 Ortho-K Vision Care', 'zh
     {description && <meta name="description" content={description} />}
     {/* Link previews (WeChat, LINE, Facebook, iMessage): public/og/share.png is the header logo on white, 1200×630. */}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={OG_SITE_NAME[lang]} />
+    <meta property="og:site_name" content={BRAND[lang]} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={site + (draftPath ?? pathFor(lang, page))} />
@@ -41,9 +41,10 @@ const OG_SITE_NAME: Record<Lang, string> = { en: '1234 Ortho-K Vision Care', 'zh
     <meta property="og:image" content={site + '/og/share.png'} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={OG_SITE_NAME[lang]} />
+    <meta property="og:image:alt" content={BRAND[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
     {!draftPath && LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={site + pathFor(l, page)} />)}
+    {!draftPath && <link rel="alternate" hreflang="x-default" href={site + pathFor('en', page)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {lang !== 'en' && <link rel="preload" href={chironUrl} as="font" type="font/woff2" crossorigin />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
