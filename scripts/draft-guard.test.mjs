@@ -146,10 +146,9 @@ test('a proposal logo file, or a page that loads one, is a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ '_astro/1234orthok-com-051.abc.webp': 'x', '_astro/logo-sign.C_dQTbJb.webp': 'x' })), []);
 });
 
-// The review copy's redesigned footer, its VIPOK link and the Review tab (2026-11-30).
-test('the review footer\'s markup is a leak', () => {
-  const leaks = findDraftLeaks(dist({ 'en/about/index.html': '<footer class="ui-footer c-rf" data-review-footer><p>x</p></footer>' }));
-  assert.deepEqual(leaks, ['en/about/index.html: review footer']);
+// The footer's VIPOK link and the Review tab (2026-11-30). The footer itself is live (2026-12-01).
+test('the live footer\'s markup is not a leak', () => {
+  assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<footer class="ui-footer c-rf"><div data-rf-col="practice"><a href="/en/about/">About</a></div></footer>' })), []);
 });
 
 test('a VIPOK link, in any form, is a leak', () => {

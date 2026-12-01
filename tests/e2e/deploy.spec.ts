@@ -238,11 +238,11 @@ test.describe('draft pages', () => {
   test('the review copy\'s English footer links the parent drafts and location pages; the header adds only FAQ', async ({ page }) => {
     await page.goto('/en/');
     await expect(page.locator('.ui-nav a[href="/en/faq/"]')).toHaveText('FAQ');
-    const parents = page.locator('[data-review-footer] [data-rf-col="parents"] a');
+    const parents = page.locator('footer.ui-footer [data-rf-col="parents"] a');
     await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
-    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(2);
-    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
-    await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(2);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
     // Dr. Woo's draft page and the questions page are not in the footer (the Review tab lists them).
     await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
   });
@@ -521,8 +521,8 @@ test.describe('review-copy proposals', () => {
   });
 });
 
-// The review copy's redesigned footer (src/components/ReviewFooter.astro) and "Review" tab
-// (src/components/ReviewTab.astro). The live build keeps the old footer and has no tab (launch.spec.ts).
+// The footer as the review copy shows it (src/components/SiteFooter.astro: draft links and the VIPOK link added)
+// and the "Review" tab (src/components/ReviewTab.astro). The live build has neither extra (launch.spec.ts).
 test.describe('review footer and Review tab', () => {
   const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
   const PRACTICE_COUNT = DRAFTS.questions.filter((q) => q.for === 'practice').length;
@@ -545,7 +545,7 @@ test.describe('review footer and Review tab', () => {
   for (const [path, copy] of [['/en/about/', en], ['/zh-hant/about/', zhHant], ['/zh-hans/about/', zhHans]] as const) {
     test(`${path} footer: four columns by purpose, the legal row, no "Learn more", Walnut without hours`, async ({ page }) => {
       await page.goto(path);
-      const f = page.locator('footer[data-review-footer]');
+      const f = page.locator('footer.ui-footer');
       await expect(f).toHaveCount(1);
       await expect(f.locator('[data-rf-col]')).toHaveCount(4);
       await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
@@ -579,10 +579,10 @@ test.describe('review footer and Review tab', () => {
     for (const [path, copy] of [['/zh-hant/', zhHant], ['/zh-hans/', zhHans]] as const) {
       await page.goto(path);
       const lang = path.slice(1, -1);
-      await expect(page.locator('[data-review-footer] [data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
-      await expect(page.locator('[data-review-footer] [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
+      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
       for (const h of [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH]) await expect(page.locator(`footer a[href="${h}"]`)).toHaveCount(0);
-      await expect(page.locator('[data-review-footer] [data-rf-col="visit"] h3 a')).toHaveCount(0);
+      await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(0);
     }
   });
 
@@ -677,7 +677,7 @@ test.describe('review footer and Review tab', () => {
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
         const last = await page.locator('.ui-footer-legal a').last().boundingBox();
         expect(last!.y + last!.height).toBeLessThanOrEqual(bar!.y);
-        for (const a of await page.locator('[data-review-footer] .c-rf-links a').all()) {
+        for (const a of await page.locator('footer.ui-footer .c-rf-links a').all()) {
           expect((await a.boundingBox())!.height, await a.innerText()).toBeGreaterThanOrEqual(44);
         }
       }

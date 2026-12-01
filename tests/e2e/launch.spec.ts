@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import en from '../../src/content/copy/en.json' with { type: 'json' };
+import zhHant from '../../src/content/copy/zh-hant.json' with { type: 'json' };
 
 // The default build is the live site (1234orthok.com): indexable, no review overlay.
 test('live pages have no noindex, no review overlay, and a canonical on www.1234orthok.com', async ({ page }) => {
@@ -104,21 +105,22 @@ test('the logo options page is not built, nothing links to it, and no page loads
   }
 });
 
-// The review copy's redesigned footer, its VIPOK link and the Review tab stay off the live site
-// (src/components/ReviewFooter.astro, ReviewTab.astro; scripts/draft-guard.mjs too).
-test('the live footer is the old one: four columns, Contact phones, the legal row, no review footer', async ({ page }) => {
-  for (const path of ['/en/', '/zh-hant/about/']) {
+// The live footer (src/components/SiteFooter.astro, live 2026-12-01): four columns by purpose and the legal row,
+// with no draft links and no VIPOK link (that waits on the attorney; scripts/draft-guard.mjs too).
+test('the live footer: four columns by purpose, no draft or location-page links, no VIPOK link', async ({ page }) => {
+  for (const [path, copy] of [['/en/', en], ['/zh-hant/about/', zhHant]] as const) {
     await page.goto(path);
-    await expect(page.locator('footer.ui-footer')).toHaveCount(1);
-    await expect(page.locator('[data-review-footer]')).toHaveCount(0);
-    await expect(page.locator('footer .ui-footer-grid > div')).toHaveCount(4);
-    await expect(page.locator('footer .ui-footer-grid h3')).toHaveCount(4);
-    await expect(page.locator('footer .ui-footer-legal a')).toHaveCount(5);
-    await expect(page.locator('footer h3', { hasText: 'Learn more' })).toHaveCount(0);
-    await expect(page.locator('footer h2')).toHaveCount(0);
+    const f = page.locator('footer.ui-footer');
+    await expect(f).toHaveCount(1);
+    await expect(f.locator('[data-rf-col]')).toHaveCount(4);
+    await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
+    await expect(f.locator('[data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
+    await expect(f.locator('[data-rf-col="practice"] a')).toHaveText([copy.nav.about, copy.nav['ortho-k'], copy.nav.testimonials, copy.nav.community]);
+    await expect(f.locator('[data-rf-col="visit"] h3 a')).toHaveCount(0);
+    await expect(f.locator('a[data-vipok]')).toHaveCount(0);
+    await expect(f.locator('[data-rf-col="brand"] a[href="tel:18009918881"]')).toHaveCount(1);
+    await expect(f.locator('.ui-footer-legal a')).toHaveCount(5);
   }
-  await page.goto('/en/');
-  await expect(page.locator('footer .ui-footer-grid h3')).toHaveText([en.nav.language, en.locations.alhambra.name, en.locations.walnut.name, en.footer.contact]);
 });
 
 test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
