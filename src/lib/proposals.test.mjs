@@ -48,3 +48,38 @@ test('proposalStrings lists every string in the proposals file', () => {
   const s = proposalStrings();
   assert.ok(s.includes(PROPOSALS.hero.title) && s.includes(PROPOSALS.logos.options[2].line));
 });
+
+// Proposed simpler wording for live English copy (2026-12-01, grade-8 target).
+import { copyProposals, oldPageText, proposedLiveTexts } from './proposals.ts';
+import { fkGrade } from '../../scripts/readability.mjs';
+const enCopy = JSON.parse(readFileSync('src/content/copy/en.json', 'utf8'));
+const oldPages = JSON.parse(readFileSync('src/content/old-pages.json', 'utf8'));
+const get = (k) => k.split('.').reduce((o, p) => o?.[p], enCopy);
+const BANNED = /\d+\s*%|success rate|most \w+|\bbest\b|\bfinest\b|\d[\d,]* patients|ortho-k|\bslow|\bcontrol|progress/;
+
+test('live-copy proposals: only on the review copy, each replacing a real live string', () => {
+  assert.deepEqual(copyProposals(false), {});
+  for (const key of Object.keys(copyProposals(true))) assert.equal(typeof get(key), 'string', key);
+  for (const [slug, map] of Object.entries(PROPOSALS.oldPages)) {
+    const live = oldPages[slug].en.map((b) => b.text);
+    for (const [orig, next] of Object.entries(map)) {
+      assert.ok(live.includes(orig), `${slug}: "${orig.slice(0, 40)}" is not on the live page`);
+      assert.equal(oldPageText(false, slug, orig), orig);
+      assert.equal(oldPageText(true, slug, orig), next);
+    }
+  }
+});
+
+test('live-copy proposals never touch claims, reviews or notices, and add no banned wording', () => {
+  for (const key of Object.keys(PROPOSALS.copy)) assert.doesNotMatch(key, /^(claims|stories|reviews)\./, key);
+  for (const [k, v] of [...Object.entries(PROPOSALS.copy), ...Object.values(PROPOSALS.oldPages).flatMap((m) => Object.entries(m))]) {
+    assert.doesNotMatch(v, BANNED, k.slice(0, 40));
+    assert.ok(v.length >= 16, `${k.slice(0, 40)}: too short for the leak guard`);
+  }
+});
+
+test('every live-copy proposal reads more easily than the live text', () => {
+  const pairs = [...Object.entries(PROPOSALS.copy).map(([k, v]) => [get(k), v]), ...Object.values(PROPOSALS.oldPages).flatMap((m) => Object.entries(m))];
+  for (const [orig, next] of pairs) assert.ok(fkGrade([next]) < fkGrade([orig]), `${fkGrade([next])} ≥ ${fkGrade([orig])}: ${next.slice(0, 50)}`);
+  assert.equal(proposedLiveTexts().length, Object.keys(PROPOSALS.hero).length + pairs.length);
+});

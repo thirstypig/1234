@@ -818,7 +818,8 @@ test.describe('review footer and Review tab', () => {
     await expect(panel.locator('[data-review-tab-count]')).toHaveText(`2 of ${PRACTICE_COUNT} answered`);
     await expect(panel.locator('[data-rt-item="logos"] a')).toHaveAttribute('href', `/en/${PROPOSALS.logos.slug}/`);
     await expect(panel.locator('[data-rt-item="home"] a')).toHaveAttribute('href', '/en/');
-    await expect(panel.locator('[data-rt-item="home"]')).toContainText('The hero at the top of the home page is a proposed rewrite.');
+    await expect(panel.locator('[data-rt-item="home"]')).toContainText('Proposed simpler wording');
+    await expect(panel.locator('[data-rt-item="home"]')).toContainText(/\d+ passages on Home/);
     await expect(panel.locator('[data-rt-item="log"] a')).toHaveAttribute('href', '/_review/comments.html');
     // The nine new pages, behind a keyboard-operable disclosure.
     const summary = panel.locator('summary');
@@ -978,5 +979,39 @@ test.describe('draft and guide pictures', () => {
       expect(results.violations.map((v) => v.id), path).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
     }
+  });
+});
+
+// Proposed simpler wording for live English copy (2026-12-01, grade-8 target; src/content/proposals/en.json).
+test.describe('proposed simpler wording', () => {
+  test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true')); });
+
+  test('/en/ortho-k/ shows the proposed safety answer and steps, each marked with the purple line', async ({ page }) => {
+    await page.goto('/en/ortho-k/');
+    for (const key of ['faq.a1', 'steps.s1', 'aftercare.i1'] as const) {
+      const text = (PROPOSALS.copy as Record<string, string>)[key];
+      const el = page.locator('[data-proposed]', { hasText: text.slice(0, 40) });
+      await expect(el, key).toHaveCount(1);
+      await expect(el).toHaveClass(/c-proposed/);
+    }
+    await expect(page.locator('main')).not.toContainText(en.faq.a1);
+  });
+
+  test('the eye-care pages show their proposals; Chinese pages keep the live wording', async ({ page }) => {
+    for (const slug of ['eye-exams', 'eye-surface'] as const) {
+      await page.goto(`/en/ortho-k/${slug}/`);
+      const proposed = Object.values((PROPOSALS.oldPages as Record<string, Record<string, string>>)[slug]);
+      await expect(page.locator('[data-proposed]')).toHaveCount(proposed.length);
+    }
+    await page.goto('/zh-hant/ortho-k/');
+    await expect(page.locator('[data-proposed]')).toHaveCount(0);
+    await expect(page.locator('main')).toContainText(zhHant.faq.a1.slice(0, 20));
+  });
+
+  test('About shows the proposed bio lines but keeps the bio line about myopia word for word', async ({ page }) => {
+    await page.goto('/en/about/');
+    await expect(page.locator('main')).toContainText((PROPOSALS.copy as Record<string, string>)['about.bio1']);
+    await expect(page.locator('main')).toContainText(en.about.bio2);
+    await expect(page.locator('[data-proposed]')).toHaveCount(3);
   });
 });
