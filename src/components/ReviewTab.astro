@@ -16,6 +16,10 @@ const items = reviewTabItems(REVIEW);
 const CSS = `
 .c-rt-tab{position:fixed;right:env(safe-area-inset-right,0px);bottom:calc(50% + 120px);z-index:9997;writing-mode:vertical-rl;transform:rotate(180deg);padding:26px 15px;min-width:44px;background:#1F5C4A;color:#fff;border:0;border-radius:0 12px 12px 0;font:700 19px/1 sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}
 @media (max-width:640px){.c-rt-tab{padding:12px 6px;font-size:12px;border-radius:0 8px 8px 0;min-width:26px}}
+/* Phones: both tabs (about 26px wide) sit over the right edge, so the review copy moves the page's text column in from
+   the right (2026-12-02); section backgrounds still run edge to edge, and the header (above the tabs) is unchanged.
+   The live site keeps its 20px gutter. */
+@media (max-width:640px){main .ui-wrap,footer.ui-footer .ui-wrap{padding-right:36px}}
 html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-index:10000}
 .c-rt-tab:hover{background:#174A3B}
 .c-rt-tab:focus-visible{outline:3px solid #1F3563;outline-offset:2px}
@@ -25,6 +29,8 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
 .c-rt-panel h2{margin:0;font:700 18px/1.3 Quicksand,system-ui,sans-serif;color:#1F3563}
 .c-rt-panel h2:focus{outline:none}
 .c-rt-sub{margin:4px 0 0;color:#4F5B72;font-size:14px}
+.c-rt-key{display:flex;align-items:baseline;gap:8px;margin:8px 0 0;color:#4F5B72;font-size:14px}
+.c-rt-sq{flex:none;display:inline-block;box-sizing:border-box;width:8px;height:8px;background:#FFD60A;border:1px solid #000;border-radius:0}
 .c-rt-list{list-style:none;margin:14px 0 0;padding:0}
 .c-rt-list>li{padding:10px 0;border-top:1px solid #EADCC8}
 .c-rt-list a{color:#1F3563;font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:32px}
@@ -53,6 +59,7 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
         <button type="button" class="c-rt-close" data-review-tab-close aria-label="Close">×</button>
       </div>
       <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them.</p>
+      <p class="c-rt-key" data-review-tab-key><span class="c-rt-sq" aria-hidden="true"></span><span>A small yellow square after a link means the link itself is proposed.</span></p>
       <p class="c-rt-count c-rt-approved" data-review-tab-approved data-keys={JSON.stringify(items.approvalKeys)} hidden></p>
       <ul class="c-rt-list">
         <li data-rt-item="seo-plan"><a href={items.seoPlan.href}>{items.seoPlan.label}</a><span class="c-rt-note">{items.seoPlan.note}</span></li>

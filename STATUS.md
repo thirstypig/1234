@@ -36,6 +36,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - #69: approvals on staging ("Approve for publishing", unlocked when a page's questions are answered; James publishes); Worker deployed.
 - #70: proposals on staging marked with a yellow PROPOSAL tag and dashed frame.
 - #71 polish (2026-12-02): desktop menus also open on mouse hover (click, tap and keyboard unchanged; phone menu unchanged); phone footer's notice links one per line; the hidden booking form and its script removed from the live contact pages, and the deploy guard now fails on any mention of the Worker host; contrast audit (no failures, `docs/contrast-report.md`); reviewer how-to for Dr. Woo (`docs/reviewer-note.md`).
+- `polish/staging-usability` (staging only, 2026-12-02): phone text column clears the Feedback/Review tabs; 44px buttons on the comment panel and password screen (error clears as you type); approve button says "Answer N questions to approve" with larger question links; spacing on the guides index; Review tab explains the yellow proposed-link square; proposal frames no longer clipped at screen edges.
 
 ## In progress
 - Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.

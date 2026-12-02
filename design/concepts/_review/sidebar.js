@@ -8,6 +8,21 @@ export const MAX_COMMENT = 2000;
 export const NEAR_LIMIT = 1800;
 export const POST_FAILED = 'Couldn\u2019t send your comment. Please try again.';
 const COUNT_COLOR = '#555';
+
+// One look for every button the overlay draws (comment panel, pin composer and viewer, password screen; 2026-12-02):
+// at least 44px tall for a finger, purple like the Feedback tab. Inline styles, because the mockups have no stylesheet
+// of ours. gate.js keeps its own copy of the primary look so the password screen loads no other script.
+const BUTTON_BASE = 'box-sizing:border-box;min-height:44px;padding:10px 16px;border:2px solid #5b2a86;border-radius:8px;font:700 15px/1.2 sans-serif;cursor:pointer;';
+export const BUTTON_PRIMARY = `${BUTTON_BASE}background:#5b2a86;color:#fff;`;
+export const BUTTON_SECONDARY = `${BUTTON_BASE}background:#fff;color:#5b2a86;`;
+// A square icon button (the ✕ that closes the panel).
+export const BUTTON_ICON = `${BUTTON_SECONDARY}min-width:44px;padding:0;font-size:18px;`;
+
+// Applies one of the styles above plus any layout (margins) the caller needs.
+export function styleButton(button, look, extra = '') {
+  button.style.cssText = look + extra;
+  return button;
+}
 const WARN_COLOR = '#b3261e';
 
 export function countLabel(n, max = MAX_COMMENT) {
@@ -105,7 +120,7 @@ export function createPinComposer({ xPercent, yPercent }, { onSubmit, onCancel }
   const saveButton = document.createElement('button');
   saveButton.className = 'review-pin-composer-save';
   saveButton.textContent = 'Save';
-  saveButton.style.cssText = 'margin-top:6px;';
+  styleButton(saveButton, BUTTON_PRIMARY, 'margin-top:8px;');
   saveButton.addEventListener('click', async () => {
     const text = textarea.value.trim();
     if (!text || saveButton.disabled) return;
@@ -122,7 +137,7 @@ export function createPinComposer({ xPercent, yPercent }, { onSubmit, onCancel }
   const cancelButton = document.createElement('button');
   cancelButton.className = 'review-pin-composer-cancel';
   cancelButton.textContent = 'Cancel';
-  cancelButton.style.cssText = 'margin-top:6px;margin-left:6px;';
+  styleButton(cancelButton, BUTTON_SECONDARY, 'margin-top:8px;margin-left:8px;');
   cancelButton.addEventListener('click', () => onCancel());
 
   composer.append(textarea, counter, error, saveButton, cancelButton);
@@ -145,7 +160,7 @@ export function createPinViewer(comment, { onClose }) {
   const closeButton = document.createElement('button');
   closeButton.className = 'review-pin-viewer-close';
   closeButton.textContent = 'Close';
-  closeButton.style.cssText = 'margin-top:6px;';
+  styleButton(closeButton, BUTTON_SECONDARY, 'margin-top:8px;');
   closeButton.addEventListener('click', () => onClose());
 
   viewer.append(date, text, closeButton);

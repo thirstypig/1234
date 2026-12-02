@@ -20,9 +20,16 @@ export const STATUS_BANNER_CSS = `
   .c-approval-btn:focus-visible { outline: 3px solid #1F3563; outline-offset: 3px; }
   .c-approval-btn:disabled { background: #EDEDED; border-color: #C9C9C9; color: #3F4A5E; cursor: not-allowed; }
   .c-approval-secondary { background: #fff; color: #1F3563; }
-  .c-approval-left { font-weight: 600; font-size: 0.875rem; }
-  .c-approval-todo { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 0.9375rem; }
-  .c-approval-todo a { color: #1F3563; font-weight: 700; text-underline-offset: 2px; }
+  .c-approval-left { font-weight: 600; font-size: 0.9375rem; }
+  /* The questions still open, as 44px tap targets (2026-12-02). */
+  .c-approval-todo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
+  .c-approval-todo a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 56px; min-height: 44px; padding: 0 12px; border: 2px solid #1F3563; border-radius: 10px; background: #fff; color: #1F3563; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .c-approval-todo a:hover { background: #F2F5FB; }
+  .c-approval-todo a:focus-visible { outline: 3px solid #1F3563; outline-offset: 2px; }
+  /* Guides index: room between each guide's title and its status (.c-approval's margin: 0 cancels the list's spacing),
+     and between a track's intro line and its first guide. */
+  .c-guides > li > .c-approval-compact { margin-top: 12px; }
+  ul.c-guides.ui-stack-lg { margin-top: var(--space-4); }
   .c-approval-confirm { display: grid; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-left: 4px solid #1F3563; background: #fff; }
   .c-approval-confirm p, .c-approval-msg, .c-approval-note { margin: 0; }
   .c-approval-msg { color: #8A1C1C; font-weight: 600; }

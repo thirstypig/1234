@@ -60,8 +60,8 @@ test('the three banner states', () => {
 });
 
 test('labels and counts', () => {
-  assert.equal(leftLabel(1), '1 question left');
-  assert.equal(leftLabel(3), '3 questions left');
+  assert.equal(leftLabel(1), 'Answer 1 question to approve');
+  assert.equal(leftLabel(3), 'Answer 3 questions to approve');
   assert.equal(ymdLabel('2027-12-21'), 'December 21, 2027');
   assert.equal(approvedCount(['draft:faq', 'guide:ortho-k-age'], { 'draft:faq': { approver: 'Dr. Woo', approvedAt: 'x' } }), 1);
   assert.equal(REGISTRY.items.length, 38);

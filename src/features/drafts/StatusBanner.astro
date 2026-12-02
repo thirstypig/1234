@@ -2,7 +2,7 @@
 // The status banner on every draft page and guide (2026-12-02, review copy only; these pages never build live).
 // Three states: "Not published — needs review" → "✓ Approved — OK to post (by Name, date)" → "✓ Posted (date)".
 // Below it, one "Approve for publishing" button per approver (src/content/review/approvers.json), disabled with
-// "N questions left" until every question on the page is answered, then an inline confirmation step. The state,
+// "Answer N questions to approve" until every question on the page is answered, then an inline confirmation step. The state,
 // the count and the approval come from the comments Worker (GET /approvals and the answers thread), read by
 // approvals-client.ts; the server-rendered state is "needs review" with the button disabled, so a page whose
 // Worker can't be reached says so quietly and offers nothing to click. Guides keep their planned date here.

@@ -84,6 +84,14 @@ test('the gate says it is a courtesy screen, rejects a wrong password, and remem
   await expect(page.locator('#review-gate-error')).toBeVisible();
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('1234-review-unlocked'))).toBeNull();
+  // 2026-12-02: the field and the button are at least 44px tall, and the error goes as soon as the text changes.
+  for (const sel of ['#review-gate-input', '#review-gate-submit']) {
+    expect((await page.locator(sel).boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
+  }
+  await page.locator('#review-gate-input').press('Backspace');
+  await expect(page.locator('#review-gate-error')).toBeHidden();
+  await page.click('#review-gate-submit');
+  await expect(page.locator('#review-gate-error')).toBeVisible();
   // Only the SHA-256 of the passphrase ships; the script holds no plain password constant.
   const gate = await (await page.request.get('/_review/gate.js')).text();
   expect(gate).toMatch(/PASSPHRASE_SHA256 = '[0-9a-f]{64}'/);
@@ -172,6 +180,12 @@ test('site pages stay gated and, once unlocked, have the feedback sidebar with p
 
   await page.click('#review-sidebar-toggle');
   await expect(page.locator('#review-sidebar')).toBeVisible();
+  // Every button in the panel is a 44px tap target (2026-12-02).
+  for (const sel of ['#review-sidebar-close', '#review-comment-submit', '#review-pin-button']) {
+    const box = (await page.locator(sel).boundingBox())!;
+    expect(box.height, sel).toBeGreaterThanOrEqual(44);
+    expect(box.width, sel).toBeGreaterThanOrEqual(44);
+  }
   await page.fill('#review-comment-input', 'General note');
   await page.click('#review-comment-submit');
   await expect.poll(() => posted.length).toBe(1);
@@ -182,6 +196,9 @@ test('site pages stay gated and, once unlocked, have the feedback sidebar with p
   await page.locator('header a').first().click();
   await expect(page).toHaveURL(/\/en\/about\/$/);
   await expect(page.locator('.review-pin-composer')).toBeVisible();
+  for (const sel of ['.review-pin-composer-save', '.review-pin-composer-cancel']) {
+    expect((await page.locator(sel).boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
+  }
 });
 
 // The comment box (2026-12-02): capped at the Worker's 2,000 characters with a counter, and a refused post keeps the
@@ -1069,6 +1086,10 @@ test.describe('review footer and Review tab', () => {
     await expect(panel).toHaveAttribute('role', 'dialog');
     await expect(page.getByRole('dialog', { name: 'For Dr. Woo to review' })).toBeVisible();
     await expect(page.locator('#review-tab-title')).toBeFocused();
+    // A key to the proposed-link marker, with a sample square (2026-12-02).
+    await expect(panel.locator('[data-review-tab-key]')).toHaveText('A small yellow square after a link means the link itself is proposed.');
+    const sq = await panel.locator('[data-review-tab-key] .c-rt-sq').evaluate((el) => { const c = getComputedStyle(el); return [c.width, c.height, c.backgroundColor]; });
+    expect(sq).toEqual(['8px', '8px', 'rgb(255, 214, 10)']);
     await expect(panel.locator('[data-rt-item="questions"] a')).toHaveAttribute('href', QUESTIONS_PATH);
     await expect(panel.locator('[data-review-tab-count]')).toHaveText(`2 of ${PRACTICE_COUNT} answered`);
     await expect(panel.locator('[data-rt-item="logos"] a')).toHaveAttribute('href', `/en/${PROPOSALS.logos.slug}/`);
@@ -1133,6 +1154,18 @@ test.describe('review footer and Review tab', () => {
       const longest = await page.locator('#review-sidebar-toggle').boundingBox();
       expect(review!.y + review!.height).toBeLessThan(longest!.y);
       expect(longest!.width).toBeGreaterThanOrEqual(w <= 640 ? 24 : 44);
+      expect(longest!.height).toBeGreaterThanOrEqual(44);
+      expect(review!.height).toBeGreaterThanOrEqual(44);
+      if (w <= 640) {
+        // The text column stops short of the tabs (2026-12-02): no text in main runs under them.
+        const tabLeft = Math.min(review!.x, longest!.x);
+        const rights = await page.locator('main .ui-wrap').evaluateAll((wraps) => wraps.map((el) => {
+          const r = el.getBoundingClientRect();
+          return r.right - parseFloat(getComputedStyle(el).paddingRight);
+        }));
+        expect(rights.length).toBeGreaterThan(0);
+        for (const r of rights) expect(r).toBeLessThanOrEqual(tabLeft);
+      }
       if (w < 768) {
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
         expect(overlap(longest!, bar!)).toBe(false);
@@ -1377,6 +1410,19 @@ test.describe('proposal marking', () => {
     expect(await page.locator('main [data-proposal-member] [data-proposal-tag]').count()).toBe(0);
   });
 
+  test('at 390px every proposal frame and tag stays inside the screen, at least 4px from each edge', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ['/en/', ...PASSAGE_PAGES, '/en/logo-options/', `/en/guides/${(DRAFTS.pages.find((p) => (p as { guide?: boolean }).guide)!).slug}/`]) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const out = await page.evaluate(() => [...document.querySelectorAll('[data-proposal-frame], [data-proposal-tag]')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { cls: (el as HTMLElement).className, left: Math.round(r.left), right: Math.round(r.right), w: r.width };
+      }).filter((x) => x.w > 0 && (x.left < 4 || x.right > 386)));
+      expect(out, path).toEqual([]);
+    }
+  });
+
   test('/en/ shows one tag for the proposed hero and one for the proposed intro', async ({ page }) => {
     await page.goto('/en/');
     await expect(page.locator('.ui-hero-text[data-proposal-area="wording"] > [data-proposal-frame] > [data-proposal-tag]')).toHaveCount(1);
@@ -1600,11 +1646,16 @@ test.describe('approvals', () => {
       const btn = banner.getByRole('button', { name: /Approve for publishing/ });
       await expect(btn).toHaveCount(1);
       const left = FAQ.questions.slice(3);
-      await expect(btn.locator('[data-approval-left]')).toHaveText(`${left.length} questions left`);
+      await expect(btn.locator('[data-approval-left]')).toHaveText(`Answer ${left.length} questions to approve`);
       await expect(btn).toBeDisabled();
       const todo = banner.locator('[data-approval-todo] a:visible');
       await expect(todo).toHaveText(left);
       for (const [i, q] of left.entries()) await expect(todo.nth(i)).toHaveAttribute('href', `${QUESTIONS_PATH}#${q}`);
+      for (const a of await todo.all()) {
+        const box = (await a.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.width).toBeGreaterThanOrEqual(44);
+      }
       await expect(banner.locator('[data-approval-note]')).toContainText('It is not a signature.');
       await expect(banner.locator('[data-approval-note]')).toContainText('Only James can undo an approval.');
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -1682,6 +1733,10 @@ test.describe('approvals', () => {
       await expect(page.locator('[data-guide]:not([data-guide="ortho-k-age"]) [data-approval-state="needs-review"]')).toHaveCount(23);
       // The index shows state only: no buttons there.
       await expect(page.getByRole('button', { name: /Approve for publishing/ })).toHaveCount(0);
+      // Room between each guide's title and its status (they touched before 2026-12-02).
+      const gap = await page.locator(`[data-guide="${AGE.slug}"]`).evaluate((li) =>
+        li.querySelector('[data-approval-banner]')!.getBoundingClientRect().top - li.querySelector('h3')!.getBoundingClientRect().bottom);
+      expect(gap).toBeGreaterThanOrEqual(8);
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
@@ -1716,7 +1771,7 @@ test.describe('approvals', () => {
     await page.getByRole('button', { name: 'Approve for publishing' }).click();
     await page.getByRole('button', { name: 'Yes, approve' }).click();
     await expect(page.locator('[data-approval-error]')).toHaveText(`Not approved: ${FAQ.questions.length} questions still unanswered.`);
-    await expect(page.locator('[data-approval-left]')).toHaveText(`${FAQ.questions.length} questions left`);
+    await expect(page.locator('[data-approval-left]')).toHaveText(`Answer ${FAQ.questions.length} questions to approve`);
     await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeDisabled();
     await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
   });

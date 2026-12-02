@@ -3,7 +3,7 @@
 // which scripts/assemble.sh copies into /_review/ next to this file. Comments go to the
 // same Worker as the mockups (workers/comments/), keyed by commentKeyFor().
 import { installGate } from './gate.js';
-import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, showError } from './sidebar.js';
+import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, showError, BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_ICON } from './sidebar.js';
 import { commentKeyFor } from './site-key.js';
 import { openComments } from './log-model.js';
 
@@ -74,7 +74,7 @@ function buildSidebarShell() {
   aside.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <p style="margin:0;font-weight:700;font-size:17px;">Feedback on this page</p>
-      <button type="button" id="review-sidebar-close" aria-label="Close feedback">✕</button>
+      <button type="button" id="review-sidebar-close" aria-label="Close feedback" style="${BUTTON_ICON}">✕</button>
     </div>
     <details id="review-instructions" style="font-size:14px;color:#333;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;margin:12px 0;">
       <summary style="cursor:pointer;font-weight:700;color:#5b2a86;">How to leave feedback</summary>
@@ -91,8 +91,10 @@ function buildSidebarShell() {
     <textarea id="review-comment-input" maxlength="2000" aria-describedby="review-comment-count review-comment-error" style="width:100%;height:90px;box-sizing:border-box;font:inherit;"></textarea>
     <p id="review-comment-count" class="review-comment-count" style="margin:2px 0 0;font-size:13px;text-align:right;"></p>
     <p id="review-comment-error" class="review-comment-error" role="alert" hidden style="margin:6px 0 0;font-size:14px;line-height:1.4;color:#b3261e;font-weight:700;"></p>
-    <button type="button" id="review-comment-submit" style="margin-top:8px;">Add comment</button>
-    <button type="button" id="review-pin-button" style="margin-top:8px;margin-left:8px;">Pin on page</button>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      <button type="button" id="review-comment-submit" style="${BUTTON_PRIMARY}">Add comment</button>
+      <button type="button" id="review-pin-button" style="${BUTTON_SECONDARY}">Pin on page</button>
+    </div>
     <p id="review-pin-hint" style="display:none;font-size:13px;color:#5b2a86;">Click anywhere on the page to place your pin (Esc to cancel).</p>
   `;
   document.body.appendChild(aside);
