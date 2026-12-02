@@ -66,7 +66,8 @@
   "band": {
     "sceneLabel": "Illustration: off to school, no glasses.",
     "body": "Book online, or give us a call.",
-    "bodyCall": "Call either clinic and we’ll find a time that works for your family."
+    "bodyCall": "Call either clinic and we’ll find a time that works for your family.",
+    "oneNumber": "One number for both clinics"
   },
   "scenes": {
     "night": "Illustration: a child asleep; the lens case waits on the nightstand.",

@@ -109,7 +109,7 @@ Rules:
 - A booking button in the first screen and at the bottom: the call-to-book button, "Book: call (626) 282-5388"
   (`callToBook`, `tel:+16262825388`) in the hero and the booking band, live and review (2026-12-02; it was
   "Book a consultation" → the contact page). The booking band's heading and the Contact page title still say
-  "Book a consultation".
+  "Book a consultation". Under the band's button, "One number for both clinics" (兩間診所共用同一支電話 / 两家诊所共用同一个电话号码; `band.oneNumber`, navy on butter 11.06:1, 2026-12-02), because the band says "Call either clinic"; no hours there.
   One label (PR `polish/cta-labels`, 2026-12-02): every booking button says "Book: call (626) 282-5388"
   (預約請致電 / 预约请致电 (626) 282-5388); where space is tight (sticky bar, header at 1024–1180px) "Book: call"
   (`ctaShort`, 預約請致電 / 预约请致电), and so does the footer's Walnut link (`cta.message`; the full label would repeat

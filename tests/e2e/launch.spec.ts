@@ -332,6 +332,40 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
       expect(contactBooks.filter((t) => /book|預約|预约/i.test(t)), path).toEqual([]);
     }
   });
+
+  // The band says "Call either clinic" over one number, so a line under the button says it rings both
+  // (2026-12-02, PR polish/one-number-both-clinics). No hours in the band: Walnut has none anywhere.
+  test(`/${lang}/ booking band says one number serves both clinics, readable at 1280 and 390, no hours`, async ({ page }) => {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(pathFor(lang, 'home'));
+      const band = page.locator('[data-cta-bottom]');
+      const line = band.locator('[data-band-number]');
+      await expect(line).toHaveCount(1);
+      await expect(line).toHaveText(COPY[lang].band.oneNumber);
+      await expect(line).toBeVisible();
+      // Under the call button, not beside it.
+      const btn = (await band.locator('[data-cta="book"]').boundingBox())!;
+      const box = (await line.boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(btn.y + btn.height);
+      // Navy on the butter band: at least 4.5:1 (it is 11.06:1).
+      const [fg, bg] = await line.evaluate((el) => {
+        let n: Element | null = el;
+        let bgc = 'rgba(0, 0, 0, 0)';
+        while (n && /rgba\(0, 0, 0, 0\)|transparent/.test(bgc)) { bgc = getComputedStyle(n).backgroundColor; n = n.parentElement; }
+        return [getComputedStyle(el).color, bgc];
+      });
+      const lum = (c: string) => {
+        const [r, g, b] = c.match(/\d+/g)!.slice(0, 3).map((v) => Number(v) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+      expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(4.5);
+      await expect(band.locator('[data-hours]')).toHaveCount(0);
+      await expect(band).not.toContainText(/\d\s*(am|pm)|週|周[一二三四五六日]|營業|营业|門診時間|门诊时间/i);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
 }
 
 // Booking is off (BOOKING_FORM_ENABLED = false): since 2026-12-02 the contact pages carry no hidden form, no booking
