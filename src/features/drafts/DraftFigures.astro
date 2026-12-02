@@ -1,11 +1,13 @@
 ---
 // A draft page's or guide's pictures (2026-12-01), shown after the lead. Approved old-site photos and the
 // practice's poster/flyer art go through legacyImage()/clientArt(); proposed drawings (new art for Dr. Woo to
-// approve) through @proposal-art, which the live build swaps for a stub, and carry a "Proposed drawing" chip.
+// approve) through @proposal-art, which the live build swaps for a stub; each is one proposed area (dashed frame and
+// a "PROPOSAL" / 提案 tag, ProposalTag.astro) with a visually hidden "Proposed drawing" caption.
 // Review copy only: draft pages and guides never build live.
 import { Image } from 'astro:assets';
 import { clientArt, legacyImage } from '../../lib/images';
 import { proposalArt } from '@proposal-art';
+import ProposalTag from '../../components/ProposalTag.astro';
 import { GUIDE_WORDS, imagesIn, type DraftPage } from '../../lib/drafts';
 import type { Lang } from '../../i18n/locales';
 
@@ -18,11 +20,12 @@ const figures = imagesIn(page, lang).map(({ source, alt }) =>
 {figures.length > 0 && (
   <div class="ui-wrap c-draft-figures" data-draft-figures>
     {figures.map((f, i) => (
-      <figure class:list={['c-draft-figure', { 'is-proposal': f.proposal }]} data-draft-figure data-proposal-art={f.proposal ? '' : undefined}>
+      <figure class:list={['c-draft-figure', { 'is-proposal c-proposal-area': f.proposal }]} data-draft-figure data-proposal-art={f.proposal ? '' : undefined} data-proposal-area={f.proposal ? 'drawing' : undefined}>
         {f.proposal
           ? <img src={f.art.src} width={f.art.width} height={f.art.height} alt={f.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           : <Image src={f.image} alt={f.alt} widths={[480, 800, 1200]} sizes="(max-width: 767px) 92vw, 560px" loading={i === 0 ? 'eager' : 'lazy'} />}
-        {f.proposal && <figcaption class="c-proposal-chip" data-proposal-chip>{GUIDE_WORDS[lang].proposedDrawing}</figcaption>}
+        {f.proposal && <figcaption class="c-proposal-sr">{GUIDE_WORDS[lang].proposedDrawing}</figcaption>}
+        {f.proposal && <ProposalTag lang={lang} />}
       </figure>
     ))}
   </div>
@@ -32,6 +35,4 @@ const figures = imagesIn(page, lang).map(({ source, alt }) =>
   .c-draft-figure { margin: 0; flex: 1 1 280px; max-width: 560px; }
   .c-draft-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-md, 12px); }
   .c-draft-figure.is-proposal img { background: #fff; }
-  /* Same colors as the guide's draft badge (#22304A on #FCEBA8, about 11:1). */
-  .c-proposal-chip { display: inline-block; margin-top: var(--space-1); background: var(--butter); color: var(--text-primary); border-radius: var(--radius-sm); padding: 2px 8px; font-weight: var(--w-label, 600); font-size: 0.875rem; }
 </style>

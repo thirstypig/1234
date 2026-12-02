@@ -303,6 +303,34 @@ test('the proposed-wording marks are leaks', () => {
   assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<p class="c-proposal-intro">x</p>' })), []);
 });
 
+// The proposal marking (2026-12-02, ProposedMarks.astro / ProposalTag.astro): planted leaks of every class and attribute.
+test('the PROPOSAL tag, dashed frame, proposed areas and link squares are leaks', () => {
+  const planted = [
+    '<a class="ui-brand c-brand-logo c-proposal-area" data-proposal-area="logo" href="/en/"><img alt="x"></a>',
+    '<span class="c-proposal-frame" aria-hidden="true"></span>',
+    '<span data-proposal-frame></span>',
+    '<span class="c-proposal-tag">PROPOSAL</span>',
+    '<span data-proposal-tag>提案</span>',
+    '<figure data-proposal-area="drawing"></figure>',
+    '<span class="c-proposal-sr"> (proposed logo)</span>',
+    '<a href="/en/contact/" data-proposal-link>Alhambra</a>',
+    '<a href="#" data-proposal-link="large">x</a>',
+    '<span class="c-proposal-square" aria-hidden="true"></span>',
+    '<li data-proposal-run="2">x</li>',
+    '<li data-proposal-member>x</li>',
+  ];
+  for (const html of planted) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: proposal tag or frame'], html);
+  }
+  // In a stylesheet or script too (the CSS is inline on the review copy; a bundled copy would be a leak).
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/s.css': '.c-proposal-tag{background:#FFD60A}' })), ['_astro/s.css: proposal tag or frame']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/p.js': 'e.className="c-proposal-frame"' })), ['_astro/p.js: proposal tag or frame']);
+  // The live header logo rule (site.css) and similar names stay allowed.
+  for (const ok of ['.c-brand-logo img.c-proposal-logo{width:224px}', '<p class="c-proposal-tagline">x</p>', '<p data-proposal-areas>x</p>']) {
+    assert.deepEqual(findDraftLeaks(dist({ '_astro/t.css': ok })), [], ok);
+  }
+});
+
 test('guide status strings come from the guide words, in all three languages', () => {
   assert.ok(GUIDE_WORDS.en.status.startsWith(GUIDE_STATUS_EN), GUIDE_WORDS.en.status);
   assert.deepEqual(guideStatusStrings(), [GUIDE_STATUS_EN, '草稿・尚未發布', '草稿・尚未发布']);

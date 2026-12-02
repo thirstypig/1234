@@ -1,0 +1,12 @@
+---
+// Review copy only: the dashed frame and yellow "PROPOSAL" tag (提案 on Chinese pages) for one proposed area. Put it
+// inside the area's element, which carries class="c-proposal-area" and data-proposal-area; render both only when
+// REVIEW. The frame is hidden from screen readers, so the caller adds a visually hidden label (.c-proposal-sr).
+// Styles: ProposedMarks.astro.
+import { GUIDE_WORDS } from '../lib/drafts';
+import type { Lang } from '../i18n/locales';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<span class="c-proposal-frame" data-proposal-frame aria-hidden="true"><span class="c-proposal-tag" data-proposal-tag>{GUIDE_WORDS[lang].proposalTag}</span></span>

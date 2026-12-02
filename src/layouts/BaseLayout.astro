@@ -67,7 +67,7 @@ const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-h
       <SiteFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
     </div>
     {REVIEW && <ReviewTab />}
-    {REVIEW && lang === 'en' && <ProposedMarks />}
+    {REVIEW && <ProposedMarks lang={lang} />}
     {REVIEW && <GlossaryTerms lang={lang} />}
   </body>
 </html>

@@ -328,7 +328,7 @@ export function plannedLabel(iso: string, lang: Lang): string {
 }
 
 /** The words guide pages and the index show in each language. */
-type GuideWords = { title: string; lead: string; description: string; status: string; toConfirm: string; question: string; planned: string; proposedDrawing: string; tracks: Record<GuideTrack, { title: string; line: string }> };
+type GuideWords = { title: string; lead: string; description: string; status: string; toConfirm: string; question: string; planned: string; proposedDrawing: string; proposalTag: string; proposedLogo: string; tracks: Record<GuideTrack, { title: string; line: string }> };
 type ZhWords = GuideWords & { date: string };
 // The Chinese words live in src/content/drafts/guide-words.json, so the live font subset (which skips
 // src/content/drafts/ and src/features/drafts/) never picks them up; see scripts/fonts/chars.mjs.
@@ -343,6 +343,8 @@ export const GUIDE_WORDS: Record<Lang, GuideWords> = {
     question: 'question',
     planned: 'Planned for',
     proposedDrawing: 'Proposed drawing',
+    proposalTag: 'PROPOSAL',
+    proposedLogo: ' (proposed logo)',
     tracks: Object.fromEntries(GUIDE_TRACKS_BASE.map((t) => [t.id, { title: t.title, line: t.line }])) as Record<GuideTrack, { title: string; line: string }>,
   },
   'zh-hant': ZH_WORDS['zh-hant'],

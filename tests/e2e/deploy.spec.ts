@@ -491,8 +491,8 @@ test.describe('draft pages', () => {
     await expect(care).toHaveCount(8);
     const learn = page.locator('footer.ui-footer [data-rf-col="learn"] a:not([data-vipok])');
     await expect(learn).toHaveText(['Parent questions', 'Eye care guides', 'Eye care terms', 'Dr. Woo', 'Stories', 'Community']);
-    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
-    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toContainText(en.locations.alhambra.name);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toContainText(en.locations.walnut.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] a[href^="https://www.google.com/maps/dir/"]')).toHaveCount(2);
     // Dr. Woo's draft page and the questions page are not in the menus or footer (the Review tab lists them).
     await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"], .c-sn-nav a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
@@ -865,11 +865,12 @@ test.describe('review-copy proposals', () => {
   test('/en/ shows the proposed hero and intro, and none of the live hero and intro', async ({ page }) => {
     await page.goto('/en/');
     const hero = page.locator('.ui-hero');
-    await expect(hero.locator('.ui-eyebrow')).toHaveText(PROPOSALS.hero.eyebrow);
+    // Each proposed area's first passage starts with a visually hidden "Proposed wording:" label (ProposedMarks.astro).
+    await expect(hero.locator('.ui-eyebrow')).toHaveText(`Proposed wording: ${PROPOSALS.hero.eyebrow}`);
     await expect(hero.locator('h1')).toContainText(PROPOSALS.hero.title);
     await expect(hero.locator('h1 .ui-mark')).toHaveText(PROPOSALS.hero.mark);
     await expect(hero.locator('p.ui-lead')).toHaveText(PROPOSALS.hero.lead);
-    await expect(page.locator('main h2').first()).toHaveText(PROPOSALS.hero.introTitle);
+    await expect(page.locator('main h2').first()).toHaveText(`Proposed wording: ${PROPOSALS.hero.introTitle}`);
     await expect(page.locator('main')).toContainText(PROPOSALS.hero.introLead);
     // The review copy's one call-to-book button (N-30); the trust line stays as live.
     await expect(hero.locator('[data-cta="book"]')).toHaveText('Book: call (626) 282-5388');
@@ -1218,7 +1219,7 @@ test.describe('review footer and Review tab', () => {
 });
 
 // Pictures on draft pages and guides (2026-12-01): Dr. Woo's portrait beside every guide's review line, approved
-// photos and poster art where they fit, and proposed drawings (new art for Dr. Woo to approve) with a chip.
+// photos and poster art where they fit, and proposed drawings (new art for Dr. Woo to approve) with a PROPOSAL tag.
 test.describe('draft and guide pictures', () => {
   type Img = { src: string; langs?: string[] };
   const PAGES = DRAFTS.pages as (typeof DRAFTS.pages[number] & { guide?: boolean; images?: Img[] })[];
@@ -1241,7 +1242,7 @@ test.describe('draft and guide pictures', () => {
     }
   });
 
-  test('each page shows its pictures with alt text; only proposed drawings carry the chip', async ({ page }) => {
+  test('each page shows its pictures with alt text; only proposed drawings carry the PROPOSAL tag', async ({ page }) => {
     for (const p of PAGES.filter((x) => x.images?.length)) {
       for (const lang of p.guide ? ['en', 'zh-hant', 'zh-hans'] : ['en']) {
         const imgs = p.images!.filter((i) => !i.langs || i.langs.includes(lang));
@@ -1255,8 +1256,16 @@ test.describe('draft and guide pictures', () => {
           expect((await img.getAttribute('alt'))?.trim(), `${p.slug} ${lang} #${i} alt`).toBeTruthy();
           await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { message: `${p.slug} ${lang} #${i} loads` }).toBe(true);
           const proposal = imgs[i].src.startsWith('proposal:');
-          await expect(fig.locator('[data-proposal-chip]')).toHaveCount(proposal ? 1 : 0);
-          if (proposal) await expect(fig.locator('[data-proposal-chip]')).toHaveText(lang === 'en' ? 'Proposed drawing' : lang === 'zh-hant' ? '插圖提案' : '插图提案');
+          await expect(fig.locator('[data-proposal-tag]')).toHaveCount(proposal ? 1 : 0);
+          if (proposal) {
+            await expect(fig).toHaveAttribute('data-proposal-area', 'drawing');
+            // One tag per drawing (PROPOSAL / 提案), in its dashed frame; the caption is for screen readers only.
+            await expect(fig.locator('[data-proposal-tag]')).toHaveText(lang === 'en' ? 'PROPOSAL' : '提案');
+            await expect(fig.locator('[data-proposal-frame]')).toHaveCount(1);
+            await expect(fig.locator('figcaption.c-proposal-sr')).toHaveText(lang === 'en' ? 'Proposed drawing' : lang === 'zh-hant' ? '插圖提案' : '插图提案');
+          } else {
+            expect(await fig.getAttribute('data-proposal-area')).toBeNull();
+          }
         }
       }
     }
@@ -1277,13 +1286,14 @@ test.describe('draft and guide pictures', () => {
 test.describe('proposed simpler wording', () => {
   test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true')); });
 
-  test('/en/ortho-k/ shows the proposed safety answer and steps, each marked with the purple line', async ({ page }) => {
+  test('/en/ortho-k/ shows the proposed safety answer and steps, each inside a PROPOSAL area', async ({ page }) => {
     await page.goto('/en/ortho-k/');
     for (const key of ['faq.a1', 'steps.s1', 'aftercare.i1'] as const) {
       const text = (PROPOSALS.copy as Record<string, string>)[key];
       const el = page.locator('[data-proposed]', { hasText: text.slice(0, 40) });
       await expect(el, key).toHaveCount(1);
       await expect(el).toHaveClass(/c-proposed/);
+      expect(await el.evaluate((e) => Boolean(e.closest('[data-proposal-area], [data-proposal-member]'))), key).toBe(true);
     }
     await expect(page.locator('main')).not.toContainText(en.faq.a1);
   });
@@ -1304,6 +1314,149 @@ test.describe('proposed simpler wording', () => {
     await expect(page.locator('main')).toContainText((PROPOSALS.copy as Record<string, string>)['about.bio1']);
     await expect(page.locator('main')).toContainText(en.about.bio2);
     await expect(page.locator('[data-proposed]')).toHaveCount(3);
+  });
+});
+
+// How proposals are marked (2026-12-02, src/components/ProposedMarks.astro, ProposalTag.astro): each proposed area is
+// drawn as it would look live, plus a 2px dashed frame and one yellow PROPOSAL tag (提案 on Chinese pages); proposed
+// links end in a small yellow square. No purple marking remains, and "to confirm" highlights use a dotted underline.
+test.describe('proposal marking', () => {
+  const OLD = PROPOSALS.oldPages as Record<string, Record<string, string>>;
+  const PASSAGE_PAGES = ['/en/ortho-k/', '/en/about/', '/en/ortho-k/eye-exams/', '/en/ortho-k/eye-surface/'];
+  const PASSAGES = Object.keys(PROPOSALS.copy).length + Object.values(OLD).reduce((n, m) => n + Object.keys(m).length, 0);
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
+      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
+  });
+
+  // Every [data-proposed] passage sits in exactly one area; every area has one frame with one tag.
+  const areaReport = (page: Page) => page.evaluate(() => {
+    const areas = [...document.querySelectorAll('main [data-proposal-area="wording"]')];
+    const passages = [...document.querySelectorAll('main [data-proposed]')];
+    const areaOf = (el: Element) => {
+      const a = el.closest('[data-proposal-area="wording"]');
+      if (a) return a;
+      let m: Element | null = el.closest('[data-proposal-member]');
+      while (m && !m.hasAttribute('data-proposal-area')) m = m.previousElementSibling;
+      return m;
+    };
+    return {
+      passages: passages.length,
+      orphans: passages.filter((p) => !areaOf(p)).map((p) => p.textContent!.slice(0, 40)),
+      areas: areas.length,
+      tagsPerArea: areas.map((a) => a.querySelectorAll(':scope > [data-proposal-frame] > [data-proposal-tag]').length),
+      tagsInMain: document.querySelectorAll('main [data-proposal-tag]').length,
+      labels: areas.map((a) => a.querySelectorAll('.c-proposal-sr').length),
+    };
+  });
+
+  test(`the ${PASSAGES} proposed passages each sit in an area with one PROPOSAL tag; neighbours share one`, async ({ page }) => {
+    let total = 0;
+    for (const path of PASSAGE_PAGES) {
+      await page.goto(path);
+      const r = await areaReport(page);
+      total += r.passages;
+      expect(r.orphans, path).toEqual([]);
+      expect(r.areas, path).toBeGreaterThan(0);
+      expect(r.areas, `${path}: no more areas than passages`).toBeLessThanOrEqual(r.passages);
+      expect(r.tagsPerArea.every((n) => n === 1), path).toBe(true);
+      expect(r.tagsInMain, path).toBe(r.areas);
+      expect(r.labels.every((n) => n >= 1), `${path}: screen-reader label`).toBe(true);
+    }
+    expect(total).toBe(PASSAGES);
+    // Neighbouring passages form one area with one tag (e.g. consecutive paragraphs and list items on Eye Exams).
+    await page.goto('/en/ortho-k/eye-exams/');
+    expect(await page.locator('main [data-proposal-run]').count()).toBeGreaterThan(0);
+    expect(await page.locator('main [data-proposal-member] [data-proposal-tag]').count()).toBe(0);
+  });
+
+  test('/en/ shows one tag for the proposed hero and one for the proposed intro', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('.ui-hero-text[data-proposal-area="wording"] > [data-proposal-frame] > [data-proposal-tag]')).toHaveCount(1);
+    await expect(page.locator('main [data-proposal-tag]')).toHaveCount(2);
+    expect((await areaReport(page)).orphans).toEqual([]);
+  });
+
+  test('the PROPOSAL tag and frame look as specified', async ({ page }) => {
+    await page.goto('/en/ortho-k/eye-surface/');
+    const tag = page.locator('main [data-proposal-tag]').first();
+    await expect(tag).toHaveText('PROPOSAL');
+    const s = await tag.evaluate((el) => { const c = getComputedStyle(el); return [c.backgroundColor, c.color, c.borderTopWidth, c.borderTopStyle, c.borderTopColor, c.borderTopLeftRadius, c.fontSize, c.fontWeight]; });
+    expect(s).toEqual(['rgb(255, 214, 10)', 'rgb(0, 0, 0)', '1px', 'solid', 'rgb(0, 0, 0)', '0px', '12px', '700']);
+    const frame = page.locator('main [data-proposal-frame]').first();
+    const f = await frame.evaluate((el) => { const c = getComputedStyle(el); return [c.borderTopWidth, c.borderTopStyle, c.borderTopLeftRadius, c.pointerEvents]; });
+    expect(f).toEqual(['2px', 'dashed', '0px', 'none']);
+    // The frame is hidden from screen readers; the area's first passage starts with a visually hidden label.
+    await expect(frame).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('main .c-proposal-sr').first()).toHaveText('Proposed wording:');
+  });
+
+  test('the header logo is one proposed area with one tag, in all three languages', async ({ page }) => {
+    for (const [path, word, label] of [['/en/', 'PROPOSAL', 'proposed logo'], ['/zh-hant/', '提案', '標誌提案'], ['/zh-hans/', '提案', '标志提案']] as const) {
+      await page.goto(path);
+      const brand = page.locator('.ui-header a.c-brand-logo');
+      await expect(brand).toHaveAttribute('data-proposal-area', 'logo');
+      await expect(brand.locator('[data-proposal-tag]')).toHaveText(word);
+      await expect(brand.locator('[data-proposal-tag]')).toBeVisible();
+      await expect(page.locator('.ui-header [data-proposal-tag]')).toHaveCount(1);
+      expect(await brand.evaluate((a) => a.textContent), path).toContain(label);
+    }
+  });
+
+  test('/en/logo-options/ tags each option once', async ({ page }) => {
+    await page.goto(`/en/${PROPOSALS.logos.slug}/`);
+    for (const id of ['a', 'b', 'c']) {
+      await expect(page.locator(`[data-logo-option="${id}"] [data-proposal-tag]`)).toHaveCount(1);
+      await expect(page.locator(`[data-proposal-area="logo-${id}"] [data-proposal-tag]`)).toHaveText('PROPOSAL');
+    }
+  });
+
+  test('proposed links end in a small yellow square (none in 20px+ display text)', async ({ page }) => {
+    for (const [path, n] of [['/en/', 3], ['/zh-hant/', 1]] as const) {
+      await page.goto(path);
+      const links = page.locator('[data-proposal-link]');
+      await expect(links, path).toHaveCount(n);
+      for (const a of await links.all()) {
+        const r = await a.evaluate((el) => {
+          const sq = el.querySelector('.c-proposal-square')!;
+          const c = getComputedStyle(sq);
+          const box = sq.getBoundingClientRect();
+          return { fs: parseFloat(getComputedStyle(el).fontSize), state: el.getAttribute('data-proposal-link'), display: c.display, w: box.width, h: box.height, bg: c.backgroundColor, border: `${c.borderTopWidth} ${c.borderTopStyle} ${c.borderTopColor}`, hidden: sq.getAttribute('aria-hidden') };
+        });
+        expect(r.hidden).toBe('true');
+        if (r.fs >= 20) { expect(r.state).toBe('large'); expect(r.display).toBe('none'); continue; }
+        // (A flex link blockifies the square; it is still an 8px box after the text.)
+        expect(r.display).not.toBe('none');
+        expect(r).toMatchObject({ w: 8, h: 8, bg: 'rgb(255, 214, 10)', border: '1px solid rgb(0, 0, 0)' });
+      }
+    }
+  });
+
+  test('no purple proposal marking remains', async ({ page }) => {
+    for (const path of ['/en/', ...PASSAGE_PAGES]) {
+      await page.goto(path);
+      expect(await page.content(), path).not.toMatch(/6B46C1/i);
+      const purple = await page.evaluate(() => [...document.querySelectorAll('main *')].filter((el) => /107, 70, 193/.test(getComputedStyle(el).boxShadow + getComputedStyle(el).borderLeftColor)).length);
+      expect(purple, path).toBe(0);
+    }
+  });
+
+  test('"to confirm" highlights keep the pale wash with a dotted dark-gold underline', async ({ page }) => {
+    await page.goto(draftPath('dr-woo'));
+    const gap = page.locator('[data-draft-gap]').first();
+    const s = await gap.evaluate((el) => { const c = getComputedStyle(el); return [c.backgroundColor, c.textDecorationLine, c.textDecorationStyle, c.textDecorationColor, c.textDecorationThickness]; });
+    expect(s).toEqual(['rgb(252, 235, 168)', 'underline', 'dotted', 'rgb(139, 101, 8)', '2px']);
+  });
+
+  test('marked pages pass axe and fit 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ['/en/ortho-k/', '/en/ortho-k/eye-exams/', '/zh-hant/', '/en/guides/lazy-eye/']) {
+      await page.goto(path);
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`), path).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
+    }
   });
 });
 

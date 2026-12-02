@@ -22,7 +22,9 @@
       }
     },
     "date": "{prefix}：{y}年{m}月{d}日",
-    "proposedDrawing": "插圖提案"
+    "proposedDrawing": "插圖提案",
+    "proposalTag": "提案",
+    "proposedLogo": "（標誌提案）"
   },
   "zh-hans": {
     "title": "护眼指南",
@@ -47,6 +49,8 @@
       }
     },
     "date": "{prefix}：{y}年{m}月{d}日",
-    "proposedDrawing": "插图提案"
+    "proposedDrawing": "插图提案",
+    "proposalTag": "提案",
+    "proposedLogo": "（标志提案）"
   }
 }
