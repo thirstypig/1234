@@ -298,7 +298,10 @@ test('the sidebar explains how to leave feedback, links the log, and hides addre
 
 test('the feedback log is gated and lists every comment, open first, addressed with dates, without the answers thread', async ({ page }) => {
   await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => {
-    expect(new URL(route.request().url()).pathname).toBe('/comments/all');
+    const path = new URL(route.request().url()).pathname;
+    // The log also reads the approvals (its Approvals section, 2026-12-02); none yet here.
+    if (path === '/approvals') return route.fulfill({ json: { approvals: {}, answered: {}, events: [] } });
+    expect(path).toBe('/comments/all');
     return route.fulfill({ json: { comments: [
       { page: 'en/questions/answers', text: 'Q1 · Age\nUsually 7.', createdAt: '2026-11-25T18:00:00.000Z' },
       { page: 'zh-hant', text: '<img src=x onerror=alert(1)>字太小', createdAt: '2026-11-21T18:00:00.000Z' },
@@ -323,6 +326,7 @@ test('the feedback log is gated and lists every comment, open first, addressed w
   await expect(rows.nth(2)).toContainText('Fixed the spelling.');
   await expect(rows.nth(2)).toContainText('Nov 2, 2026');
   await expect(page.locator('body')).not.toContainText('Usually 7.');
+  await expect(page.locator('#approvals-state')).toHaveText('Nothing approved yet.');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(results.violations).toEqual([]);
@@ -403,7 +407,7 @@ test.describe('draft pages', () => {
   });
 
   for (const p of DRAFTS.pages) {
-    test(`${draftPath(p.slug)} looks live: one h1, no draft banner, passes axe, fits 390px, no banned claims`, async ({ page }) => {
+    test(`${draftPath(p.slug)} looks live apart from its review status banner: one h1, passes axe, fits 390px, no banned claims`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 800 });
       const res = await page.goto(draftPath(p.slug));
       expect(res?.status()).toBe(200);
@@ -411,8 +415,10 @@ test.describe('draft pages', () => {
       await expect(page.locator('h1')).toHaveText(p.title);
       await expect(page).toHaveTitle(p.metaTitle);
       expect(await page.locator('body').innerText()).not.toMatch(/\bDRAFT\b/);
-      // Guides are the exception: they show a visible draft label and planned date. The nine draft pages show none.
-      await expect(page.locator('[data-guide-status]')).toHaveCount((p as { guide?: boolean }).guide ? 1 : 0);
+      // Every draft page and guide has one review status banner (2026-12-02); only guides show a planned date.
+      await expect(page.locator('[data-approval-banner]')).toHaveCount(1);
+      await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
+      await expect(page.locator('[data-guide-planned]')).toHaveCount((p as { guide?: boolean }).guide ? 1 : 0);
       if (!(p as { guide?: boolean }).guide) expect(await page.locator('main').innerText()).not.toMatch(/not published yet|Planned for/);
       await expect(page.locator('main')).not.toContainText(/\[(PRACTICE|ATTORNEY):/);
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -590,11 +596,11 @@ test.describe('eye care guides', () => {
     await expect(page.locator('h2', { hasText: 'Eye care guides' })).toHaveCount(1);
   });
 
-  test('guide pages and index entries show the draft label and the planned date; each track is in planned-date order', async ({ page }) => {
+  test('guide pages and index entries show the review status and the planned date; each track is in planned-date order', async ({ page }) => {
     await page.goto(GUIDES_PATH);
     for (const g of GUIDES) {
       const entry = page.locator(`[data-guide="${g.slug}"]`);
-      await expect(entry.locator('[data-guide-draft]')).toHaveText('Draft · not published yet · up for review');
+      await expect(entry.locator('[data-approval-status]')).toHaveText('Not published — needs review');
       await expect(entry.locator('[data-guide-planned]')).toHaveText(plannedEn(g.plannedDate));
     }
     for (const [id] of TRACKS) {
@@ -604,7 +610,7 @@ test.describe('eye care guides', () => {
     }
     const g = GUIDES[0];
     await page.goto(`${GUIDES_PATH}${g.slug}/`);
-    await expect(page.locator('[data-guide-draft]')).toHaveText('Draft · not published yet · up for review');
+    await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
     await expect(page.locator('[data-guide-planned]')).toHaveText(plannedEn(g.plannedDate));
     await expect(page.locator('h1')).toHaveText('How often should my child get an eye exam?');
   });
@@ -629,7 +635,7 @@ test.describe('eye care guides', () => {
   }
 
   for (const [lang, words] of [['zh-hant', ZH.hant], ['zh-hans', ZH.hans]] as const) {
-    test(`/${lang}/guides/ and its guides: Chinese words, draft label, planned date, ${words.gap} links, switcher, axe, 390px`, async ({ page }) => {
+    test(`/${lang}/guides/ and its guides: Chinese words, review status (English, for Dr. Woo), planned date, ${words.gap} links, switcher, axe, 390px`, async ({ page }) => {
       const tr = (lang === 'zh-hant' ? GUIDES_ZH_HANT : GUIDES_ZH_HANS).guides;
       await page.setViewportSize({ width: 390, height: 800 });
       expect((await page.goto(`/${lang}/guides/`))?.status()).toBe(200);
@@ -648,7 +654,7 @@ test.describe('eye care guides', () => {
         const entry = page.locator(`[data-guide="${g.slug}"]`);
         await expect(entry.locator('a')).toHaveText(t.title);
         await expect(entry.locator('a')).toHaveAttribute('href', `/${lang}/guides/${g.slug}/`);
-        await expect(entry.locator('[data-guide-draft]')).toHaveText(words.status);
+        await expect(entry.locator('[data-approval-status]')).toHaveText('Not published — needs review');
         await expect(entry.locator('[data-guide-planned]')).toHaveText(plannedZh(g.plannedDate, lang));
       }
       // The switcher on the index goes to the guides index in each language.
@@ -664,7 +670,7 @@ test.describe('eye care guides', () => {
         await expect(page.locator('h1')).toHaveCount(1);
         await expect(page.locator('h1')).toHaveText(t.title);
         await expect(page).toHaveTitle(t.metaTitle);
-        await expect(page.locator('[data-guide-draft]')).toHaveText(words.status);
+        await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
         await expect(page.locator('[data-guide-planned]')).toHaveText(plannedZh(g.plannedDate, lang));
         await expect(page.locator('main')).not.toContainText(/\[(PRACTICE|ATTORNEY):/);
         const gaps = await page.$$eval('[data-draft-gap]', (els) => els.map((e) => ({ id: e.getAttribute('data-draft-gap'), href: e.getAttribute('href'), text: e.textContent, label: e.getAttribute('aria-label') })));
@@ -1071,10 +1077,10 @@ test.describe('review footer and Review tab', () => {
     await expect(panel.locator('[data-rt-item="home"]')).toContainText(/\d+ passages on Home/);
     await expect(panel.locator('[data-rt-item="log"] a')).toHaveAttribute('href', '/_review/comments.html');
     // The nine new pages, behind a keyboard-operable disclosure.
-    const summary = panel.locator('summary');
+    const summary = panel.locator('[data-rt-item="pages"] summary');
     await expect(summary).toHaveText(`New pages (${NON_GUIDES.length})`);
-    await expect(panel.locator('[data-rt-item="guides"] a')).toHaveAttribute('href', GUIDES_PATH);
-    await expect(panel.locator('[data-rt-item="guides"] a')).toHaveText('Eye care guides');
+    await expect(panel.locator('[data-rt-item="guides"] > a')).toHaveAttribute('href', GUIDES_PATH);
+    await expect(panel.locator('[data-rt-item="guides"] > a')).toHaveText('Eye care guides');
     await summary.focus();
     await page.keyboard.press('Enter');
     const pages = panel.locator('[data-rt-item="pages"] li a');
@@ -1151,7 +1157,7 @@ test.describe('review footer and Review tab', () => {
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
       // Open, with the page list expanded: still clear of the sticky bar, and still passes axe.
       await page.click('#review-tab');
-      await page.locator('#review-tab-panel summary').click();
+      await page.locator('#review-tab-panel [data-rt-item="pages"] summary').click();
       const panel = await page.locator('#review-tab-panel').boundingBox();
       expect(panel!.x + panel!.width).toBeLessThanOrEqual(review!.x);
       expect(panel!.x).toBeGreaterThanOrEqual(0);
@@ -1532,5 +1538,199 @@ test.describe('glossary and term pop-ups', () => {
     await page.locator('main h1').tap();
     await expect(pop).toBeHidden();
     await ctx.close();
+  });
+});
+
+// Approvals (2026-12-02): the status banner on every draft page and guide, "Approve for publishing" with its inline
+// confirmation, and the ✓ in the banner, the Review tab, the guides index and the feedback log. The Worker is a fake
+// with state (page.route); its rules mirror workers/comments/src/approvals.ts (tested there with vitest).
+test.describe('approvals', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+  const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
+  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+  type Doc = { approvals: Record<string, { approver: string; approvedAt: string; postedOn?: string; title?: string; href?: string }>; answered: Record<string, { at: string; note?: string }>; events: unknown[] };
+  const page_ = (slug: string) => DRAFTS.pages.find((p) => p.slug === slug)! as typeof DRAFTS.pages[number] & { guide?: boolean; plannedDate?: string };
+  const FAQ = page_('faq');
+  const AGE = page_('ortho-k-age');
+  const answer = (id: string) => ({ text: `${id} · Topic\nAn answer.`, createdAt: '2026-12-01T18:00:00.000Z' });
+  let doc: Doc;
+  let answers: { text: string; createdAt: string }[];
+  let posts: { body: unknown; origin: string | null }[];
+  let fail: boolean;
+  let dialogs: string[];
+
+  test.beforeEach(async ({ page }) => {
+    doc = { approvals: {}, answered: {}, events: [] };
+    answers = [];
+    posts = [];
+    fail = false;
+    dialogs = [];
+    page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route(`${WORKER}/**`, async (route) => {
+      const req = route.request();
+      const url = new URL(req.url());
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      if (fail && (url.pathname === '/approvals' || url.searchParams.get('page') === 'en/questions/answers')) return route.abort('failed');
+      if (url.pathname === '/approvals' && req.method() === 'GET') return route.fulfill({ headers: CORS, json: doc });
+      if (url.pathname === '/approvals' && req.method() === 'POST') {
+        const body = req.postDataJSON() as { item: string; approver: string };
+        posts.push({ body, origin: await req.headerValue('origin') });
+        const p = DRAFTS.pages.find((x) => `${(x as { guide?: boolean }).guide ? 'guide' : 'draft'}:${x.slug}` === body.item)!;
+        const done = new Set([...answers.map((a) => a.text.split(' ')[0]), ...Object.keys(doc.answered)]);
+        const left = p.questions.filter((q) => !done.has(q));
+        if (left.length) return route.fulfill({ status: 409, headers: CORS, json: { error: `${left.length} questions still unanswered`, left } });
+        doc.approvals[body.item] = { approver: body.approver, approvedAt: '2026-12-02T18:00:00.000Z', title: p.title, href: draftPath(p.slug) };
+        return route.fulfill({ status: 201, headers: CORS, json: { item: body.item, approver: body.approver, approvedAt: '2026-12-02T18:00:00.000Z' } });
+      }
+      const comments = url.searchParams.get('page') === 'en/questions/answers' ? answers : [];
+      return route.fulfill({ headers: CORS, json: { comments } });
+    });
+  });
+
+  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
+    test(`at ${w}px a draft page with open questions shows "needs review" and a disabled button with the count; axe and fit`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      answers = [answer(FAQ.questions[0]), answer(FAQ.questions[1])];
+      doc.answered = { [FAQ.questions[2]]: { at: '2026-12-01T00:00:00.000Z', note: 'by phone' } };
+      await page.goto('/en/faq/');
+      const banner = page.locator('[data-approval-banner]');
+      await expect(banner).toHaveAttribute('data-approval-item', 'draft:faq');
+      await expect(banner.locator('[data-approval-status]')).toHaveText('Not published — needs review');
+      const btn = banner.getByRole('button', { name: /Approve for publishing/ });
+      await expect(btn).toHaveCount(1);
+      const left = FAQ.questions.slice(3);
+      await expect(btn.locator('[data-approval-left]')).toHaveText(`${left.length} questions left`);
+      await expect(btn).toBeDisabled();
+      const todo = banner.locator('[data-approval-todo] a:visible');
+      await expect(todo).toHaveText(left);
+      for (const [i, q] of left.entries()) await expect(todo.nth(i)).toHaveAttribute('href', `${QUESTIONS_PATH}#${q}`);
+      await expect(banner.locator('[data-approval-note]')).toContainText('It is not a signature.');
+      await expect(banner.locator('[data-approval-note]')).toContainText('Only James can undo an approval.');
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+    });
+  }
+
+  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
+    test(`at ${w}px approving a draft page: confirm step, Cancel, then Yes; ✓ in the banner and the Review tab, no dialogs`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      answers = FAQ.questions.map(answer);
+      await page.goto('/en/faq/');
+      const banner = page.locator('[data-approval-banner]');
+      const btn = banner.getByRole('button', { name: 'Approve for publishing' });
+      await expect(btn).toBeEnabled();
+      await expect(banner.locator('[data-approval-left]')).toBeHidden();
+      await expect(banner.locator('[data-approval-todo]')).toBeHidden();
+      await btn.click();
+      const confirm = banner.locator('[data-approval-confirm]');
+      await expect(confirm).toBeVisible();
+      await expect(confirm).toContainText(`Approve “${FAQ.title}” for publishing as Dr. Woo?`);
+      await expect(confirm).toContainText('It is not a signature.');
+      await expect(confirm.getByRole('button', { name: 'Yes, approve' })).toBeFocused();
+      await expect(btn).toBeHidden();
+      await confirm.getByRole('button', { name: 'Cancel' }).click();
+      await expect(confirm).toBeHidden();
+      await expect(btn).toBeFocused();
+      expect(posts).toEqual([]);
+      await btn.click();
+      await confirm.getByRole('button', { name: 'Yes, approve' }).click();
+      await expect(banner.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
+      await expect(banner.locator('[data-approval-detail]')).toHaveText('by Dr. Woo, December 2, 2026');
+      await expect(banner).toHaveAttribute('data-approval-state', 'approved');
+      await expect(banner.locator('[data-approval-actions]')).toBeHidden();
+      await expect(confirm).toBeHidden();
+      expect(posts).toEqual([{ body: { item: 'draft:faq', approver: 'Dr. Woo' }, origin: 'http://localhost:' + new URL(page.url()).port }]);
+      // The Review tab on the same page: the count and the ✓ beside the page.
+      await page.click('#review-tab');
+      const panel = page.locator('#review-tab-panel');
+      await expect(panel.locator('[data-review-tab-approved]')).toHaveText('1 of 33 approved');
+      await panel.locator('[data-rt-item="pages"] summary').click();
+      await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toBeVisible();
+      await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toHaveText('✓ approved');
+      await expect(panel.locator('[data-approval-key="draft:first-visit"] [data-approval-mark]')).toBeHidden();
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+      expect(dialogs).toEqual([]);
+    });
+  }
+
+  test('a guide approved once shows ✓ in all three languages, on the guides index, in the Review tab and in the feedback log', async ({ page }) => {
+    answers = AGE.questions.map(answer);
+    await page.goto(`/en/guides/${AGE.slug}/`);
+    const banner = page.locator('[data-approval-banner]');
+    await expect(banner.locator('[data-guide-planned]')).toHaveText(plannedEn(AGE.plannedDate!));
+    await banner.getByRole('button', { name: 'Approve for publishing' }).click();
+    await expect(banner.locator('[data-approval-confirm]')).toContainText('This covers the English page and both Chinese versions.');
+    await banner.getByRole('button', { name: 'Yes, approve' }).click();
+    await expect(banner.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
+    expect(posts.map((p) => p.body)).toEqual([{ item: `guide:${AGE.slug}`, approver: 'Dr. Woo' }]);
+    for (const lang of ['zh-hant', 'zh-hans']) {
+      await page.goto(`/${lang}/guides/${AGE.slug}/`);
+      await expect(page.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
+      await expect(page.locator('[data-approval-detail]')).toHaveText('by Dr. Woo, December 2, 2026');
+      await expect(page.locator('[data-guide-planned]')).toHaveText(plannedZh(AGE.plannedDate!, lang));
+      await expect(page.getByRole('button', { name: 'Approve for publishing' })).toBeHidden();
+    }
+    for (const [w, h] of [[1280, 900], [390, 844]] as const) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(GUIDES_PATH);
+      await expect(page.locator(`[data-guide="${AGE.slug}"] [data-approval-status]`)).toHaveText('✓ Approved — OK to post');
+      await expect(page.locator(`[data-guide="${AGE.slug}"] [data-approval-banner]`)).toHaveAttribute('data-approval-state', 'approved');
+      await expect(page.locator('[data-guide]:not([data-guide="ortho-k-age"]) [data-approval-state="needs-review"]')).toHaveCount(23);
+      // The index shows state only: no buttons there.
+      await expect(page.getByRole('button', { name: /Approve for publishing/ })).toHaveCount(0);
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+    }
+    await page.click('#review-tab');
+    await expect(page.locator('[data-review-tab-approved]')).toHaveText('1 of 33 approved');
+    await page.locator('[data-rt-item="guides"] summary').click();
+    await expect(page.locator(`[data-rt-item="guides"] [data-approval-key="guide:${AGE.slug}"] [data-approval-mark]`)).toBeVisible();
+    await page.goto('/_review/comments.html');
+    const item = page.locator(`#approvals-list [data-approval="guide:${AGE.slug}"]`);
+    await expect(item).toContainText('✓ Approved');
+    await expect(item).toContainText(AGE.title);
+    await expect(item).toContainText('by Dr. Woo, Dec 2, 2026');
+    await expect(item.locator('a')).toHaveAttribute('href', `/en/guides/${AGE.slug}/`);
+    await expect(page.locator('#approvals-state')).toHaveText('1 approved');
+    expect(dialogs).toEqual([]);
+  });
+
+  test('a posted page says so with the date; the button never shows', async ({ page }) => {
+    doc.approvals['draft:faq'] = { approver: 'Dr. Woo', approvedAt: '2026-12-02T18:00:00.000Z', postedOn: '2027-01-05' };
+    await page.goto('/en/faq/');
+    await expect(page.locator('[data-approval-status]')).toHaveText('✓ Posted (January 5, 2027)');
+    await expect(page.locator('[data-approval-detail]')).toHaveText('Approved by Dr. Woo, December 2, 2026');
+    await expect(page.locator('[data-approval-banner]')).toHaveAttribute('data-approval-state', 'posted');
+    await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeHidden();
+  });
+
+  test('if the server refuses (questions left), the page says so and shows the questions again', async ({ page }) => {
+    answers = FAQ.questions.map(answer);
+    await page.goto('/en/faq/');
+    answers = [];
+    await page.getByRole('button', { name: 'Approve for publishing' }).click();
+    await page.getByRole('button', { name: 'Yes, approve' }).click();
+    await expect(page.locator('[data-approval-error]')).toHaveText(`Not approved: ${FAQ.questions.length} questions still unanswered.`);
+    await expect(page.locator('[data-approval-left]')).toHaveText(`${FAQ.questions.length} questions left`);
+    await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeDisabled();
+    await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
+  });
+
+  test('when the Worker can\'t be reached: a quiet note, no button to press, no count in the Review tab', async ({ page }) => {
+    fail = true;
+    await page.goto('/en/faq/');
+    await expect(page.locator('[data-approval-offline]')).toHaveText('Couldn’t check the approval status right now. Please try again later.');
+    await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
+    await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeDisabled();
+    await page.click('#review-tab');
+    await page.waitForTimeout(300);
+    await expect(page.locator('[data-review-tab-approved]')).toBeHidden();
+    await page.goto('/_review/comments.html');
+    await expect(page.locator('#approvals-state')).toHaveText('Approvals could not be loaded right now.');
   });
 });

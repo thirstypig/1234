@@ -1,10 +1,11 @@
 ---
 // /<lang>/guides/ on the review copy (2026-12-01): the eye care guides, two a month, grouped by track as the index
 // would be live, each track in planned-date order, in English, Traditional and Simplified Chinese. Every entry
-// shows its draft label and planned date. Tracks with no guide yet are left out (no placeholder copy on the site).
+// shows its review status (✓ once approved) and planned date. Tracks with no guide yet are left out (no placeholder copy on the site).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
-import GuideStatus from './GuideStatus.astro';
+import StatusBanner from './StatusBanner.astro';
+import { STATUS_BANNER_CSS } from './status-banner-css';
 import { GUIDE_WORDS, guideGroups, guideIn, guideLangPaths, guidePath } from '../../lib/drafts';
 import type { Lang } from '../../i18n/locales';
 
@@ -16,6 +17,7 @@ const groups = guideGroups().map((g) => ({ ...g, words: w.tracks[g.id], guides: 
 ---
 <BaseLayout lang={lang} page="home" title={`${w.title} · ${suffix}`} description={w.description} draftPath={guidePath(lang)} langPaths={guideLangPaths()}>
   <main>
+    <style is:inline set:html={STATUS_BANNER_CSS} />
     <Hero lang={lang} short title={w.title} lead={w.lead} />
     {groups.map((g) => (
       <section class="ui-section c-paper" data-guide-track={g.id}>
@@ -28,7 +30,7 @@ const groups = guideGroups().map((g) => ({ ...g, words: w.tracks[g.id], guides: 
             {g.guides.map((p) => (
               <li class="ui-stack" data-guide={p.slug}>
                 <h3 class="ui-h3"><a href={guidePath(lang, p.slug)}>{p.title}</a></h3>
-                {p.plannedDate && <GuideStatus lang={lang} plannedDate={p.plannedDate} />}
+                <StatusBanner page={p} lang={lang} compact />
                 <p class="ui-body">{p.lead}</p>
               </li>
             ))}

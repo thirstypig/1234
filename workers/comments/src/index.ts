@@ -1,4 +1,5 @@
 import { handleBooking } from './booking';
+import { getApprovals, postApproval, postTokenRoute } from './approvals';
 import { ANSWERS_PAGE, maxTextFor, pageAllowed, pinProblem } from './rules';
 
 export interface Env {
@@ -181,6 +182,20 @@ export default {
       }
       await env.COMMENTS_KV.put(key, JSON.stringify(comments));
       return json(target, 200, headers);
+    }
+
+    // Approvals (2026-12-02; ./approvals.ts). Reads are public like comments; Dr. Woo's approval needs the review
+    // copy's Origin; undo, posted and answered marks are ours only (the same token as /comments/resolve).
+    const reply = (body: unknown, status: number) => json(body, status, headers);
+    if (request.method === 'GET' && url.pathname === '/approvals') return getApprovals(env.COMMENTS_KV, reply);
+    if (request.method === 'POST' && url.pathname === '/approvals') {
+      if (request.headers.get('Origin') !== env.ALLOWED_ORIGIN) return reply({ error: 'origin not allowed' }, 403);
+      return postApproval(request, env.COMMENTS_KV, reply);
+    }
+    if (request.method === 'POST' && (url.pathname === '/approvals/undo' || url.pathname === '/approvals/posted' || url.pathname === '/answered')) {
+      const auth = request.headers.get('Authorization');
+      if (!tokenMatches(auth?.startsWith('Bearer ') ? auth.slice(7) : null, env.RESOLVE_TOKEN)) return reply({ error: 'unauthorized' }, 401);
+      return postTokenRoute(url.pathname, request, env.COMMENTS_KV, reply);
     }
 
     if (request.method === 'POST' && url.pathname === '/booking') {
