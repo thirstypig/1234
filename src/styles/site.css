@@ -71,9 +71,9 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
   .c-rf-grid>*+*{margin-top:var(--space-3);padding-top:var(--space-3);border-top:var(--border-hairline) solid var(--footer-rule)}
   .c-rf-brand{padding-bottom:var(--space-1)}
   .c-rf-brand .ui-btn{display:flex;width:100%}
-  .c-rf .ui-footer-legal{margin-top:var(--space-4);gap:0 var(--space-3)}
+  .c-rf .ui-footer-legal{margin-top:var(--space-4);gap:0;flex-direction:column;align-items:flex-start}
   .c-rf .ui-footer-legal a{display:inline-flex;align-items:center;min-height:44px}
-  .c-rf .ui-footer-legal span{flex-basis:100%;padding:var(--space-1) 0}
+  .c-rf .ui-footer-legal span{padding:var(--space-1) 0}
 }
 /* Phone sticky bar (SiteFooter.astro): the call-to-book button plus Locations. */
 .c-sn-bar{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
@@ -100,6 +100,8 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
 .c-sn-g>button[aria-expanded="true"] svg{transform:rotate(180deg)}
 .c-sn-drop{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;margin:0;padding:8px;list-style:none;background:var(--surface);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-float);z-index:20}
 .c-sn-drop[hidden]{display:none}
+/* Hover-open on mouse devices (SiteHeader script): an invisible bridge over the 6px gap so the pointer stays inside the group. */
+@media (hover:hover) and (pointer:fine){.c-sn-drop::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}}
 .c-sn-g:last-child .c-sn-drop{left:auto;right:0}
 .c-sn-drop a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-weight:600;white-space:nowrap}
 .c-sn-drop a:hover{background:var(--wash)}

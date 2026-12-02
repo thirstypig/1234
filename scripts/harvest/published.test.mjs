@@ -46,6 +46,19 @@ test('only listed poster drawings and proposal logos are tracked in assets/clien
   assert.deepStrictEqual(tracked.filter((f) => !ok.has(basename(f))), []);
 });
 
+// Every image file in assets/client and assets/legacy/site (the ones pages can load, via clientArt(), the proposal
+// loaders and legacyImage()) is named somewhere in docs/photo-inventory.md (2026-12-02: eight poster drawings were
+// on the live site without a row).
+test('every image in assets/client and assets/legacy/site is named in the photo inventory', () => {
+  const inventory = readFileSync('docs/photo-inventory.md', 'utf8');
+  const files = execSync('git ls-files --cached --others --exclude-standard assets/client assets/legacy/site', { encoding: 'utf8' })
+    .split('\n').filter((f) => /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(f)).map((f) => basename(f));
+  assert.ok(files.length > 40, `found only ${files.length} images`);
+  // Named as `file` or as a path ending in it (`assets/client/file`).
+  const named = (f) => new RegExp('[`/]' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '`').test(inventory);
+  assert.deepStrictEqual(files.filter((f) => !named(f)), []);
+});
+
 // Client documents: every file in public/documents must be listed in src/content/documents.json.
 test('only listed client documents are tracked in public/documents', () => {
   const ok = new Set(JSON.parse(readFileSync('src/content/documents.json', 'utf8')).map((e) => e.file));

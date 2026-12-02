@@ -75,7 +75,7 @@ export default {
 
     // Reviewer writes come only from the review copy's pages. CORS alone stops browsers on other sites, not curl or
     // scripts, so the Origin header is checked here too. Reads stay public; /comments/resolve uses its token instead,
-    // and /booking (the live contact page's hidden form) is unchanged.
+    // and /booking (off unless BOOKING_ENABLED; no live page posts to it since 2026-12-02) is unchanged.
     if (request.method === 'POST' && url.pathname === '/comments') {
       if (request.headers.get('Origin') !== env.ALLOWED_ORIGIN) return json({ error: 'origin not allowed' }, 403, headers);
       const body = await readJsonObject(request);

@@ -348,16 +348,18 @@ test('the guide status banner, in any language, is a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<p>Draft notices were published.</p>' })), []);
 });
 
-test('the comments Worker host is a leak, except the live booking form\'s /booking URL', () => {
+test('the comments Worker host is a leak anywhere, /booking included (the booking form is not built while it is off)', () => {
   assert.ok(new URL(COMMENTS_API).hostname.startsWith(`${WORKER_NAME}.`), COMMENTS_API);
   assert.match(readFileSync(new URL('../workers/comments/wrangler.toml', import.meta.url), 'utf8'), new RegExp(`name = "${WORKER_NAME}"`));
   assert.deepEqual(findDraftLeaks(dist({ '_astro/answers.js': `fetch("${COMMENTS_API}/comments")` })), ['_astro/answers.js: comments Worker']);
   assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<link rel="preconnect" href="https://1234-review-comments.example.workers.dev">' })), ['en/index.html: comments Worker']);
-  // The contact page's booking script (live, form hidden) posts to <Worker>/booking: allowed, but nothing else beside it.
+  // The old live exception is gone: the booking script's <Worker>/booking URL fails too, in a page or a bundle.
   const booking = `<script>fetch(\`${COMMENTS_API}/booking\`,{method:\`POST\`})</script>`;
-  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': booking })), []);
-  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': booking + `<script>fetch("${COMMENTS_API}/comments?concept=C-site")</script>` })), ['en/contact/index.html: comments Worker']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': booking })), ['en/contact/index.html: comments Worker']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/Page.astro_astro_type_script_index_0_lang.abc.js': `const A="${COMMENTS_API}";fetch(\`\${A}/booking\`)` })), ['_astro/Page.astro_astro_type_script_index_0_lang.abc.js: comments Worker']);
   assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': `<script>fetch("${COMMENTS_API}/bookings-admin")</script>` })), ['en/contact/index.html: comments Worker']);
+  // A page that merely says "booking" is fine.
+  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': '<p>Call for booking.</p>' })), []);
 });
 
 // Approvals (2026-12-02): the status banner, its button, its script and the Worker's /approvals route.
