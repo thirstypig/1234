@@ -53,12 +53,11 @@ const PROPOSED_MARKS = /data-proposed|c-proposed|proposed-texts/;
 // proposed areas and links, and the screen-reader labels. Not `c-proposal-logo`: the live stylesheet sizes the header
 // logo with that selector (site.css), and the logo files themselves are caught as proposal art.
 export const PROPOSAL_MARKING = /\bc-proposal-(?:tag|frame|area|square|sr)\b|\bdata-proposal-(?:tag|frame|area|link|run|member)\b/;
-// The comments Worker (`name` in workers/comments/wrangler.toml; src/lib/review-api.ts), on any host. One use is
-// live: the contact page's (hidden) booking form script posts to <Worker>/booking, so that exact URL is allowed;
-// any other mention (/comments, /comments/all, the bare host) is review-only.
+// The comments Worker (`name` in workers/comments/wrangler.toml; src/lib/review-api.ts), on any host. Nothing live
+// talks to it: since 2026-12-02 the contact page's hidden booking form (and its script posting to <Worker>/booking)
+// is not built while booking is off, so any mention at all (/comments, /booking, the bare host) is a leak.
 export const WORKER_NAME = '1234-review-comments';
 const WORKER_HOST = new RegExp(WORKER_NAME, 'i');
-const WORKER_BOOKING = new RegExp(`https://${WORKER_NAME}\\.[a-z0-9-]+\\.workers\\.dev/booking(?![\\w/-])`, 'gi');
 // The guides' status banner (GUIDE_WORDS in src/lib/drafts.ts; Chinese in src/content/drafts/guide-words.json).
 export const GUIDE_STATUS_EN = 'Draft · not published yet';
 export function guideStatusStrings() {
@@ -186,7 +185,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (REVIEW_REF.test(unreported)) leaks.push(`${rel}: review overlay reference`);
     if (PROPOSED_MARKS.test(text)) leaks.push(`${rel}: proposed-wording marks`);
     if (PROPOSAL_MARKING.test(text)) leaks.push(`${rel}: proposal tag or frame`);
-    if (WORKER_HOST.test(text.replace(WORKER_BOOKING, ''))) leaks.push(`${rel}: comments Worker`);
+    if (WORKER_HOST.test(text)) leaks.push(`${rel}: comments Worker`);
     const statusHit = status.find(({ forms }) => forms.some((f) => text.includes(f)));
     if (statusHit) leaks.push(`${rel}: guide status banner ("${statusHit.s}")`);
     if (isHtml && glossary.link.test(text)) leaks.push(`${rel}: link to the glossary`);

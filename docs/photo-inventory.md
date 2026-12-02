@@ -114,6 +114,24 @@ Downloadable files in `public/documents/`, listed in `src/content/documents.json
 
 The poster's 13 drawings are also on Children's Eye Exams, as cards beside the matching text: `assets/client/*.webp`, listed in `assets/client/art.json` and used only through `clientArt()` (a unit test enforces it). They were cut from `1234 poster.pdf` rendered with its text removed (Ghostscript `-dFILTERTEXT`), so they carry no words in any language; two empty labels were painted out. The practice supplied the poster as its own material (Dr. Woo and Elaine, 2026-10-28). Under the "Causes of amblyopia" heading the page also shows that panel of the poster as printed, words included: `poster-causes-en.webp` (from the English PNG) on the English page and `poster-causes-zh-hant.webp` (from the 繁體 PDF) on both Chinese pages, since there is no 简体 poster; its alt text gives the panel's words in the page's language. The 2024 flyers' photos (Dr. Woo outdoors, the clinic interiors) are too small to cut from the flyers; the originals have been requested. How it works shows the practice's Ortho-K aftercare flyer (繁體) beside its text in all three languages: `aftercare-flyer-zh-hant.webp`, from a phone photo of the printed flyer (owner direction, 2026-11-04), cropped above its footer (which lists the old Arcadia and Rowland Heights locations and phone numbers), with all metadata and GPS removed; the original print file has been requested.
 
+The 13 poster drawings, one row each (`assets/client/`, `art.json`; card beside the matching text in `src/content/old-pages.json`, `eye-exams`, the same card in all three languages). Source for every row: the practice's own amblyopia and check-up poster (`1234 poster.pdf`), drawing only with the text removed, supplied by Dr. Paul T. Woo and Elaine on 2026-10-28. Some also appear on review-only draft pages and guides (table further down).
+
+| Image | Where on the live site (Children's Eye Exams, `/<lang>/ortho-k/eye-exams/`) |
+|---|---|
+| `amblyopia-check.webp` | "What is amblyopia": the 0.8 vision paragraph |
+| `cause-refractive.webp` | Causes of amblyopia: congenital refractive problems |
+| `cause-strabismus.webp` | Causes of amblyopia: strabismus (a turned eye) |
+| `cause-cataract.webp` | Causes of amblyopia: congenital cataract |
+| `type-strabismic.webp` | Types: strabismic amblyopia |
+| `type-anisometropic.webp` | Types: a large difference between the two eyes |
+| `type-refractive.webp` | Types: refractive amblyopia |
+| `type-deprivation.webp` | Types: visual deprivation amblyopia |
+| `checkup-girl.webp` | Check-ups: a vision test only measures central vision |
+| `checkup-glaucoma.webp` | Check-ups: many eye diseases have no early symptoms |
+| `checkup-yearly.webp` | Check-ups: a routine exam once a year from age 3 |
+| `checkup-doctor.webp` | Check-ups: come back once a year if there are no problems |
+| `checkup-over40.webp` | Check-ups: people over 40 and other higher-risk groups |
+
 `assets/client/logo-sign.webp` (600×600, transparent; in `art.json`) is the circle of the office sign cut from `1234orthok-com-055.jpg`: everything outside the circle (the handprint wall) is transparent, the photo's slight perspective and tilt are corrected and the navy background is evened out; the lettering is unchanged (2026-11-30). It was the header logo for one day (2026-11-30) and was dropped; it stays in the repo to be reworked on the review copy, and nothing in production loads it.
 
 **Logo proposals (review copy only, 2026-11-30).** `assets/client/logo-option-a.svg`, `logo-option-b.svg` and `logo-option-c.svg` (in `art.json`, marked `"proposal": true`) are three candidate logos for "1234 Ortho-K Vision Care" on a light background: A, the sign badge with its colors turned around (white circle, navy lettering, the sign's blue ORTHO, red -K box and red Chinese line 兒童視力矯正中心); B, a horizontal lockup (eye mark and 1234, ORTHO-K over VISION CARE, the Chinese line below); C, a wordmark (eye mark, 1234 ORTHO-K, VISION CARE, no Chinese). They are made only from the practice's own artwork: the eye mark and the numerals traced to vectors from `1234orthok-com-051.png`, the Chinese line traced from `logo-sign.webp` (cut from `1234orthok-com-055.jpg`); ORTHO, -K and VISION CARE are live text in embedded subsets of M PLUS Rounded 1c and Montserrat (Google Fonts, OFL), chosen to match the sign's lettering. Each is under 100 KB. Proposal, review copy only: shown on `/en/logo-options/` and (option B) in the review copy's header; the live build cannot load them (`@proposal-art`, `scripts/draft-guard.mjs`).

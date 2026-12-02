@@ -197,6 +197,117 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     expect(await reviewOnlyLinks(page)).toEqual([]);
   });
 
+  // Hover-open desktop menus (2026-12-02): on a mouse, hovering a group opens it and leaving closes it after ~150ms
+  // (so the pointer can cross to the menu); Escape closes; aria-expanded always matches the menu's visibility.
+  test(`/${lang}/ desktop menus open on hover, close after a short delay, and close on Escape`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`/${lang}/`);
+    const eyeG = page.locator('.c-sn-nav [data-sn-group="eyeCare"]');
+    const eye = eyeG.locator('> button');
+    const eyeDrop = eyeG.locator('.c-sn-drop');
+    const about = page.locator('.c-sn-nav [data-sn-group="about"] > button');
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    await eye.hover();
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await expect(eyeDrop).toBeVisible();
+    // Crossing the gap into the menu keeps it open; the last link is reachable.
+    await eyeDrop.locator('a').last().hover();
+    await page.waitForTimeout(300);
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    // Hovering the other group swaps to it (one open at a time).
+    await about.hover();
+    await expect(about).toHaveAttribute('aria-expanded', 'true');
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    await expect(eyeDrop).toBeHidden();
+    // Leaving closes it, but not instantly.
+    await page.mouse.move(640, 600);
+    await page.waitForTimeout(40);
+    await expect(about).toHaveAttribute('aria-expanded', 'true');
+    await expect(about).toHaveAttribute('aria-expanded', 'false', { timeout: 1000 });
+    await expect(page.locator('.c-sn-nav [data-sn-group="about"] .c-sn-drop')).toBeHidden();
+    // Escape closes a hover-opened menu even though focus is elsewhere.
+    await eye.hover();
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    await expect(eyeDrop).toBeHidden();
+    // A click on a hover-opened menu keeps it open after the mouse leaves; a second click closes it.
+    await page.mouse.move(640, 600);
+    await eye.click();
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await page.mouse.move(640, 600);
+    await page.waitForTimeout(300);
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await eye.click();
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    // Keyboard: ArrowDown opens and focuses the first link, Escape closes and returns focus to the button.
+    await page.mouse.move(640, 600);
+    await eye.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await expect(eyeDrop.locator('a').first()).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(eyeDrop.locator('a').nth(1)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    await expect(eye).toBeFocused();
+  });
+
+  // Phones keep tap behaviour: no hover-open, the desktop groups are hidden, the Menu sheet opens on tap.
+  test(`/${lang}/ phone (390, touch) taps the menu sheet open; nothing opens on hover`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto(`/${lang}/`);
+    expect(await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)).toBe(false);
+    await expect(page.locator('.c-sn-nav')).toBeHidden();
+    const menu = page.locator('[data-sn-menu]');
+    await menu.tap();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    const first = page.locator('.c-sn-sheet details').first();
+    await first.locator('summary').tap();
+    await expect(first).toHaveAttribute('open', '');
+    await expect(first.locator('a').first()).toBeVisible();
+    await menu.tap();
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.c-sn-g > button[aria-expanded="true"]')).toHaveCount(0);
+    await ctx.close();
+  });
+
+  // Phone footer (2026-12-02): contact first, every link or button at least 44px tall, no collapsible groups,
+  // the legal row stacked one link per line, and no link repeated in the footer.
+  test(`/${lang}/ phone footer at 390: contact first, 44px rows, legal links stacked, nothing duplicated`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${lang}/about/`);
+    const f = page.locator('footer.ui-footer');
+    await f.scrollIntoViewIfNeeded();
+    // Not collapsible: every group's links are visible without a tap.
+    await expect(f.locator('details, summary, [aria-expanded]')).toHaveCount(0);
+    for (const col of ['brand', 'visit', 'care', 'learn']) await expect(f.locator(`[data-rf-col="${col}"] a`).first()).toBeVisible();
+    // Contact first: the columns stack brand (phones and booking) above Locations above the link columns.
+    const tops = await f.locator('[data-rf-col]').evaluateAll((cols) => cols.map((c) => [c.getAttribute('data-rf-col'), Math.round(c.getBoundingClientRect().top)]));
+    expect(tops.map((t) => t[0])).toEqual(['brand', 'visit', 'care', 'learn']);
+    expect(tops.every((t, i) => i === 0 || t[1] > tops[i - 1][1])).toBe(true);
+    const firstLink = f.locator('a').first();
+    await expect(firstLink).toHaveAttribute('href', 'tel:+16262825388');
+    // Tap targets.
+    const heights = await f.locator('a, button').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => [e.textContent!.trim().slice(0, 30), e.getBoundingClientRect().height]));
+    expect(heights.length).toBeGreaterThan(15);
+    expect(heights.filter(([, h]) => (h as number) < 44)).toEqual([]);
+    // Legal row stacked: each notice link starts on its own line, at the same left edge.
+    const legal = await f.locator('.ui-footer-legal a').evaluateAll((as) => as.map((a) => { const r = a.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; }));
+    expect(legal).toHaveLength(5);
+    expect(new Set(legal.map((l) => l[0])).size).toBe(1);
+    expect(legal.every((l, i) => i === 0 || l[1] >= legal[i - 1][1] + 40)).toBe(true);
+    // Nothing duplicated: no (link, text) pair twice, no page link twice.
+    const links = await f.locator('a').evaluateAll((as) => as.map((a) => `${a.getAttribute('href')} ${a.textContent!.trim()}`));
+    expect(links.filter((l, i) => links.indexOf(l) !== i)).toEqual([]);
+    // (The language switcher's link to this page is not a menu link, so it is left out.)
+    const pageHrefs = await f.locator(`a[href^="/${lang}/"]`).evaluateAll((as) => as.filter((a) => !a.closest('.ui-lang')).map((a) => a.getAttribute('href')));
+    expect(pageHrefs.filter((h, i) => pageHrefs.indexOf(h) !== i)).toEqual([]);
+    // No sideways scroll.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
   // Page bodies use the same call-to-book button as the header (2026-12-02): the hero, the doctor card and the
   // booking band dial the main office; no body button says "Book a consultation" or links to Contact to book.
   test(`/${lang}/ body booking buttons dial (626) 282-5388; none says "Book a consultation"`, async ({ page }) => {
@@ -222,6 +333,21 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     }
   });
 }
+
+// Booking is off (BOOKING_FORM_ENABLED = false): since 2026-12-02 the contact pages carry no hidden form, no booking
+// script and no reference to the comments Worker (which used to ship for its /booking route).
+test('live contact pages have no booking form, no booking script and no Worker URL', async ({ page, request }) => {
+  for (const lang of LOCALES) {
+    const path = pathFor(lang, 'contact');
+    const html = await (await request.get(path)).text();
+    expect(html, path).not.toMatch(/workers\.dev|1234-review-comments|\/booking\b|data-booking/);
+    const scripts = [...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]).filter((s) => s.startsWith('/'));
+    for (const src of scripts) expect(await (await request.get(src)).text(), src).not.toMatch(/workers\.dev|\/booking\b/);
+    await page.goto(path);
+    await expect(page.locator('form, #book'), path).toHaveCount(0);
+    await expect(page.locator('#call [data-call]'), path).toHaveCount(2);
+  }
+});
 
 test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
   for (const path of ['/en/', '/en/ortho-k/', '/zh-hans/', '/zh-hant/about/']) {
