@@ -43,7 +43,9 @@ The same CSS serves both builds, so the live pairs are identical on the review c
 | Dropdown menu links (open) | #22304A | #FFFFFF | 13.21:1 | 4.5 |
 | Phone Menu sheet links and section titles | #22304A | #FFFFFF | 13.21:1 | 4.5 |
 | Header CTA "Book: call (626) 282-5388" | #FFFFFF | #1F3563 | 12.02:1 | 4.5 |
-| Body CTA buttons (hero, booking band, doctor card) | #1F3563 | #FCEBA8 | 10.06:1 | 4.5 |
+| Booking buttons everywhere (hero, booking band, doctor card, footer, sticky bar; one colour since 2026-12-02) | #FFFFFF | #1F3563 | 12.02:1 | 4.5 |
+| Booking button hover | #FFFFFF | #2B4680 | 9.17:1 | 4.5 |
+| Booking button outline in dark sections (non-text, against the navy background) | #FFF8EE | #1F3563 | 11.39:1 | 3 |
 | Footer text (addresses, hours) | #C9D5EC | #1F3563 | 8.13:1 | 4.5 |
 | Footer links | #FFF8EE | #1F3563 | 11.39:1 | 4.5 |
 | Footer column headings | #FCEBA8 | #1F3563 | 10.06:1 | 4.5 |
