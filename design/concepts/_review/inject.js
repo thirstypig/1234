@@ -1,5 +1,5 @@
 import { installGate } from './gate.js';
-import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer } from './sidebar.js';
+import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, createErrorLine, showError } from './sidebar.js';
 
 const API_BASE = 'https://1234-review-comments.jimmyc316.workers.dev';
 
@@ -24,16 +24,17 @@ async function loadComments(concept, page) {
   }
 }
 
+// Resolves to null when stored, else the message to show (the Worker's own error when it sent one).
 async function submitComment(concept, page, text, position) {
   try {
-    await fetch(`${API_BASE}/comments`, {
+    const res = await fetch(`${API_BASE}/comments`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ concept, page, text, ...position }),
     });
+    return await postError(res);
   } catch {
-    // Network/backend unavailable — comment is silently dropped rather than
-    // breaking the review page for the person leaving feedback.
+    return POST_FAILED;
   }
 }
 
@@ -69,6 +70,13 @@ function buildSidebarShell() {
   textarea.id = 'review-comment-input';
   textarea.placeholder = 'What do you think of this concept?';
   textarea.style.cssText = 'width:100%;height:80px;margin-top:12px;box-sizing:border-box;';
+  textarea.setAttribute('aria-label', 'Your comment');
+  const counter = document.createElement('p');
+  counter.id = 'review-comment-count';
+  counter.className = 'review-comment-count';
+  counter.style.cssText = 'margin:2px 0 0;font-size:12px;text-align:right;';
+  attachCounter(textarea, counter);
+  const error = createErrorLine('review-comment-error');
   const submit = document.createElement('button');
   submit.id = 'review-comment-submit';
   submit.style.cssText = 'margin-top:8px;';
@@ -80,7 +88,7 @@ function buildSidebarShell() {
   pinButton.textContent = 'Pin on page instead';
   pinButton.title = 'Click, then click anywhere on the page to attach your comment to that spot';
 
-  aside.append(heading, instructions, list, textarea, submit, pinButton);
+  aside.append(heading, instructions, list, textarea, counter, error, submit, pinButton);
   document.body.appendChild(aside);
   return aside;
 }
@@ -126,9 +134,13 @@ async function init() {
 
   aside.querySelector('#review-comment-submit').addEventListener('click', async () => {
     const input = aside.querySelector('#review-comment-input');
+    const error = aside.querySelector('#review-comment-error');
     if (!input.value.trim()) return;
-    await submitComment(concept, page, input.value);
+    showError(error, null);
+    const problem = await submitComment(concept, page, input.value);
+    if (problem) return showError(error, problem); // keep the text
     input.value = '';
+    input.dispatchEvent(new Event('input')); // reset the counter
     await refresh();
   });
 
@@ -143,8 +155,9 @@ async function init() {
       });
       openOverlay = createPinComposer(position, {
         onSubmit: async (text) => {
+          const problem = await submitComment(concept, page, text, position);
+          if (problem) return problem;
           closeOverlay();
-          await submitComment(concept, page, text, position);
           await refresh();
         },
         onCancel: closeOverlay,

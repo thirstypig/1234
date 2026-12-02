@@ -3,7 +3,7 @@
 // which scripts/assemble.sh copies into /_review/ next to this file. Comments go to the
 // same Worker as the mockups (workers/comments/), keyed by commentKeyFor().
 import { installGate } from './gate.js';
-import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer } from './sidebar.js';
+import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, showError } from './sidebar.js';
 import { commentKeyFor } from './site-key.js';
 import { openComments } from './log-model.js';
 
@@ -23,15 +23,18 @@ async function loadComments({ concept, page }) {
   }
 }
 
+// Resolves to null when the Worker stored the comment, else the message to show the reviewer (the Worker's own
+// error when it sent one, e.g. the 2,000-character limit). Never throws, so the page keeps working offline.
 async function submitComment({ concept, page }, text, position) {
   try {
-    await fetch(`${API_BASE}/comments`, {
+    const res = await fetch(`${API_BASE}/comments`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ concept, page, text, ...position }),
     });
+    return await postError(res);
   } catch {
-    // Backend unavailable: drop the comment rather than break the page for the reviewer.
+    return POST_FAILED;
   }
 }
 
@@ -85,7 +88,9 @@ function buildSidebarShell() {
     </details>
     <div id="review-comment-list"></div>
     <label for="review-comment-input" style="display:block;margin-top:12px;font-weight:600;">Your comment</label>
-    <textarea id="review-comment-input" style="width:100%;height:90px;box-sizing:border-box;font:inherit;"></textarea>
+    <textarea id="review-comment-input" maxlength="2000" aria-describedby="review-comment-count review-comment-error" style="width:100%;height:90px;box-sizing:border-box;font:inherit;"></textarea>
+    <p id="review-comment-count" class="review-comment-count" style="margin:2px 0 0;font-size:13px;text-align:right;"></p>
+    <p id="review-comment-error" class="review-comment-error" role="alert" hidden style="margin:6px 0 0;font-size:14px;line-height:1.4;color:#b3261e;font-weight:700;"></p>
     <button type="button" id="review-comment-submit" style="margin-top:8px;">Add comment</button>
     <button type="button" id="review-pin-button" style="margin-top:8px;margin-left:8px;">Pin on page</button>
     <p id="review-pin-hint" style="display:none;font-size:13px;color:#5b2a86;">Click anywhere on the page to place your pin (Esc to cancel).</p>
@@ -175,11 +180,20 @@ async function init() {
   };
   await refresh();
 
-  aside.querySelector('#review-comment-submit').addEventListener('click', async () => {
-    const input = aside.querySelector('#review-comment-input');
-    if (!input.value.trim()) return;
-    await submitComment(key, input.value);
+  const input = aside.querySelector('#review-comment-input');
+  const submitButton = aside.querySelector('#review-comment-submit');
+  const errorLine = aside.querySelector('#review-comment-error');
+  const updateCount = attachCounter(input, aside.querySelector('#review-comment-count'));
+  submitButton.addEventListener('click', async () => {
+    if (!input.value.trim() || submitButton.disabled) return;
+    showError(errorLine, null);
+    submitButton.disabled = true;
+    const problem = await submitComment(key, input.value);
+    submitButton.disabled = false;
+    // Not stored: keep the reviewer's text in the box and say why.
+    if (problem) return showError(errorLine, problem);
     input.value = '';
+    updateCount();
     await refresh();
   });
 
@@ -194,8 +208,9 @@ async function init() {
       });
       openOverlay = createPinComposer(position, {
         onSubmit: async (text) => {
+          const problem = await submitComment(key, text, position);
+          if (problem) return problem; // the composer stays open with the text and shows it
           closeOverlay();
-          await submitComment(key, text, position);
           await refresh();
         },
         onCancel: closeOverlay,

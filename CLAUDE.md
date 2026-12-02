@@ -230,6 +230,10 @@ text at most 2,000 characters (20,000 in the answers thread `C-site:en/questions
 both or neither, numbers 0–100; bad JSON is 400. GET reads stay public; `/comments/resolve` keeps its token and
 ignores Origin; `/booking` is unchanged. A new page shape (a deeper path, a new language) needs `SITE_PAGE`
 widened first: `deploy.spec.ts` checks every key the assembled review copy produces against these rules.
+The overlay's comment boxes (sidebar, pin composer, and the mockups' `inject.js`) have `maxlength` 2,000 and a
+"1,840 / 2,000" counter that turns red from 1,800 (`attachCounter` in `design/concepts/_review/sidebar.js`); a
+refused post keeps the text and shows the Worker's `error` (else "Couldn't send your comment. Please try again.")
+in a `role="alert"` line (`postError`, `showError`; textContent only). The answers form has no maxlength (20,000).
 The booking form is hidden on the site (`BOOKING_FORM_ENABLED = false` in
 `src/lib/cta.ts`, owner 2026-11-07, N-24): "Book" links go to the contact page's
 Call section and the form's tests skip. Turn it back on only once requests reach

@@ -2,6 +2,62 @@ export function formatDate(iso) {
   return new Date(iso).toLocaleString();
 }
 
+// The comments Worker refuses longer comments (workers/comments/src/rules.ts, MAX_TEXT), so the boxes stop here.
+export const MAX_COMMENT = 2000;
+// From here the counter turns to the warning colour.
+export const NEAR_LIMIT = 1800;
+export const POST_FAILED = 'Couldn\u2019t send your comment. Please try again.';
+const COUNT_COLOR = '#555';
+const WARN_COLOR = '#b3261e';
+
+export function countLabel(n, max = MAX_COMMENT) {
+  return `${n.toLocaleString('en-US')} / ${max.toLocaleString('en-US')}`;
+}
+
+// Caps a comment box at MAX_COMMENT and keeps a "1,840 / 2,000" counter beside it. Returns the update function
+// (call it after setting the box's value from code).
+export function attachCounter(textarea, counter, max = MAX_COMMENT) {
+  textarea.maxLength = max;
+  const update = () => {
+    const n = textarea.value.length;
+    counter.textContent = countLabel(n, max);
+    const near = n >= Math.min(NEAR_LIMIT, max);
+    counter.style.color = near ? WARN_COLOR : COUNT_COLOR;
+    counter.style.fontWeight = near ? '700' : '400';
+    counter.toggleAttribute('data-near-limit', near);
+  };
+  textarea.addEventListener('input', update);
+  update();
+  return update;
+}
+
+// What to tell the reviewer after a POST: null when it worked, else the Worker's own message if it sent one.
+// `res` is the fetch Response, or null when the request never reached the Worker.
+export async function postError(res) {
+  if (res && res.ok) return null;
+  try {
+    const body = res ? await res.json() : null;
+    if (body && typeof body.error === 'string' && body.error.trim()) return body.error.trim();
+  } catch { /* not JSON */ }
+  return POST_FAILED;
+}
+
+// An inline error line under a comment box; set with show(message) (textContent only) or show(null) to clear.
+export function createErrorLine(id) {
+  const line = document.createElement('p');
+  if (id) line.id = id;
+  line.className = 'review-comment-error';
+  line.setAttribute('role', 'alert');
+  line.hidden = true;
+  line.style.cssText = `margin:6px 0 0;font-size:13px;line-height:1.4;color:${WARN_COLOR};font-weight:700;`;
+  return line;
+}
+
+export function showError(line, message) {
+  line.textContent = message || '';
+  line.hidden = !message;
+}
+
 function clampPercent(value) {
   return Math.min(100, Math.max(0, value));
 }
@@ -28,6 +84,8 @@ export function renderPins(container, comments, onPinClick) {
   }
 }
 
+// onSubmit(text) may return (or resolve to) an error message: the composer then stays open with the text and
+// shows it. Anything else counts as sent (the caller closes the composer).
 export function createPinComposer({ xPercent, yPercent }, { onSubmit, onCancel }) {
   const composer = document.createElement('div');
   composer.className = 'review-pin-composer';
@@ -36,15 +94,29 @@ export function createPinComposer({ xPercent, yPercent }, { onSubmit, onCancel }
   const textarea = document.createElement('textarea');
   textarea.style.cssText = 'width:100%;height:60px;box-sizing:border-box;';
   textarea.placeholder = 'Comment for this spot...';
+  textarea.setAttribute('aria-label', 'Comment for this spot');
+
+  const counter = document.createElement('p');
+  counter.className = 'review-comment-count';
+  counter.style.cssText = 'margin:2px 0 0;font-size:12px;text-align:right;';
+  attachCounter(textarea, counter);
+  const error = createErrorLine();
 
   const saveButton = document.createElement('button');
   saveButton.className = 'review-pin-composer-save';
   saveButton.textContent = 'Save';
   saveButton.style.cssText = 'margin-top:6px;';
-  saveButton.addEventListener('click', () => {
+  saveButton.addEventListener('click', async () => {
     const text = textarea.value.trim();
-    if (!text) return;
-    onSubmit(text);
+    if (!text || saveButton.disabled) return;
+    showError(error, null);
+    saveButton.disabled = true;
+    try {
+      const problem = await onSubmit(text);
+      if (typeof problem === 'string' && problem) showError(error, problem);
+    } finally {
+      saveButton.disabled = false;
+    }
   });
 
   const cancelButton = document.createElement('button');
@@ -53,7 +125,7 @@ export function createPinComposer({ xPercent, yPercent }, { onSubmit, onCancel }
   cancelButton.style.cssText = 'margin-top:6px;margin-left:6px;';
   cancelButton.addEventListener('click', () => onCancel());
 
-  composer.append(textarea, saveButton, cancelButton);
+  composer.append(textarea, counter, error, saveButton, cancelButton);
   return composer;
 }
 
