@@ -110,12 +110,13 @@ Rules:
   (`callToBook`, `tel:+16262825388`) in the hero and the booking band, live and review (2026-12-02; it was
   "Book a consultation" → the contact page). The booking band's heading and the Contact page title still say
   "Book a consultation".
-  One label and one colour (PR `polish/cta-labels`, 2026-12-02): every booking button says "Book: call (626) 282-5388"
+  One label (PR `polish/cta-labels`, 2026-12-02): every booking button says "Book: call (626) 282-5388"
   (預約請致電 / 预约请致电 (626) 282-5388); where space is tight (sticky bar, header at 1024–1180px) "Book: call"
   (`ctaShort`, 預約請致電 / 预约请致电), and so does the footer's Walnut link (`cta.message`; the full label would repeat
   the brand column's button, which `launch.spec.ts` forbids). The Contact section heading "Call to book"
-  (`contact.callTitle`) is a heading, not a button, and stays. Booking buttons are the header's navy (#1F3563, white
-  text, 12.0:1) everywhere; inside dark sections (heroes, footer) they add a cream outline (11.4:1 against the navy).
+  (`contact.callTitle`) is a heading, not a button, and stays. Booking button colours (owner, 2026-12-02): yellow on dark, navy on
+  light. In dark-navy sections (the heroes, the footer) the butter fill #FCEBA8 with navy text (10.06:1); in the header and
+  on light sections navy #1F3563 with white text (12.02:1). No outlines.
 - Mobile sticky bar: "Book: call (626) 282-5388" plus Locations (since the new navigation went live, 2026-12-01; it was Book/Message).
   It stays hidden while the hero's call button is on screen and slides in once it is not (PR `polish/phone-call-actions`,
   2026-12-02; inline script in `SiteFooter.astro` arms it with `.c-sn-bar--armed`, `site.css`): without JavaScript or
