@@ -35,6 +35,10 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
    targets and the star dots kept off the text (review copy 2026-12-01, N-30; live since the owner approved it). */
 .c-rf{padding-top:var(--space-8);background-image:radial-gradient(circle at calc(100% - 40px) 26px,#fceba8e6 0 2px,#0000 3px),radial-gradient(circle at calc(100% - 78px) 14px,#fceba8b3 0 1.5px,#0000 2.5px)!important}
 .c-rf-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-6) var(--space-4);align-items:start}
+/* Desktop: a wider brand column and a little less button padding so the call-to-book button fits on one line in
+   every language at 1280px (the Chinese label wrapped its number onto a second line). Narrower desktops may still
+   wrap it, keeping the number together. */
+@media (min-width:1024px){.c-rf-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1.15fr) minmax(0,.925fr) minmax(0,.925fr)}.c-rf-brand .ui-btn{padding-left:16px;padding-right:16px;gap:8px}}
 .c-rf h2.c-rf-h{margin:0 0 var(--space-2);font-family:var(--font-en-heading);font-weight:var(--w-label);font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--butter)}
 .c-rf :lang(zh) h2.c-rf-h,.c-rf h2.c-rf-h:lang(zh){font-family:var(--font-zh-heading);font-weight:var(--w-zh-label);font-size:15px;letter-spacing:.1em;text-transform:none}
 .c-rf .ui-brand--footer{font-size:21px;margin:0}
@@ -136,3 +140,7 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
 .c-sn-sheet .c-sn-solo{min-height:56px;font-family:var(--font-en-heading);font-weight:var(--w-head);font-size:20px;border-top:var(--border-hairline) solid var(--border);border-radius:0}
 .c-sn-sheet>:first-child{border-top:0}
 .c-sn-sheet a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
+
+/* Booking button colours (owner, 2026-12-02): yellow on dark, navy on light. In dark sections (.c-night heroes and
+   the footer) Concept C's butter fill with navy text (10.06:1; the yellow fill is also 10.06:1 against the navy background);
+   in the header and on light sections the navy fill with white text (12.02:1). */
