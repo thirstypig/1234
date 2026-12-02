@@ -20,6 +20,31 @@ test('concept homepage keeps its old URL and still loads the review script and g
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
 });
 
+// Staging hiding (2026-12-02): every kind of review page is noindex, nofollow and behind the gate,
+// including the pages copied from design/ (scripts/review-harden.mjs; scripts/review-dist-check.mjs checks all of them).
+for (const path of [
+  '/en/',
+  '/zh-hant/about/',
+  '/en/questions/',
+  '/concepts/',
+  '/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html',
+  '/concepts/C-picture-book/ConceptC-PictureBook-homepage-zh-Hant.html',
+  '/concepts/C-picture-book/preview/Hero%20block/preview.html',
+  '/concepts/A-friendly-notebook/project/components/Footer/preview.html',
+  '/concepts/legacy-images/',
+  '/_review/comments.html',
+  '/_review/seo-plan.html',
+  '/404.html',
+]) {
+  test(`${decodeURI(path)} is noindex, nofollow and gated`, async ({ page }) => {
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [] } }));
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  });
+}
+
 test('concept gallery is served under /concepts/ and its links work', async ({ page, request }) => {
   const res = await page.goto('/concepts/');
   expect(res?.status()).toBe(200);
@@ -180,7 +205,7 @@ test('the feedback log is gated and lists every comment, open first, addressed w
   await expect(rows.nth(2)).toContainText('Fixed the spelling.');
   await expect(rows.nth(2)).toContainText('Nov 2, 2026');
   await expect(page.locator('body')).not.toContainText('Usually 7.');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(results.violations).toEqual([]);
 });
@@ -206,7 +231,7 @@ test('the SEO plan page is gated, lists every guide in date order, passes axe, f
   await expect(links.first()).toHaveAttribute('href', `/en/guides/${guides[0].slug}/`);
   await expect(links.last()).toHaveAttribute('href', `/en/guides/${guides.at(-1).slug}/`);
   await expect(page.locator('body')).not.toContainText('Elaine');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(results.violations).toEqual([]);
   await page.setViewportSize({ width: 390, height: 844 });

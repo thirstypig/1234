@@ -4,6 +4,7 @@ import '../styles/site.css';
 import Analytics from '../components/Analytics.astro';
 import { LOCALES, HTML_LANG, pathFor } from '../i18n/locales';
 import { makeT } from '../i18n/t';
+import { REVIEW } from '../lib/site-mode';
 const blocks = LOCALES.map((lang) => ({ lang, t: makeT(lang) }));
 ---
 <!doctype html>
@@ -11,7 +12,9 @@ const blocks = LOCALES.map((lang) => ({ lang, t: makeT(lang) }));
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
+    {/* Live: noindex (the only robots tag draft-guard allows). Review copy: noindex, nofollow and the review gate. */}
+    <meta name="robots" content={REVIEW ? 'noindex, nofollow' : 'noindex'} />
+    {REVIEW && <script type="module" src="/_review/gate-only.js" is:inline></script>}
     <title>{blocks.map((b) => b.t('notFound.title')).join(' · ')} | 1234 Ortho-K Vision Care</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

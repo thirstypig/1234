@@ -8,7 +8,7 @@
 #
 #   SITE_MODE=review — the practice's review copy, https://1234.pasadenaworks.com
 #   (thirstypig/1234-review builds this from main):
-#     /                          Astro site behind the password gate, with feedback sidebar + pins, noindex
+#     /                          Astro site behind the password gate, with feedback sidebar + pins, noindex, nofollow
 #     /concepts/<X>/...          the five concepts, at the same URLs the client already has
 #     /concepts/                 the concept gallery (links made root-relative in this copy only)
 #     /concepts/legacy-images/   legacy image catalog
@@ -43,5 +43,11 @@ mkdir -p dist/concepts/legacy-images/img
 cp design/legacy-catalog/index.html dist/concepts/legacy-images/
 cp assets/legacy/site/* dist/concepts/legacy-images/img/   # cleared images only
 cp design/concepts/CNAME dist/CNAME
-# Last: stamp every /_review/*.js URL and import with ?v=<short sha> so a deploy is never served stale scripts.
+# The pages copied from design/ get noindex, nofollow and the review gate (in dist/ only).
+node scripts/review-harden.mjs dist/concepts
+# Stamp every /_review/*.js URL and import with ?v=<short sha> so a deploy is never served stale scripts
+# (after harden, so the gate scripts it adds are stamped too).
 node scripts/review/stamp.mjs dist
+# Last: every review page is checked for noindex, nofollow and the gate; the build fails if any page could be
+# indexed or opened without the password.
+node scripts/review-dist-check.mjs dist
