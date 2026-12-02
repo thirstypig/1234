@@ -94,3 +94,20 @@ const current = (href: string) => (href === here ? 'page' : undefined);
   <a class="ui-btn ui-btn--primary" href={book.href} data-cta="book"><Icon name="phone" /><span>{book.short}</span></a>
   <a class="ui-btn ui-btn--secondary" href={`${pathFor(lang, 'contact')}#locations`} data-cta="locations"><Icon name="map" /><span>{w.locationsBtn}</span></a>
 </div>
+<script is:inline>
+// Phones: the header phone and the hero's call button are already on the first screen, so the sticky bar waits
+// until the hero's call button is out of view (2026-12-02). It only hides once this script has run and armed it
+// (.c-sn-bar--armed): without JavaScript, or on pages with no hero call button, the bar shows as before.
+(() => {
+  const bar = document.querySelector('[data-sticky-bar]');
+  const cta = document.querySelector('.ui-hero [data-cta="book"]');
+  if (!bar || !cta || !('IntersectionObserver' in window)) return;
+  bar.classList.add('c-sn-bar--armed');
+  // The bar shows whenever the hero's button is off screen: below the first screen (some phones) or scrolled past.
+  // The slide is switched on after the first answer, so nothing moves while the page loads.
+  new IntersectionObserver(([e]) => {
+    bar.classList.toggle('c-sn-bar--shown', !e.isIntersecting);
+    if (!bar.classList.contains('c-sn-bar--ready')) requestAnimationFrame(() => bar.classList.add('c-sn-bar--ready'));
+  }).observe(cta);
+})();
+</script>
