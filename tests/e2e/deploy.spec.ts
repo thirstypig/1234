@@ -46,6 +46,53 @@ test('site root redirects to /en/ and is gated', async ({ page }) => {
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
 });
 
+test('the gate says it is a courtesy screen, rejects a wrong password, and remembers an unlock', async ({ page }) => {
+  await page.goto('/en/');
+  await expect(page.locator('#review-gate-note')).toHaveText(/courtesy.*out of search engines.*not security/);
+  await page.fill('#review-gate-input', 'not the password');
+  await page.click('#review-gate-submit');
+  await expect(page.locator('#review-gate-error')).toBeVisible();
+  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('1234-review-unlocked'))).toBeNull();
+  // Only the SHA-256 of the passphrase ships; the script holds no plain password constant.
+  const gate = await (await page.request.get('/_review/gate.js')).text();
+  expect(gate).toMatch(/PASSPHRASE_SHA256 = '[0-9a-f]{64}'/);
+  expect(gate).not.toMatch(/PASSPHRASE = /);
+});
+
+// 2026-12-02: Pages caches /_review/*.js for 10 minutes, so every review script URL and inner import carries
+// ?v=<short commit sha> (scripts/review/stamp.mjs, run by assemble.sh in review mode).
+test('every review script URL and inner import carries ?v=', async ({ page, request }) => {
+  const pages = ['/en/about/', '/_review/comments.html', '/_review/seo-plan.html',
+    '/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html', '/concepts/legacy-images/'];
+  const refs = /["'](\/_review\/[\w.-]+\.js)(\?v=[0-9a-z]+)?["']/g;
+  let version = '';
+  for (const p of pages) {
+    const html = await (await request.get(p)).text();
+    const found = [...html.matchAll(refs)];
+    expect(found.length, p).toBeGreaterThan(0);
+    for (const m of found) {
+      expect(m[2], `${p}: ${m[1]}`).toBeTruthy();
+      version ||= m[2];
+      expect(m[2], `${p}: one stamp for every file`).toBe(version);
+    }
+  }
+  for (const f of ['site-review.js', 'comments-log.js', 'inject.js', 'gate-only.js']) {
+    const js = await (await request.get(`/_review/${f}${version}`)).text();
+    const imports = [...js.matchAll(/\bfrom\s*["']([^"']+)["']/g)].map((m) => m[1]);
+    expect(imports.length, f).toBeGreaterThan(0);
+    for (const i of imports) expect(i, `${f} imports ${i}`).toBe(`${i.split('?')[0]}${version}`);
+  }
+  // In the browser, every /_review/ script request (inner imports included) is stamped.
+  const requested: string[] = [];
+  page.on('request', (r) => { if (new URL(r.url()).pathname.startsWith('/_review/') && r.url().includes('.js')) requested.push(r.url()); });
+  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [] } }));
+  await page.goto('/en/about/');
+  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await expect.poll(() => requested.length).toBeGreaterThanOrEqual(5);
+  for (const u of requested) expect(u).toContain(version);
+});
+
 test('patient photos are not published', async ({ request }) => {
   const res = await request.get('/concepts/legacy-images/img/1234orthok-com-016.jpg');
   expect(res.status()).toBe(404);
@@ -971,6 +1018,49 @@ test.describe('review footer and Review tab', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
       const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+
+  // 2026-12-02: the open Feedback sidebar used to cover the Review tab. Now the tab moves to the sidebar's edge,
+  // and opening either panel closes the other, so a reviewer can switch directly in both directions.
+  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
+    test(`at ${w}px both tabs stay reachable: Feedback open → Review, and Review open → Feedback`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/en/about/');
+      const sidebar = page.locator('#review-sidebar');
+      const panel = page.locator('#review-tab-panel');
+      const tab = page.locator('#review-tab');
+      const feedback = page.locator('#review-sidebar-toggle');
+      const topAt = (sel: string) => page.locator(sel).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return !!hit && (hit === el || el.contains(hit));
+      });
+
+      await feedback.click();
+      await expect(sidebar).toBeVisible();
+      await expect(tab).toBeVisible();
+      expect(await topAt('#review-tab')).toBe(true);
+      const t = (await tab.boundingBox())!;
+      const s = (await sidebar.boundingBox())!;
+      expect(t.x).toBeGreaterThanOrEqual(0);
+      expect(t.x + t.width).toBeLessThanOrEqual(s.x + 1);
+
+      await tab.click();
+      await expect(panel).toBeVisible();
+      await expect(sidebar).toBeHidden();
+      await expect(feedback).toBeVisible();
+      expect(await topAt('#review-sidebar-toggle')).toBe(true);
+
+      await feedback.click();
+      await expect(sidebar).toBeVisible();
+      await expect(panel).toBeHidden();
+      expect(await topAt('#review-tab')).toBe(true);
+
+      await tab.click();
+      await expect(panel).toBeVisible();
+      await expect(sidebar).toBeHidden();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     });
   }
 

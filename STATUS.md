@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -47,6 +47,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 - Eye care guides (PR #57, `review/parent-guides`; review copy only, live site unchanged: the review copy has its own Chinese font subset): 24 guides drafted, two a month from January 5 to December 21, 2027, eight per track (Ortho-K, Children's vision, Family eye health), each in English, Traditional and Simplified Chinese, at `/<lang>/guides/<slug>/`, listed on `/<lang>/guides/` by track in planned-date order, each marked "Draft · not published yet · up for review" with its planned date and "to confirm" highlights. Questions for Dr. Woo: Q27–Q29, Q30–Q40, Q50–Q57, Q70–Q79 (Q58 and Q72 merged into Q38). The green Review and purple Feedback tabs are larger (karmart size). The production deploy fails if any guide, index or the review font leaks. Copy and SEO pass (2026-12-01, PR `review/copy-ready-seo`): every draft page and guide reads as final public copy, with notes for Dr. Woo moved to each page's check line; search-first Google titles and descriptions; links from the nine draft pages to related live pages.
 
+- Review copy upkeep (2026-12-02, PR `review/gate-cache-tabs`; live site unchanged): same staging password, but the repo now keeps only its hash and the gate says it is a courtesy screen to keep drafts out of search, not security; review scripts carry a `?v=<commit>` stamp so reviewers always get the latest after a deploy; the green Review tab moves beside the open Feedback sidebar so both tabs stay reachable.
 - SEO plan page for Dr. Woo on the review copy (PR `review/seo-plan-page`): "SEO plan and next steps" at `/_review/seo-plan.html`, first in the Review tab: what's live, the content gaps, why eye care guides, the four phases, the 2027 guide calendar (generated from the drafts file), and what we need from Dr. Woo. The questions page no longer names Elaine.
 
 - Pictures on the review copy's draft pages and guides (2026-12-01): Dr. Woo's portrait beside every guide's review line; the practice's poster drawings, aftercare flyer, exam-room, team and front-desk photos where they fit; and 20 new drawings in the poster's style, marked "Proposed drawing" for Dr. Woo to approve. None of it is on the live site.
