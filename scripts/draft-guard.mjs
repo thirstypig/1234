@@ -14,6 +14,9 @@
 // And the review overlay (2026-12-01): any file under _review/ (assemble.sh deletes it from the live build) and
 // any link to the feedback log (/_review/comments.html) or its Worker listing (/comments/all), and any link to the
 // SEO plan page for Dr. Woo (/_review/seo-plan.html).
+// And the review copy's navigation and glossary (2026-12-01, N-30/N-31): the redesigned header/footer markup
+// (data-review-nav), the "Eye care terms" page (/<lang>/eye-care-terms/, its links and sitemap entries) and the
+// term pop-ups' script (glossary-client, data-glossary, c-term-pop).
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -27,6 +30,8 @@ const VIPOK = /vipok\.com/i;
 const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const SEO_PLAN = /_review\/seo-plan/;
+const REVIEW_NAV = /data-review-nav|glossary-client|data-glossary|c-term-pop/;
+const GLOSSARY_SLUG = 'eye-care-terms';
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
 // The eye care guides (2026-12-01): the index /<lang>/guides/ and every guide under it, in all three languages.
@@ -85,6 +90,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
   const draft = pagePatterns([...slugs, QUESTIONS_SLUG, GUIDES_SLUG]);
   // The guides' Chinese versions (/zh-hant/guides/…, /zh-hans/guides/…); no other draft has one.
   const zhGuides = pagePatterns([GUIDES_SLUG], '(?:zh-hant|zh-hans)');
+  const glossary = pagePatterns([GLOSSARY_SLUG], '(?:en|zh-hant|zh-hans)');
   const proposal = pagePatterns(proposals.slugs);
   const strings = proposals.strings.map((s) => ({ s, forms: htmlForms(s) }));
   const leaks = [];
@@ -94,6 +100,14 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     const isSitemap = /(^|\/)sitemap[^/]*\.xml$/.test(rel);
     if (isHtml && (draft.page.test(rel) || zhGuides.page.test(rel))) {
       leaks.push(`${rel}: draft page`);
+      continue;
+    }
+    if (isHtml && glossary.page.test(rel)) {
+      leaks.push(`${rel}: glossary page`);
+      continue;
+    }
+    if (REVIEW_NAV.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: review navigation or glossary script`);
       continue;
     }
     if (isHtml && proposal.page.test(rel)) {
@@ -125,6 +139,9 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
     if (SEO_PLAN.test(text)) leaks.push(`${rel}: SEO plan link`);
+    if (REVIEW_NAV.test(text)) leaks.push(`${rel}: review navigation or glossary`);
+    if (isHtml && glossary.link.test(text)) leaks.push(`${rel}: link to the glossary`);
+    if (isSitemap && glossary.sitemap.test(text)) leaks.push(`${rel}: glossary URL in sitemap`);
     if (isHtml && (draft.link.test(text) || zhGuides.link.test(text))) leaks.push(`${rel}: link to a draft page`);
     if (isSitemap && (draft.sitemap.test(text) || zhGuides.sitemap.test(text))) leaks.push(`${rel}: draft URL in sitemap`);
     if (isHtml && proposal.link.test(text)) leaks.push(`${rel}: link to a proposal page`);

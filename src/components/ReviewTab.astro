@@ -14,7 +14,7 @@ const items = reviewTabItems(REVIEW);
 // sidebar (9999) and the gate.
 const CSS = `
 .c-rt-tab{position:fixed;right:env(safe-area-inset-right,0px);bottom:calc(50% + 120px);z-index:9997;writing-mode:vertical-rl;transform:rotate(180deg);padding:26px 15px;min-width:44px;background:#1F5C4A;color:#fff;border:0;border-radius:0 12px 12px 0;font:700 19px/1 sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}
-@media (max-width:640px){.c-rt-tab{padding:16px 9px;font-size:15px;border-radius:0 10px 10px 0}}
+@media (max-width:640px){.c-rt-tab{padding:12px 6px;font-size:12px;border-radius:0 8px 8px 0;min-width:26px}}
 .c-rt-tab:hover{background:#174A3B}
 .c-rt-tab:focus-visible{outline:3px solid #1F3563;outline-offset:2px}
 .c-rt-tab[aria-expanded="true"]{background:#174A3B}
@@ -53,6 +53,7 @@ const CSS = `
         <li data-rt-item="questions"><a href={items.questions.href}>{items.questions.label}</a><span class="c-rt-count" data-review-tab-count data-ids={JSON.stringify(items.questions.ids)} hidden></span></li>
         <li data-rt-item="logos"><a href={items.logos.href}>{items.logos.label}</a></li>
         <li data-rt-item="home"><a href={items.home.href}>{items.home.label}</a><span class="c-rt-note">{items.home.note}</span></li>
+        <li data-rt-item="terms"><a href={items.terms.href}>{items.terms.label}</a><span class="c-rt-note">{items.terms.note}</span></li>
         {items.guides && <li data-rt-item="guides"><a href={items.guides.href}>{items.guides.label}</a><span class="c-rt-note">{items.guides.note}</span></li>}
         <li data-rt-item="pages">
           <details>

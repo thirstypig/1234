@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 import en from '../../src/content/copy/en.json' with { type: 'json' };
+import NAV from '../../src/content/review/nav.json' with { type: 'json' };
+import GLOSSARY_DATA from '../../src/content/review/glossary.json' with { type: 'json' };
 import zhHant from '../../src/content/copy/zh-hant.json' with { type: 'json' };
 import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
@@ -262,8 +264,10 @@ test.describe('draft pages', () => {
     await expect(page.locator('#review-sidebar-toggle')).toBeVisible();
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://1234.pasadenaworks.com/en/faq/');
-    // The FAQ link is current; no live page is.
-    await expect(page.locator('.ui-nav a[aria-current="page"]')).toHaveText(['FAQ']);
+    // The FAQ ("Parent questions", in the Learn menu) is current; no live page is.
+    await expect(page.locator('.c-rn-nav a[aria-current="page"]')).toHaveCount(1);
+    await expect(page.locator('.c-rn-nav a[aria-current="page"]')).toHaveAttribute('href', '/en/faq/');
+    await expect(page.locator('[data-rn-group="learn"]')).toHaveAttribute('data-current', '');
   });
 
   test('/en/questions/ has one h1, unique ids, every page with its Google title, and passes axe', async ({ page }) => {
@@ -282,17 +286,56 @@ test.describe('draft pages', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 
-  test('the review copy\'s English footer links the parent drafts and location pages; the header adds only FAQ', async ({ page }) => {
+  test('the review copy\'s English menus and footer hold the draft pages, guides and glossary in five groups', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('.ui-nav a[href="/en/faq/"]')).toHaveText('FAQ');
-    const parents = page.locator('footer.ui-footer [data-rf-col="parents"] a');
-    await expect(parents).toHaveText([...PARENT_DRAFT_TITLES, 'Eye care guides', en.oldPages['eye-exams'].title, en.oldPages['eye-surface'].title]);
-    await expect(page.locator(`footer.ui-footer [data-rf-col="parents"] a[href="${GUIDES_PATH}"]`)).toHaveText('Eye care guides');
-    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(2);
+    const groups = page.locator('.c-rn-nav > [data-rn-group]');
+    await expect(groups).toHaveCount(5);
+    await expect(page.locator('.c-rn-nav > [data-rn-group] > button')).toHaveText(['Ortho-K', 'Eye care', 'Learn', 'About us', 'Locations']);
+    const items = (g) => page.locator(`[data-rn-group="${g}"] .c-rn-drop a`);
+    expect(await items('orthoK').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/en/ortho-k/', '/en/ortho-k-vs-options/', '/en/first-visit/', '/en/cost-insurance/', '/en/lens-care/']);
+    expect(await items('learn').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/en/faq/', GUIDES_PATH, '/en/eye-care-terms/']);
+    expect(await items('locations').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(['/en/alhambra/', '/en/walnut/', '/en/contact/']);
+    const care = page.locator('footer.ui-footer [data-rf-col="care"] a');
+    await expect(care).toHaveCount(8);
+    const learn = page.locator('footer.ui-footer [data-rf-col="learn"] a:not([data-vipok])');
+    await expect(learn).toHaveText(['Parent questions', 'Eye care guides', 'Eye care terms', 'Dr. Woo', 'Stories', 'Community']);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toHaveText(en.locations.alhambra.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toHaveText(en.locations.walnut.name);
-    // Dr. Woo's draft page and the questions page are not in the footer (the Review tab lists them).
-    await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
+    await expect(page.locator('footer.ui-footer [data-rf-col="visit"] a[href^="https://www.google.com/maps/dir/"]')).toHaveCount(2);
+    // Dr. Woo's draft page and the questions page are not in the menus or footer (the Review tab lists them).
+    await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"], .c-rn-nav a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
+  });
+
+  test('the header menus open and close with the keyboard, one at a time, and Escape returns focus', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/en/');
+    const eye = page.locator('[data-rn-group="eyeCare"] > button');
+    const learn = page.locator('[data-rn-group="learn"] > button');
+    await eye.focus();
+    await page.keyboard.press('Enter');
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#rn-en-eyeCare')).toBeVisible();
+    await learn.click();
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    await expect(learn).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(learn).toHaveAttribute('aria-expanded', 'false');
+    await expect(learn).toBeFocused();
+    await expect(page.locator('#rn-en-learn')).toBeHidden();
+  });
+
+  test('the main button says Book and dials; Contact has no button that links to itself', async ({ page }) => {
+    for (const path of ['/en/', '/en/contact/', '/zh-hant/contact/']) {
+      await page.goto(path);
+      const lang = path.split('/')[1];
+      const label = { en: 'Book: call (626) 282-5388', 'zh-hant': '預約請致電 (626) 282-5388' }[lang];
+      await expect(page.locator('header [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+      await expect(page.locator('header [data-cta="book"] .c-rn-num')).toHaveText(label);
+      const books = page.locator('main [data-cta="book"]');
+      for (const b of await books.all()) await expect(b).toHaveAttribute('href', 'tel:+16262825388');
+      if (path.endsWith('contact/')) await expect(page.locator(`main a[href="/${lang}/contact/#call"], main a[href="/${lang}/contact/"], main a[href="#call"]`)).toHaveCount(0);
+      await expect(page.locator('main [data-cta="message"]')).toHaveCount(0);
+    }
   });
 
   test('the review copy\'s Chinese pages show no draft links outside the Review tab', async ({ page }) => {
@@ -636,8 +679,8 @@ test.describe('review-copy proposals', () => {
     await expect(hero.locator('p.ui-lead')).toHaveText(PROPOSALS.hero.lead);
     await expect(page.locator('main h2').first()).toHaveText(PROPOSALS.hero.introTitle);
     await expect(page.locator('main')).toContainText(PROPOSALS.hero.introLead);
-    // Buttons and trust line stay as live.
-    await expect(hero.locator('[data-cta="book"]')).toHaveText(en.cta.book);
+    // The review copy's one call-to-book button (N-30); the trust line stays as live.
+    await expect(hero.locator('[data-cta="book"]')).toHaveText('Book: call (626) 282-5388');
     // The proposed hero's trust chip is the name only: no "30 years" anywhere in the hero (N-27).
     await expect(hero.locator('.c-trust-chip')).toHaveText(en.home.trust);
     expect(await hero.innerText()).not.toMatch(/30 years/i);
@@ -742,30 +785,31 @@ test.describe('review footer and Review tab', () => {
     });
   });
 
-  for (const [path, copy] of [['/en/about/', en], ['/zh-hant/about/', zhHant], ['/zh-hans/about/', zhHans]] as const) {
-    test(`${path} footer: four columns by purpose, the legal row, no "Learn more", Walnut without hours`, async ({ page }) => {
+  for (const [path, copy, lang] of [['/en/about/', en, 'en'], ['/zh-hant/about/', zhHant, 'zh-hant'], ['/zh-hans/about/', zhHans, 'zh-hans']] as const) {
+    test(`${path} footer: brand, locations, two link columns, the legal row; Walnut without hours`, async ({ page }) => {
+      const w = NAV[lang];
       await page.goto(path);
       const f = page.locator('footer.ui-footer');
       await expect(f).toHaveCount(1);
       await expect(f.locator('[data-rf-col]')).toHaveCount(4);
-      await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
-      await expect(f.locator('h3', { hasText: 'Learn more' })).toHaveCount(0);
+      await expect(f.locator('h2')).toHaveText([w.groups.locations, w.careCol, w.learnCol]);
       await expect(page.locator('text=Learn more')).toHaveCount(0);
       const brand = f.locator('[data-rf-col="brand"]');
       await expect(brand).toContainText(copy.site.name);
       await expect(brand).toContainText(copy.site.nameZh);
-      await expect(brand.locator('a[href="tel:18009918881"]')).toHaveCount(1);
-      await expect(brand.locator('a[href="tel:16262825388"]')).toHaveCount(1);
-      await expect(brand.locator('[data-cta="book"]')).toHaveText(copy.cta.book);
-      await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', `${path.replace('about/', '')}contact/#call`);
+      await expect(brand.locator('a[href="tel:+18009918881"]')).toContainText(w.phoneTollFree);
+      await expect(brand.locator('a[href="tel:+16262825388"]').first()).toContainText(w.phoneMain);
+      await expect(brand.locator('[data-cta="book"]')).toHaveText(w.cta);
+      await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
       await expect(brand.locator('.ui-lang a')).toHaveCount(3);
+      await expect(brand.locator('.c-rf-label')).toHaveCount(0);
       const visit = f.locator('[data-rf-col="visit"]');
       await expect(f.locator('[data-hours]')).toHaveCount(1);
       await expect(visit.locator('.c-rf-place').nth(0).locator('[data-hours]')).toContainText(copy.locations.alhambra.hoursSat);
       await expect(visit.locator('.c-rf-place').nth(1).locator('[data-hours]')).toHaveCount(0);
       await expect(visit.locator('.c-rf-place').nth(1).locator('a[href="tel:+16262825388"]')).toHaveText(copy.cta.message);
-      const practice = f.locator('[data-rf-col="practice"] a:not([data-vipok])');
-      await expect(practice).toHaveText([copy.nav.about, copy.nav['ortho-k'], copy.nav.testimonials, copy.nav.community]);
+      const learn = f.locator('[data-rf-col="learn"] a:not([data-vipok])');
+      await expect(learn.filter({ hasText: w.items.drWoo })).toHaveAttribute('href', `/${lang}/about/`);
       const vipok = f.locator('a[data-vipok]');
       await expect(vipok).toHaveAttribute('href', 'https://www.vipok.com');
       await expect(vipok).toHaveAttribute('rel', /noopener/);
@@ -775,29 +819,40 @@ test.describe('review footer and Review tab', () => {
     });
   }
 
-  test('the Chinese footer lists the Chinese guides index and the live parent pages, no English draft links', async ({ page }) => {
-    for (const [path, copy, guides] of [['/zh-hant/', zhHant, '護眼指南'], ['/zh-hans/', zhHans, '护眼指南']] as const) {
-      await page.goto(path);
-      const lang = path.slice(1, -1);
-      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a')).toHaveText([guides, copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
-      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').first()).toHaveAttribute('href', `/${lang}/guides/`);
-      await expect(page.locator('footer.ui-footer [data-rf-col="parents"] a').nth(1)).toHaveAttribute('href', `/${lang}/ortho-k/eye-exams/`);
-      for (const h of [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH]) await expect(page.locator(`footer a[href="${h}"]`)).toHaveCount(0);
+  test('the Chinese menus and footer hold the Chinese guides and glossary and the live pages, no English draft links', async ({ page }) => {
+    for (const lang of ['zh-hant', 'zh-hans'] as const) {
+      const w = NAV[lang];
+      await page.goto(`/${lang}/`);
+      await expect(page.locator('.c-rn-nav > [data-rn-group]')).toHaveCount(5);
+      // Ortho-K and Locations have one live page each in Chinese, so they are plain links.
+      await expect(page.locator('.c-rn-nav > a[data-rn-group="orthoK"]')).toHaveAttribute('href', `/${lang}/ortho-k/`);
+      await expect(page.locator('.c-rn-nav > a[data-rn-group="locations"]')).toHaveAttribute('href', `/${lang}/contact/`);
+      expect(await page.locator('[data-rn-group="learn"] .c-rn-drop a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual([`/${lang}/guides/`, `/${lang}/eye-care-terms/`]);
+      await expect(page.locator('footer.ui-footer [data-rf-col="learn"] a:not([data-vipok])')).toHaveText([w.items.guides, w.items.terms, w.items.drWoo, w.items.stories, w.items.community]);
+      for (const h of [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH]) await expect(page.locator(`header a[href="${h}"], footer a[href="${h}"]`)).toHaveCount(0);
       await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a')).toHaveCount(0);
     }
   });
 
-  test('the mobile Menu sheet shows Home, the main pages and FAQ only', async ({ page }) => {
+  test('the phone menu shows the five groups as sections that open in place', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/en/');
-    await page.click('[data-ui-menu]');
-    await expect(page.locator('.ui-sheet-links a')).toHaveText([en.nav.home, en.nav.about, en.nav['ortho-k'], en.nav.testimonials, en.nav.contact, 'FAQ']);
-    await expect(page.locator('.ui-sheet-links')).toHaveCount(1);
-    for (const h of [...DRAFTS.pages.filter((p) => p.slug !== 'faq').map((p) => draftPath(p.slug)), QUESTIONS_PATH, `/en/${PROPOSALS.logos.slug}/`]) {
-      await expect(page.locator(`.ui-sheet a[href="${h}"]`)).toHaveCount(0);
-    }
-    await page.goto('/zh-hant/');
-    await expect(page.locator('.ui-sheet-links a')).toHaveCount(5);
+    await expect(page.locator('header [data-cta="book"]')).toBeHidden();
+    await page.click('[data-rn-menu]');
+    await expect(page.locator('[data-rn-menu]')).toHaveAttribute('aria-expanded', 'true');
+    const sections = page.locator('.c-rn-sheet details summary');
+    await expect(sections).toHaveText(['Ortho-K', 'Eye care', 'Learn', 'About us', 'Locations']);
+    await sections.nth(2).click();
+    await expect(page.locator('.c-rn-sheet details').nth(2).locator('a')).toHaveText(['Parent questions', 'Eye care guides', 'Eye care terms']);
+    for (const h of [QUESTIONS_PATH, `/en/${PROPOSALS.logos.slug}/`, draftPath('dr-woo')]) await expect(page.locator(`.c-rn-sheet a[href="${h}"]`)).toHaveCount(0);
+    for (const s of await sections.all()) expect((await s.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-rn-menu]')).toHaveAttribute('aria-expanded', 'false');
+    // The sticky bar: one call-to-book button plus Locations.
+    const bar = page.locator('[data-sticky-bar]');
+    await expect(bar.locator('a')).toHaveCount(2);
+    await expect(bar.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(bar.locator('[data-cta="locations"]')).toHaveAttribute('href', '/en/contact/#locations');
   });
 
   test('the Review tab opens and closes from the keyboard and lists what Dr. Woo has to review', async ({ page }) => {
@@ -869,15 +924,15 @@ test.describe('review footer and Review tab', () => {
         a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
       expect(overlap(review!, feedback!)).toBe(false);
       expect(review!.y + review!.height).toBeLessThan(feedback!.y);
-      // Both tabs at the karmart size: 19px bold (15px at ≤640px), and still clear with the longest Feedback label.
+      // Both tabs at the karmart size: 19px bold; on phones (≤640px) a slim 12px tab that covers less text (UX review D9).
       for (const sel of ['#review-tab', '#review-sidebar-toggle']) {
         const st = await page.locator(sel).evaluate((e) => { const c = getComputedStyle(e); return { size: c.fontSize, weight: c.fontWeight }; });
-        expect(st, sel).toEqual({ size: w <= 640 ? '15px' : '19px', weight: '700' });
+        expect(st, sel).toEqual({ size: w <= 640 ? '12px' : '19px', weight: '700' });
       }
       await page.locator('#review-sidebar-toggle').evaluate((e) => { e.textContent = 'Feedback (99)'; });
       const longest = await page.locator('#review-sidebar-toggle').boundingBox();
       expect(review!.y + review!.height).toBeLessThan(longest!.y);
-      expect(longest!.width).toBeGreaterThanOrEqual(w <= 640 ? 32 : 44);
+      expect(longest!.width).toBeGreaterThanOrEqual(w <= 640 ? 24 : 44);
       if (w < 768) {
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
         expect(overlap(longest!, bar!)).toBe(false);
@@ -1013,5 +1068,80 @@ test.describe('proposed simpler wording', () => {
     await expect(page.locator('main')).toContainText((PROPOSALS.copy as Record<string, string>)['about.bio1']);
     await expect(page.locator('main')).toContainText(en.about.bio2);
     await expect(page.locator('[data-proposed]')).toHaveCount(3);
+  });
+});
+
+// The review copy's "Eye care terms" glossary and term pop-ups (2026-12-01, N-31; src/lib/glossary.ts,
+// src/features/glossary/). The live build has neither (scripts/draft-guard.mjs, launch.spec.ts).
+test.describe('glossary and term pop-ups', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
+  });
+
+  for (const [lang, title] of [['en', 'Eye care terms'], ['zh-hant', '護眼名詞解釋'], ['zh-hans', '护眼名词解释']] as const) {
+    test(`/${lang}/eye-care-terms/ lists every term with an anchor, no notes, passes axe and fits 390px`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/${lang}/eye-care-terms/`);
+      await expect(page.locator('h1')).toHaveText(title);
+      await expect(page.locator('[data-term-entry]')).toHaveCount(GLOSSARY_DATA.terms.length);
+      await expect(page.locator('#glaucoma dt')).toBeVisible();
+      for (const t of GLOSSARY_DATA.terms.filter((x) => x.note)) expect(await page.locator('main').innerText()).not.toContain(t.note!.slice(0, 40));
+      await expect(page.locator('main .c-term')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+
+  test('terms are underlined once per page, never in headings, links or patient reviews', async ({ page }) => {
+    await page.goto('/en/ortho-k/eye-exams/');
+    const terms = page.locator('main .c-term');
+    expect(await terms.count()).toBeGreaterThan(0);
+    const ids = await terms.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.term));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(await page.locator('h1 .c-term, h2 .c-term, h3 .c-term, a .c-term, nav .c-term, footer .c-term').count()).toBe(0);
+    await page.goto('/en/testimonials/');
+    expect(await page.locator('.c-review .c-term, blockquote .c-term').count()).toBe(0);
+    await page.goto('/zh-hant/ortho-k/');
+    // 角膜 (cornea) never fires inside 角膜塑型 (Ortho-K).
+    for (const t of await page.locator('main .c-term').allTextContents()) expect(t).not.toMatch(/^角膜塑型/);
+  });
+
+  test('a term opens a definition with a link to the glossary, by keyboard and by tap; Escape closes it', async ({ page }) => {
+    await page.goto('/en/ortho-k/eye-exams/');
+    const term = page.locator('main .c-term').first();
+    await term.scrollIntoViewIfNeeded();
+    await term.focus();
+    await page.keyboard.press('Enter');
+    const pop = page.locator('.c-term-pop');
+    await expect(pop).toBeVisible();
+    await expect(term).toHaveAttribute('aria-expanded', 'true');
+    const id = await term.getAttribute('data-term');
+    await expect(pop.locator('a')).toHaveAttribute('href', `/en/eye-care-terms/#${id}`);
+    await expect(pop.locator('.c-term-pop-text')).toHaveText(GLOSSARY_DATA.terms.find((t) => t.id === id)!.en.short);
+    await page.keyboard.press('Escape');
+    await expect(pop).toBeHidden();
+    await expect(term).toBeFocused();
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+
+  test('on a phone a tap opens the definition, it fits the screen, and a second tap outside closes it', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await ctx.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    const page = await ctx.newPage();
+    await page.goto('/zh-hant/ortho-k/eye-exams/');
+    const term = page.locator('main .c-term').first();
+    await term.scrollIntoViewIfNeeded();
+    await term.tap();
+    const pop = page.locator('.c-term-pop');
+    await expect(pop).toBeVisible();
+    const box = (await pop.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+    await page.locator('main h1').tap();
+    await expect(pop).toBeHidden();
+    await ctx.close();
   });
 });

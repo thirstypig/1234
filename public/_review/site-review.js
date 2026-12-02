@@ -56,7 +56,7 @@ function buildToggle() {
   style.textContent = '#review-sidebar-toggle{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;padding:26px 15px;min-width:44px;background:#5b2a86;color:#fff;border:0;border-radius:0 12px 12px 0;font:700 19px/1 sans-serif;letter-spacing:.03em;cursor:pointer;z-index:9998;box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}'
     + '#review-sidebar-toggle:hover{background:#4a2270}'
     + '#review-sidebar-toggle:focus-visible{outline:3px solid #1F3563;outline-offset:2px}'
-    + '@media (max-width:640px){#review-sidebar-toggle{padding:16px 9px;font-size:15px;border-radius:0 10px 10px 0}}';
+    + '@media (max-width:640px){#review-sidebar-toggle{padding:12px 6px;font-size:12px;border-radius:0 8px 8px 0;min-width:26px}}';
   document.head.appendChild(style);
   document.body.appendChild(toggle);
   return toggle;

@@ -1,0 +1,46 @@
+---
+// /<lang>/eye-care-terms/ on the review copy (2026-12-01, N-31): every glossary term in reading order (English
+// A–Z, Traditional Chinese by stroke, Simplified by pinyin), each with an anchor for the pop-ups' "More" link. The
+// terms' notes for Dr. Woo are not shown here; they are on the questions page (review area).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import { LOCALES, type Lang } from '../../i18n/locales';
+import { BRAND } from '../../lib/brand';
+import { GLOSSARY, glossaryPath, sortedTerms } from '../../lib/glossary';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const m = GLOSSARY.meta;
+const terms = sortedTerms(lang);
+const langPaths = Object.fromEntries(LOCALES.map((l) => [l, glossaryPath(l)])) as Record<Lang, string>;
+const CSS = `
+.c-gl-list{display:grid;gap:var(--space-3);margin:0;padding:0}
+.c-gl-term{scroll-margin-top:96px;padding:var(--space-3);background:var(--surface);border:var(--border-hairline) solid var(--border);border-radius:var(--radius-md)}
+.c-gl-term:target{box-shadow:0 0 0 3px var(--butter)}
+.c-gl-term dt{margin:0;font-family:var(--font-en-heading);font-weight:var(--w-head);font-size:20px;color:var(--text-primary)}
+:lang(zh) .c-gl-term dt{font-family:var(--font-zh-heading);font-weight:var(--w-zh-head)}
+.c-gl-term dd{margin:var(--space-1) 0 0}
+.c-gl-aka{color:var(--text-secondary);font-size:15px}
+.c-gl-disclaimer{color:var(--text-secondary)}
+`;
+---
+<BaseLayout lang={lang} page="home" title={`${m.title[lang]} · ${BRAND[lang]}`} description={m.lead[lang]} draftPath={glossaryPath(lang)} langPaths={langPaths}>
+  <main data-no-terms data-glossary-page>
+    <style is:inline set:html={CSS} />
+    <Hero lang={lang} short title={m.title[lang]} lead={m.lead[lang]} />
+    <section class="ui-section c-paper">
+      <div class="ui-wrap ui-stack-lg">
+        <dl class="c-gl-list">
+          {terms.map((t) => (
+            <div class="c-gl-term" id={t.id} data-term-entry={t.id}>
+              <dt>{t[lang].term}</dt>
+              {t[lang].aka.length > 0 && <dd class="c-gl-aka">{t[lang].aka.join(lang === 'en' ? ', ' : '、')}</dd>}
+              <dd class="ui-body">{t[lang].full}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="ui-body c-gl-disclaimer">{m.disclaimer[lang]}</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
