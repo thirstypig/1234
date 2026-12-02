@@ -4,8 +4,7 @@ import Icon from './Icon.astro';
 import PhotoFrame from './PhotoFrame.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
-import { bookHref, callToBook } from '../lib/cta';
-import { REVIEW } from '../lib/site-mode';
+import { callToBook } from '../lib/cta';
 import { isApproved } from '../lib/claims';
 import { legacyImage } from '../lib/images';
 
@@ -14,8 +13,8 @@ const { lang, headingTag = 'h2' } = Astro.props;
 const t = makeT(lang);
 const Heading = headingTag;
 const LANGS = ['english', 'mandarin', 'cantonese'];
-// Review copy: the call-to-book button (callToBook, N-30); the live site keeps "Book a consultation".
-const review = REVIEW ? callToBook(lang) : null;
+// The call-to-book button (callToBook, N-30), the same as the header, footer and sticky bar.
+const book = callToBook(lang);
 ---
 <section class="ui-section c-paper" id="doctor">
   <div class="ui-wrap">
@@ -36,7 +35,7 @@ const review = REVIEW ? callToBook(lang) : null;
           {LANGS.map((l) => <li class="ui-chip"><Icon name="chat" />{t(`doctor.lang.${l}`)}</li>)}
         </ul>
         <slot />
-        <div class="ui-btn-row">{review ? <Button href={review.href} icon="phone" cta="book">{review.label}</Button> : <Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>}</div>
+        <div class="ui-btn-row"><Button href={book.href} icon="phone" cta="book">{book.label}</Button></div>
       </div>
     </div>
   </div>
