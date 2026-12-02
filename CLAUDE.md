@@ -195,7 +195,12 @@ every page of the Concept C site (`public/_review/site-review.js`, loaded
 by `BaseLayout.astro`; threads use concept `C-site`, keyed by
 `site-key.js`), never on the component preview pages, and only in the
 review copy: the live build leaves out `site-review.js`, the `noindex` tag and
-`dist/_review/` (`tests/e2e/launch.spec.ts`). Google Analytics 4 (`G-ZS9T686F3W`, `src/components/Analytics.astro`) runs on the live site only, with Google signals and ad personalization off; the privacy notice describes it (N-21), so change both together. The gate is a browser-side overlay and its password is in
+`dist/_review/` (`tests/e2e/launch.spec.ts`). Staging hiding (2026-12-02): every review HTML page carries
+`<meta name="robots" content="noindex, nofollow">` and loads the gate. Astro pages get both from `BaseLayout`
+(`index.astro`, `404.astro`); the pages copied from `design/` (gallery, concept homepages, every component preview,
+legacy catalog) get them in `dist/` only from `scripts/review-harden.mjs` (adds `/_review/gate-only.js` where no
+gate script loads; sources untouched), and `scripts/review-dist-check.mjs` fails the review assemble if any HTML page
+lacks either (redirect-only pages need just the robots tag). Google Analytics 4 (`G-ZS9T686F3W`, `src/components/Analytics.astro`) runs on the live site only, with Google signals and ad personalization off; the privacy notice describes it (N-21), so change both together. The gate is a browser-side overlay and its password is in
 the public `gate.js`, so anything deployed is effectively public.
 `public/_review/*` is git-ignored except for named `!` exceptions, so a
 new script there is silently left out of the deploy until you add one.
@@ -295,6 +300,12 @@ Reading level (2026-12-01, owner target grade 8): `node scripts/readability.mjs`
   in the notices once made them 295px too wide).
   Images lazy-load: a Playwright element screenshot of a long gallery
   shows blank tiles unless you scroll through the page first.
+- CI (`deploy-site.yml`, every PR into `main` and every push to it): unit tests, the production assemble (draft
+  guard), then the full live Playwright suite (one retry) against that exact `dist/` (`E2E_PREBUILT=1` serves it
+  without rebuilding; `E2E_PORT` picks a port); only a push to `main` then deploys that `dist/`. Guard rules added 2026-12-02: any robots meta tag (only the live `404.html` keeps `noindex`),
+  any `/_review/` reference, `data-proposed`/`c-proposed`/`proposed-texts`, the guides' status banner (all three
+  languages) and the comments Worker host (except the live booking script's `<Worker>/booking`).
+- `bash scripts/prod-diff.sh [ref]`: builds production from `origin/main` (or `ref`) in a clean temp clone and from the working tree, and prints IDENTICAL or the differing files (run it for any review-only change).
 - `npm run test:deploy`: the assembled review copy (old concept URLs,
   gate, patient photos 404); the live build is covered by
   `tests/e2e/launch.spec.ts` and `scripts/site-files.test.mjs`

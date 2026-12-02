@@ -17,6 +17,10 @@
 // And the review copy's glossary (2026-12-01, N-31): the "Eye care terms" page (/<lang>/eye-care-terms/, its links and sitemap entries) and the
 // term pop-ups' script (glossary-client, data-glossary, c-term-pop). The redesigned header and footer (N-30) went
 // live once the owner approved them; their review-only links (draft pages, guides, glossary, VIPOK) are caught above.
+// And the review copy's own wiring (2026-12-02): a robots meta tag in any HTML page (the live site is indexable;
+// robots.txt is fine, and the live 404 page keeps its noindex), any reference to /_review/ (e.g. the overlay's
+// site-review.js), the proposed-wording marks (data-proposed, c-proposed, proposed-texts), the guides' status banner
+// in all three languages, and the comments Worker's host name.
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -32,6 +36,27 @@ const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const SEO_PLAN = /_review\/seo-plan/;
 const GLOSSARY = /glossary-client|data-glossary|c-term-pop/;
 const GLOSSARY_SLUG = 'eye-care-terms';
+// A robots meta tag (any attribute order; robots or a named crawler). Only the live 404 page may carry one (noindex).
+const ROBOTS_META = /<meta\b[^>]*\bname\s*=\s*["']?(?:robots|googlebot|bingbot)\b/i;
+const ROBOTS_ALLOWED = new Set(['404.html']);
+// Any reference to the review overlay's folder. Feedback log and SEO plan links keep their own messages.
+const REVIEW_REF = /\/_review\//;
+// The review copy's proposed-wording marks (src/components/ProposedMarks.astro).
+const PROPOSED_MARKS = /data-proposed|c-proposed|proposed-texts/;
+// The comments Worker (`name` in workers/comments/wrangler.toml; src/lib/review-api.ts), on any host. One use is
+// live: the contact page's (hidden) booking form script posts to <Worker>/booking, so that exact URL is allowed;
+// any other mention (/comments, /comments/all, the bare host) is review-only.
+export const WORKER_NAME = '1234-review-comments';
+const WORKER_HOST = new RegExp(WORKER_NAME, 'i');
+const WORKER_BOOKING = new RegExp(`https://${WORKER_NAME}\\.[a-z0-9-]+\\.workers\\.dev/booking(?![\\w/-])`, 'gi');
+// The guides' status banner (GUIDE_WORDS in src/lib/drafts.ts; Chinese in src/content/drafts/guide-words.json).
+export const GUIDE_STATUS_EN = 'Draft · not published yet';
+export function guideStatusStrings() {
+  const words = JSON.parse(readFileSync(new URL('../src/content/drafts/guide-words.json', import.meta.url), 'utf8'));
+  // "草稿・尚未發布・待審閱" -> "草稿・尚未發布" (the "Draft · not published yet" part).
+  const zh = ['zh-hant', 'zh-hans'].map((l) => words[l].status.split('・').slice(0, 2).join('・'));
+  return [GUIDE_STATUS_EN, ...zh];
+}
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
 // The eye care guides (2026-12-01): the index /<lang>/guides/ and every guide under it, in all three languages.
@@ -93,6 +118,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
   const glossary = pagePatterns([GLOSSARY_SLUG], '(?:en|zh-hant|zh-hans)');
   const proposal = pagePatterns(proposals.slugs);
   const strings = proposals.strings.map((s) => ({ s, forms: htmlForms(s) }));
+  const status = guideStatusStrings().map((s) => ({ s, forms: htmlForms(s) }));
   const leaks = [];
   for (const file of walk(distDir)) {
     const rel = relative(distDir, file).split(sep).join('/');
@@ -140,6 +166,13 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
     if (SEO_PLAN.test(text)) leaks.push(`${rel}: SEO plan link`);
     if (GLOSSARY.test(text)) leaks.push(`${rel}: glossary pop-ups`);
+    if (isHtml && !ROBOTS_ALLOWED.has(rel) && ROBOTS_META.test(text)) leaks.push(`${rel}: robots meta tag`);
+    const unreported = text.replace(new RegExp(FEEDBACK_LOG.source, 'g'), '').replace(new RegExp(SEO_PLAN.source, 'g'), '');
+    if (REVIEW_REF.test(unreported)) leaks.push(`${rel}: review overlay reference`);
+    if (PROPOSED_MARKS.test(text)) leaks.push(`${rel}: proposed-wording marks`);
+    if (WORKER_HOST.test(text.replace(WORKER_BOOKING, ''))) leaks.push(`${rel}: comments Worker`);
+    const statusHit = status.find(({ forms }) => forms.some((f) => text.includes(f)));
+    if (statusHit) leaks.push(`${rel}: guide status banner ("${statusHit.s}")`);
     if (isHtml && glossary.link.test(text)) leaks.push(`${rel}: link to the glossary`);
     if (isSitemap && glossary.sitemap.test(text)) leaks.push(`${rel}: glossary URL in sitemap`);
     if (isHtml && (draft.link.test(text) || zhGuides.link.test(text))) leaks.push(`${rel}: link to a draft page`);

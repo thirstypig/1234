@@ -17,7 +17,7 @@ const cards = catalog.map((c) => `
     <small>${c.sourcePages.map((p) => esc(new URL(p).pathname)).join(', ') || 'not linked from any page'}</small></figcaption>
   </figure>`).join('');
 await writeFile('design/legacy-catalog/index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Legacy images — 1234 Ortho-K</title>
 <style>body{font:16px/1.5 system-ui;margin:16px;background:#fff;color:#222}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .card{margin:0;border:1px solid #ddd;border-radius:8px;padding:8px}.card img{width:100%;height:160px;object-fit:contain;background:#f4f4f4}

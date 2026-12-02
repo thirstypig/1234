@@ -32,10 +32,10 @@ test('titles are escaped', () => {
   assert.ok(!out.includes('<b>&</a>'));
 });
 
-test('written for Dr. Woo: names him and James only, no attorney note, noindex, behind the gate', () => {
+test('written for Dr. Woo: names him and James only, no attorney note, noindex, nofollow, behind the gate', () => {
   assert.ok(!/Elaine/.test(html));
   assert.ok(!/attorney/i.test(html));
-  assert.ok(html.includes('<meta name="robots" content="noindex" />'));
+  assert.ok(html.includes('<meta name="robots" content="noindex, nofollow" />'));
   assert.ok(html.includes("installGate(document)"));
   for (const q of ['Q30', 'Q38', 'Q1–Q26', 'Q27–Q79']) assert.ok(html.includes(q), q);
 });

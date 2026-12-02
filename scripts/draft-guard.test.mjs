@@ -4,7 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { findDraftLeaks, draftSlugs, proposalData } from './draft-guard.mjs';
+import { findDraftLeaks, draftSlugs, proposalData, guideStatusStrings, GUIDE_STATUS_EN, WORKER_NAME } from './draft-guard.mjs';
+import { GUIDE_WORDS } from '../src/lib/drafts.ts';
+import { COMMENTS_API } from '../src/lib/review-api.ts';
 import { readFileSync } from 'node:fs';
 
 function dist(files) {
@@ -253,4 +255,79 @@ test('the term pop-up script is a leak; the live header and footer (approved 202
   assert.deepStrictEqual(findDraftLeaks(dist({ 'zh-hant/index.html': '<nav><a href="/zh-hant/guides/">護眼指南</a></nav>' })), ['zh-hant/index.html: link to a draft page']);
   assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': live.replace('</nav>', '<a href="/en/eye-care-terms/">Eye care terms</a></nav>') })), ['en/index.html: link to the glossary']);
   assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': live.replace('</nav>', '<a href="/en/first-visit/">Your first visit</a></nav>') })), ['en/index.html: link to a draft page']);
+});
+
+// The review copy's own wiring (2026-12-02): robots meta, /_review/ references, proposed-wording marks,
+// the guides' status banner and the comments Worker's host.
+test('a robots meta tag in a live page is a leak, in any form', () => {
+  for (const html of [
+    '<meta name="robots" content="noindex">',
+    '<meta name="robots" content="noindex, nofollow" />',
+    "<meta content='noindex' name='robots'>",
+    '<META NAME=ROBOTS CONTENT=NOINDEX>',
+    '<meta name="googlebot" content="noindex">',
+  ]) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': `<head>${html}</head>` })), ['en/index.html: robots meta tag'], html);
+  }
+  assert.deepEqual(findDraftLeaks(dist({ 'about.html': '<meta name="robots" content="noindex">' })), ['about.html: robots meta tag']);
+});
+
+test('robots.txt, the live 404 page\'s noindex and other meta tags are not leaks', () => {
+  assert.deepEqual(findDraftLeaks(dist({
+    'robots.txt': 'User-agent: *\nAllow: /\n\nSitemap: https://www.1234orthok.com/sitemap.xml\n',
+    '404.html': '<meta name="robots" content="noindex">',
+    'en/about/index.html': '<meta name="description" content="Robots and noindex are words."><meta property="og:title" content="x">',
+  })), []);
+  // Only the top-level 404 page is allowed.
+  assert.deepEqual(findDraftLeaks(dist({ 'en/404.html': '<meta name="robots" content="noindex">' })), ['en/404.html: robots meta tag']);
+});
+
+test('any reference to /_review/ is a leak', () => {
+  for (const html of ['<script type="module" src="/_review/site-review.js"></script>', '<script type="module" src="/_review/gate-only.js"></script>', '<script>import("/_review/gate.js")</script>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: review overlay reference'], html);
+  }
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/x.js': 'const s="https://1234.pasadenaworks.com/_review/inject.js"' })), ['_astro/x.js: review overlay reference']);
+  // A feedback log or SEO plan link is reported once, under its own name; anything else alongside it still counts.
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<a href="/_review/comments.html">x</a>' })), ['en/index.html: feedback log link']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<a href="/_review/seo-plan.html">x</a><script src="/_review/site-review.js"></script>' })), ['en/index.html: SEO plan link', 'en/index.html: review overlay reference']);
+  // The word "review" alone, or a path that merely ends in _review, is fine.
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<p>Our review process</p><img src="/_astro/peer_review.png">' })), []);
+});
+
+test('the proposed-wording marks are leaks', () => {
+  for (const html of ['<p class="c-proposed">x</p>', '<p data-proposed>x</p>', '<script type="application/json" id="proposed-texts">[]</script>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: proposed-wording marks'], html);
+  }
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/s.css': '.c-proposed{box-shadow:inset 3px 0 0 #6B46C1}' })), ['_astro/s.css: proposed-wording marks']);
+  // The review header's proposal logo class is a different name (caught by its art file and reference rules).
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<p class="c-proposal-intro">x</p>' })), []);
+});
+
+test('guide status strings come from the guide words, in all three languages', () => {
+  assert.ok(GUIDE_WORDS.en.status.startsWith(GUIDE_STATUS_EN), GUIDE_WORDS.en.status);
+  assert.deepEqual(guideStatusStrings(), [GUIDE_STATUS_EN, '草稿・尚未發布', '草稿・尚未发布']);
+  for (const s of guideStatusStrings().slice(1)) assert.ok([GUIDE_WORDS['zh-hant'].status, GUIDE_WORDS['zh-hans'].status].some((w) => w.startsWith(s)), s);
+});
+
+test('the guide status banner, in any language, is a leak', () => {
+  for (const [lang, s] of [['en', GUIDE_WORDS.en.status], ['zh-hant', GUIDE_WORDS['zh-hant'].status], ['zh-hans', GUIDE_WORDS['zh-hans'].status]]) {
+    const leaks = findDraftLeaks(dist({ [`${lang}/about/index.html`]: `<p class="c-guide-status">${s}</p>` }));
+    assert.equal(leaks.length, 1, s);
+    assert.match(leaks[0], new RegExp(`^${lang}/about/index\\.html: guide status banner`));
+  }
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/x.js': 'x="Draft · not published yet"' })), ['_astro/x.js: guide status banner ("Draft · not published yet")']);
+  // "Draft" or "published" on their own are fine.
+  assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<p>Draft notices were published.</p>' })), []);
+});
+
+test('the comments Worker host is a leak, except the live booking form\'s /booking URL', () => {
+  assert.ok(new URL(COMMENTS_API).hostname.startsWith(`${WORKER_NAME}.`), COMMENTS_API);
+  assert.match(readFileSync(new URL('../workers/comments/wrangler.toml', import.meta.url), 'utf8'), new RegExp(`name = "${WORKER_NAME}"`));
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/answers.js': `fetch("${COMMENTS_API}/comments")` })), ['_astro/answers.js: comments Worker']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<link rel="preconnect" href="https://1234-review-comments.example.workers.dev">' })), ['en/index.html: comments Worker']);
+  // The contact page's booking script (live, form hidden) posts to <Worker>/booking: allowed, but nothing else beside it.
+  const booking = `<script>fetch(\`${COMMENTS_API}/booking\`,{method:\`POST\`})</script>`;
+  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': booking })), []);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': booking + `<script>fetch("${COMMENTS_API}/comments?concept=C-site")</script>` })), ['en/contact/index.html: comments Worker']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': `<script>fetch("${COMMENTS_API}/bookings-admin")</script>` })), ['en/contact/index.html: comments Worker']);
 });

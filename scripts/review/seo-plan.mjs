@@ -32,7 +32,7 @@ export function renderSeoPlan(drafts) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>SEO plan and next steps</title>
   <style>
     body{margin:0;background:#fafafa;color:#222;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}

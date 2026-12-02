@@ -9,7 +9,7 @@ import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
   <head>
     <meta charset="UTF-8" />
     <script is:inline>location.replace('/en/' + location.search + location.hash);</script>
-    {REVIEW && <meta name="robots" content="noindex" />}
+    {REVIEW && <meta name="robots" content="noindex, nofollow" />}
     <meta http-equiv="refresh" content="0; url=/en/" />
     <link rel="canonical" href={`${SITE_ORIGIN}/en/`} />
     <title>1234 Ortho-K Vision Care</title>
