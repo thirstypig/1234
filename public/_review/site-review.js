@@ -138,6 +138,9 @@ async function init() {
     aside.hidden = !open;
     toggle.hidden = open;
     toggle.setAttribute('aria-expanded', String(open));
+    // The green Review tab (src/components/ReviewTab.astro) moves to the sidebar's left edge while this is set,
+    // so it is never hidden under the sidebar.
+    document.documentElement.toggleAttribute('data-review-feedback-open', open);
     writeOpen(open);
   };
   setOpen(readOpen());
@@ -150,6 +153,9 @@ async function init() {
   });
   toggle.addEventListener('click', () => setOpen(true));
   aside.querySelector('#review-sidebar-close').addEventListener('click', () => setOpen(false));
+  // Opening the Review panel closes this sidebar (review-tab-client.ts dispatches the event), so the two
+  // switch in either direction; the Review panel already closes on any click outside it, this tab included.
+  document.addEventListener('review-tab:open', () => setOpen(false));
 
   let openOverlay = null;
   const closeOverlay = () => { openOverlay?.remove(); openOverlay = null; };

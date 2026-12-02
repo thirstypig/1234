@@ -43,3 +43,5 @@ mkdir -p dist/concepts/legacy-images/img
 cp design/legacy-catalog/index.html dist/concepts/legacy-images/
 cp assets/legacy/site/* dist/concepts/legacy-images/img/   # cleared images only
 cp design/concepts/CNAME dist/CNAME
+# Last: stamp every /_review/*.js URL and import with ?v=<short sha> so a deploy is never served stale scripts.
+node scripts/review/stamp.mjs dist
