@@ -5,6 +5,7 @@
 // the count stays hidden. Review copy only: ReviewTab.astro imports this behind import.meta.env.REVIEW_COPY.
 import { COMMENTS_API } from '../../lib/review-api';
 import { ANSWERS_SENT_KEY, answeredCount, answersUrl, mergeSent, parseAnswered, type SentAnswers, type WorkerComment } from '../../lib/answers';
+import { approvedCount, parseApprovalsDoc, type ApprovalsDoc } from '../../lib/approvals';
 
 const tab = document.getElementById('review-tab') as HTMLButtonElement | null;
 const panel = document.getElementById('review-tab-panel');
@@ -35,7 +36,36 @@ async function loadCount(el: HTMLElement) {
   }
 }
 
+// Approvals (2026-12-02): "X of Y approved" and a ✓ beside each approved draft page and guide, from the Worker's
+// GET /approvals. Hidden if the Worker can't be reached. A banner on the same page that approves something
+// dispatches review:approvals-changed, which updates the tab without another request.
+function showApprovals(panel: HTMLElement, doc: ApprovalsDoc) {
+  const count = panel.querySelector<HTMLElement>('[data-review-tab-approved]');
+  let keys: string[] = [];
+  try { keys = JSON.parse(count?.dataset.keys ?? '[]'); } catch { /* leave hidden */ }
+  if (count && keys.length) {
+    count.textContent = `${approvedCount(keys, doc.approvals)} of ${keys.length} approved`;
+    count.hidden = false;
+  }
+  for (const li of panel.querySelectorAll<HTMLElement>('[data-approval-key]')) {
+    const mark = li.querySelector<HTMLElement>('[data-approval-mark]');
+    if (mark) mark.hidden = !doc.approvals[li.dataset.approvalKey!];
+  }
+}
+
+async function loadApprovals(panel: HTMLElement) {
+  try {
+    const res = await fetch(`${COMMENTS_API}/approvals`);
+    if (!res.ok) throw new Error(String(res.status));
+    showApprovals(panel, parseApprovalsDoc(await res.json()));
+  } catch {
+    const count = panel.querySelector<HTMLElement>('[data-review-tab-approved]');
+    if (count) count.hidden = true;
+  }
+}
+
 function init(tab: HTMLButtonElement, panel: HTMLElement) {
+  document.addEventListener('review:approvals-changed', (e) => showApprovals(panel, parseApprovalsDoc((e as CustomEvent).detail)));
   const title = panel.querySelector<HTMLElement>('#review-tab-title');
   const count = panel.querySelector<HTMLElement>('[data-review-tab-count]');
   let counted = false;
@@ -47,7 +77,7 @@ function init(tab: HTMLButtonElement, panel: HTMLElement) {
     // The Feedback sidebar (public/_review/site-review.js) closes when this panel opens.
     document.dispatchEvent(new CustomEvent('review-tab:open'));
     title?.focus();
-    if (count && !counted) { counted = true; loadCount(count); }
+    if (!counted) { counted = true; if (count) loadCount(count); loadApprovals(panel); }
   }
   function close(returnFocus: boolean) {
     tab.setAttribute('aria-expanded', 'false');

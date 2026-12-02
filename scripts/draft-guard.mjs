@@ -21,6 +21,8 @@
 // robots.txt is fine, and the live 404 page keeps its noindex), any reference to /_review/ (e.g. the overlay's
 // site-review.js), the proposed-wording marks (data-proposed, c-proposed, proposed-texts), the guides' status banner
 // in all three languages, and the comments Worker's host name.
+// And approvals (2026-12-02): the status banner and its "Approve for publishing" button (data-approval…, the banner's
+// state words), the banner's script or script file (approvals-client, StatusBanner), and the Worker's /approvals route.
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -36,6 +38,9 @@ const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const SEO_PLAN = /_review\/seo-plan/;
 const GLOSSARY = /glossary-client|data-glossary|c-term-pop/;
 const GLOSSARY_SLUG = 'eye-care-terms';
+// The approval banner (src/features/drafts/StatusBanner.astro), its script and the Worker route it calls.
+const APPROVALS = /data-approval|approvals-client|StatusBanner|Approve for publishing|Not published — needs review|Approved — OK to post|\/approvals(?:\/|\b)/;
+const APPROVALS_FILE = /approvals-client|StatusBanner/;
 // A robots meta tag (any attribute order; robots or a named crawler). Only the live 404 page may carry one (noindex).
 const ROBOTS_META = /<meta\b[^>]*\bname\s*=\s*["']?(?:robots|googlebot|bingbot)\b/i;
 const ROBOTS_ALLOWED = new Set(['404.html']);
@@ -156,6 +161,10 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
       leaks.push(`${rel}: Review tab script`);
       continue;
     }
+    if (APPROVALS_FILE.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: approvals script`);
+      continue;
+    }
     if (!TEXT_FILE.test(rel)) continue;
     const text = readFileSync(file, 'utf8');
     if (MARKER.test(text)) leaks.push(`${rel}: open-question marker`);
@@ -166,6 +175,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
     if (SEO_PLAN.test(text)) leaks.push(`${rel}: SEO plan link`);
     if (GLOSSARY.test(text)) leaks.push(`${rel}: glossary pop-ups`);
+    if (APPROVALS.test(text)) leaks.push(`${rel}: approval banner`);
     if (isHtml && !ROBOTS_ALLOWED.has(rel) && ROBOTS_META.test(text)) leaks.push(`${rel}: robots meta tag`);
     const unreported = text.replace(new RegExp(FEEDBACK_LOG.source, 'g'), '').replace(new RegExp(SEO_PLAN.source, 'g'), '');
     if (REVIEW_REF.test(unreported)) leaks.push(`${rel}: review overlay reference`);

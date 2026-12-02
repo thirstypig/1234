@@ -32,3 +32,13 @@ test('reviewTabItems: null in production; questions, logos, home wording, the ni
   assert.equal(r.log.label, 'Feedback log');
   assert.deepEqual([r.seoPlan.href, r.seoPlan.label], ['/_review/seo-plan.html', 'SEO plan and next steps']);
 });
+
+test('reviewTabItems: approval keys for the nine pages and 24 guides come from the registry; guides in planned-date order', () => {
+  const r = reviewTabItems(true);
+  assert.deepEqual(r.pages.map((p) => p.key), DRAFTS.pages.filter((p) => !p.guide).map((p) => `draft:${p.slug}`));
+  const guides = DRAFTS.pages.filter((p) => p.guide).sort((a, b) => a.plannedDate.localeCompare(b.plannedDate));
+  assert.deepEqual(r.guideList.map((g) => g.key), guides.map((g) => `guide:${g.slug}`));
+  assert.deepEqual(r.guideList.map((g) => g.href), guides.map((g) => `/en/guides/${g.slug}/`));
+  assert.equal(r.approvalKeys.length, 33);
+  assert.deepEqual(new Set(r.approvalKeys), new Set([...r.pages.map((p) => p.key), ...r.guideList.map((g) => g.key)]));
+});

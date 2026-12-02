@@ -45,3 +45,22 @@ export const summary = (rows) => {
   const open = rows.filter((r) => !r.addressed).length;
   return { total: rows.length, open, addressed: rows.length - open };
 };
+
+/** The log's approvals section (2026-12-02): every approved draft page or guide from the Worker's GET /approvals,
+ *  newest first, with who approved it and when, and its posted date once James marks it posted. */
+export function approvalRows(data) {
+  const approvals = data && typeof data.approvals === 'object' && !Array.isArray(data.approvals) ? data.approvals : {};
+  return Object.entries(approvals)
+    .filter(([, a]) => a && typeof a.approver === 'string' && typeof a.approvedAt === 'string')
+    .map(([key, a]) => ({
+      key,
+      title: typeof a.title === 'string' ? a.title : key,
+      href: typeof a.href === 'string' && /^\/(?![/\\])/.test(a.href) ? a.href : '',
+      approver: a.approver,
+      approvedOn: formatDay(a.approvedAt),
+      approvedAt: a.approvedAt,
+      // postedOn is a calendar date (YYYY-MM-DD); noon UTC is the same day in Pacific time.
+      postedOn: typeof a.postedOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.postedOn) ? formatDay(`${a.postedOn}T12:00:00Z`) : '',
+    }))
+    .sort((x, y) => String(y.approvedAt).localeCompare(String(x.approvedAt)));
+}

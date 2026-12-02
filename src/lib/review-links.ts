@@ -4,6 +4,7 @@
 import { DRAFTS, QUESTIONS_PATH, draftNav, guidesNav, type DraftData, type NavLink } from './drafts';
 import { proposalNav, proposedLiveTexts } from './proposals';
 import { GLOSSARY, glossaryPath } from './glossary';
+import { REGISTRY, approvableItems, itemKeyFor, type Registry } from './approvals';
 
 export const VIPOK_URL = 'https://www.vipok.com';
 
@@ -31,21 +32,28 @@ export type ReviewTabItems = {
   seoPlan: NavLink & { note: string };
   logos: NavLink;
   home: NavLink & { note: string };
-  pages: NavLink[];
+  pages: (NavLink & { key: string })[];
   /** The eye care guides index, with a count (2026-12-01); null when there are no guides. */
   guides: (NavLink & { note: string }) | null;
   /** The glossary (2026-12-01, N-31): the page and where its notes for Dr. Woo are. */
   terms: NavLink & { note: string };
+  /** Approvals (2026-12-02): every guide with its approval key, and every approvable key (draft pages and guides)
+   *  for "X of Y approved", from the review registry (src/content/review/registry.json). */
+  guideList: (NavLink & { key: string; plannedDate?: string })[];
+  approvalKeys: string[];
 };
 
 /** What the review copy's "Review" tab lists for Dr. Woo; null in production. */
-export function reviewTabItems(review: boolean, d: DraftData = DRAFTS): ReviewTabItems | null {
+export function reviewTabItems(review: boolean, d: DraftData = DRAFTS, r: Registry = REGISTRY): ReviewTabItems | null {
   if (!review) return null;
   return {
     questions: { href: QUESTIONS_PATH, label: 'Questions for the practice', ids: practiceQuestionIds(d) },
     logos: proposalNav(true)[0],
     home: { href: '/en/', label: 'Proposed simpler wording', note: `${proposedLiveTexts().length} passages on Home, How it works, Dr. Woo and the two eye-care pages, rewritten to read more easily. Each has a thin purple line beside it.` },
-    pages: draftNav(true, d),
+    pages: draftNav(true, d).map((p, i) => ({ ...p, key: itemKeyFor(d.pages.filter((x) => !x.guide)[i]) })),
+    guideList: r.items.filter((i) => i.kind === 'guide').map((i) => ({ key: i.key, href: i.href, label: i.title, plannedDate: i.plannedDate }))
+      .sort((a, b) => (a.plannedDate ?? '').localeCompare(b.plannedDate ?? '')),
+    approvalKeys: approvableItems(r).map((i) => i.key),
     seoPlan: { href: SEO_PLAN_PATH, label: 'SEO plan and next steps', note: 'What’s live, what’s next, and the 2027 guide calendar.' },
     log: { href: FEEDBACK_LOG_PATH, label: 'Feedback log', note: 'Every comment left with the Feedback tab, and what has been addressed.' },
     terms: { href: glossaryPath('en'), label: 'Eye care terms', note: `${GLOSSARY.terms.length} words explained; notes for you are on the questions page.` },

@@ -331,3 +331,29 @@ test('the comments Worker host is a leak, except the live booking form\'s /booki
   assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': booking + `<script>fetch("${COMMENTS_API}/comments?concept=C-site")</script>` })), ['en/contact/index.html: comments Worker']);
   assert.deepEqual(findDraftLeaks(dist({ 'en/contact/index.html': `<script>fetch("${COMMENTS_API}/bookings-admin")</script>` })), ['en/contact/index.html: comments Worker']);
 });
+
+// Approvals (2026-12-02): the status banner, its button, its script and the Worker's /approvals route.
+test('the approval banner, its button and its words are leaks, in HTML and in scripts', () => {
+  for (const html of [
+    '<div class="c-approval" data-approval-banner data-approval-item="draft:faq"></div>',
+    '<span data-approval-status>x</span>',
+    '<button type="button">Approve for publishing</button>',
+    '<p>Not published — needs review</p>',
+    '<p>✓ Approved — OK to post</p>',
+  ]) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': html })), ['en/about/index.html: approval banner'], html);
+  }
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/page.js': 'const u="https://example.test/approvals";' })), ['_astro/page.js: approval banner']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/page.js': 'fetch(x+"/approvals/undo")' })), ['_astro/page.js: approval banner']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/page.js': 'import("./approvals-client.Bx1.js")' })), ['_astro/page.js: approval banner']);
+});
+
+test('the approval banner\'s script file is a leak', () => {
+  for (const f of ['_astro/approvals-client.Bx12abc.js', '_astro/StatusBanner.astro_astro_type_script_index_0_lang.D3x.js']) {
+    assert.deepEqual(findDraftLeaks(dist({ [f]: 'x' })), [`${f}: approvals script`]);
+  }
+});
+
+test('ordinary live words near "approval" are not leaks', () => {
+  assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<p>FDA approved lenses. Insurance approvals vary. Published 2026.</p><a href="/en/approvalsfaq">x</a>' })), []);
+});
