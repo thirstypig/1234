@@ -44,7 +44,7 @@ export function reviewTabItems(review: boolean, d: DraftData = DRAFTS): ReviewTa
   return {
     questions: { href: QUESTIONS_PATH, label: 'Questions for the practice', ids: practiceQuestionIds(d) },
     logos: proposalNav(true)[0],
-    home: { href: '/en/', label: 'Proposed simpler wording', note: `${proposedLiveTexts().length} passages on Home, How it works, Dr. Woo and the two eye-care pages, rewritten to read more easily. Each has a thin purple line beside it.` },
+    home: { href: '/en/', label: 'Proposed simpler wording', note: `${proposedLiveTexts().length} passages on Home, How it works, Dr. Woo and the two eye-care pages, rewritten to read more easily. Each is framed with a dashed line and a yellow PROPOSAL tag.` },
     pages: draftNav(true, d),
     seoPlan: { href: SEO_PLAN_PATH, label: 'SEO plan and next steps', note: 'What’s live, what’s next, and the 2027 guide calendar.' },
     log: { href: FEEDBACK_LOG_PATH, label: 'Feedback log', note: 'Every comment left with the Feedback tab, and what has been addressed.' },

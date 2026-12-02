@@ -16,6 +16,8 @@ import { callToBook } from '../lib/cta';
 import { REVIEW } from '../lib/site-mode';
 // Review build: the proposed logo (option B, /en/logo-options/); live build: no proposal logo, so the old-site PNG.
 import { HEADER_LOGO, proposalLogo } from '@proposal-art';
+import ProposalTag from './ProposalTag.astro';
+import { GUIDE_WORDS } from '../lib/drafts';
 
 interface Props {
   lang: Lang;
@@ -34,6 +36,8 @@ const isCurrent = (href: string) => href === here || (href.endsWith('/guides/') 
 const book = callToBook(lang);
 const logoAlt = lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`;
 const reviewLogo = REVIEW ? proposalLogo(HEADER_LOGO) : null;
+// Review copy: the proposed logo is one proposed area (dashed frame + PROPOSAL tag, ProposalTag.astro); the link's name says so.
+const proposedLogoLabel = GUIDE_WORDS[lang].proposedLogo;
 const id = (k: string) => `sn-${lang}-${k}`;
 const chevron = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4l4 4 4-4"/></svg>';
 ---
@@ -43,7 +47,9 @@ const chevron = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke=
 </div></div>
 <header class="ui-header">
   <div class="ui-wrap ui-header-in">
-    <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}>{reviewLogo ? <img class="c-proposal-logo" src={reviewLogo.src} width={reviewLogo.width} height={reviewLogo.height} alt={logoAlt} data-proposal-logo={HEADER_LOGO} /> : <Image src={legacyImage('1234orthok-com-051.png')} alt={logoAlt} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" />}</a>
+    {reviewLogo
+      ? <a class="ui-brand c-brand-logo c-proposal-area" data-proposal-area="logo" href={pathFor(lang, 'home')}><img class="c-proposal-logo" src={reviewLogo.src} width={reviewLogo.width} height={reviewLogo.height} alt={logoAlt} data-proposal-logo={HEADER_LOGO} /><span class="c-proposal-sr">{proposedLogoLabel}</span><ProposalTag lang={lang} /></a>
+      : <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}><Image src={legacyImage('1234orthok-com-051.png')} alt={logoAlt} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" /></a>}
     <nav class="ui-nav c-sn-nav" aria-label="Main">
       {groups.map((g) => g.items.length === 1
         ? <a href={g.items[0].href} aria-current={isCurrent(g.items[0].href) ? 'page' : undefined} data-sn-group={g.key}>{soloLabel(g)}</a>

@@ -1,26 +1,128 @@
 ---
-// Review copy, English pages only (BaseLayout): marks each paragraph or list item that shows proposed simpler
-// wording (src/lib/proposals.ts) with a thin purple line and a tooltip, so Dr. Woo can tell what would change.
-// The live build never renders this component, so none of these strings reach production.
+// Review copy only (BaseLayout renders it only when REVIEW): how proposals are marked (2026-12-02). A proposed area is
+// drawn exactly as it would look after launch, plus a dashed frame and one yellow "PROPOSAL" tag per area
+// (`.c-proposal-area` > `.c-proposal-frame` > `.c-proposal-tag`, from ProposalTag.astro or the script below), and a
+// visually hidden label for screen readers. A proposed link gets a small yellow square after it
+// (`[data-proposal-link]` > `.c-proposal-square`), left out in display text of 20px or more so headlines don't wrap.
+// English pages also mark each paragraph or list item that shows proposed simpler wording (src/lib/proposals.ts),
+// grouping neighbours into one area. The CSS is inline so none of it reaches the live stylesheet, and
+// scripts/draft-guard.mjs fails the production deploy on any of these class names or attributes.
 import { proposedLiveTexts } from '../lib/proposals';
+import type { Lang } from '../i18n/locales';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const data = JSON.stringify(proposedLiveTexts()).replace(/</g, '\\u003c');
-const CSS = `.c-proposed{box-shadow:inset 3px 0 0 #6B46C1;padding-left:12px!important}`;
+// Dark neutral frame (white on the night-sky sections); square corners and a black-bordered yellow tag, so it
+// matches none of the site's rounded buttons, the purple Feedback tab, the green Review tab or the pale
+// "to confirm" highlight.
+const CSS = [
+  '.c-proposal-area{position:relative}',
+  '.c-proposal-frame{position:absolute;inset:-3px -6px;border:2px dashed #1F1F1F;border-radius:0;pointer-events:none}',
+  '.c-proposal-area.is-flush>.c-proposal-frame{inset:0}',
+  '.c-night .c-proposal-frame,.ui-footer .c-proposal-frame{border-color:#FFFFFF}',
+  '.c-proposal-area[data-proposal-run]>.c-proposal-frame{bottom:auto;height:calc(var(--c-proposal-run-h,0px) + 6px)}',
+  '.c-proposal-tag{position:absolute;top:0;right:10px;transform:translateY(-55%);background:#FFD60A;color:#000;border:1px solid #000;border-radius:0;padding:1px 6px;font:700 12px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}',
+  // The header logo has little room above it: its tag sits just above the frame, over the utility bar's bottom edge.
+  '.c-brand-logo>.c-proposal-frame>.c-proposal-tag{transform:translateY(-90%)}',
+  '.c-proposal-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}',
+  '.c-proposal-square{display:inline-block;box-sizing:border-box;width:8px;height:8px;margin-left:5px;background:#FFD60A;border:1px solid #000;border-radius:0;vertical-align:middle}',
+  '[data-proposal-link="large"] .c-proposal-square{display:none}',
+].join('');
 ---
 <style is:inline set:html={CSS} />
-<script type="application/json" id="proposed-texts" is:inline set:html={data}></script>
 <script is:inline>
   (() => {
+    // Proposed links: no square in display text (20px or more), so a headline never wraps for it.
+    for (const a of document.querySelectorAll('[data-proposal-link]')) {
+      if (parseFloat(getComputedStyle(a).fontSize) >= 20) a.setAttribute('data-proposal-link', 'large');
+    }
+  })();
+</script>
+{lang === 'en' && <script type="application/json" id="proposed-texts" is:inline set:html={data}></script>}
+<script is:inline>
+  (() => {
+    const main = document.querySelector('main');
+    const json = document.getElementById('proposed-texts');
+    if (!main || !json) return;
     const norm = (s) => s.replace(/\s+/g, ' ').trim();
-    const texts = new Set(JSON.parse(document.getElementById('proposed-texts').textContent).map(norm));
+    const texts = new Set(JSON.parse(json.textContent).map(norm));
     const SEL = 'p, li, span, h1, h2';
     const hit = (el) => texts.has(norm(el.textContent || ''));
-    for (const el of document.querySelectorAll(SEL.split(', ').map((s) => `main ${s}`).join(', '))) {
+    const matched = [];
+    for (const el of main.querySelectorAll(SEL)) {
       // Mark the innermost match only (a card's <li> and its <p> can hold the same text).
       if (hit(el) && ![...el.querySelectorAll(SEL)].some(hit)) {
         el.classList.add('c-proposed');
         el.setAttribute('data-proposed', '');
         el.title = 'Proposed simpler wording for Dr. Woo to approve';
+        matched.push(el);
       }
     }
+    if (!matched.length) return;
+    // An area is the passage's block (the whole hero text for the proposed hero); a parent whose every child is
+    // proposed becomes the area, and proposed neighbours form one area with one frame and one tag.
+    const blockOf = (el) => { while (el.parentElement && el.parentElement !== main && getComputedStyle(el).display.startsWith('inline')) el = el.parentElement; return el; };
+    let areas = [...new Set(matched.map((el) => el.closest('.ui-hero-text') || blockOf(el)))];
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const a of areas) {
+        const p = a.parentElement;
+        if (!p || p === main || !main.contains(p) || p.children.length < 2) continue;
+        if ([...p.children].every((k) => areas.some((x) => k === x || k.contains(x)))) {
+          areas = [...areas.filter((x) => !p.contains(x)), p];
+          changed = true;
+          break;
+        }
+      }
+    }
+    areas = areas.filter((a) => !areas.some((b) => b !== a && b.contains(a)));
+    areas.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const runs = [];
+    for (const a of areas) {
+      const run = runs[runs.length - 1];
+      if (run && run[run.length - 1].nextElementSibling === a) run.push(a);
+      else runs.push([a]);
+    }
+    for (const run of runs) {
+      const first = run[0];
+      first.classList.add('c-proposal-area');
+      first.setAttribute('data-proposal-area', 'wording');
+      if (run.length > 1) {
+        first.setAttribute('data-proposal-run', String(run.length));
+        for (const m of run.slice(1)) m.setAttribute('data-proposal-member', '');
+      }
+      const sr = document.createElement('span');
+      sr.className = 'c-proposal-sr';
+      sr.textContent = 'Proposed wording: ';
+      matched.find((m) => run.some((a) => a === m || a.contains(m))).prepend(sr);
+      const frame = document.createElement('span');
+      frame.className = 'c-proposal-frame';
+      frame.setAttribute('data-proposal-frame', '');
+      frame.setAttribute('aria-hidden', 'true');
+      const tag = document.createElement('span');
+      tag.className = 'c-proposal-tag';
+      tag.setAttribute('data-proposal-tag', '');
+      tag.textContent = 'PROPOSAL';
+      frame.append(tag);
+      first.append(frame);
+    }
+    // A frame sits 3px above and below and 6px beside its area, or just inside it where that would run off the screen; a run's frame
+    // spans every member.
+    const layout = () => {
+      const vw = document.documentElement.clientWidth;
+      for (const run of runs) {
+        const first = run[0];
+        const r = first.getBoundingClientRect();
+        const left = Math.min(...run.map((m) => m.getBoundingClientRect().left));
+        const right = Math.max(...run.map((m) => m.getBoundingClientRect().right));
+        first.classList.toggle('is-flush', left - 6 < 0 || right + 6 > vw);
+        if (run.length > 1) first.style.setProperty('--c-proposal-run-h', `${run[run.length - 1].getBoundingClientRect().bottom - r.top}px`);
+      }
+    };
+    layout();
+    addEventListener('resize', layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(document.body);
+    document.fonts?.ready.then(layout);
   })();
 </script>

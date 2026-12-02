@@ -7,6 +7,7 @@
 // Review copy only: the English Locations headings link the draft location pages (draftLocationHref), the second
 // link column becomes "Learn and about us" with the draft pages, guides and glossary, and it adds the VIPOK link
 // (vipokLink: it waits on the attorney, N-7/N-28); scripts/draft-guard.mjs fails the production deploy on any of them.
+// These review-only links are proposed links: each ends in a small yellow square (data-proposal-link, ProposedMarks.astro).
 import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, type Lang, type PageId } from '../i18n/locales';
@@ -55,13 +56,13 @@ const current = (href: string) => (href === here ? 'page' : undefined);
       <div data-rf-col="visit">
         <h2 class="c-rf-h">{w.groups.locations}</h2>
         <div class="c-rf-place">
-          <h3 class="c-rf-sub">{alhambraHref ? <a href={alhambraHref} aria-current={current(alhambraHref)}>{t('locations.alhambra.name')}</a> : t('locations.alhambra.name')}</h3>
+          <h3 class="c-rf-sub">{alhambraHref ? <a href={alhambraHref} aria-current={current(alhambraHref)} data-proposal-link>{t('locations.alhambra.name')}<span class="c-proposal-sr"> (proposed link)</span><span class="c-proposal-square" aria-hidden="true"></span></a> : t('locations.alhambra.name')}</h3>
           <p>{t('locations.alhambra.street')}<br />{t('locations.alhambra.city')}</p>
           <p class="c-rf-hours" data-hours>{t('locations.alhambra.hoursWeekdays')}<br />{t('locations.alhambra.hoursSat')}<br />{t('locations.alhambra.hoursClosed')}</p>
           <a class="c-rf-dir" href={directionsHref(t('locations.alhambra.street'), t('locations.alhambra.city'))} target="_blank" rel="noopener"><Icon name="map" />{w.directions}<span class="c-rf-sr"> ({t('locations.alhambra.name')}, opens Google Maps)</span></a>
         </div>
         <div class="c-rf-place">
-          <h3 class="c-rf-sub">{walnutHref ? <a href={walnutHref} aria-current={current(walnutHref)}>{t('locations.walnut.name')}</a> : t('locations.walnut.name')}</h3>
+          <h3 class="c-rf-sub">{walnutHref ? <a href={walnutHref} aria-current={current(walnutHref)} data-proposal-link>{t('locations.walnut.name')}<span class="c-proposal-sr"> (proposed link)</span><span class="c-proposal-square" aria-hidden="true"></span></a> : t('locations.walnut.name')}</h3>
           <p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p>
           <a class="c-rf-call" href={PHONE_MAIN.tel}><Icon name="phone" />{t('cta.message')}</a>
           <a class="c-rf-dir" href={directionsHref(t('locations.walnut.street'), t('locations.walnut.city'))} target="_blank" rel="noopener"><Icon name="map" />{w.directions}<span class="c-rf-sr"> ({t('locations.walnut.name')}, opens Google Maps)</span></a>
@@ -75,7 +76,7 @@ const current = (href: string) => (href === here ? 'page' : undefined);
         <h2 class="c-rf-h">{cols.learnTitle}</h2>
         <ul class="c-rf-links">
           {cols.learn.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
-          {vipok && <li><a href={vipok.href} target="_blank" rel="noopener" lang="en" data-vipok>{vipok.label}<span class="c-rf-ext" aria-hidden="true">↗</span><span class="c-rf-sr"> (opens in a new tab)</span></a></li>}
+          {vipok && <li><a href={vipok.href} target="_blank" rel="noopener" lang="en" data-vipok data-proposal-link>{vipok.label}<span class="c-rf-ext" aria-hidden="true">↗</span><span class="c-rf-sr"> (opens in a new tab)</span><span class="c-proposal-sr"> (proposed link)</span><span class="c-proposal-square" aria-hidden="true"></span></a></li>}
         </ul>
       </div>
     </div>

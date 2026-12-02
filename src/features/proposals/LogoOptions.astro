@@ -1,9 +1,11 @@
 ---
 // The three proposed logos (review copy only): each large on white, at actual size in a mock of the
-// real header, at phone size and on the navy footer. Copy: src/content/proposals/en.json.
+// real header, at phone size and on the navy footer. Copy: src/content/proposals/en.json. Each option's large view
+// carries the one PROPOSAL tag for that option (ProposalTag.astro); the smaller views of the same logo don't repeat it.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Icon from '../../components/Icon.astro';
+import ProposalTag from '../../components/ProposalTag.astro';
 import { makeT } from '../../i18n/t';
 import { LOGO_OPTIONS_PATH, PROPOSALS } from '../../lib/proposals';
 import { HEADER_LOGO, proposalLogo } from '@proposal-art';
@@ -29,7 +31,7 @@ const NAV = ['about', 'ortho-k', 'testimonials', 'contact'];
           <p class="ui-body">{o.line}</p>
           <figure class="c-view">
             <figcaption>{L.views.large}</figcaption>
-            <div class="c-white"><img src={o.img.src} width={o.img.width} height={o.img.height} alt={o.alt} style={o.size.large} /></div>
+            <div class="c-white c-proposal-area" data-proposal-area={`logo-${o.id}`}><img src={o.img.src} width={o.img.width} height={o.img.height} alt={o.alt} style={o.size.large} /><span class="c-proposal-sr">Proposed logo</span><ProposalTag lang="en" /></div>
           </figure>
           <figure class="c-view">
             <figcaption>{L.views.header}</figcaption>

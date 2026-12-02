@@ -20,7 +20,8 @@
 // And the review copy's own wiring (2026-12-02): a robots meta tag in any HTML page (the live site is indexable;
 // robots.txt is fine, and the live 404 page keeps its noindex), any reference to /_review/ (e.g. the overlay's
 // site-review.js), the proposed-wording marks (data-proposed, c-proposed, proposed-texts), the guides' status banner
-// in all three languages, and the comments Worker's host name.
+// in all three languages, and the comments Worker's host name. And the proposal marking (PROPOSAL tag, dashed frame,
+// link squares: c-proposal-tag/-frame/-area/-square/-sr, data-proposal-tag/-frame/-area/-link/-run/-member).
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -43,6 +44,10 @@ const ROBOTS_ALLOWED = new Set(['404.html']);
 const REVIEW_REF = /\/_review\//;
 // The review copy's proposed-wording marks (src/components/ProposedMarks.astro).
 const PROPOSED_MARKS = /data-proposed|c-proposed|proposed-texts/;
+// The proposal marking (2026-12-02; ProposedMarks.astro, ProposalTag.astro): the dashed frame, the yellow PROPOSAL tag,
+// proposed areas and links, and the screen-reader labels. Not `c-proposal-logo`: the live stylesheet sizes the header
+// logo with that selector (site.css), and the logo files themselves are caught as proposal art.
+export const PROPOSAL_MARKING = /\bc-proposal-(?:tag|frame|area|square|sr)\b|\bdata-proposal-(?:tag|frame|area|link|run|member)\b/;
 // The comments Worker (`name` in workers/comments/wrangler.toml; src/lib/review-api.ts), on any host. One use is
 // live: the contact page's (hidden) booking form script posts to <Worker>/booking, so that exact URL is allowed;
 // any other mention (/comments, /comments/all, the bare host) is review-only.
@@ -170,6 +175,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     const unreported = text.replace(new RegExp(FEEDBACK_LOG.source, 'g'), '').replace(new RegExp(SEO_PLAN.source, 'g'), '');
     if (REVIEW_REF.test(unreported)) leaks.push(`${rel}: review overlay reference`);
     if (PROPOSED_MARKS.test(text)) leaks.push(`${rel}: proposed-wording marks`);
+    if (PROPOSAL_MARKING.test(text)) leaks.push(`${rel}: proposal tag or frame`);
     if (WORKER_HOST.test(text.replace(WORKER_BOOKING, ''))) leaks.push(`${rel}: comments Worker`);
     const statusHit = status.find(({ forms }) => forms.some((f) => text.includes(f)));
     if (statusHit) leaks.push(`${rel}: guide status banner ("${statusHit.s}")`);

@@ -27,7 +27,8 @@ const label = (ids: string[]) => lang === 'en'
   ? <a class="c-draft-gap" data-draft-gap={p.ids[0]} href={`${QUESTIONS_PATH}#${p.ids[0]}`} title={label(p.ids)} aria-label={label(p.ids)}>{word}</a>
   : p.text)}
 <style>
-  /* Inline, so nothing shifts; #22304A on #FCEBA8 is about 11:1. */
-  .c-draft-gap { background: var(--butter); color: var(--text-primary); padding: 0 4px; border-radius: var(--radius-sm); font-size: 0.875em; font-weight: var(--w-label, 600); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* Inline, so nothing shifts; #22304A on #FCEBA8 is about 11:1 (9.5:1 on the #FBD3BC hover). A pale wash with a dotted
+     dark-gold underline (#8B6508: 4.4:1 on the wash), so it never reads as the bright yellow, dashed-frame PROPOSAL marking. */
+  .c-draft-gap { background: var(--butter); color: var(--text-primary); padding: 0 4px; border-radius: var(--radius-sm); font-size: 0.875em; font-weight: var(--w-label, 600); text-decoration: underline dotted #8B6508; text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .c-draft-gap:hover, .c-draft-gap:focus-visible { background: var(--accent); }
 </style>
