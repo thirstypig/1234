@@ -35,7 +35,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - #68: comments Worker hardened (Origin check, page-key rules, length limits) and deployed.
 - #69: approvals on staging ("Approve for publishing", unlocked when a page's questions are answered; James publishes); Worker deployed.
 - #70: proposals on staging marked with a yellow PROPOSAL tag and dashed frame.
-- Polish (2026-12-02, PR `site/polish`): desktop menus also open on mouse hover (click, tap and keyboard unchanged; phone menu unchanged); phone footer's notice links one per line; the hidden booking form and its script removed from the live contact pages, and the deploy guard now fails on any mention of the Worker host; contrast audit (no failures, `docs/contrast-report.md`); reviewer how-to for Dr. Woo (`docs/reviewer-note.md`).
+- #71 polish (2026-12-02): desktop menus also open on mouse hover (click, tap and keyboard unchanged; phone menu unchanged); phone footer's notice links one per line; the hidden booking form and its script removed from the live contact pages, and the deploy guard now fails on any mention of the Worker host; contrast audit (no failures, `docs/contrast-report.md`); reviewer how-to for Dr. Woo (`docs/reviewer-note.md`).
 
 ## In progress
 - Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.
@@ -56,6 +56,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 3. Pick a booking service covered by a BAA; re-enable the form (`BOOKING_FORM_ENABLED`) and the Worker route, restore the notices' form wording.
 
 ## Decisions changed recently
+- Approvals on staging are protected by the staging passphrase only, not a per-approver key (owner, 2026-12-02): approvals are logged, and only James can undo one or mark a page posted, with the resolve token.
 - Booking form code no longer ships on the live site while booking is off (2026-12-02): the form is a separate component rendered only when `BOOKING_FORM_ENABLED` is on; the guard allows no Worker URL at all.
 - Alhambra hours back (owner, 2026-11-30, N-25); Walnut call-only.
 - Header logo is the old-site PNG until a vector file arrives (2026-11-30).
