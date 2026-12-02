@@ -1,17 +1,35 @@
 const STORAGE_KEY = '1234-review-unlocked';
-const PASSPHRASE = 'betsy'; // Matched case- and space-insensitively, so "Betsy" works (changed 2026-12-01).
+// SHA-256 (hex) of the staging passphrase after normalize(): only the hash is in the repo, never the word
+// (2026-12-02). Ask James for the passphrase. To change it, put the hex SHA-256 of the new word here,
+// lowercased and with spaces removed. The gate is a courtesy screen that keeps the drafts out of search
+// engines, not security: anyone can read this file and skip it.
+export const PASSPHRASE_SHA256 = '3072c9efc4158f770338c9f78850df6cd670791e81784b27ee610b915eea2682';
+
+// Case- and space-insensitive: " Word ", "WORD" and "wo rd" all match "word".
+export function normalize(phrase) {
+  return String(phrase).trim().toLowerCase().replace(/\s+/g, '');
+}
+
+export async function sha256Hex(text) {
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 export function isUnlocked() {
   return localStorage.getItem(STORAGE_KEY) === 'true';
 }
 
-export function tryUnlock(phrase) {
-  const normalized = phrase.trim().toLowerCase().replace(/\s+/g, '');
-  if (normalized === PASSPHRASE) {
-    localStorage.setItem(STORAGE_KEY, 'true');
-    return true;
+// Resolves true, and remembers the unlock in localStorage, when the normalized phrase hashes to `expected`.
+export async function tryUnlock(phrase, expected = PASSPHRASE_SHA256) {
+  let hash;
+  try {
+    hash = await sha256Hex(normalize(phrase));
+  } catch {
+    return false; // no Web Crypto (a very old browser or an insecure origin)
   }
-  return false;
+  if (hash !== expected) return false;
+  localStorage.setItem(STORAGE_KEY, 'true');
+  return true;
 }
 
 export function installGate(rootDocument) {
@@ -19,19 +37,20 @@ export function installGate(rootDocument) {
 
   const overlay = rootDocument.createElement('div');
   overlay.id = 'review-gate-overlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;gap:12px;';
+  overlay.style.cssText = 'position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;gap:12px;padding:16px;box-sizing:border-box;text-align:center;';
   overlay.innerHTML = `
     <p>Enter the review password</p>
-    <input type="password" id="review-gate-input" style="padding:8px;font-size:16px;" />
+    <input type="password" id="review-gate-input" aria-label="Review password" style="padding:8px;font-size:16px;" />
     <button id="review-gate-submit" style="padding:8px 16px;">Enter</button>
     <p id="review-gate-error" style="color:#f88;display:none;">Incorrect password.</p>
+    <p id="review-gate-note" style="max-width:32em;margin:12px 0 0;font-size:14px;line-height:1.5;color:#ccc;">This screen is a courtesy to keep these drafts out of search engines. It is not security.</p>
   `;
   rootDocument.body.style.overflow = 'hidden';
   rootDocument.body.appendChild(overlay);
 
-  const submit = () => {
+  const submit = async () => {
     const input = rootDocument.getElementById('review-gate-input');
-    if (tryUnlock(input.value)) {
+    if (await tryUnlock(input.value)) {
       overlay.remove();
       rootDocument.body.style.overflow = '';
     } else {

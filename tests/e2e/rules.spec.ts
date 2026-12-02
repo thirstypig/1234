@@ -19,11 +19,12 @@ for (const path of ALL) {
       }
     });
 
-    test('Book a consultation in first screen and at bottom', async ({ page }) => {
+    test('call-to-book button in first screen and at bottom', async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(path);
       await expect(page.locator('[data-cta="book"]').first()).toBeInViewport();
       await expect(page.locator('[data-cta-bottom] [data-cta="book"]').first()).toBeAttached();
+      await expect(page.locator('[data-cta-bottom] [data-cta="book"]').first()).toHaveAttribute('href', 'tel:+16262825388');
     });
 
     test('header logo links home and names the practice', async ({ page }) => {

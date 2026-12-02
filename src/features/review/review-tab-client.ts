@@ -44,6 +44,8 @@ function init(tab: HTMLButtonElement, panel: HTMLElement) {
   function open() {
     tab.setAttribute('aria-expanded', 'true');
     panel.hidden = false;
+    // The Feedback sidebar (public/_review/site-review.js) closes when this panel opens.
+    document.dispatchEvent(new CustomEvent('review-tab:open'));
     title?.focus();
     if (count && !counted) { counted = true; loadCount(count); }
   }
