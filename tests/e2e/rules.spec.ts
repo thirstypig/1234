@@ -64,10 +64,19 @@ for (const path of ALL) {
     }
 
     // Since the new navigation went live (owner approved it on the review copy): the call-to-book button plus Locations.
-    test('mobile sticky bar: call to book and Locations', async ({ page }) => {
+    // The bar waits while the hero's call button is on screen (2026-12-02), then appears once it has scrolled past.
+    test('mobile sticky bar: call to book and Locations, after the hero call button', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
+      const heroCta = page.locator('.ui-hero [data-cta="book"]');
+      await expect(page.locator('[data-sticky-bar].c-sn-bar--armed')).toHaveCount(1);
+      if (await heroCta.evaluate((a) => { const r = a.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })) {
+        await expect(page.locator('[data-sticky-bar]')).toBeHidden();
+      } else {
+        await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
+      }
       await page.mouse.wheel(0, 3000);
+      await expect(heroCta).not.toBeInViewport();
       await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
       await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
       await expect(page.locator('[data-sticky-bar] [data-cta="locations"]')).toBeInViewport();
@@ -82,3 +91,37 @@ for (const path of ALL) {
     });
   });
 }
+
+// The sticky bar hides only after its script has armed it: without JavaScript, or on a page with no hero call
+// button, it shows on the first screen as before.
+test.describe('mobile sticky bar fallbacks', () => {
+  test('without JavaScript the bar shows on the first screen', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto('/en/contact/');
+    await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
+    await ctx.close();
+  });
+
+  test('a page with no hero call button keeps the bar on the first screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route('**/en/contact/', async (route) => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace(/class="ui-hero /g, 'class="no-hero ');
+      await route.fulfill({ response: res, body: html });
+    });
+    await page.goto('/en/contact/');
+    await expect(page.locator('.ui-hero')).toHaveCount(0);
+    await expect(page.locator('[data-sticky-bar].c-sn-bar--armed')).toHaveCount(0);
+    await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
+  });
+
+  test('on the contact page the bar waits for the hero call button, then slides in', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/contact/');
+    await expect(page.locator('.ui-hero [data-cta="book"]')).toBeInViewport();
+    await expect(page.locator('[data-sticky-bar]')).toBeHidden();
+    await page.mouse.wheel(0, 900);
+    await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
+  });
+});

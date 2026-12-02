@@ -78,6 +78,16 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
 /* Phone sticky bar (SiteFooter.astro): the call-to-book button plus Locations. */
 .c-sn-bar{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
 .c-sn-bar .ui-btn{min-height:48px}
+/* Hidden while the hero's call button is on screen, once SiteFooter's script has armed it (no JavaScript: always
+   shown). It slides down out of view rather than collapsing, so the page never shifts; no slide with reduced motion. */
+.c-sn-bar--armed:not(.c-sn-bar--shown){transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;pointer-events:none}
+.c-sn-bar--ready{transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+.c-sn-bar--ready.c-sn-bar--shown{transition:transform .25s ease,opacity .25s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.c-sn-bar--ready,.c-sn-bar--ready.c-sn-bar--shown{transition:none}}
+
+/* Home hero trust line (Hero.astro): plain text, not a pill, so it doesn't look like a button (2026-12-02).
+   Concept C's bundle draws it as a chip; its wording stays as approved. */
+.c-trust-chip{padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:default}
 
 /* Site header (src/components/SiteHeader.astro): phone in the utility bar, five groups as disclosure menus,
    the call-to-book button, and the Menu sheet below 1024px (review copy 2026-12-01, N-30; live since approved). */

@@ -111,6 +111,11 @@ Rules:
   "Book a consultation" → the contact page). The booking band's heading and the Contact page title still say
   "Book a consultation".
 - Mobile sticky bar: "Book: call (626) 282-5388" plus Locations (since the new navigation went live, 2026-12-01; it was Book/Message).
+  It stays hidden while the hero's call button is on screen and slides in once it is not (PR `polish/phone-call-actions`,
+  2026-12-02; inline script in `SiteFooter.astro` arms it with `.c-sn-bar--armed`, `site.css`): without JavaScript or
+  without a hero call button it shows as before. Where the hero button sits below a phone's first screen (English Home
+  at 390×844) the bar shows on load, so the first screen keeps a booking button. The hero trust line under the button
+  is plain text, not a pill (same rule).
 
 The client chose **Concept C (Picture Book)** on 2026-09-25. The other
 concepts stay as reference. Never edit anything in `design/concepts/`:
