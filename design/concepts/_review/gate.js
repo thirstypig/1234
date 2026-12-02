@@ -38,11 +38,14 @@ export function installGate(rootDocument) {
   const overlay = rootDocument.createElement('div');
   overlay.id = 'review-gate-overlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;gap:12px;padding:16px;box-sizing:border-box;text-align:center;';
+  // Field and button at least 44px tall, the button in the overlay's purple (same look as sidebar.js BUTTON_PRIMARY).
   overlay.innerHTML = `
-    <p>Enter the review password</p>
-    <input type="password" id="review-gate-input" aria-label="Review password" style="padding:8px;font-size:16px;" />
-    <button id="review-gate-submit" style="padding:8px 16px;">Enter</button>
-    <p id="review-gate-error" style="color:#f88;display:none;">Incorrect password.</p>
+    <p style="margin:0;font-size:18px;">Enter the review password</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+      <input type="password" id="review-gate-input" aria-label="Review password" aria-describedby="review-gate-error" style="box-sizing:border-box;min-height:44px;width:min(260px,100%);padding:10px 12px;font-size:16px;border:2px solid #ccc;border-radius:8px;" />
+      <button type="button" id="review-gate-submit" style="box-sizing:border-box;min-height:44px;min-width:88px;padding:10px 20px;border:2px solid #fff;border-radius:8px;background:#5b2a86;color:#fff;font:700 16px/1.2 sans-serif;cursor:pointer;">Enter</button>
+    </div>
+    <p id="review-gate-error" role="alert" style="margin:0;color:#f88;display:none;">Incorrect password.</p>
     <p id="review-gate-note" style="max-width:32em;margin:12px 0 0;font-size:14px;line-height:1.5;color:#ccc;">This screen is a courtesy to keep these drafts out of search engines. It is not security.</p>
   `;
   rootDocument.body.style.overflow = 'hidden';
@@ -59,6 +62,10 @@ export function installGate(rootDocument) {
   };
 
   rootDocument.getElementById('review-gate-submit').addEventListener('click', submit);
+  // A new attempt clears the old "Incorrect password." as soon as the text changes.
+  rootDocument.getElementById('review-gate-input').addEventListener('input', () => {
+    rootDocument.getElementById('review-gate-error').style.display = 'none';
+  });
   rootDocument.getElementById('review-gate-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') submit();
   });

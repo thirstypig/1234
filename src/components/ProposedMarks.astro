@@ -19,7 +19,9 @@ const data = JSON.stringify(proposedLiveTexts()).replace(/</g, '\\u003c');
 const CSS = [
   '.c-proposal-area{position:relative}',
   '.c-proposal-frame{position:absolute;inset:-3px -6px;border:2px dashed #1F1F1F;border-radius:0;pointer-events:none}',
-  '.c-proposal-area.is-flush>.c-proposal-frame{inset:0}',
+  // Proposed wording: the script below sets each side so the frame stays at least 8px inside the screen (it was clipped
+  // at the edges on phones when the area was a full-width block).
+  '.c-proposal-area[data-proposal-area="wording"]>.c-proposal-frame{left:var(--c-proposal-l,-6px);right:var(--c-proposal-r,-6px)}',
   '.c-night .c-proposal-frame,.ui-footer .c-proposal-frame{border-color:#FFFFFF}',
   '.c-proposal-area[data-proposal-run]>.c-proposal-frame{bottom:auto;height:calc(var(--c-proposal-run-h,0px) + 6px)}',
   '.c-proposal-tag{position:absolute;top:0;right:10px;transform:translateY(-55%);background:#FFD60A;color:#000;border:1px solid #000;border-radius:0;padding:1px 6px;font:700 12px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}',
@@ -107,8 +109,10 @@ const CSS = [
       frame.append(tag);
       first.append(frame);
     }
-    // A frame sits 3px above and below and 6px beside its area, or just inside it where that would run off the screen; a run's frame
-    // spans every member.
+    // A frame sits 3px above and below and 6px beside its area, pulled in where that would bring it within 8px of the
+    // screen's edge (inside the area if need be); a run's frame spans every member.
+    const OUT = 6;
+    const EDGE = 8;
     const layout = () => {
       const vw = document.documentElement.clientWidth;
       for (const run of runs) {
@@ -116,7 +120,11 @@ const CSS = [
         const r = first.getBoundingClientRect();
         const left = Math.min(...run.map((m) => m.getBoundingClientRect().left));
         const right = Math.max(...run.map((m) => m.getBoundingClientRect().right));
-        first.classList.toggle('is-flush', left - 6 < 0 || right + 6 > vw);
+        // Offsets from the first member's own box (a run's members can be wider than the first).
+        const outL = Math.min(OUT + (r.left - left), r.left - EDGE);
+        const outR = Math.min(OUT + (right - r.right), vw - EDGE - r.right);
+        first.style.setProperty('--c-proposal-l', `${-Math.round(outL)}px`);
+        first.style.setProperty('--c-proposal-r', `${-Math.round(outR)}px`);
         if (run.length > 1) first.style.setProperty('--c-proposal-run-h', `${run[run.length - 1].getBoundingClientRect().bottom - r.top}px`);
       }
     };

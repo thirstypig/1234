@@ -3,6 +3,7 @@ import assert from 'node:assert';
 import {
   formatDate, renderSidebar, positionFromClick, renderPins, createPinComposer, createPinViewer,
   attachCounter, postError, createErrorLine, showError, MAX_COMMENT, NEAR_LIMIT, POST_FAILED,
+  BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_ICON, styleButton,
 } from './sidebar.js';
 
 test('formatDate renders a readable date', () => {
@@ -108,6 +109,22 @@ test('createPinComposer calls onCancel from the cancel button', () => {
   });
   composer.querySelector('.review-pin-composer-cancel').dispatchEvent(new Event('click', { bubbles: true }));
   assert.strictEqual(cancelled, true);
+});
+
+test('every overlay button style is at least 44px tall; styleButton keeps the caller\'s margins', () => {
+  for (const look of [BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_ICON]) assert.match(look, /min-height:44px/);
+  assert.match(BUTTON_ICON, /min-width:44px/);
+  const b = styleButton(document.createElement('button'), BUTTON_PRIMARY, 'margin-top:8px;');
+  assert.strictEqual(b.style.minHeight, '44px');
+  assert.strictEqual(b.style.marginTop, '8px');
+});
+
+test('the pin composer and viewer buttons use the 44px styles', () => {
+  const composer = createPinComposer({ xPercent: 10, yPercent: 10 }, { onSubmit: () => {}, onCancel: () => {} });
+  const viewer = createPinViewer({ text: 'x', createdAt: '2026-09-24T10:00:00.000Z', xPercent: 1, yPercent: 1 }, { onClose: () => {} });
+  for (const b of [composer.querySelector('.review-pin-composer-save'), composer.querySelector('.review-pin-composer-cancel'), viewer.querySelector('.review-pin-viewer-close')]) {
+    assert.strictEqual(b.style.minHeight, '44px');
+  }
 });
 
 test('createPinViewer shows the comment text and date, and calls onClose', () => {

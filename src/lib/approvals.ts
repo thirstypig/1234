@@ -107,8 +107,8 @@ export function bannerText(a: Approval | undefined, timeZone?: string): { title:
   return { title: `✓ Posted (${ymdLabel(a!.postedOn!)})`, detail: `Approved by ${a!.approver}, ${dateLabel(a!.approvedAt, timeZone)}` };
 }
 
-/** "3 questions left" / "1 question left". */
-export const leftLabel = (n: number) => `${n} question${n === 1 ? '' : 's'} left`;
+/** The disabled approve button's second line: "Answer 3 questions to approve" / "Answer 1 question to approve". */
+export const leftLabel = (n: number) => `Answer ${n} question${n === 1 ? '' : 's'} to approve`;
 
 /** How many of the approvable items are approved (posted counts as approved). */
 export function approvedCount(keys: string[], approvals: Record<string, Approval>): number {

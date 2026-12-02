@@ -1,5 +1,5 @@
 import { installGate } from './gate.js';
-import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, createErrorLine, showError } from './sidebar.js';
+import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, createErrorLine, showError, styleButton, BUTTON_PRIMARY, BUTTON_SECONDARY } from './sidebar.js';
 
 const API_BASE = 'https://1234-review-comments.jimmyc316.workers.dev';
 
@@ -79,12 +79,12 @@ function buildSidebarShell() {
   const error = createErrorLine('review-comment-error');
   const submit = document.createElement('button');
   submit.id = 'review-comment-submit';
-  submit.style.cssText = 'margin-top:8px;';
+  styleButton(submit, BUTTON_PRIMARY, 'margin-top:8px;');
   submit.textContent = 'Add comment';
 
   const pinButton = document.createElement('button');
   pinButton.id = 'review-pin-button';
-  pinButton.style.cssText = 'margin-top:8px;margin-left:8px;';
+  styleButton(pinButton, BUTTON_SECONDARY, 'margin-top:8px;margin-left:8px;');
   pinButton.textContent = 'Pin on page instead';
   pinButton.title = 'Click, then click anywhere on the page to attach your comment to that spot';
 

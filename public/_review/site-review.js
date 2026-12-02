@@ -3,7 +3,7 @@
 // which scripts/assemble.sh copies into /_review/ next to this file. Comments go to the
 // same Worker as the mockups (workers/comments/), keyed by commentKeyFor().
 import { installGate } from './gate.js';
-import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, showError } from './sidebar.js';
+import { renderSidebar, renderPins, positionFromClick, createPinComposer, createPinViewer, attachCounter, postError, POST_FAILED, showError, BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_ICON } from './sidebar.js';
 import { commentKeyFor } from './site-key.js';
 import { openComments } from './log-model.js';
 
@@ -74,7 +74,7 @@ function buildSidebarShell() {
   aside.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <p style="margin:0;font-weight:700;font-size:17px;">Feedback on this page</p>
-      <button type="button" id="review-sidebar-close" aria-label="Close feedback">✕</button>
+      <button type="button" id="review-sidebar-close" aria-label="Close feedback" style="${BUTTON_ICON}">✕</button>
     </div>
     <details id="review-instructions" style="font-size:14px;color:#333;background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;margin:12px 0;">
       <summary style="cursor:pointer;font-weight:700;color:#5b2a86;">How to leave feedback</summary>
@@ -91,8 +91,10 @@ function buildSidebarShell() {
     <textarea id="review-comment-input" maxlength="2000" aria-describedby="review-comment-count review-comment-error" style="width:100%;height:90px;box-sizing:border-box;font:inherit;"></textarea>
     <p id="review-comment-count" class="review-comment-count" style="margin:2px 0 0;font-size:13px;text-align:right;"></p>
     <p id="review-comment-error" class="review-comment-error" role="alert" hidden style="margin:6px 0 0;font-size:14px;line-height:1.4;color:#b3261e;font-weight:700;"></p>
-    <button type="button" id="review-comment-submit" style="margin-top:8px;">Add comment</button>
-    <button type="button" id="review-pin-button" style="margin-top:8px;margin-left:8px;">Pin on page</button>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+      <button type="button" id="review-comment-submit" style="${BUTTON_PRIMARY}">Add comment</button>
+      <button type="button" id="review-pin-button" style="${BUTTON_SECONDARY}">Pin on page</button>
+    </div>
     <p id="review-pin-hint" style="display:none;font-size:13px;color:#5b2a86;">Click anywhere on the page to place your pin (Esc to cancel).</p>
   `;
   document.body.appendChild(aside);
@@ -163,7 +165,11 @@ async function init() {
   document.addEventListener('review-tab:open', () => setOpen(false));
 
   let openOverlay = null;
-  const closeOverlay = () => { openOverlay?.remove(); openOverlay = null; };
+  // While a pin's composer or viewer is open, the pin layer sits above the sidebar (z-index 9999): on a phone the
+  // sidebar covers most of the screen, and the composer's buttons (44px since 2026-12-02) landed under it.
+  const PIN_LAYER_Z = pinLayer.style.zIndex;
+  const closeOverlay = () => { openOverlay?.remove(); openOverlay = null; pinLayer.style.zIndex = PIN_LAYER_Z; };
+  const showOverlay = (el) => { openOverlay = el; pinLayer.style.zIndex = '10001'; pinLayer.appendChild(el); };
 
   const refresh = async () => {
     // Addressed comments leave the page; the feedback log (LOG_PATH) still lists them.
@@ -173,8 +179,7 @@ async function init() {
     renderSidebar(list, comments);
     renderPins(pinLayer, comments, (comment) => {
       closeOverlay();
-      openOverlay = createPinViewer(comment, { onClose: closeOverlay });
-      pinLayer.appendChild(openOverlay);
+      showOverlay(createPinViewer(comment, { onClose: closeOverlay }));
     });
     toggle.textContent = comments.length ? `Feedback (${comments.length})` : 'Feedback';
   };
@@ -206,7 +211,7 @@ async function init() {
         fullWidth: document.documentElement.scrollWidth,
         fullHeight: document.documentElement.scrollHeight,
       });
-      openOverlay = createPinComposer(position, {
+      showOverlay(createPinComposer(position, {
         onSubmit: async (text) => {
           const problem = await submitComment(key, text, position);
           if (problem) return problem; // the composer stays open with the text and shows it
@@ -214,8 +219,7 @@ async function init() {
           await refresh();
         },
         onCancel: closeOverlay,
-      });
-      pinLayer.appendChild(openOverlay);
+      }));
     });
   });
 }
