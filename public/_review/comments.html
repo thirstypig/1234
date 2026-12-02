@@ -23,6 +23,12 @@
     .pin{font-size:13px;color:#5b2a86}
     tr.addressed td{color:#555}
     a{color:#5b2a86}
+    .approvals{margin:0 0 28px;padding:16px 20px;background:#fff;border:1px solid #ddd;border-radius:8px}
+    .approvals h2,.comments-title{margin:0 0 4px;font-size:20px}
+    .approvals ul{list-style:none;margin:8px 0 0;padding:0}
+    .approvals li{padding:6px 0;border-top:1px solid #eee}
+    .approvals .when{color:#444;font-size:14px}
+    .approvals .small{margin:4px 0 0;color:#444;font-size:14px}
     @media (max-width:700px){
       table,thead,tbody,tr,th,td{display:block}
       thead{position:absolute;left:-9999px}
@@ -37,6 +43,13 @@
     <h1>Feedback log</h1>
     <p class="lead">Every comment left with the purple Feedback tab, on every page. Once we fix something, its comment
       disappears from the page and stays here, marked “Addressed” with the date. <a href="/en/">Back to the site</a></p>
+    <section class="approvals" id="approvals" aria-labelledby="approvals-title" hidden>
+      <h2 id="approvals-title">Approvals</h2>
+      <p class="small">Pages Dr. Woo approved with “Approve for publishing”. An approval says a page is OK to post; it is not a signature.</p>
+      <p class="small" id="approvals-state">Loading approvals…</p>
+      <ul id="approvals-list" hidden></ul>
+    </section>
+    <h2 class="comments-title">Comments</h2>
     <p class="counts" id="log-counts" hidden></p>
     <p class="state" id="log-state">Loading comments…</p>
     <table id="log-table" hidden>

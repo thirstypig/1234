@@ -3,7 +3,7 @@
 // gate. Review copy only: scripts/assemble.sh deletes dist/_review from the live build.
 import { installGate } from './gate.js';
 import { SITE_CONCEPT } from './site-key.js';
-import { logRows, summary } from './log-model.js';
+import { approvalRows, logRows, summary } from './log-model.js';
 
 const API_BASE = 'https://1234-review-comments.jimmyc316.workers.dev';
 
@@ -43,8 +43,40 @@ function render(rows) {
   }
 }
 
+// Approvals (2026-12-02): every draft page or guide Dr. Woo approved, from the Worker's GET /approvals. Loaded on its
+// own, so the comments still show if this fails (the section then says so quietly).
+async function loadApprovals() {
+  const section = document.getElementById('approvals');
+  const state = document.getElementById('approvals-state');
+  const list = document.getElementById('approvals-list');
+  section.hidden = false;
+  try {
+    const res = await fetch(`${API_BASE}/approvals`);
+    if (!res.ok) throw new Error(String(res.status));
+    const rows = approvalRows(await res.json());
+    if (!rows.length) {
+      state.textContent = 'Nothing approved yet.';
+      return;
+    }
+    list.replaceChildren(...rows.map((r) => {
+      const li = document.createElement('li');
+      li.dataset.approval = r.key;
+      const title = document.createElement(r.href ? 'a' : 'span');
+      if (r.href) title.href = r.href;
+      title.textContent = r.title;
+      li.append(span('✓ Approved', 'badge done'), ' ', title, ' ', span(`by ${r.approver}, ${r.approvedOn}${r.postedOn ? ` · posted ${r.postedOn}` : ''}`, 'when'));
+      return li;
+    }));
+    state.textContent = `${rows.length} approved`;
+    list.hidden = false;
+  } catch {
+    state.textContent = 'Approvals could not be loaded right now.';
+  }
+}
+
 async function init() {
   installGate(document);
+  loadApprovals();
   const state = document.getElementById('log-state');
   try {
     const res = await fetch(`${API_BASE}/comments/all?concept=${encodeURIComponent(SITE_CONCEPT)}`);

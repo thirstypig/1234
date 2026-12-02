@@ -1,18 +1,19 @@
 ---
-// A draft page laid out as it would be live; only the "to confirm" highlights (Marked) show it is a draft.
+// A draft page laid out as it would be live, with its review status banner (StatusBanner) under the title; the
+// "to confirm" highlights (Marked) show what is still open.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import DraftFaq from './DraftFaq.astro';
 import { makeT } from '../../i18n/t';
 import { draftPath, guideLangPaths, guidePath, type DraftPage } from '../../lib/drafts';
 import type { Lang } from '../../i18n/locales';
-import GuideStatus from './GuideStatus.astro';
+import StatusBanner from './StatusBanner.astro';
 import Marked from './Marked.astro';
 import DraftFigures from './DraftFigures.astro';
 import { Image } from 'astro:assets';
 import { legacyImage } from '../../lib/images';
 
-// Guides also render in Chinese (lang) and show their draft label and planned date; the nine draft pages are English only.
+// Guides also render in Chinese (lang) and show their planned date in the banner; the nine draft pages are English only.
 interface Props { page: DraftPage; lang?: Lang }
 const { page, lang = 'en' } = Astro.props;
 const t = makeT(lang);
@@ -22,7 +23,8 @@ const langPaths = page.guide ? guideLangPaths(page.slug) : undefined;
 <BaseLayout lang={lang} page="home" title={page.metaTitle} description={page.description} draftPath={path} langPaths={langPaths}>
   <main>
     <Hero lang={lang} short title={page.title} lead={page.lead} />
-    {page.guide && page.plannedDate && <div class="ui-wrap c-draft-byline"><GuideStatus lang={lang} plannedDate={page.plannedDate} /></div>}
+    {/* Review status and "Approve for publishing" (2026-12-02): every draft page and guide. */}
+    <div class="ui-wrap c-draft-byline"><StatusBanner page={page} lang={lang} /></div>
     {page.byline && (
       <div class="ui-wrap c-draft-byline">
         <p class="ui-body c-byline" data-draft-byline>

@@ -1,0 +1,62 @@
+---
+// The status banner on every draft page and guide (2026-12-02, review copy only; these pages never build live).
+// Three states: "Not published — needs review" → "✓ Approved — OK to post (by Name, date)" → "✓ Posted (date)".
+// Below it, one "Approve for publishing" button per approver (src/content/review/approvers.json), disabled with
+// "N questions left" until every question on the page is answered, then an inline confirmation step. The state,
+// the count and the approval come from the comments Worker (GET /approvals and the answers thread), read by
+// approvals-client.ts; the server-rendered state is "needs review" with the button disabled, so a page whose
+// Worker can't be reached says so quietly and offers nothing to click. Guides keep their planned date here.
+// `compact` (the guides index) shows only the state and the planned date; the index renders the CSS once itself. English on every language: it is for
+// Dr. Woo and James, like the Review tab. scripts/draft-guard.mjs fails the production deploy on data-approval.
+import { APPROVERS, NOT_A_SIGNATURE, REGISTRY, itemKeyFor } from '../../lib/approvals';
+import { QUESTIONS_PATH, plannedLabel, type DraftPage } from '../../lib/drafts';
+import { STATUS_BANNER_CSS } from './status-banner-css';
+import type { Lang } from '../../i18n/locales';
+
+interface Props { page: DraftPage; lang?: Lang; compact?: boolean }
+const { page, lang = 'en', compact = false } = Astro.props;
+const key = itemKeyFor(page);
+const many = APPROVERS.length > 1;
+// The confirmation names the page in English (what Dr. Woo reads); a guide's one approval covers all three languages.
+const title = REGISTRY.items.find((i) => i.key === key)?.title ?? page.title;
+const scope = page.guide ? ' This covers the English page and both Chinese versions.' : '';
+---
+<div class:list={['c-approval', { 'c-approval-compact': compact }]} data-approval-banner data-approval-item={key}
+  data-approval-questions={JSON.stringify(page.questions)} data-approval-title={title} data-approval-scope={scope} data-approval-state="needs-review" lang="en" tabindex={compact ? undefined : -1}>
+  <p class="c-approval-line" aria-live="polite">
+    <span class="c-approval-state" data-approval-status>Not published — needs review</span>
+    <span class="c-approval-detail" data-approval-detail hidden></span>
+    {page.plannedDate && <span class="c-approval-planned" data-guide-planned lang={lang}>{plannedLabel(page.plannedDate, lang)}</span>}
+  </p>
+  {!compact && <style is:inline set:html={STATUS_BANNER_CSS} />}
+  {!compact && (
+    <div class="c-approval-body">
+      <div class="c-approval-actions" data-approval-actions>
+        {APPROVERS.map((name) => (
+          <button type="button" class="c-approval-btn" data-approve={name} disabled>
+            <span>Approve for publishing{many ? ` as ${name}` : ''}</span>
+            <span class="c-approval-left" data-approval-left hidden></span>
+          </button>
+        ))}
+      </div>
+      <p class="c-approval-todo" data-approval-todo hidden>
+        <span>Still to answer:</span>
+        {page.questions.map((q) => <a href={`${QUESTIONS_PATH}#${q}`} data-approval-q={q} hidden>{q}</a>)}
+      </p>
+      <div class="c-approval-confirm" data-approval-confirm role="group" aria-labelledby={`approval-confirm-${page.slug}`} hidden>
+        <p id={`approval-confirm-${page.slug}`} data-approval-confirm-text></p>
+        <div class="c-approval-actions">
+          <button type="button" class="c-approval-btn" data-approval-yes>Yes, approve</button>
+          <button type="button" class="c-approval-btn c-approval-secondary" data-approval-cancel>Cancel</button>
+        </div>
+      </div>
+      <p class="c-approval-msg" data-approval-error role="alert" hidden></p>
+      <p class="c-approval-msg" data-approval-offline hidden>Couldn’t check the approval status right now. Please try again later.</p>
+      <p class="c-approval-note" data-approval-note>{NOT_A_SIGNATURE} Only James can undo an approval.</p>
+    </div>
+  )}
+</div>
+<script>
+  // Bundled into the draft routes' pages; the live build has none, and it must compile to nothing there anyway.
+  if (import.meta.env.REVIEW_COPY) import('./approvals-client');
+</script>
