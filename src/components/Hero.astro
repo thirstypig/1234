@@ -4,8 +4,7 @@ import Icon from './Icon.astro';
 import NightScene from './scenes/NightScene.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
-import { bookHref, MESSAGE_HREF, callToBook } from '../lib/cta';
-import { REVIEW } from '../lib/site-mode';
+import { callToBook } from '../lib/cta';
 
 interface Props {
   lang: Lang;
@@ -19,8 +18,8 @@ interface Props {
 }
 const { lang, eyebrow, title, mark, lead, trust, short = false } = Astro.props;
 const t = makeT(lang);
-// Review copy: one call-to-book button (callToBook, N-30) in place of Book + Call; the live site keeps both.
-const review = REVIEW ? callToBook(lang) : null;
+// One call-to-book button (callToBook, N-30), the same as the header, footer and sticky bar.
+const book = callToBook(lang);
 ---
 <section class="ui-hero c-night">
   <div class="ui-wrap ui-hero-grid">
@@ -29,9 +28,7 @@ const review = REVIEW ? callToBook(lang) : null;
       <h1 class="ui-display">{title}{mark && <Fragment><br /><span class="ui-mark">{mark}</span></Fragment>}</h1>
       {lead && <p class="ui-lead">{lead}</p>}
       <div class="ui-btn-row">
-        {review ? <Button href={review.href} icon="phone" cta="book">{review.label}</Button> : (
-        <Fragment><Button href={bookHref(lang)} icon="calendar" cta="book">{t('cta.book')}</Button>
-        <Button href={MESSAGE_HREF} variant="secondary" icon="phone" cta="message">{t('cta.message')}</Button></Fragment>)}
+        <Button href={book.href} icon="phone" cta="book">{book.label}</Button>
       </div>
       {trust && <p class="c-trust-chip"><Icon name="eye" /><span>{trust}</span></p>}
     </div>

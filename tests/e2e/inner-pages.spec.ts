@@ -207,11 +207,11 @@ for (const l of ['en', 'zh-hans', 'zh-hant']) {
 }
 
 for (const l of ['en', 'zh-hant']) {
-  test(`/${l}/ every Call to book button shows a phone icon`, async ({ page }) => {
+  test(`/${l}/ every body call-to-book button shows a phone icon`, async ({ page }) => {
     await page.goto(`/${l}/`);
-    const buttons = page.locator('[data-cta="message"]');
+    const buttons = page.locator('main [data-cta="book"]');
     expect(await buttons.count()).toBeGreaterThan(0);
-    await expect(page.locator('[data-cta="message"] svg[data-icon="phone"]')).toHaveCount(await buttons.count());
+    await expect(page.locator('main [data-cta="book"] svg[data-icon="phone"]')).toHaveCount(await buttons.count());
   });
 }
 

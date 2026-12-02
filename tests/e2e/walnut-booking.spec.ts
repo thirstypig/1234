@@ -38,12 +38,11 @@ for (const l of LANGS) {
       }
     });
 
-    test(`/${l}/ Book a consultation takes you to the Call section`, async ({ page }) => {
+    test(`/${l}/ every body Book button dials the main office`, async ({ page }) => {
       await page.goto(`/${l}/`);
-      const book = page.locator('main [data-cta="book"]').first();
-      await expect(book).toHaveAttribute('href', `/${l}/contact/#call`);
-      await book.click();
-      await expect(page.locator('#call')).toBeInViewport();
+      const books = page.locator('main [data-cta="book"]');
+      expect(await books.count()).toBeGreaterThan(0);
+      for (const b of await books.all()) await expect(b).toHaveAttribute('href', 'tel:+16262825388');
     });
   });
 }

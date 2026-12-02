@@ -196,6 +196,31 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     await expect(f.locator('.ui-footer-legal a')).toHaveCount(5);
     expect(await reviewOnlyLinks(page)).toEqual([]);
   });
+
+  // Page bodies use the same call-to-book button as the header (2026-12-02): the hero, the doctor card and the
+  // booking band dial the main office; no body button says "Book a consultation" or links to Contact to book.
+  test(`/${lang}/ body booking buttons dial (626) 282-5388; none says "Book a consultation"`, async ({ page }) => {
+    const copy = COPY[lang];
+    for (const slug of ['home', 'about', 'contact', 'ortho-k', 'testimonials'] as const) {
+      const path = pathFor(lang, slug);
+      await page.goto(path);
+      const books = page.locator('main [data-cta="book"]');
+      const n = await books.count();
+      expect(n, path).toBeGreaterThan(0);
+      for (const b of await books.all()) {
+        await expect(b, path).toHaveAttribute('href', 'tel:+16262825388');
+        await expect(b, path).toHaveText(w.cta);
+      }
+      await expect(page.locator('section.ui-hero [data-cta="book"]'), path).toHaveCount(1);
+      await expect(page.locator('[data-cta-bottom] [data-cta="book"]'), path).toHaveCount(1);
+      if (slug === 'home') await expect(page.locator('#doctor [data-cta="book"]'), path).toHaveCount(1);
+      await expect(page.locator('main [data-cta="message"]'), path).toHaveCount(0);
+      const bodyLinks = await page.locator('main a, main button').allInnerTexts();
+      expect(bodyLinks.filter((t) => t.trim() === copy.cta.book), path).toEqual([]);
+      const contactBooks = await page.locator(`main a[href^="/${lang}/contact/"]`).allInnerTexts();
+      expect(contactBooks.filter((t) => /book|預約|预约/i.test(t)), path).toEqual([]);
+    }
+  });
 }
 
 test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
