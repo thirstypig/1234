@@ -5,7 +5,7 @@ import guideWordsZh from '../content/drafts/guide-words.json';
 import catalog from '../../assets/legacy/catalog.json';
 import art from '../../assets/client/art.json';
 import { makeT } from '../i18n/t';
-import { PAGES, pathFor, type Lang } from '../i18n/locales';
+import { LOCALES, PAGES, pathFor, type Lang } from '../i18n/locales';
 
 export const DRAFT_STATUSES = ['draft', 'english-approved', 'translating'] as const;
 export type DraftStatus = (typeof DRAFT_STATUSES)[number];
@@ -99,7 +99,11 @@ const GUIDE_TRACKS_BASE = [
 export const GUIDE_TRACKS = GUIDE_TRACKS_BASE;
 export type GuideTrack = (typeof GUIDE_TRACKS_BASE)[number]['id'];
 
-export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string };
+// live (2026-12-02): a question about wording already on a live page (e.g. Q80, the Home hero) names those pages
+// instead of a draft page; it counts as used, and the questions page lists the pages under "Asked about".
+// The live page itself is not changed or highlighted (the live build stays identical).
+export type LiveRef = { href: string; label: string };
+export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string; live?: LiveRef[] };
 export type DraftData = { pages: DraftPage[]; questions: DraftQuestion[]; documents: string[] };
 
 export const DRAFTS = drafts as DraftData;
@@ -208,6 +212,15 @@ export function validateDrafts(d: DraftData, tr: GuideTranslations = d === DRAFT
           tips.forEach(checkKey);
         }
       }
+    }
+  }
+  for (const q of d.questions) {
+    if (q.live === undefined) continue;
+    if (!Array.isArray(q.live) || q.live.length === 0) { errs.push(`${q.id}: "live" must list at least one live page`); continue; }
+    used.add(q.id);
+    for (const l of q.live) {
+      if (!l || !l.label) errs.push(`${q.id}: a live page needs a label`);
+      if (!LOCALES.some((lang) => linkTargets(lang).has(l?.href))) errs.push(`${q.id}: "${l?.href}" is not a live page`);
     }
   }
   for (const id of qIds) if (!used.has(id)) errs.push(`Question "${id}" is used by no page`);

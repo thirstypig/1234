@@ -42,7 +42,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - `polish/cta-labels` (2026-12-02, PR open, after `polish/phone-call-actions`): every booking button says "Book: call (626) 282-5388" ("Book: call" where tight) in all three languages; booking buttons are yellow on dark backgrounds and navy on light ones (owner); the Chinese footer button fits on one line at 1280px.
 
 ## In progress
-- Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.
+- Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79, and Q80: keep, soften or remove the live Home sentence 最佳方案 / "the best option for effective control", attorney may want to see it) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.
 - Waiting on Dr. Woo: the "Eye care terms" glossary (N-31; atropine and hyperopic reserve especially). Until then it and the Learn menu stay review-only.
 - Waiting on the attorney: Q6, Q24 and N-7 (VIPOK disclosure; the footer's VIPOK link stays review-only), plus the notices and testimonials (T-1).
 - Most `docs/copy-review.md` items await practice or attorney sign-off (N-18).
