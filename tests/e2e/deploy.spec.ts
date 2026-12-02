@@ -14,6 +14,11 @@ import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import GUIDES_ZH_HANT from '../../src/content/drafts/zh-hant.json' with { type: 'json' };
 import GUIDES_ZH_HANS from '../../src/content/drafts/zh-hans.json' with { type: 'json' };
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { commentKeyFor } from '../../public/_review/site-key.js';
+import { pageAllowed, maxTextFor } from '../../workers/comments/src/rules';
+import { ANSWERS_CONCEPT, ANSWERS_PAGE } from '../../src/lib/answers';
 
 test('concept homepage keeps its old URL and still loads the review script and gate', async ({ page }) => {
   await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
@@ -116,6 +121,33 @@ test('every review script URL and inner import carries ?v=', async ({ page, requ
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
   await expect.poll(() => requested.length).toBeGreaterThanOrEqual(5);
   for (const u of requested) expect(u).toContain(version);
+});
+
+// The comments Worker rejects any thread key outside its patterns (workers/comments/src/rules.ts). Every page of the
+// assembled review copy that loads an overlay must produce a key it accepts, or that page's comments would be refused.
+test('every comment thread key the review copy produces is one the Worker accepts', () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true })
+    .flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []);
+  const keys: { concept: string; page: string; file: string }[] = [];
+  for (const file of walk('dist')) {
+    const html = readFileSync(file, 'utf8');
+    const pathname = '/' + relative('dist', file).split('/').map(encodeURIComponent).join('/');
+    if (/\/_review\/site-review\.js/.test(html)) keys.push({ ...commentKeyFor(pathname.replace(/\/index\.html$/, '/')), file });
+    if (/\/_review\/inject\.js/.test(html)) {
+      // The same two patterns as currentConceptAndPage() in design/concepts/_review/inject.js.
+      const preview = pathname.match(/\/concepts\/([A-E][^/]*)\/preview\/([^/]+)\//);
+      const home = pathname.match(/\/concepts\/([A-E][^/]*)\/Concept[^/]*-homepage-([^/.]+)\.html/);
+      if (preview) keys.push({ concept: preview[1], page: preview[2], file });
+      else if (home) keys.push({ concept: home[1], page: `homepage-${home[2]}`, file });
+      else keys.push({ concept: 'unknown', page: 'unknown', file });
+    }
+  }
+  keys.push({ concept: ANSWERS_CONCEPT, page: ANSWERS_PAGE, file: 'src/lib/answers.ts' });
+  // 3 languages × the live pages, plus the draft pages, guides and glossary, the answers thread and 5 mockups.
+  expect(keys.length).toBeGreaterThan(120);
+  expect(keys.filter((k) => k.concept !== 'C-site').length).toBe(5);
+  expect(keys.filter((k) => !pageAllowed(k.concept, k.page)).map((k) => `${k.concept}:${k.page} (${k.file})`)).toEqual([]);
+  expect(maxTextFor(ANSWERS_CONCEPT, ANSWERS_PAGE)).toBeGreaterThan(2_000);
 });
 
 test('patient photos are not published', async ({ request }) => {

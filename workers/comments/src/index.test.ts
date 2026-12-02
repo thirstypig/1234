@@ -9,14 +9,16 @@ function makeKvMock(initial: Record<string, string> = {}) {
   } as unknown as KVNamespace;
 }
 
-const env = (kv: KVNamespace) => ({ COMMENTS_KV: kv, ALLOWED_ORIGIN: 'https://1234.pasadenaworks.com' });
+const ORIGIN = 'https://1234.pasadenaworks.com';
+const env = (kv: KVNamespace) => ({ COMMENTS_KV: kv, ALLOWED_ORIGIN: ORIGIN });
 
 describe('POST /comments', () => {
   it('rejects empty text with 400', async () => {
     const kv = makeKvMock();
     const req = new Request('https://worker/comments', {
       method: 'POST',
-      body: JSON.stringify({ concept: 'A', page: 'home', text: '   ' }),
+      headers: { Origin: ORIGIN },
+      body: JSON.stringify({ concept: 'A', page: 'homepage-EN', text: '   ' }),
     });
     const res = await worker.fetch(req, env(kv), {} as ExecutionContext);
     expect(res.status).toBe(400);
@@ -26,7 +28,8 @@ describe('POST /comments', () => {
     const kv = makeKvMock();
     const req = new Request('https://worker/comments', {
       method: 'POST',
-      body: JSON.stringify({ concept: 'A', page: 'home', text: 'Looks great' }),
+      headers: { Origin: ORIGIN },
+      body: JSON.stringify({ concept: 'A', page: 'homepage-EN', text: 'Looks great' }),
     });
     const res = await worker.fetch(req, env(kv), {} as ExecutionContext);
     expect(res.status).toBe(201);
@@ -42,7 +45,8 @@ describe('POST /comments with a page position', () => {
     const kv = makeKvMock();
     const req = new Request('https://worker/comments', {
       method: 'POST',
-      body: JSON.stringify({ concept: 'A', page: 'home', text: 'Move this', xPercent: 42, yPercent: 17 }),
+      headers: { Origin: ORIGIN },
+      body: JSON.stringify({ concept: 'A', page: 'homepage-EN', text: 'Move this', xPercent: 42, yPercent: 17 }),
     });
     const res = await worker.fetch(req, env(kv), {} as ExecutionContext);
     expect(res.status).toBe(201);
@@ -55,7 +59,8 @@ describe('POST /comments with a page position', () => {
     const kv = makeKvMock();
     const req = new Request('https://worker/comments', {
       method: 'POST',
-      body: JSON.stringify({ concept: 'A', page: 'home', text: 'General note' }),
+      headers: { Origin: ORIGIN },
+      body: JSON.stringify({ concept: 'A', page: 'homepage-EN', text: 'General note' }),
     });
     const res = await worker.fetch(req, env(kv), {} as ExecutionContext);
     const body = await res.json();
