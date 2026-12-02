@@ -3,14 +3,14 @@ import Button from './Button.astro';
 import SchoolScene from './scenes/SchoolScene.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
-import { bookHref, BOOKING_FORM_ENABLED, MESSAGE_HREF, reviewBook } from '../lib/cta';
+import { bookHref, BOOKING_FORM_ENABLED, MESSAGE_HREF, callToBook } from '../lib/cta';
 import { REVIEW } from '../lib/site-mode';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = makeT(lang);
-// Review copy: one call-to-book button (reviewBook, N-30) in place of Book + Call; the live site keeps both.
-const review = REVIEW ? reviewBook(lang) : null;
+// Review copy: one call-to-book button (callToBook, N-30) in place of Book + Call; the live site keeps both.
+const review = REVIEW ? callToBook(lang) : null;
 ---
 <section class="ui-section ui-section--band c-paper" data-cta-bottom>
   <div class="ui-wrap">

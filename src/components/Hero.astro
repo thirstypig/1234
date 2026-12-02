@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import NightScene from './scenes/NightScene.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
-import { bookHref, MESSAGE_HREF, reviewBook } from '../lib/cta';
+import { bookHref, MESSAGE_HREF, callToBook } from '../lib/cta';
 import { REVIEW } from '../lib/site-mode';
 
 interface Props {
@@ -19,8 +19,8 @@ interface Props {
 }
 const { lang, eyebrow, title, mark, lead, trust, short = false } = Astro.props;
 const t = makeT(lang);
-// Review copy: one call-to-book button (reviewBook, N-30) in place of Book + Call; the live site keeps both.
-const review = REVIEW ? reviewBook(lang) : null;
+// Review copy: one call-to-book button (callToBook, N-30) in place of Book + Call; the live site keeps both.
+const review = REVIEW ? callToBook(lang) : null;
 ---
 <section class="ui-hero c-night">
   <div class="ui-wrap ui-hero-grid">

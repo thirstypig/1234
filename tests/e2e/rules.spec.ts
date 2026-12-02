@@ -62,13 +62,15 @@ for (const path of ALL) {
       });
     }
 
-    test('mobile sticky Book/Message bar', async ({ page }) => {
+    // Since the new navigation went live (owner approved it on the review copy): the call-to-book button plus Locations.
+    test('mobile sticky bar: call to book and Locations', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
       await page.mouse.wheel(0, 3000);
       await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
-      await expect(page.locator('[data-sticky-bar] [data-cta="message"]')).toBeInViewport();
-      await expect(page.locator('[data-sticky-bar] [data-cta="message"]')).toHaveAttribute('href', /^(tel|sms):/);
+      await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+      await expect(page.locator('[data-sticky-bar] [data-cta="locations"]')).toBeInViewport();
+      await expect(page.locator('[data-sticky-bar] [data-cta="locations"]')).toHaveAttribute('href', /\/contact\/#locations$/);
     });
 
     test('no sideways scrolling at phone width', async ({ page }) => {

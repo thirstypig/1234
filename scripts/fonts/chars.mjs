@@ -10,7 +10,7 @@ import { join } from 'node:path';
 const ROOTS = ['src', 'public/_review'];
 const TEXT = /\.(json|md|astro|ts|mjs|js|css)$/;
 /** Review-only text: in the review font, not the live one. */
-export const REVIEW_ONLY = ['src/content/drafts', 'src/features/drafts', 'src/content/review', 'src/features/review-nav', 'src/features/glossary'];
+export const REVIEW_ONLY = ['src/content/drafts', 'src/features/drafts', 'src/content/review', 'src/features/glossary'];
 
 function* files(dir, skip = []) {
   for (const name of readdirSync(dir)) {

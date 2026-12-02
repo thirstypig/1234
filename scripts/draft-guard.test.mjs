@@ -239,10 +239,18 @@ test('the glossary page, links to it and its sitemap entries are leaks, in every
   assert.deepStrictEqual(findDraftLeaks(dist({ 'sitemap.xml': '<loc>https://www.1234orthok.com/zh-hans/eye-care-terms/</loc>' })), ['sitemap.xml: glossary URL in sitemap']);
 });
 
-test('the review header/footer markup and the term pop-up script are leaks', () => {
-  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': '<header class="ui-header" data-review-nav="header"></header>' })), ['en/index.html: review navigation or glossary']);
-  assert.deepStrictEqual(findDraftLeaks(dist({ '_astro/glossary-client.abc.js': 'x' })), ['_astro/glossary-client.abc.js: review navigation or glossary script']);
-  assert.deepStrictEqual(findDraftLeaks(dist({ '_astro/x.js': 'document.querySelector("[data-glossary]")' })), ['_astro/x.js: review navigation or glossary']);
-  // The live header (no data-review-nav) and a page that merely mentions "eye care" are fine.
-  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': '<header class="ui-header"><a href="/en/ortho-k/">How it works</a></header><p>eye care terms</p>' })), []);
+test('the term pop-up script is a leak; the live header and footer (approved 2026-12-01) are not', () => {
+  assert.deepStrictEqual(findDraftLeaks(dist({ '_astro/glossary-client.abc.js': 'x' })), ['_astro/glossary-client.abc.js: glossary script']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ '_astro/x.js': 'document.querySelector("[data-glossary]")' })), ['_astro/x.js: glossary pop-ups']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': '<div class="c-term-pop">x</div>' })), ['en/index.html: glossary pop-ups']);
+  // The live header (five groups, live pages only) and a page that merely mentions "eye care" are fine.
+  const live = '<header class="ui-header"><nav class="ui-nav c-sn-nav"><a href="/en/ortho-k/" data-sn-group="orthoK">Ortho-K</a>'
+    + '<div class="c-sn-g" data-sn-group="eyeCare"><ul class="c-sn-drop"><li><a href="/en/ortho-k/eye-exams/">Children’s eye exams</a></li></ul></div>'
+    + '<a href="/en/contact/" data-sn-group="locations">Contact</a></nav><a data-cta="book" href="tel:+16262825388">Book</a></header><p>eye care terms</p>';
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': live })), []);
+  // The same header with any review-only item (Learn: guides, glossary; a draft page) is a leak.
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': live.replace('</nav>', '<a href="/en/guides/">Eye care guides</a></nav>') })), ['en/index.html: link to a draft page']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'zh-hant/index.html': '<nav><a href="/zh-hant/guides/">護眼指南</a></nav>' })), ['zh-hant/index.html: link to a draft page']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': live.replace('</nav>', '<a href="/en/eye-care-terms/">Eye care terms</a></nav>') })), ['en/index.html: link to the glossary']);
+  assert.deepStrictEqual(findDraftLeaks(dist({ 'en/index.html': live.replace('</nav>', '<a href="/en/first-visit/">Your first visit</a></nav>') })), ['en/index.html: link to a draft page']);
 });

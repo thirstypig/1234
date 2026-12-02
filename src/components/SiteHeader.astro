@@ -1,14 +1,20 @@
 ---
+// The site header (review copy 2026-12-01, docs/copy-review.md N-30; live since the owner approved it on the review
+// copy): five groups (Ortho-K, Eye care, Learn, About us, Locations) as disclosure menus, the phone number in the
+// utility bar, and one call-to-book button. Groups come from navGroups (src/lib/nav.ts) with `review = REVIEW`, so the
+// live site shows live pages only (Learn disappears; Ortho-K and Locations have one item each and render as plain
+// links, "Ortho-K" and "Contact") and the review copy adds the draft pages, guides and glossary. CSS: the .c-sn block
+// in src/styles/site.css. Phones get the groups as <details> sections in the Menu sheet.
 import { Image } from 'astro:assets';
-import Button from './Button.astro';
 import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { pathFor, PARENT, type Lang, type PageId } from '../i18n/locales';
+import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
-import { bookHref, MESSAGE_HREF } from '../lib/cta';
 import { legacyImage } from '../lib/images';
-import { draftHeaderNav } from '../lib/drafts';
+import { navGroups, PHONE_MAIN, soloLabel, WORDS } from '../lib/nav';
+import { callToBook } from '../lib/cta';
 import { REVIEW } from '../lib/site-mode';
+// Review build: the proposed logo (option B, /en/logo-options/); live build: no proposal logo, so the old-site PNG.
 import { HEADER_LOGO, proposalLogo } from '@proposal-art';
 
 interface Props {
@@ -21,63 +27,77 @@ interface Props {
 }
 const { lang, page, draftPath, langPaths } = Astro.props;
 const t = makeT(lang);
-const NAV: PageId[] = ['about', 'ortho-k', 'testimonials', 'contact'];
-const current = draftPath ? undefined : (PARENT[page] ?? page);
-// Review copy, English only: "FAQ" joins the desktop nav and the mobile Menu sheet, as it would live. The other
-// draft pages are reached from the review footer and the Review tab. Empty in production.
-const draftHeader = draftHeaderNav(REVIEW && lang === 'en');
-const menuId = `ui-menu-${lang}`;
+const w = WORDS[lang];
+const groups = navGroups(lang, REVIEW);
+const here = draftPath ?? pathFor(lang, page);
+const isCurrent = (href: string) => href === here || (href.endsWith('/guides/') && here.startsWith(href));
+const book = callToBook(lang);
 const logoAlt = lang === 'en' ? t('site.name') : `${t('site.name')} ${t('site.nameZh')}`;
-// Review copy only: the proposed logo (option B, /en/logo-options/) replaces the live header logo so the owner sees it in place.
 const reviewLogo = REVIEW ? proposalLogo(HEADER_LOGO) : null;
-// About 62px tall on desktop and 47px below 1024px (option B is wider than the 051 logo for its height).
-const REVIEW_LOGO_CSS = '.c-brand-logo img.c-proposal-logo{width:224px!important}@media (max-width:1023px){.c-brand-logo img.c-proposal-logo{width:168px!important}}';
+const id = (k: string) => `sn-${lang}-${k}`;
+const chevron = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4l4 4 4-4"/></svg>';
 ---
-<div class="ui-utility"><div class="ui-wrap ui-utility-in"><LanguageSwitcher lang={lang} page={page} langPaths={langPaths} /></div></div>
+<div class="ui-utility"><div class="ui-wrap ui-utility-in c-sn-util">
+  <a class="c-sn-phone" href={PHONE_MAIN.tel}><Icon name="phone" />{PHONE_MAIN.label} <small>· {w.utility}</small></a>
+  <LanguageSwitcher lang={lang} page={page} langPaths={langPaths} />
+</div></div>
 <header class="ui-header">
   <div class="ui-wrap ui-header-in">
     <a class="ui-brand c-brand-logo" href={pathFor(lang, 'home')}>{reviewLogo ? <img class="c-proposal-logo" src={reviewLogo.src} width={reviewLogo.width} height={reviewLogo.height} alt={logoAlt} data-proposal-logo={HEADER_LOGO} /> : <Image src={legacyImage('1234orthok-com-051.png')} alt={logoAlt} widths={[150, 200, 300, 400, 600]} sizes="(max-width: 1023px) 150px, 200px" loading="eager" />}</a>
-    {reviewLogo && <style is:inline set:html={REVIEW_LOGO_CSS} />}
-    <nav class="ui-nav" aria-label="Main">
-      {NAV.map((p) => <a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}</a>)}
-      {draftHeader.map((l) => <a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}</a>)}
+    <nav class="ui-nav c-sn-nav" aria-label="Main">
+      {groups.map((g) => g.items.length === 1
+        ? <a href={g.items[0].href} aria-current={isCurrent(g.items[0].href) ? 'page' : undefined} data-sn-group={g.key}>{soloLabel(g)}</a>
+        : (
+          <div class="c-sn-g" data-sn-group={g.key} data-current={g.items.some((i) => isCurrent(i.href)) ? '' : undefined}>
+            <button type="button" aria-expanded="false" aria-controls={id(g.key)}>{g.label}<Fragment set:html={chevron} /></button>
+            <ul class="c-sn-drop" id={id(g.key)} hidden>
+              {g.items.map((i) => (
+                <li><a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined} class={g.key === 'locations' && i.key === 'alhambra' ? 'c-sn-loc' : undefined}>{i.label}{g.key === 'locations' && i.key === 'alhambra' && <small>{t('locations.alhambra.hoursWeekdays')} · {t('locations.alhambra.hoursSat')}</small>}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
     </nav>
-    <div class="ui-header-tools">
-      <Button href={bookHref(lang)} size="sm" cta="book">{t('cta.book')}</Button>
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-menu-btn" data-ui-menu aria-expanded="false" aria-controls={menuId}><Icon name="menu" /><span>{t('nav.menu')}</span></button>
+    <div class="c-sn-tools">
+      <a class="ui-btn ui-btn--primary ui-btn--sm c-sn-cta" href={book.href} data-cta="book"><Icon name="phone" /><span class="c-sn-num">{book.label}</span><span class="c-sn-short">{w.ctaShort}</span></a>
+      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm c-sn-menu" data-sn-menu aria-expanded="false" aria-controls={id('sheet')}><Icon name="menu" /><span>{w.menu}</span></button>
     </div>
   </div>
-  <div class="ui-wrap" id={menuId} hidden style="padding-bottom:16px">
-    <div class="ui-sheet">
-      <ul class="ui-sheet-links">
-        {(['home', ...NAV] as PageId[]).map((p) => <li><a href={pathFor(lang, p)} aria-current={p === current ? 'page' : undefined}>{t(`nav.${p}`)}<Icon name="arrow" /></a></li>)}
-        {draftHeader.map((l) => <li><a href={l.href} aria-current={l.href === draftPath ? 'page' : undefined}>{l.label}<Icon name="arrow" /></a></li>)}
-      </ul>
-      <div class="ui-sheet-foot ui-stack">
-        <Button href={bookHref(lang)} block icon="calendar" cta="book">{t('cta.book')}</Button>
-        <Button href={MESSAGE_HREF} variant="secondary" block icon="phone" cta="message">{t('cta.message')}</Button>
-      </div>
+  <div class="ui-wrap" id={id('sheet')} hidden style="padding-bottom:16px">
+    <div class="c-sn-sheet">
+      {groups.map((g) => g.items.length === 1
+        ? <a class="c-sn-solo" href={g.items[0].href} aria-current={isCurrent(g.items[0].href) ? 'page' : undefined}>{soloLabel(g)}</a>
+        : (
+          <details data-sn-sheet-group={g.key} open={g.items.some((i) => isCurrent(i.href)) || undefined}>
+            <summary>{g.label}<Fragment set:html={chevron} /></summary>
+            <ul>{g.items.map((i) => <li><a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a></li>)}</ul>
+          </details>
+        ))}
     </div>
   </div>
 </header>
-<script>
-  document.querySelectorAll('[data-ui-menu]').forEach((b) => {
+<script is:inline>
+(() => {
+  const groups = [...document.querySelectorAll('.c-sn-g')];
+  const btnOf = (g) => g.querySelector('button');
+  const close = (g, focus) => { const b = btnOf(g); b.setAttribute('aria-expanded', 'false'); g.querySelector('.c-sn-drop').hidden = true; if (focus) b.focus(); };
+  const closeAll = (except) => groups.forEach((g) => g !== except && close(g, false));
+  groups.forEach((g) => {
+    const b = btnOf(g);
     b.addEventListener('click', () => {
-      const sheet = document.getElementById(b.getAttribute('aria-controls') ?? '');
       const open = b.getAttribute('aria-expanded') === 'true';
+      closeAll(g);
       b.setAttribute('aria-expanded', String(!open));
-      if (sheet) sheet.hidden = open;
+      g.querySelector('.c-sn-drop').hidden = open;
     });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { e.stopPropagation(); close(g, true); } });
+    g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) close(g, false); });
   });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.c-sn-g')) closeAll(null); });
+  document.querySelectorAll('[data-sn-menu]').forEach((b) => {
+    const sheet = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); sheet.hidden = open; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { b.setAttribute('aria-expanded', 'false'); sheet.hidden = true; b.focus(); } });
+  });
+})();
 </script>
-<style>
-  /* Old-site PNG logo until the client supplies a vector file (restored 2026-11-30 after the sign-photo badge, PR #49).
-     A step larger than Concept C's default, and a step larger nav links, for legibility. */
-  .c-brand-logo { display: block; line-height: 0; flex: none; }
-  .c-brand-logo img { display: block; width: 200px; height: auto; }
-  .ui-nav a { font-size: 18px; padding: 0 14px; }
-  :global(:lang(zh)) .ui-nav a { font-size: 19px; font-weight: var(--w-zh-head); }
-  /* 1024–1199px: the review copy adds a sixth link; keep the row on one line. */
-  @media (max-width: 1199px) { .ui-nav a { font-size: 17px; padding: 0 10px; } :global(:lang(zh)) .ui-nav a { font-size: 18px; } }
-  @media (max-width: 1023px) { .c-brand-logo img { width: 150px; } }
-</style>
