@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import {
   DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant,
-  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftHeaderNav, parentDraftNav, draftLocationHref, PARENT_DRAFTS, gapLabel,
+  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftLocationHref, gapLabel,
   GUIDES_PATH, guideStaticPaths, guidesNav, guidePages, guideGroups, GUIDE_TRACKS,
   guidePath, guideLangPaths, guideIn, plannedLabel, validateGuideTranslations, TRANSLATIONS, GUIDE_WORDS,
 } from './drafts.ts';
@@ -169,26 +169,11 @@ test('draftNav: every draft page in en.json order (the Review tab), empty in pro
   assert.ok(!nav.some((l) => l.href.startsWith(GUIDES_PATH)), 'guides have their own Review tab row');
   assert.ok(!nav.some((l) => l.href === QUESTIONS_PATH), 'the questions page has its own Review tab row');
 });
-test('parentDraftNav: the footer\'s "For parents" drafts in the agreed order, no location or Dr. Woo pages', () => {
-  assert.deepStrictEqual(parentDraftNav(false), []);
-  assert.deepStrictEqual(parentDraftNav(true).map((l) => l.label), [
-    'Parent questions', 'Your first visit', 'Cost and insurance', 'Caring for Ortho-K lenses', 'Nearsightedness in children', 'Ortho-K and other options', 'Eye care guides',
-  ]);
-  assert.deepStrictEqual(parentDraftNav(true).map((l) => l.href), [...PARENT_DRAFTS.map((s) => `/en/${s}/`), GUIDES_PATH]);
-  for (const s of PARENT_DRAFTS) assert.ok(DRAFTS.pages.some((p) => p.slug === s), `${s} is a draft page`);
-  // A page that went live (its draft deleted) drops out instead of linking to a 404.
-  assert.deepStrictEqual(parentDraftNav(true, data([page({ slug: 'faq', title: 'FAQ' })])), [{ href: '/en/faq/', label: 'FAQ' }]);
-});
 test('draftLocationHref: the Visit headings link the draft location pages on the review copy only', () => {
   assert.strictEqual(draftLocationHref(false, 'alhambra'), undefined);
   assert.strictEqual(draftLocationHref(true, 'alhambra'), '/en/alhambra/');
   assert.strictEqual(draftLocationHref(true, 'walnut'), '/en/walnut/');
   assert.strictEqual(draftLocationHref(true, 'walnut', data([page({ slug: 'faq' })])), undefined);
-});
-test('draftHeaderNav: FAQ link on the review copy only', () => {
-  assert.deepStrictEqual(draftHeaderNav(false), []);
-  assert.deepStrictEqual(draftHeaderNav(true), [{ href: '/en/faq/', label: 'FAQ' }]);
-  assert.deepStrictEqual(draftHeaderNav(true, data([page({ slug: 'x' })])), []);
 });
 test('gapLabel names the question topic and number', () => {
   const d = data([page()], [{ ...q('Q3'), topic: 'Cost' }]);

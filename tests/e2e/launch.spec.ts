@@ -3,6 +3,8 @@ import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import en from '../../src/content/copy/en.json' with { type: 'json' };
 import zhHant from '../../src/content/copy/zh-hant.json' with { type: 'json' };
+import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
+import NAV from '../../src/content/nav.json' with { type: 'json' };
 import { LOCALES, PAGES, pathFor } from '../../src/i18n/locales';
 
 // The default build is the live site (1234orthok.com): indexable, no review overlay.
@@ -108,23 +110,93 @@ test('the logo options page is not built, nothing links to it, and no page loads
   }
 });
 
-// The live footer (src/components/SiteFooter.astro, live 2026-12-01): four columns by purpose and the legal row,
-// with no draft links and no VIPOK link (that waits on the attorney; scripts/draft-guard.mjs too).
-test('the live footer: four columns by purpose, no draft or location-page links, no VIPOK link', async ({ page }) => {
-  for (const [path, copy] of [['/en/', en], ['/zh-hant/about/', zhHant]] as const) {
-    await page.goto(path);
+// The live navigation (src/components/SiteHeader.astro, SiteFooter.astro; review copy N-30, live once the owner approved
+// it): live pages only. No draft page, guide, glossary or VIPOK link (scripts/draft-guard.mjs too).
+const COPY = { en, 'zh-hant': zhHant, 'zh-hans': zhHans } as const;
+const REVIEW_ONLY_HREF = /\/(guides|eye-care-terms|questions|logo-options)(\/|$)|\/en\/(faq|alhambra|walnut|first-visit|cost-insurance|lens-care|myopia-in-children|ortho-k-vs-options|dr-woo)(\/|$)|vipok\.com/i;
+const reviewOnlyLinks = (page) => page.locator('a[href]').evaluateAll((as, re) => as.map((a) => a.getAttribute('href')).filter((h) => new RegExp(re, 'i').test(h)), REVIEW_ONLY_HREF.source);
+
+for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
+  const w = NAV[lang];
+  test(`/${lang}/ live header: four groups (Ortho-K and Contact as plain links), one call-to-book button, no review-only links`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`/${lang}/`);
+    const nav = page.locator('.c-sn-nav');
+    await expect(nav.locator('> [data-sn-group]')).toHaveCount(4);
+    await expect(nav.locator('> a[data-sn-group="orthoK"]')).toHaveText(w.groups.orthoK);
+    await expect(nav.locator('> a[data-sn-group="orthoK"]')).toHaveAttribute('href', `/${lang}/ortho-k/`);
+    await expect(nav.locator('> a[data-sn-group="locations"]')).toHaveText(w.items.contact);
+    await expect(nav.locator('> a[data-sn-group="locations"]')).toHaveAttribute('href', `/${lang}/contact/`);
+    await expect(nav.locator('[data-sn-group="learn"]')).toHaveCount(0);
+    await expect(nav.locator('> [data-sn-group] > button')).toHaveText([w.groups.eyeCare, w.groups.about]);
+    const hrefs = (g: string) => nav.locator(`[data-sn-group="${g}"] .c-sn-drop a`).evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(await hrefs('eyeCare')).toEqual([`/${lang}/ortho-k/eye-exams/`, `/${lang}/ortho-k/eye-surface/`]);
+    expect(await hrefs('about')).toEqual([`/${lang}/about/`, `/${lang}/testimonials/`, `/${lang}/community/`]);
+    await expect(nav.locator('[data-sn-group="eyeCare"] .c-sn-drop a')).toHaveText([w.items.eyeExams, w.items.eyeSurface]);
+    await expect(nav.locator('[data-sn-group="about"] .c-sn-drop a')).toHaveText([w.items.drWoo, w.items.stories, w.items.community]);
+    // The dropdown opens and closes.
+    const eye = nav.locator('[data-sn-group="eyeCare"] > button');
+    await eye.click();
+    await expect(eye).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav.locator('[data-sn-group="eyeCare"] .c-sn-drop')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(eye).toHaveAttribute('aria-expanded', 'false');
+    // One visible call-to-book button in the desktop viewport (the header), dialing the main office.
+    const cta = page.locator('a[href="tel:+16262825388"][data-cta="book"]');
+    await expect(page.locator('header [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(page.locator('header [data-cta="book"]')).toBeVisible();
+    expect(await cta.evaluateAll((as) => as.filter((a) => a.closest('header') && (a as HTMLElement).offsetParent !== null).length)).toBe(1);
+    await expect(page.locator('.ui-utility a[href="tel:+16262825388"]')).toBeVisible();
+    expect(await reviewOnlyLinks(page)).toEqual([]);
+    await expect(page.locator('[data-glossary], .c-term, .c-term-pop, [data-review-nav]')).toHaveCount(0);
+  });
+
+  test(`/${lang}/ live phone menu: the live groups as sections, one call-to-book button in the sticky bar`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/${lang}/`);
+    await expect(page.locator('header [data-cta="book"]')).toBeHidden();
+    await page.click('[data-sn-menu]');
+    await expect(page.locator('[data-sn-menu]')).toHaveAttribute('aria-expanded', 'true');
+    const sheet = page.locator('.c-sn-sheet');
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator('a.c-sn-solo')).toHaveText([w.groups.orthoK, w.items.contact]);
+    await expect(sheet.locator('details summary')).toHaveText([w.groups.eyeCare, w.groups.about]);
+    await sheet.locator('details summary').first().click();
+    await expect(sheet.locator('details').first().locator('a')).toHaveText([w.items.eyeExams, w.items.eyeSurface]);
+    await expect(sheet.locator('details').first().locator('a').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-sn-menu]')).toHaveAttribute('aria-expanded', 'false');
+    await page.mouse.wheel(0, 3000);
+    const bar = page.locator('[data-sticky-bar]');
+    await expect(bar.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(bar.locator('[data-cta="book"]')).toBeVisible();
+    expect(await page.locator('[data-cta="book"][href="tel:+16262825388"]').evaluateAll((as) => as.filter((a) => (a as HTMLElement).offsetParent !== null && a.closest('header, [data-sticky-bar]')).length)).toBe(1);
+    expect(await reviewOnlyLinks(page)).toEqual([]);
+  });
+
+  test(`/${lang}/about/ live footer: brand, locations, two link columns of live pages, five notices, no VIPOK`, async ({ page }) => {
+    const copy = COPY[lang];
+    await page.goto(`/${lang}/about/`);
     const f = page.locator('footer.ui-footer');
     await expect(f).toHaveCount(1);
     await expect(f.locator('[data-rf-col]')).toHaveCount(4);
-    await expect(f.locator('h2')).toHaveText([copy.footer.visit, copy.footer.parents, copy.footer.practice]);
-    await expect(f.locator('[data-rf-col="parents"] a')).toHaveText([copy.oldPages['eye-exams'].title, copy.oldPages['eye-surface'].title]);
-    await expect(f.locator('[data-rf-col="practice"] a')).toHaveText([copy.nav.about, copy.nav['ortho-k'], copy.nav.testimonials, copy.nav.community]);
+    await expect(f.locator('h2')).toHaveText([w.groups.locations, w.careCol, w.groups.about]);
+    await expect(f.locator('[data-rf-col="care"] a')).toHaveText([w.items.howItWorks, w.items.eyeExams, w.items.eyeSurface]);
+    await expect(f.locator('[data-rf-col="learn"] a')).toHaveText([w.items.drWoo, w.items.stories, w.items.community]);
+    await expect(f.locator('[data-rf-col="learn"] a[aria-current="page"]')).toHaveAttribute('href', `/${lang}/about/`);
+    const brand = f.locator('[data-rf-col="brand"]');
+    await expect(brand).toContainText(copy.site.name);
+    await expect(brand.locator('a[href="tel:+18009918881"]')).toContainText(w.phoneTollFree);
+    await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(brand.locator('[data-cta="book"]')).toHaveText(w.cta);
     await expect(f.locator('[data-rf-col="visit"] h3 a')).toHaveCount(0);
+    await expect(f.locator('[data-hours]')).toHaveCount(1);
+    await expect(f.locator('[data-rf-col="visit"] a[href^="https://www.google.com/maps/dir/"]')).toHaveCount(2);
     await expect(f.locator('a[data-vipok]')).toHaveCount(0);
-    await expect(f.locator('[data-rf-col="brand"] a[href="tel:18009918881"]')).toHaveCount(1);
     await expect(f.locator('.ui-footer-legal a')).toHaveCount(5);
-  }
-});
+    expect(await reviewOnlyLinks(page)).toEqual([]);
+  });
+}
 
 test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
   for (const path of ['/en/', '/en/ortho-k/', '/zh-hans/', '/zh-hant/about/']) {
@@ -135,13 +207,6 @@ test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
     expect(html, path).not.toContain('For Dr. Woo to review');
     expect(html, path).not.toMatch(/ReviewTab|review-tab-client/);
   }
-});
-
-test('the live mobile menu has Home and the four main pages only', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/en/');
-  await page.click('[data-ui-menu]');
-  await expect(page.locator('.ui-sheet-links a')).toHaveText([en.nav.home, en.nav.about, en.nav['ortho-k'], en.nav.testimonials, en.nav.contact]);
 });
 
 // Search and link-preview basics (2026-12-01): every live page (PAGES × LOCALES, as in the sitemap) has a unique title, a description

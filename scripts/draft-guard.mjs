@@ -14,9 +14,9 @@
 // And the review overlay (2026-12-01): any file under _review/ (assemble.sh deletes it from the live build) and
 // any link to the feedback log (/_review/comments.html) or its Worker listing (/comments/all), and any link to the
 // SEO plan page for Dr. Woo (/_review/seo-plan.html).
-// And the review copy's navigation and glossary (2026-12-01, N-30/N-31): the redesigned header/footer markup
-// (data-review-nav), the "Eye care terms" page (/<lang>/eye-care-terms/, its links and sitemap entries) and the
-// term pop-ups' script (glossary-client, data-glossary, c-term-pop).
+// And the review copy's glossary (2026-12-01, N-31): the "Eye care terms" page (/<lang>/eye-care-terms/, its links and sitemap entries) and the
+// term pop-ups' script (glossary-client, data-glossary, c-term-pop). The redesigned header and footer (N-30) went
+// live once the owner approved them; their review-only links (draft pages, guides, glossary, VIPOK) are caught above.
 // `node scripts/draft-guard.mjs dist` prints each leak and exits 1, or exits 0 silently.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -30,7 +30,7 @@ const VIPOK = /vipok\.com/i;
 const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const SEO_PLAN = /_review\/seo-plan/;
-const REVIEW_NAV = /data-review-nav|glossary-client|data-glossary|c-term-pop/;
+const GLOSSARY = /glossary-client|data-glossary|c-term-pop/;
 const GLOSSARY_SLUG = 'eye-care-terms';
 const TEXT_FILE = /\.(html|htm|xml|txt|json|js|mjs|css|md|webmanifest|svg)$/;
 const QUESTIONS_SLUG = 'questions';
@@ -106,8 +106,8 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
       leaks.push(`${rel}: glossary page`);
       continue;
     }
-    if (REVIEW_NAV.test(rel.split('/').pop())) {
-      leaks.push(`${rel}: review navigation or glossary script`);
+    if (GLOSSARY.test(rel.split('/').pop())) {
+      leaks.push(`${rel}: glossary script`);
       continue;
     }
     if (isHtml && proposal.page.test(rel)) {
@@ -139,7 +139,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
     if (SEO_PLAN.test(text)) leaks.push(`${rel}: SEO plan link`);
-    if (REVIEW_NAV.test(text)) leaks.push(`${rel}: review navigation or glossary`);
+    if (GLOSSARY.test(text)) leaks.push(`${rel}: glossary pop-ups`);
     if (isHtml && glossary.link.test(text)) leaks.push(`${rel}: link to the glossary`);
     if (isSitemap && glossary.sitemap.test(text)) leaks.push(`${rel}: glossary URL in sitemap`);
     if (isHtml && (draft.link.test(text) || zhGuides.link.test(text))) leaks.push(`${rel}: link to a draft page`);

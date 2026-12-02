@@ -375,32 +375,9 @@ export function guidesNav(review: boolean, d: DraftData = DRAFTS): NavLink | nul
   return review && d.pages.some((p) => p.guide) ? { href: GUIDES_PATH, label: GUIDES_TITLE } : null;
 }
 
-/** The review footer's "For parents" draft pages, in this order. The location pages and Dr. Woo's page
- *  are reached from the Visit and Practice columns instead. A slug with no draft (it went live) drops out. */
-export const PARENT_DRAFTS = ['faq', 'first-visit', 'cost-insurance', 'lens-care', 'myopia-in-children', 'ortho-k-vs-options'] as const;
-
-/** Review copy, English only: the "For parents" draft links, then the guides index; empty in production and on Chinese pages. */
-export function parentDraftNav(review: boolean, d: DraftData = DRAFTS): NavLink[] {
-  if (!review) return [];
-  const guides = guidesNav(review, d);
-  return [
-    ...PARENT_DRAFTS.flatMap((slug) => {
-      const p = d.pages.find((x) => x.slug === slug);
-      return p ? [{ href: draftPath(slug, d), label: p.title }] : [];
-    }),
-    ...(guides ? [guides] : []),
-  ];
-}
-
 /** Review copy, English only: the draft location page a footer "Visit" heading links to; undefined otherwise. */
 export function draftLocationHref(review: boolean, slug: 'alhambra' | 'walnut', d: DraftData = DRAFTS): string | undefined {
   return review && d.pages.some((p) => p.slug === slug) ? draftPath(slug) : undefined;
-}
-
-/** Review copy's extra header link (desktop nav and the mobile Menu sheet). */
-export function draftHeaderNav(review: boolean, d: DraftData = DRAFTS): NavLink[] {
-  if (!review || !d.pages.some((p) => p.slug === 'faq')) return [];
-  return [{ href: draftPath('faq'), label: 'FAQ' }];
 }
 
 /** The "to confirm" highlight's accessible name, e.g. "To confirm: Price and what it includes (question 3)". */

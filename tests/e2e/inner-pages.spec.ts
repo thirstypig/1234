@@ -90,12 +90,14 @@ const OLD_PAGES = {
 const HTML_LANG = { en: 'en', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' } as const;
 for (const l of ['en', 'zh-hans', 'zh-hant'] as const) {
   for (const slug of ['eye-exams', 'eye-surface'] as const) {
-    test(`/${l}/ortho-k/${slug}/ is translated and sits under How it works`, async ({ page }) => {
+    // The URL sits under How it works; the header lists the page in the Eye care menu (new navigation, N-30).
+    test(`/${l}/ortho-k/${slug}/ is translated and is current in the header's Eye care menu`, async ({ page }) => {
       await page.goto(`/${l}/ortho-k/${slug}/`);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator(`main [lang="${HTML_LANG[l]}"]`).filter({ hasText: OLD_PAGES[slug][l] }).first()).toBeVisible();
-      await expect(page.locator(`header nav a[href*="${slug}"]`)).toHaveCount(0);
-      await expect(page.locator(`header nav a[href="/${l}/ortho-k/"]`)).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator(`header nav [data-sn-group="eyeCare"] a[href="/${l}/ortho-k/${slug}/"]`)).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator('header nav [data-sn-group="eyeCare"]')).toHaveAttribute('data-current', '');
+      await expect(page.locator(`header nav a[href="/${l}/ortho-k/"]`)).not.toHaveAttribute('aria-current', 'page');
     });
   }
   test(`/${l}/ortho-k/ links to both other-eye-care pages`, async ({ page }) => {
