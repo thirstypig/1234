@@ -21,7 +21,8 @@
         "line": "乾眼症等眼表問題，以及家中大人的眼睛照護。"
       }
     },
-    "date": "{prefix}：{y}年{m}月{d}日"
+    "date": "{prefix}：{y}年{m}月{d}日",
+    "proposedDrawing": "插圖提案"
   },
   "zh-hans": {
     "title": "护眼指南",
@@ -45,6 +46,7 @@
         "line": "干眼症等眼表问题，以及家里大人的眼睛护理。"
       }
     },
-    "date": "{prefix}：{y}年{m}月{d}日"
+    "date": "{prefix}：{y}年{m}月{d}日",
+    "proposedDrawing": "插图提案"
   }
 }

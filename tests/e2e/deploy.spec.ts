@@ -924,3 +924,59 @@ test.describe('review footer and Review tab', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 });
+
+// Pictures on draft pages and guides (2026-12-01): Dr. Woo's portrait beside every guide's review line, approved
+// photos and poster art where they fit, and proposed drawings (new art for Dr. Woo to approve) with a chip.
+test.describe('draft and guide pictures', () => {
+  type Img = { src: string; langs?: string[] };
+  const PAGES = DRAFTS.pages as (typeof DRAFTS.pages[number] & { guide?: boolean; images?: Img[] })[];
+  const pathOf = (slug: string, guide: boolean, lang = 'en') => guide ? `/${lang}/guides/${slug}/` : `/en/${slug}/`;
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
+      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
+  });
+
+  test('every guide shows Dr. Woo’s portrait beside its review line, in all three languages', async ({ page }) => {
+    for (const g of PAGES.filter((p) => p.guide)) {
+      for (const [lang, alt] of [['en', en.doctor.photoAlt], ['zh-hant', zhHant.doctor.photoAlt], ['zh-hans', zhHans.doctor.photoAlt]] as const) {
+        await page.goto(pathOf(g.slug, true, lang));
+        const photo = page.locator('[data-draft-byline] [data-byline-photo]');
+        await expect(photo, `${g.slug} ${lang}`).toHaveCount(1);
+        await expect(photo).toHaveAttribute('alt', alt);
+        expect(await photo.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), `${g.slug} ${lang} loaded`).toBe(true);
+      }
+    }
+  });
+
+  test('each page shows its pictures with alt text; only proposed drawings carry the chip', async ({ page }) => {
+    for (const p of PAGES.filter((x) => x.images?.length)) {
+      for (const lang of p.guide ? ['en', 'zh-hant', 'zh-hans'] : ['en']) {
+        const imgs = p.images!.filter((i) => !i.langs || i.langs.includes(lang));
+        await page.goto(pathOf(p.slug, Boolean(p.guide), lang));
+        const figs = page.locator('[data-draft-figure]');
+        await expect(figs, `${p.slug} ${lang}`).toHaveCount(imgs.length);
+        for (let i = 0; i < imgs.length; i++) {
+          const fig = figs.nth(i);
+          await fig.scrollIntoViewIfNeeded();
+          const img = fig.locator('img');
+          expect((await img.getAttribute('alt'))?.trim(), `${p.slug} ${lang} #${i} alt`).toBeTruthy();
+          await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { message: `${p.slug} ${lang} #${i} loads` }).toBe(true);
+          const proposal = imgs[i].src.startsWith('proposal:');
+          await expect(fig.locator('[data-proposal-chip]')).toHaveCount(proposal ? 1 : 0);
+          if (proposal) await expect(fig.locator('[data-proposal-chip]')).toHaveText(lang === 'en' ? 'Proposed drawing' : lang === 'zh-hant' ? '插圖提案' : '插图提案');
+        }
+      }
+    }
+  });
+
+  test('pages with pictures pass axe and fit 390px (one per kind, both scripts)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    for (const path of ['/en/dr-woo/', '/en/walnut/', '/en/guides/lazy-eye/', '/zh-hant/guides/ortho-k-warning-signs/', '/zh-hans/guides/eye-rubbing/']) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).include('main').analyze();
+      expect(results.violations.map((v) => v.id), path).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
+    }
+  });
+});

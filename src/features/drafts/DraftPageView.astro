@@ -8,6 +8,9 @@ import { draftPath, guideLangPaths, guidePath, type DraftPage } from '../../lib/
 import type { Lang } from '../../i18n/locales';
 import GuideStatus from './GuideStatus.astro';
 import Marked from './Marked.astro';
+import DraftFigures from './DraftFigures.astro';
+import { Image } from 'astro:assets';
+import { legacyImage } from '../../lib/images';
 
 // Guides also render in Chinese (lang) and show their draft label and planned date; the nine draft pages are English only.
 interface Props { page: DraftPage; lang?: Lang }
@@ -21,8 +24,14 @@ const langPaths = page.guide ? guideLangPaths(page.slug) : undefined;
     <Hero lang={lang} short title={page.title} lead={page.lead} />
     {page.guide && page.plannedDate && <div class="ui-wrap c-draft-byline"><GuideStatus lang={lang} plannedDate={page.plannedDate} /></div>}
     {page.byline && (
-      <div class="ui-wrap c-draft-byline"><p class="ui-body" data-draft-byline><Marked text={page.byline} lang={lang} /></p></div>
+      <div class="ui-wrap c-draft-byline">
+        <p class="ui-body c-byline" data-draft-byline>
+          {page.guide && <Image class="c-byline-photo" src={legacyImage('1234orthok-com-003.jpg')} alt={t('doctor.photoAlt')} width={56} height={56} densities={[1, 2]} data-byline-photo />}
+          <span><Marked text={page.byline} lang={lang} /></span>
+        </p>
+      </div>
     )}
+    <DraftFigures page={page} lang={lang} />
     {page.sections.map((s) => {
       const faq = s.blocks.find((b) => b.type === 'faq');
       return faq && faq.type === 'faq' && s.blocks.length === 1 ? (
@@ -47,4 +56,6 @@ const langPaths = page.guide ? guideLangPaths(page.slug) : undefined;
 <style>
   .c-draft-list { margin: 0; padding-left: var(--space-4); }
   .c-draft-byline { padding-top: var(--space-3); }
+  .c-byline { display: flex; align-items: center; gap: var(--space-2); }
+  .c-byline-photo { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 15%; }
 </style>
