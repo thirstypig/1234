@@ -14,6 +14,11 @@ import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import GUIDES_ZH_HANT from '../../src/content/drafts/zh-hant.json' with { type: 'json' };
 import GUIDES_ZH_HANS from '../../src/content/drafts/zh-hans.json' with { type: 'json' };
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { commentKeyFor } from '../../public/_review/site-key.js';
+import { pageAllowed, maxTextFor } from '../../workers/comments/src/rules';
+import { ANSWERS_CONCEPT, ANSWERS_PAGE } from '../../src/lib/answers';
 
 test('concept homepage keeps its old URL and still loads the review script and gate', async ({ page }) => {
   await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
@@ -118,6 +123,33 @@ test('every review script URL and inner import carries ?v=', async ({ page, requ
   for (const u of requested) expect(u).toContain(version);
 });
 
+// The comments Worker rejects any thread key outside its patterns (workers/comments/src/rules.ts). Every page of the
+// assembled review copy that loads an overlay must produce a key it accepts, or that page's comments would be refused.
+test('every comment thread key the review copy produces is one the Worker accepts', () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true })
+    .flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []);
+  const keys: { concept: string; page: string; file: string }[] = [];
+  for (const file of walk('dist')) {
+    const html = readFileSync(file, 'utf8');
+    const pathname = '/' + relative('dist', file).split('/').map(encodeURIComponent).join('/');
+    if (/\/_review\/site-review\.js/.test(html)) keys.push({ ...commentKeyFor(pathname.replace(/\/index\.html$/, '/')), file });
+    if (/\/_review\/inject\.js/.test(html)) {
+      // The same two patterns as currentConceptAndPage() in design/concepts/_review/inject.js.
+      const preview = pathname.match(/\/concepts\/([A-E][^/]*)\/preview\/([^/]+)\//);
+      const home = pathname.match(/\/concepts\/([A-E][^/]*)\/Concept[^/]*-homepage-([^/.]+)\.html/);
+      if (preview) keys.push({ concept: preview[1], page: preview[2], file });
+      else if (home) keys.push({ concept: home[1], page: `homepage-${home[2]}`, file });
+      else keys.push({ concept: 'unknown', page: 'unknown', file });
+    }
+  }
+  keys.push({ concept: ANSWERS_CONCEPT, page: ANSWERS_PAGE, file: 'src/lib/answers.ts' });
+  // 3 languages × the live pages, plus the draft pages, guides and glossary, the answers thread and 5 mockups.
+  expect(keys.length).toBeGreaterThan(120);
+  expect(keys.filter((k) => k.concept !== 'C-site').length).toBe(5);
+  expect(keys.filter((k) => !pageAllowed(k.concept, k.page)).map((k) => `${k.concept}:${k.page} (${k.file})`)).toEqual([]);
+  expect(maxTextFor(ANSWERS_CONCEPT, ANSWERS_PAGE)).toBeGreaterThan(2_000);
+});
+
 test('patient photos are not published', async ({ request }) => {
   const res = await request.get('/concepts/legacy-images/img/1234orthok-com-016.jpg');
   expect(res.status()).toBe(404);
@@ -150,6 +182,92 @@ test('site pages stay gated and, once unlocked, have the feedback sidebar with p
   await page.locator('header a').first().click();
   await expect(page).toHaveURL(/\/en\/about\/$/);
   await expect(page.locator('.review-pin-composer')).toBeVisible();
+});
+
+// The comment box (2026-12-02): capped at the Worker's 2,000 characters with a counter, and a refused post keeps the
+// reviewer's text and shows why (the Worker's message, or a generic one). Mocked Worker only.
+for (const width of [1280, 390]) {
+  test(`at ${width}px the comment box counts to 2,000 and a refused comment keeps its text and shows the error`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    const replies: { status: number; body?: unknown }[] = [];
+    const posted: any[] = [];
+    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', async (route) => {
+      const req = route.request();
+      if (req.method() !== 'POST') return route.fulfill({ json: { comments: [] } });
+      posted.push(req.postDataJSON());
+      const r = replies.shift() ?? { status: 201, body: { text: 'ok', createdAt: '2026-12-02T00:00:00.000Z' } };
+      return r.body === undefined ? route.fulfill({ status: r.status, body: 'Internal error' }) : route.fulfill({ status: r.status, json: r.body });
+    });
+    const dialogs: string[] = [];
+    page.on('dialog', (d) => { dialogs.push(d.message()); void d.dismiss(); });
+    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+    await page.goto('/en/about/');
+    await page.click('#review-sidebar-toggle');
+
+    const input = page.locator('#review-comment-input');
+    const count = page.locator('#review-comment-count');
+    const error = page.locator('#review-comment-error');
+    await expect(input).toHaveAttribute('maxlength', '2000');
+    await expect(count).toHaveText('0 / 2,000');
+    await expect(count).not.toHaveAttribute('data-near-limit');
+    await input.fill('x'.repeat(1840));
+    await expect(count).toHaveText('1,840 / 2,000');
+    await expect(count).toHaveAttribute('data-near-limit', '');
+    await input.fill('x'.repeat(2100));
+    await expect(input).toHaveValue('x'.repeat(2000));
+
+    // A 400 with the Worker's message: the message shows, the text stays.
+    const message = 'Comments can be at most 2,000 characters; this one has 2,001. Please shorten it or split it into two comments.';
+    replies.push({ status: 400, body: { error: message } });
+    await input.fill('Please make the photo bigger');
+    await page.click('#review-comment-submit');
+    await expect(error).toBeVisible();
+    await expect(error).toHaveText(message);
+    await expect(input).toHaveValue('Please make the photo bigger');
+    await page.locator('#review-sidebar').screenshot({ path: testInfo.outputPath(`comment-error-${width}.png`) });
+    await page.screenshot({ path: testInfo.outputPath(`comment-error-page-${width}.png`) });
+
+    // A reply with no message (and a 403): the generic message.
+    replies.push({ status: 500 });
+    await page.click('#review-comment-submit');
+    await expect(error).toHaveText('Couldn’t send your comment. Please try again.');
+    replies.push({ status: 403, body: { error: 'origin not allowed' } });
+    await page.click('#review-comment-submit');
+    await expect(error).toHaveText('origin not allowed');
+    await expect(input).toHaveValue('Please make the photo bigger');
+
+    // OK: as before, the box clears and the error goes.
+    await page.click('#review-comment-submit');
+    await expect(input).toHaveValue('');
+    await expect(error).toBeHidden();
+    await expect(count).toHaveText('0 / 2,000');
+    expect(posted).toHaveLength(4);
+
+    // The pin composer: same limit, counter and error path; it stays open with the text on a refusal.
+    await page.click('#review-pin-button');
+    await page.mouse.click(20, 400); // left of the sidebar at both widths
+    const composer = page.locator('.review-pin-composer');
+    await expect(composer.locator('textarea')).toHaveAttribute('maxlength', '2000');
+    await expect(composer.locator('.review-comment-count')).toHaveText('0 / 2,000');
+    replies.push({ status: 400, body: { error: 'xPercent and yPercent must both be numbers from 0 to 100' } });
+    await composer.locator('textarea').fill('Spot note');
+    await composer.locator('.review-pin-composer-save').click();
+    await expect(composer.locator('.review-comment-error')).toHaveText('xPercent and yPercent must both be numbers from 0 to 100');
+    await expect(composer.locator('textarea')).toHaveValue('Spot note');
+    await composer.locator('.review-pin-composer-save').click();
+    await expect(composer).toHaveCount(0);
+    expect(posted).toHaveLength(6);
+    expect(dialogs).toEqual([]);
+  });
+}
+
+test('the answers form can send long answers: no maxlength on its boxes', async ({ page }) => {
+  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [] } }));
+  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await page.goto('/en/questions/');
+  const boxes = page.locator('main textarea');
+  expect(await boxes.count()).toBeGreaterThan(0);
+  expect(await page.locator('main textarea[maxlength]').count()).toBe(0);
 });
 
 // Feedback instructions, addressed comments and the feedback log (2026-12-01). Mocked Worker only.

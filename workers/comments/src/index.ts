@@ -1,4 +1,5 @@
 import { handleBooking } from './booking';
+import { ANSWERS_PAGE, maxTextFor, pageAllowed, pinProblem } from './rules';
 
 export interface Env {
   COMMENTS_KV: KVNamespace;
@@ -20,8 +21,7 @@ interface Comment {
   resolvedNote?: string;
 }
 
-// The questions page's answers thread holds Dr. Woo's answers, not feedback: never marked addressed.
-const ANSWERS_PAGE = 'en/questions/answers';
+// The questions page's answers thread (ANSWERS_PAGE) holds Dr. Woo's answers, not feedback: never marked addressed.
 const MAX_NOTE = 500;
 
 function json(body: unknown, status: number, headers: Record<string, string>) {
@@ -42,6 +42,18 @@ export function tokenMatches(given: string | null, expected: string | undefined)
 // (e.g. the booking and rate-limit keys, which share this KV namespace) is off-limits here.
 const CONCEPT = /^[A-E][^:/]*$/;
 
+// The body as a JSON object, or null for bad JSON or anything that isn't an object (so callers answer 400, not 500).
+async function readJsonObject(request: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const body: unknown = await request.json();
+    return body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : undefined);
+
 function corsHeaders(origin: string) {
   return {
     'Access-Control-Allow-Origin': origin,
@@ -60,24 +72,27 @@ export default {
 
     const url = new URL(request.url);
 
+    // Reviewer writes come only from the review copy's pages. CORS alone stops browsers on other sites, not curl or
+    // scripts, so the Origin header is checked here too. Reads stay public; /comments/resolve uses its token instead,
+    // and /booking (the live contact page's hidden form) is unchanged.
     if (request.method === 'POST' && url.pathname === '/comments') {
-      const body = await request.json<{
-        concept?: string;
-        page?: string;
-        text?: string;
-        xPercent?: number;
-        yPercent?: number;
-      }>();
-      const concept = body.concept?.trim();
-      const page = body.page?.trim();
-      const text = body.text?.trim();
+      if (request.headers.get('Origin') !== env.ALLOWED_ORIGIN) return json({ error: 'origin not allowed' }, 403, headers);
+      const body = await readJsonObject(request);
+      if (!body) return json({ error: 'body must be a JSON object' }, 400, headers);
+      const concept = str(body.concept);
+      const page = str(body.page);
+      const text = str(body.text);
 
       if (!concept || !page || !text || !CONCEPT.test(concept)) {
-        return new Response(JSON.stringify({ error: 'concept, page, and text are required' }), {
-          status: 400,
-          headers: { ...headers, 'Content-Type': 'application/json' },
-        });
+        return json({ error: 'concept, page, and text are required' }, 400, headers);
       }
+      if (!pageAllowed(concept, page)) return json({ error: 'unknown page' }, 400, headers);
+      const max = maxTextFor(concept, page);
+      if (text.length > max) {
+        return json({ error: `Comments can be at most ${max.toLocaleString('en-US')} characters; this one has ${text.length.toLocaleString('en-US')}. Please shorten it or split it into two comments.` }, 400, headers);
+      }
+      const pin = pinProblem(body.xPercent, body.yPercent);
+      if (pin) return json({ error: pin }, 400, headers);
 
       const key = `${concept}:${page}`;
       const existingRaw = await env.COMMENTS_KV.get(key);
@@ -90,10 +105,7 @@ export default {
       existing.push(comment);
       await env.COMMENTS_KV.put(key, JSON.stringify(existing));
 
-      return new Response(JSON.stringify(comment), {
-        status: 201,
-        headers: { ...headers, 'Content-Type': 'application/json' },
-      });
+      return json(comment, 201, headers);
     }
 
     if (request.method === 'GET' && url.pathname === '/comments') {
@@ -143,10 +155,11 @@ export default {
       if (!tokenMatches(auth?.startsWith('Bearer ') ? auth.slice(7) : null, env.RESOLVE_TOKEN)) {
         return json({ error: 'unauthorized' }, 401, headers);
       }
-      const body = await request.json<{ concept?: string; page?: string; createdAt?: string; note?: string; reopen?: boolean }>();
-      const concept = body.concept?.trim();
-      const page = body.page?.trim();
-      const createdAt = body.createdAt?.trim();
+      const body = await readJsonObject(request);
+      if (!body) return json({ error: 'body must be a JSON object' }, 400, headers);
+      const concept = str(body.concept);
+      const page = str(body.page);
+      const createdAt = str(body.createdAt);
       if (!concept || !page || !createdAt || !CONCEPT.test(concept)) {
         return json({ error: 'concept, page, and createdAt are required' }, 400, headers);
       }
@@ -162,7 +175,7 @@ export default {
         delete target.resolvedNote;
       } else {
         target.resolvedAt = new Date().toISOString();
-        const note = body.note?.trim().slice(0, MAX_NOTE);
+        const note = str(body.note)?.slice(0, MAX_NOTE);
         if (note) target.resolvedNote = note;
         else delete target.resolvedNote;
       }

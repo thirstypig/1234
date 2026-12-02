@@ -73,7 +73,7 @@ describe('POST /booking', () => {
 describe('booking storage is isolated from comments', () => {
   it('POST /comments rejects keys outside the concept namespace', async () => {
     const k = kv();
-    const req = new Request('https://w/comments', { method: 'POST', body: JSON.stringify({ concept: 'rl', page: '9.9.9.9', text: 'x' }) });
+    const req = new Request('https://w/comments', { method: 'POST', headers: { Origin: 'https://1234.pasadenaworks.com' }, body: JSON.stringify({ concept: 'rl', page: '9.9.9.9', text: 'x' }) });
     expect((await worker.fetch(req, env(k))).status).toBe(400);
     expect(k.put).not.toHaveBeenCalled();
   });

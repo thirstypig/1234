@@ -46,3 +46,18 @@ test('review-comments CLI: parses flags and lists open feedback, not the answers
   assert.doesNotMatch(out, /Typo|Usually 7/);
   assert.match(formatList(C, true), /\[addressed 2026-11-10\] en\/about/);
 });
+
+test('review-comments CLI: takes the resolve token from REVIEW_RESOLVE_TOKEN, else from the token file', async () => {
+  const { resolveToken, TOKEN_FILE } = await import('./review-comments.mjs');
+  assert.match(TOKEN_FILE, /[/\\]\.config[/\\]1234[/\\]resolve-token$/);
+  const reads = [];
+  const fakeRead = (f) => { reads.push(f); return 'from-file\n'; };
+  assert.equal(resolveToken({ REVIEW_RESOLVE_TOKEN: 'from-env' }, fakeRead, '/x/token'), 'from-env');
+  assert.deepEqual(reads, [], 'the file is not read when the env var is set');
+  assert.equal(resolveToken({}, fakeRead, '/x/token'), 'from-file');
+  assert.equal(resolveToken({ REVIEW_RESOLVE_TOKEN: '  ' }, fakeRead, '/x/token'), 'from-file');
+  assert.deepEqual(reads, ['/x/token', '/x/token']);
+  const missing = () => { throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' }); };
+  assert.equal(resolveToken({}, missing, '/x/token'), undefined);
+  assert.equal(resolveToken({}, () => '   \n', '/x/token'), undefined);
+});

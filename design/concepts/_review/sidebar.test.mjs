@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
-import { formatDate, renderSidebar, positionFromClick, renderPins, createPinComposer, createPinViewer } from './sidebar.js';
+import {
+  formatDate, renderSidebar, positionFromClick, renderPins, createPinComposer, createPinViewer,
+  attachCounter, postError, createErrorLine, showError, MAX_COMMENT, NEAR_LIMIT, POST_FAILED,
+} from './sidebar.js';
 
 test('formatDate renders a readable date', () => {
   assert.strictEqual(formatDate('2026-09-24T10:00:00.000Z'), new Date('2026-09-24T10:00:00.000Z').toLocaleString());
@@ -118,4 +121,62 @@ test('createPinViewer shows the comment text and date, and calls onClose', () =>
   assert.strictEqual(viewer.style.left, '30%');
   viewer.querySelector('.review-pin-viewer-close').dispatchEvent(new Event('click', { bubbles: true }));
   assert.strictEqual(closed, true);
+});
+
+test('attachCounter caps the box at 2,000 and counts, turning to the warning colour near the limit', () => {
+  const box = document.createElement('textarea');
+  const counter = document.createElement('p');
+  const update = attachCounter(box, counter);
+  assert.strictEqual(box.maxLength, MAX_COMMENT);
+  assert.strictEqual(MAX_COMMENT, 2000);
+  assert.strictEqual(counter.textContent, '0 / 2,000');
+  assert.ok(!counter.hasAttribute('data-near-limit'));
+  box.value = 'x'.repeat(NEAR_LIMIT - 1);
+  box.dispatchEvent(new Event('input'));
+  assert.strictEqual(counter.textContent, '1,799 / 2,000');
+  assert.ok(!counter.hasAttribute('data-near-limit'));
+  box.value = 'x'.repeat(1840);
+  update();
+  assert.strictEqual(counter.textContent, '1,840 / 2,000');
+  assert.ok(counter.hasAttribute('data-near-limit'));
+});
+
+test('postError: null on OK, the Worker message on an error reply, else the generic message', async () => {
+  const reply = (ok, body) => ({ ok, json: async () => { if (body === undefined) throw new Error('no json'); return body; } });
+  assert.strictEqual(await postError(reply(true, {})), null);
+  assert.strictEqual(await postError(reply(false, { error: 'Comments can be at most 2,000 characters.' })), 'Comments can be at most 2,000 characters.');
+  assert.strictEqual(await postError(reply(false, { error: 'origin not allowed' })), 'origin not allowed');
+  assert.strictEqual(await postError(reply(false, { error: '  ' })), POST_FAILED);
+  assert.strictEqual(await postError(reply(false, undefined)), POST_FAILED);
+  assert.strictEqual(await postError(null), POST_FAILED);
+  assert.strictEqual(POST_FAILED, 'Couldn’t send your comment. Please try again.');
+});
+
+test('createPinComposer keeps the text and shows the error when onSubmit returns one; has the counter and maxlength', async () => {
+  const composer = createPinComposer({ xPercent: 10, yPercent: 10 }, {
+    onSubmit: async () => '<b>Too long</b>',
+    onCancel: () => {},
+  });
+  const box = composer.querySelector('textarea');
+  assert.strictEqual(box.maxLength, 2000);
+  assert.strictEqual(composer.querySelector('.review-comment-count').textContent, '0 / 2,000');
+  const error = composer.querySelector('.review-comment-error');
+  assert.strictEqual(error.hidden, true);
+  box.value = 'My note';
+  composer.querySelector('.review-pin-composer-save').dispatchEvent(new Event('click', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 0));
+  assert.strictEqual(error.hidden, false);
+  assert.strictEqual(error.textContent, '<b>Too long</b>', 'set as text, never parsed as HTML');
+  assert.strictEqual(error.querySelector('b'), null);
+  assert.strictEqual(box.value, 'My note');
+});
+
+test('showError sets text only and hides the line when cleared', () => {
+  const line = createErrorLine('x');
+  assert.strictEqual(line.getAttribute('role'), 'alert');
+  showError(line, 'Nope');
+  assert.strictEqual(line.hidden, false);
+  assert.strictEqual(line.textContent, 'Nope');
+  showError(line, null);
+  assert.strictEqual(line.hidden, true);
 });
