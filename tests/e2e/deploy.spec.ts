@@ -88,7 +88,7 @@ test('the gate says it is a courtesy screen, rejects a wrong password, and remem
   for (const sel of ['#review-gate-input', '#review-gate-submit']) {
     expect((await page.locator(sel).boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
   }
-  await page.locator('#review-gate-input').press('Backspace');
+  await page.locator('#review-gate-input').pressSequentially('x');
   await expect(page.locator('#review-gate-error')).toBeHidden();
   await page.click('#review-gate-submit');
   await expect(page.locator('#review-gate-error')).toBeVisible();

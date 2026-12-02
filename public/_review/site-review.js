@@ -165,7 +165,11 @@ async function init() {
   document.addEventListener('review-tab:open', () => setOpen(false));
 
   let openOverlay = null;
-  const closeOverlay = () => { openOverlay?.remove(); openOverlay = null; };
+  // While a pin's composer or viewer is open, the pin layer sits above the sidebar (z-index 9999): on a phone the
+  // sidebar covers most of the screen, and the composer's buttons (44px since 2026-12-02) landed under it.
+  const PIN_LAYER_Z = pinLayer.style.zIndex;
+  const closeOverlay = () => { openOverlay?.remove(); openOverlay = null; pinLayer.style.zIndex = PIN_LAYER_Z; };
+  const showOverlay = (el) => { openOverlay = el; pinLayer.style.zIndex = '10001'; pinLayer.appendChild(el); };
 
   const refresh = async () => {
     // Addressed comments leave the page; the feedback log (LOG_PATH) still lists them.
@@ -175,8 +179,7 @@ async function init() {
     renderSidebar(list, comments);
     renderPins(pinLayer, comments, (comment) => {
       closeOverlay();
-      openOverlay = createPinViewer(comment, { onClose: closeOverlay });
-      pinLayer.appendChild(openOverlay);
+      showOverlay(createPinViewer(comment, { onClose: closeOverlay }));
     });
     toggle.textContent = comments.length ? `Feedback (${comments.length})` : 'Feedback';
   };
@@ -208,7 +211,7 @@ async function init() {
         fullWidth: document.documentElement.scrollWidth,
         fullHeight: document.documentElement.scrollHeight,
       });
-      openOverlay = createPinComposer(position, {
+      showOverlay(createPinComposer(position, {
         onSubmit: async (text) => {
           const problem = await submitComment(key, text, position);
           if (problem) return problem; // the composer stays open with the text and shows it
@@ -216,8 +219,7 @@ async function init() {
           await refresh();
         },
         onCancel: closeOverlay,
-      });
-      pinLayer.appendChild(openOverlay);
+      }));
     });
   });
 }
