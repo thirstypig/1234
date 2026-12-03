@@ -24,7 +24,7 @@ function localSent(): SentAnswers {
   }
 }
 
-const parseIds = (el: HTMLElement | null, attr: 'ids' | 'keys'): string[] => {
+const parseIds = (el: HTMLElement | null, attr: 'ids' | 'keys' | 'startIds'): string[] => {
   try { const v = JSON.parse(el?.dataset[attr] ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
 };
 
@@ -82,7 +82,8 @@ function showApprovals(panel: HTMLElement, doc: ApprovalsDoc | null) {
   }
 }
 
-/** "Next for you: answer 54 questions" (a link to the questions page) → "Next for you: approve 33 pages" →
+/** "Next for you: answer the 12 “Start here” questions" (→ /en/questions/#start-here) → "answer 54 questions" (a link to
+ *  the questions page) → "Next for you: approve 33 pages" →
  *  "Nothing waiting — thank you." Hidden when the Worker couldn't be read. */
 function showNext(panel: HTMLElement, live: Live) {
   const el = panel.querySelector<HTMLElement>('[data-review-tab-next]');
@@ -91,8 +92,9 @@ function showNext(panel: HTMLElement, live: Live) {
   const keys = parseIds(panel.querySelector<HTMLElement>('[data-review-tab-approved]'), 'keys');
   const answered = answeredSet(live);
   const unanswered = answered ? ids.filter((id) => !answered.has(id)).length : null;
+  const startLeft = answered ? parseIds(el, 'startIds').filter((id) => !answered.has(id)).length : 0;
   const unapproved = live.doc ? keys.length - approvedCount(keys, live.doc.approvals) : null;
-  const next = nextForYou(unanswered, unapproved);
+  const next = nextForYou(unanswered, unapproved, startLeft);
   el.replaceChildren();
   el.dataset.next = next?.kind ?? '';
   if (!next) { el.hidden = true; return; }
@@ -104,7 +106,7 @@ function showNext(panel: HTMLElement, live: Live) {
     let action: HTMLElement;
     if (next.kind === 'answer') {
       action = document.createElement('a');
-      (action as HTMLAnchorElement).href = el.dataset.questionsHref ?? '/en/questions/';
+      (action as HTMLAnchorElement).href = (el.dataset.questionsHref ?? '/en/questions/') + (next.start ? '#start-here' : '');
     } else {
       action = document.createElement('span');
     }

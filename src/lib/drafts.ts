@@ -104,7 +104,10 @@ export type GuideTrack = (typeof GUIDE_TRACKS_BASE)[number]['id'];
 // The live page itself is not changed or highlighted (the live build stays identical).
 export type LiveRef = { href: string; label: string };
 export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string; live?: LiveRef[] };
-export type DraftData = { pages: DraftPage[]; questions: DraftQuestion[]; documents: string[] };
+/** startHere (2026-12-03): the practice questions Dr. Woo should answer first, in order. Picked from the Google
+ *  listing's search terms (optometrist, eye doctor, Alhambra; cost and insurance; Ortho-K lenses): together they clear
+ *  every open question on four clinic pages. Shown as "Start here" on /en/questions/ and in the Review tab. */
+export type DraftData = { pages: DraftPage[]; questions: DraftQuestion[]; documents: string[]; startHere?: string[] };
 
 export const DRAFTS = drafts as DraftData;
 
@@ -224,6 +227,14 @@ export function validateDrafts(d: DraftData, tr: GuideTranslations = d === DRAFT
     }
   }
   for (const id of qIds) if (!used.has(id)) errs.push(`Question "${id}" is used by no page`);
+  const start = d.startHere ?? [];
+  for (const id of start) {
+    const sq = d.questions.find((x) => x.id === id);
+    if (!sq) errs.push(`startHere: "${id}" is not a question`);
+    else if (sq.for !== 'practice') errs.push(`startHere: ${id} is for the attorney; Dr. Woo can't answer it`);
+  }
+  if (new Set(start).size !== start.length) errs.push('startHere: a question is listed twice');
+  if (start.length && !startHere(d).pages.length) errs.push('startHere: the questions clear no page; add the rest of a page\'s questions');
   errs.push(...draftPathCollisions(d));
   errs.push(...validateGuideTranslations(d, tr));
   return errs;
@@ -273,6 +284,27 @@ const linkTargets = (lang: Lang) => new Set<string>([...PAGES.map((p) => pathFor
 
 export function questionPages(d: DraftData, id: string): DraftPage[] {
   return d.pages.filter((p) => p.questions.includes(id));
+}
+
+/** "Start here" (startHere above): the questions in order, and the draft pages (not guides) whose open questions are
+ *  all among them, in the order they are cleared (by each page's last question in the list). Each page lists the
+ *  questions first shown with it (`questions`) and those already shown with an earlier page (`shared`). */
+export type StartHerePage = { page: DraftPage; questions: DraftQuestion[]; shared: DraftQuestion[] };
+export function startHere(d: DraftData): { questions: DraftQuestion[]; pages: StartHerePage[] } {
+  const ids = d.startHere ?? [];
+  const questions = ids.map((id) => d.questions.find((q) => q.id === id)).filter((q): q is DraftQuestion => !!q);
+  const last = (p: DraftPage) => Math.max(...p.questions.map((id) => ids.indexOf(id)));
+  const seen = new Set<string>();
+  const pages = d.pages
+    .filter((p) => !p.guide && p.questions.length > 0 && p.questions.every((id) => ids.includes(id)))
+    .sort((a, b) => last(a) - last(b))
+    .map((page) => {
+      const mine = questions.filter((q) => page.questions.includes(q.id));
+      const entry = { page, questions: mine.filter((q) => !seen.has(q.id)), shared: mine.filter((q) => seen.has(q.id)) };
+      for (const q of mine) seen.add(q.id);
+      return entry;
+    });
+  return { questions, pages };
 }
 
 export function mostImportant(d: DraftData): DraftQuestion {

@@ -27,7 +27,7 @@ export const FEEDBACK_LOG_PATH = '/_review/comments.html';
 export const SEO_PLAN_PATH = '/_review/seo-plan.html';
 
 export type ReviewTabItems = {
-  questions: NavLink & { ids: string[] };
+  questions: NavLink & { ids: string[]; startIds: string[] };
   log: NavLink & { note: string };
   seoPlan: NavLink & { note: string };
   logos: NavLink;
@@ -47,7 +47,7 @@ export type ReviewTabItems = {
 export function reviewTabItems(review: boolean, d: DraftData = DRAFTS, r: Registry = REGISTRY): ReviewTabItems | null {
   if (!review) return null;
   return {
-    questions: { href: QUESTIONS_PATH, label: 'Questions for the practice', ids: practiceQuestionIds(d) },
+    questions: { href: QUESTIONS_PATH, label: 'Questions for the practice', ids: practiceQuestionIds(d), startIds: d.startHere ?? [] },
     logos: proposalNav(true)[0],
     home: { href: '/en/', label: 'Proposed simpler wording', note: `${proposedLiveTexts().length} passages on Home, How it works, Dr. Woo and the two eye-care pages, rewritten to read more easily. Each is framed with a dashed line and a yellow PROPOSAL tag.` },
     pages: draftNav(true, d).map((p, i) => ({ ...p, key: itemKeyFor(d.pages.filter((x) => !x.guide)[i]) })),
