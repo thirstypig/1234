@@ -4,7 +4,7 @@ import SchoolScene from './scenes/SchoolScene.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { BOOKING_FORM_ENABLED, callToBook } from '../lib/cta';
-import { PHONE_MAIN } from '../lib/nav';
+import { PHONE_PRIMARY } from '../lib/nav';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,7 +12,7 @@ const t = makeT(lang);
 // One call-to-book button (callToBook, N-30), the same as the header, footer and sticky bar.
 const book = callToBook(lang);
 // On narrow phones the label may wrap; the number stays on one line (as in the footer's button).
-const [bookBefore, bookAfter] = book.label.split(PHONE_MAIN.label);
+const [bookBefore, bookAfter] = book.label.split(PHONE_PRIMARY.label);
 ---
 <section class="ui-section ui-section--band c-paper" data-cta-bottom>
   <div class="ui-wrap">
@@ -21,7 +21,7 @@ const [bookBefore, bookAfter] = book.label.split(PHONE_MAIN.label);
       <div class="ui-band-text"><h2 class="ui-h2">{t('cta.book')}</h2><p class="ui-body ui-muted">{t(BOOKING_FORM_ENABLED ? 'band.body' : 'band.bodyCall')}</p></div>
       <div class="c-band-call">
         <div class="ui-btn-row">
-          <Button href={book.href} icon="phone" cta="book">{bookBefore}<span style="white-space:nowrap">{PHONE_MAIN.label}</span>{bookAfter}</Button>
+          <Button href={book.href} icon="phone" cta="book">{bookBefore}<span style="white-space:nowrap">{PHONE_PRIMARY.label}</span>{bookAfter}</Button>
         </div>
         <!-- The one number rings both clinics (the footer labels it "Alhambra and Walnut"); no hours here (Walnut has none). -->
         <p class="ui-body c-band-number" data-band-number>{t('band.oneNumber')}</p>

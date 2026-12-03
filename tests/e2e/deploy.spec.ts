@@ -543,11 +543,11 @@ test.describe('draft pages', () => {
     for (const path of ['/en/', '/en/contact/', '/zh-hant/contact/']) {
       await page.goto(path);
       const lang = path.split('/')[1];
-      const label = { en: 'Book: call (626) 282-5388', 'zh-hant': '預約請致電 (626) 282-5388' }[lang];
-      await expect(page.locator('header [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+      const label = { en: 'Book: call (800) 991-8881', 'zh-hant': '預約請致電 (800) 991-8881' }[lang];
+      await expect(page.locator('header [data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
       await expect(page.locator('header [data-cta="book"] .c-sn-num')).toHaveText(label);
       const books = page.locator('main [data-cta="book"]');
-      for (const b of await books.all()) await expect(b).toHaveAttribute('href', 'tel:+16262825388');
+      for (const b of await books.all()) await expect(b).toHaveAttribute('href', 'tel:+18009918881');
       if (path.endsWith('contact/')) await expect(page.locator(`main a[href="/${lang}/contact/#call"], main a[href="/${lang}/contact/"], main a[href="#call"]`)).toHaveCount(0);
       await expect(page.locator('main [data-cta="message"]')).toHaveCount(0);
     }
@@ -896,7 +896,7 @@ test.describe('review-copy proposals', () => {
     await expect(page.locator('main h2').first()).toHaveText(`Proposed wording: ${PROPOSALS.hero.introTitle}`);
     await expect(page.locator('main')).toContainText(PROPOSALS.hero.introLead);
     // The review copy's one call-to-book button (N-30); the trust line stays as live.
-    await expect(hero.locator('[data-cta="book"]')).toHaveText('Book: call (626) 282-5388');
+    await expect(hero.locator('[data-cta="book"]')).toHaveText('Book: call (800) 991-8881');
     // The proposed hero's trust chip is the name only: no "30 years" anywhere in the hero (N-27).
     await expect(hero.locator('.c-trust-chip')).toHaveText(en.home.trust);
     expect(await hero.innerText()).not.toMatch(/30 years/i);
@@ -1031,17 +1031,17 @@ test.describe('review footer and Review tab', () => {
       const brand = f.locator('[data-rf-col="brand"]');
       await expect(brand).toContainText(copy.site.name);
       await expect(brand).toContainText(copy.site.nameZh);
-      await expect(brand.locator('a[href="tel:+18009918881"]')).toContainText(w.phoneTollFree);
-      await expect(brand.locator('a[href="tel:+16262825388"]').first()).toContainText(w.phoneMain);
+      await expect(brand.locator('a[href="tel:+18009918881"]').first()).toContainText(w.phoneTollFree);
+      await expect(brand.locator('a[href="tel:+16262825388"]')).toContainText(w.phoneMain);
       await expect(brand.locator('[data-cta="book"]')).toHaveText(w.cta);
-      await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+      await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
       await expect(brand.locator('.ui-lang a')).toHaveCount(3);
       await expect(brand.locator('.c-rf-label')).toHaveCount(0);
       const visit = f.locator('[data-rf-col="visit"]');
       await expect(f.locator('[data-hours]')).toHaveCount(1);
       await expect(visit.locator('.c-rf-place').nth(0).locator('[data-hours]')).toContainText(copy.locations.alhambra.hoursSat);
       await expect(visit.locator('.c-rf-place').nth(1).locator('[data-hours]')).toHaveCount(0);
-      await expect(visit.locator('.c-rf-place').nth(1).locator('a[href="tel:+16262825388"]')).toHaveText(copy.cta.message);
+      await expect(visit.locator('.c-rf-place').nth(1).locator('a[href="tel:+18009918881"]')).toHaveText(copy.cta.message);
       const learn = f.locator('[data-rf-col="learn"] a:not([data-vipok])');
       await expect(learn.filter({ hasText: w.items.drWoo })).toHaveAttribute('href', `/${lang}/about/`);
       const vipok = f.locator('a[data-vipok]');
@@ -1086,7 +1086,7 @@ test.describe('review footer and Review tab', () => {
     // The sticky bar: one call-to-book button plus Locations.
     const bar = page.locator('[data-sticky-bar]');
     await expect(bar.locator('a')).toHaveCount(2);
-    await expect(bar.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(bar.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
     await expect(bar.locator('[data-cta="locations"]')).toHaveAttribute('href', '/en/contact/#locations');
   });
 

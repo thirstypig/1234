@@ -11,7 +11,7 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { legacyImage } from '../lib/images';
-import { navGroups, PHONE_MAIN, soloLabel, WORDS } from '../lib/nav';
+import { navGroups, PHONE_PRIMARY, soloLabel, WORDS } from '../lib/nav';
 import { callToBook } from '../lib/cta';
 import { REVIEW } from '../lib/site-mode';
 // Review build: the proposed logo (option B, /en/logo-options/); live build: no proposal logo, so the old-site PNG.
@@ -42,7 +42,7 @@ const id = (k: string) => `sn-${lang}-${k}`;
 const chevron = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4l4 4 4-4"/></svg>';
 ---
 <div class="ui-utility"><div class="ui-wrap ui-utility-in c-sn-util">
-  <a class="c-sn-phone" href={PHONE_MAIN.tel}><Icon name="phone" />{PHONE_MAIN.label} <small>· {w.utility}</small></a>
+  <a class="c-sn-phone" href={PHONE_PRIMARY.tel}><Icon name="phone" />{PHONE_PRIMARY.label} <small>· {w.phoneTollFree}</small></a>
   <LanguageSwitcher lang={lang} page={page} langPaths={langPaths} />
 </div></div>
 <header class="ui-header">

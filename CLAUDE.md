@@ -106,20 +106,24 @@ Rules:
   for SEO is planned later. Ortho-K lenses are "semi-hard" (半硬式).
   The insurance/payment-plan sentence was removed; don't put it back unasked.
 - All text WCAG AA.
-- A booking button in the first screen and at the bottom: the call-to-book button, "Book: call (626) 282-5388"
-  (`callToBook`, `tel:+16262825388`) in the hero and the booking band, live and review (2026-12-02; it was
+- A booking button in the first screen and at the bottom: the call-to-book button, "Book: call (800) 991-8881"
+  (`callToBook`, `tel:+18009918881`) in the hero and the booking band, live and review (2026-12-02; it was
   "Book a consultation" → the contact page). The booking band's heading and the Contact page title still say
   "Book a consultation". Under the band's button, "One number for both clinics" (兩間診所共用同一支電話 / 两家诊所共用同一个电话号码; `band.oneNumber`, regular weight so it doesn't compete with the button, navy on butter 11.06:1, 2026-12-02); the band's English body says "Call us and we’ll find a time that works for your family." (`band.bodyCall`; it said "Call either clinic", which contradicted that line); no hours there. On phones the band button keeps equal side gaps (slimmer padding; it may wrap, the number never splits).
-  One label (#74, 2026-12-02): every booking button says "Book: call (626) 282-5388"
-  (預約請致電 / 预约请致电 (626) 282-5388); where space is tight (sticky bar, header at 1024–1180px) the short form
-  carries the number: "Call (626) 282-5388" (`ctaShort`, 致電 / 致电 (626) 282-5388; it was "Book: call" / 預約請致電,
+  One label (#74, 2026-12-02): every booking button says "Book: call (800) 991-8881"
+  (預約請致電 / 预约请致电 (800) 991-8881); where space is tight (sticky bar, header at 1024–1180px) the short form
+  carries the number: "Call (800) 991-8881" (`ctaShort`, 致電 / 致电 (800) 991-8881; it was "Book: call" / 預約請致電,
   which read unfinished), and so does the footer's Walnut link (`cta.message`, underlined like Directions; the full label
   would repeat the brand column's button, which `launch.spec.ts` forbids). All fit on one line at 360/390 (sticky bar)
   and 1024/1180 (header) in all three languages (`launch.spec.ts` checks it). The Contact section heading "Call to book"
   (`contact.callTitle`) is a heading, not a button, and stays. Booking button colours (owner, 2026-12-02): yellow on dark, navy on
   light. In dark-navy sections (the heroes, the footer) the butter fill #FCEBA8 with navy text (10.06:1); in the header and
   on light sections navy #1F3563 with white text (12.02:1). No outlines.
-- Mobile sticky bar: "Book: call (626) 282-5388" plus Locations (since the new navigation went live, 2026-12-01; it was Book/Message).
+  Primary number (owner, 2026-12-03): the toll-free (800) 991-8881, as on the Google listing. Every booking button, the
+  header phone ("· Toll-free"), the Contact page's first button and the location cards' Call buttons dial it; the footer
+  lists it first, then (626) 282-5388 "Alhambra and Walnut". The numbers live in `src/lib/phones.ts` (`PHONE_PRIMARY`,
+  `PHONE_TOLL_FREE`, `PHONE_LOCAL`; no imports, so `cta.ts` and the specs can load it). Before this, 626 was primary.
+- Mobile sticky bar: "Book: call (800) 991-8881" plus Locations (since the new navigation went live, 2026-12-01; it was Book/Message).
   It stays hidden while the hero's call button is on screen and slides in once it is not (#73,
   2026-12-02; inline script in `SiteFooter.astro` arms it with `.c-sn-bar--armed`, `site.css`): without JavaScript or
   without a hero call button it shows as before. The bar shows unless the hero button is wholly on screen

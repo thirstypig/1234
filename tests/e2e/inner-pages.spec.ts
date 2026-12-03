@@ -119,7 +119,7 @@ for (const w of [1024, 1100, 1200, 1280]) {
 for (const l of ['en', 'zh-hans', 'zh-hant']) {
   test(`/${l}/contact/ offers Call to book`, async ({ page }) => {
     await page.goto(`/${l}/contact/`);
-    await expect(page.locator('#call a[data-call][href="tel:+16262825388"]')).toBeVisible();
+    await expect(page.locator('#call a[data-call][href="tel:+18009918881"]')).toBeVisible();
     await expect(page.locator('#book form[data-booking]')).toHaveCount(BOOKING_FORM_ENABLED ? 1 : 0);
   });
 

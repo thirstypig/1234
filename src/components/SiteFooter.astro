@@ -14,7 +14,7 @@ import { pathFor, type Lang, type PageId } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { callToBook } from '../lib/cta';
 import { draftLocationHref } from '../lib/drafts';
-import { directionsHref, footerColumns, PHONE_MAIN, PHONE_TOLL_FREE, WORDS } from '../lib/nav';
+import { directionsHref, footerColumns, PHONE_LOCAL, PHONE_PRIMARY, PHONE_TOLL_FREE, WORDS } from '../lib/nav';
 import { vipokLink } from '../lib/review-links';
 import { REVIEW } from '../lib/site-mode';
 
@@ -33,7 +33,7 @@ const cols = footerColumns(lang, REVIEW);
 const vipok = vipokLink(REVIEW);
 const book = callToBook(lang);
 // Keep the phone number on one line when the button wraps (the Chinese label is longer).
-const [bookBefore, bookAfter] = book.label.split(PHONE_MAIN.label);
+const [bookBefore, bookAfter] = book.label.split(PHONE_PRIMARY.label);
 const en = REVIEW && lang === 'en';
 const alhambraHref = draftLocationHref(en, 'alhambra');
 const walnutHref = draftLocationHref(en, 'walnut');
@@ -47,10 +47,10 @@ const current = (href: string) => (href === here ? 'page' : undefined);
         <p class="ui-brand ui-brand--footer">{t('site.name')}</p>
         <p lang="zh-Hant" class="ui-footer-zh">{t('site.nameZh')}</p>
         <ul class="c-rf-links c-rf-phones">
-          <li><a href={PHONE_MAIN.tel}><Icon name="phone" />{PHONE_MAIN.label}<small>{w.phoneMain}</small></a></li>
           <li><a href={PHONE_TOLL_FREE.tel}><Icon name="phone" />{PHONE_TOLL_FREE.label}<small>{w.phoneTollFree}</small></a></li>
+          <li><a href={PHONE_LOCAL.tel}><Icon name="phone" />{PHONE_LOCAL.label}<small>{w.phoneMain}</small></a></li>
         </ul>
-        <a class="ui-btn ui-btn--primary" href={book.href} data-cta="book"><Icon name="phone" /><span>{bookBefore}<span style="white-space:nowrap">{PHONE_MAIN.label}</span>{bookAfter}</span></a>
+        <a class="ui-btn ui-btn--primary" href={book.href} data-cta="book"><Icon name="phone" /><span>{bookBefore}<span style="white-space:nowrap">{PHONE_PRIMARY.label}</span>{bookAfter}</span></a>
         <div class="c-rf-lang"><LanguageSwitcher lang={lang} page={page} langPaths={langPaths} /></div>
       </div>
       <div data-rf-col="visit">
@@ -64,7 +64,7 @@ const current = (href: string) => (href === here ? 'page' : undefined);
         <div class="c-rf-place">
           <h3 class="c-rf-sub">{walnutHref ? <a href={walnutHref} aria-current={current(walnutHref)} data-proposal-link>{t('locations.walnut.name')}<span class="c-proposal-sr"> (proposed link)</span><span class="c-proposal-square" aria-hidden="true"></span></a> : t('locations.walnut.name')}</h3>
           <p>{t('locations.walnut.street')}<br />{t('locations.walnut.city')}</p>
-          <a class="c-rf-call" href={PHONE_MAIN.tel}><Icon name="phone" />{t('cta.message')}</a>
+          <a class="c-rf-call" href={PHONE_PRIMARY.tel}><Icon name="phone" />{t('cta.message')}</a>
           <a class="c-rf-dir" href={directionsHref(t('locations.walnut.street'), t('locations.walnut.city'))} target="_blank" rel="noopener"><Icon name="map" />{w.directions}<span class="c-rf-sr"> ({t('locations.walnut.name')}, opens Google Maps)</span></a>
         </div>
       </div>

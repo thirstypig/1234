@@ -24,7 +24,7 @@ for (const path of ALL) {
       await page.goto(path);
       await expect(page.locator('[data-cta="book"]').first()).toBeInViewport();
       await expect(page.locator('[data-cta-bottom] [data-cta="book"]').first()).toBeAttached();
-      await expect(page.locator('[data-cta-bottom] [data-cta="book"]').first()).toHaveAttribute('href', 'tel:+16262825388');
+      await expect(page.locator('[data-cta-bottom] [data-cta="book"]').first()).toHaveAttribute('href', 'tel:+18009918881');
     });
 
     test('header logo links home and names the practice', async ({ page }) => {
@@ -79,7 +79,7 @@ for (const path of ALL) {
       await page.mouse.wheel(0, 3000);
       await expect(heroCta).not.toBeInViewport();
       await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
-      await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+      await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
       await expect(page.locator('[data-sticky-bar] [data-cta="locations"]')).toBeInViewport();
       await expect(page.locator('[data-sticky-bar] [data-cta="locations"]')).toHaveAttribute('href', /\/contact\/#locations$/);
     });
