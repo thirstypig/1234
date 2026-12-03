@@ -16,9 +16,18 @@ const book = callToBook(lang);
     <div class="ui-band">
       <div class="c-band-art"><SchoolScene label={t('band.sceneLabel')} /></div>
       <div class="ui-band-text"><h2 class="ui-h2">{t('cta.book')}</h2><p class="ui-body ui-muted">{t(BOOKING_FORM_ENABLED ? 'band.body' : 'band.bodyCall')}</p></div>
-      <div class="ui-btn-row">
-        <Button href={book.href} icon="phone" cta="book">{book.label}</Button>
+      <div class="c-band-call">
+        <div class="ui-btn-row">
+          <Button href={book.href} icon="phone" cta="book">{book.label}</Button>
+        </div>
+        <!-- The one number rings both clinics (the footer labels it "Alhambra and Walnut"); no hours here (Walnut has none). -->
+        <p class="ui-body c-band-number" data-band-number>{t('band.oneNumber')}</p>
       </div>
     </div>
   </div>
 </section>
+<style>
+  .c-band-call { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+  .c-band-number { margin: 0; color: var(--text-primary); font-weight: var(--w-label); text-align: center; }
+  @media (max-width: 767px) { .c-band-call { align-items: stretch; } }
+</style>
