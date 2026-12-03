@@ -9,9 +9,9 @@ test('the VIPOK link exists only on the review copy (attorney review, N-7/N-28)'
   assert.equal(VIPOK_URL, 'https://www.vipok.com');
 });
 
-test('practiceQuestionIds: the 55 questions with an answer box', () => {
+test('practiceQuestionIds: the 56 questions with an answer box', () => {
   const ids = practiceQuestionIds();
-  assert.equal(ids.length, 55);
+  assert.equal(ids.length, 56);
   assert.deepEqual(ids, DRAFTS.questions.filter((q) => q.for === 'practice').map((q) => q.id));
 });
 
@@ -20,7 +20,7 @@ test('reviewTabItems: null in production; questions, logos, home wording, the ni
   const r = reviewTabItems(true);
   assert.equal(r.questions.href, '/en/questions/');
   assert.equal(r.questions.label, 'Questions for the practice');
-  assert.equal(r.questions.ids.length, 55);
+  assert.equal(r.questions.ids.length, 56);
   assert.deepEqual(r.logos, { href: '/en/logo-options/', label: 'Logo options' });
   assert.equal(r.home.href, '/en/');
   assert.equal(r.home.label, 'Proposed simpler wording');

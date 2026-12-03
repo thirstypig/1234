@@ -15,6 +15,9 @@ const { questions, after, anchors = true, answers = false } = Astro.props;
       {after?.[q.id] && (
         <span class="c-asked">Asked on: {after[q.id].map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}</span>
       )}
+      {q.live && (
+        <span class="c-asked" data-question-live={q.id}>About the live site: {q.live.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.href}>{l.label}</a></Fragment>)}</span>
+      )}
       {answers && (q.for === 'practice' ? (
         <div class="ui-field c-answer" data-answer-field={q.id}>
           <label class="ui-label" for={`answer-${q.id}`}>Your answer to {q.id}</label>

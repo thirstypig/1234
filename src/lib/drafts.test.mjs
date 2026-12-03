@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
 import {
   DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant,
   draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftLocationHref, gapLabel,
@@ -108,14 +109,39 @@ test('copy rules hold over every draft page', () => {
     for (const r of RULES) assert.doesNotMatch(text, r, `${p.slug}: ${r}`);
   }
 });
+// A question may quote live English copy word for word inside curly quotes (Q80 asks about the owner-approved Home
+// hero, N-16): that quote is not new copy, so it is removed before the rules run. Only a quote that is a verbatim
+// substring of a live copy string counts; the question's own words still follow every rule.
+const liveStrings = (o) => (typeof o === 'string' ? [o] : Object.values(o ?? {}).flatMap(liveStrings));
+const LIVE_EN_STRINGS = liveStrings(JSON.parse(readFileSync(new URL('../content/copy/en.json', import.meta.url), 'utf8')));
+const withoutLiveQuotes = (t) => t.replace(/“([^”]+)”/g, (m, inner) => (inner.length >= 20 && LIVE_EN_STRINGS.some((s) => s.includes(inner)) ? '' : m));
 test('copy rules hold over every question', () => {
   // Questions render on their pages and on the index, so they follow the same rules.
   for (const qn of DRAFTS.questions) {
     for (const [field, value] of [['text', qn.text], ['forNow', qn.forNow]]) {
-      const text = stripMarkers(value).replace(/\/[a-z0-9/-]+\//g, '');
+      const text = withoutLiveQuotes(stripMarkers(value)).replace(/\/[a-z0-9/-]+\//g, '');
       for (const r of RULES) assert.doesNotMatch(text, r, `${qn.id}.${field}: ${r}`);
     }
   }
+});
+test('a quote of live copy is exempt only when it is word for word and long enough', () => {
+  assert.equal(withoutLiveQuotes('says “for children with a family history of nearsightedness it is the best option for effective control.”'), 'says ');
+  assert.match(withoutLiveQuotes('“the best lens on the market for every child”'), /best/);
+  assert.match(withoutLiveQuotes('“best”'), /best/);
+});
+test('Q80 asks about the live Home hero, names the live pages and is used by no draft page', () => {
+  const q80 = DRAFTS.questions.find((x) => x.id === 'Q80');
+  assert.ok(q80);
+  assert.equal(q80.for, 'practice');
+  assert.deepEqual(q80.live.map((l) => l.href), ['/zh-hant/', '/zh-hans/', '/en/']);
+  assert.ok(q80.text.includes('更是高效控制近视的最佳方案'));
+  assert.ok(DRAFTS.pages.every((p) => !p.questions.includes('Q80')));
+});
+test('validate: a question with live pages counts as used; a bad live page is an error', () => {
+  const live = (refs) => ({ ...q('Q2'), live: refs });
+  assert.deepStrictEqual(validateDrafts(data([page({ questions: ['Q1'] })], [q('Q1'), live([{ href: '/zh-hant/', label: 'Home' }])])), []);
+  assert.ok(has(data([page({ questions: ['Q1'] })], [q('Q1'), live([{ href: '/en/nope/', label: 'x' }])]), 'is not a live page'));
+  assert.ok(has(data([page({ questions: ['Q1'] })], [q('Q1'), live([])]), 'at least one live page'));
 });
 test('copy rules catch banned phrases (positive control)', () => {
   for (const s of ['the best lens', 'most children', '90% of kids', 'ortho-k', 'Opening soon', 'open 9 am', 'colour']) {

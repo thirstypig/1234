@@ -5021,6 +5021,27 @@
       "text": "Several family eye health guides invite parents and grandparents to call about their own eyes: red eyes, ingrown eyelashes, watery eyes, a sagging eyelid. Apart from dry eye care (“for children and adults” on How it works) and Ortho-K, does the practice see adults and seniors for these problems? Can a parent book a visit for themselves at the same time as their child?",
       "for": "practice",
       "forNow": "The guides invite adults to call about the problems on the Eye Surface Therapy page and about dry eye, and don’t mention routine eye exams for adults."
+    },
+    {
+      "id": "Q80",
+      "topic": "The Home page sentence about children with a family history",
+      "text": "The opening paragraph of the Chinese Home page ends with 「對於有遺傳性近視家族史的兒童，更是高效控制近視的最佳方案」 (Simplified: 「对于有遗传性近视家族史的儿童，更是高效控制近视的最佳方案」). In English that reads roughly “for children with a family history of nearsightedness, it is the top choice for highly effective control of nearsightedness.” The English Home page says “for children with a family history of nearsightedness it is the best option for effective control.” The practice asked for this wording in October, and it is on the live site in all three languages. Everywhere else, the site avoids superlatives and wording about controlling nearsightedness, and the attorney may want to see this sentence too. Would you like to keep it as it is, soften it, or remove it? A softer version, the same in all three languages: “For children with a family history of nearsightedness, Dr. Woo checks after a full eye exam whether Ortho-K is a good fit.” (繁體：「對於有遺傳性近視家族史的兒童，胡醫師會在完整的眼睛檢查後，評估角膜塑型是否適合。」 简体：「对于有遗传性近视家族史的儿童，胡医生会在完整的眼睛检查后，评估角膜塑形镜是否适合。」) We won’t change the live site until you answer.",
+      "for": "practice",
+      "forNow": "The live Home page keeps the sentence as it is, in all three languages.",
+      "live": [
+        {
+          "href": "/zh-hant/",
+          "label": "Home, Traditional Chinese"
+        },
+        {
+          "href": "/zh-hans/",
+          "label": "Home, Simplified Chinese"
+        },
+        {
+          "href": "/en/",
+          "label": "Home, English"
+        }
+      ]
     }
   ],
   "documents": [
