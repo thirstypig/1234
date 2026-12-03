@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   REGISTRY, APPROVERS, approvableItem, knownQuestion, approverAllowed, itemKeyFor, parseApprovalsDoc, answeredIds,
   questionsLeft, statusOf, bannerText, leftLabel, approvedCount, approvableItems, ymdLabel, NOT_A_SIGNATURE,
+  todoView, questionRowLabel, moreLabel, TODO_MAX,
 } from './approvals.ts';
 import { DRAFTS } from './drafts.ts';
 
@@ -65,4 +66,18 @@ test('labels and counts', () => {
   assert.equal(ymdLabel('2027-12-21'), 'December 21, 2027');
   assert.equal(approvedCount(['draft:faq', 'guide:ortho-k-age'], { 'draft:faq': { approver: 'Dr. Woo', approvedAt: 'x' } }), 1);
   assert.equal(REGISTRY.items.length, 38);
+});
+
+test('the banner\'s question rows: "Question 4: <topic>", at most six, then "+N more on the questions page"', () => {
+  const q4 = REGISTRY.questions.find((q) => q.id === 'Q4');
+  assert.equal(questionRowLabel('Q4'), `Question 4: ${q4.topic}`);
+  assert.equal(questionRowLabel('Q9999'), 'Question 9999');
+  for (const q of REGISTRY.questions) assert.ok(q.topic.length > 0 && q.topic.length <= 70, `${q.id} has a short topic`);
+  assert.equal(TODO_MAX, 6);
+  assert.deepEqual(todoView(['Q2', 'Q3']), { shown: ['Q2', 'Q3'], more: 0 });
+  const nine = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9'];
+  assert.deepEqual(todoView(nine), { shown: nine.slice(0, 6), more: 3 });
+  assert.deepEqual(todoView(nine.slice(0, 6)), { shown: nine.slice(0, 6), more: 0 });
+  assert.deepEqual(todoView([]), { shown: [], more: 0 });
+  assert.equal(moreLabel(3), '+3 more on the questions page');
 });

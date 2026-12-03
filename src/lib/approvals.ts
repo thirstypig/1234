@@ -110,6 +110,20 @@ export function bannerText(a: Approval | undefined, timeZone?: string): { title:
 /** The disabled approve button's second line: "Answer 3 questions to approve" / "Answer 1 question to approve". */
 export const leftLabel = (n: number) => `Answer ${n} question${n === 1 ? '' : 's'} to approve`;
 
+/** The banner's "Still to answer" list (2026-12-02): one full-width row per open question, at most TODO_MAX of
+ *  them, then "+N more on the questions page". `shown` keeps the page's question order. */
+export const TODO_MAX = 6;
+export function todoView(left: string[], max = TODO_MAX): { shown: string[]; more: number } {
+  return { shown: left.slice(0, max), more: Math.max(0, left.length - max) };
+}
+/** "Question 4: Replacement lenses" — the topic from the registry; just "Question 4" if it has none. */
+export function questionRowLabel(id: string, r: Registry = REGISTRY): string {
+  const topic = r.questions.find((q) => q.id === id)?.topic;
+  const label = `Question ${id.replace(/^Q/, '')}`;
+  return topic ? `${label}: ${topic}` : label;
+}
+export const moreLabel = (n: number) => `+${n} more on the questions page`;
+
 /** How many of the approvable items are approved (posted counts as approved). */
 export function approvedCount(keys: string[], approvals: Record<string, Approval>): number {
   return keys.filter((k) => approvals[k]).length;

@@ -6,7 +6,7 @@
 import { COMMENTS_API } from '../../lib/review-api';
 import { answersUrl, type WorkerComment } from '../../lib/answers';
 import {
-  answeredIds, bannerText, leftLabel, parseApprovalsDoc, questionsLeft, statusOf, NOT_A_SIGNATURE, type ApprovalsDoc,
+  answeredIds, bannerText, leftLabel, moreLabel, parseApprovalsDoc, questionsLeft, statusOf, todoView, NOT_A_SIGNATURE, type ApprovalsDoc,
 } from '../../lib/approvals';
 
 export const APPROVALS_URL = `${COMMENTS_API}/approvals`;
@@ -55,7 +55,11 @@ function render(el: HTMLElement, state: State) {
     count.hidden = !left.length;
   }
   todo.hidden = !left.length;
-  for (const a of qa<HTMLElement>(todo, '[data-approval-q]')) a.hidden = !left.includes(a.dataset.approvalQ!);
+  const view = todoView(left);
+  for (const li of qa<HTMLElement>(todo, '[data-approval-q]')) li.hidden = !view.shown.includes(li.dataset.approvalQ!);
+  const more = q<HTMLElement>(todo, '[data-approval-more]')!;
+  q<HTMLElement>(more, '[data-approval-more-text]')!.textContent = view.more ? moreLabel(view.more) : '';
+  more.hidden = !view.more;
 }
 
 function offline(el: HTMLElement) {
