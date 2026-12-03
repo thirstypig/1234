@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import {
-  DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant,
+  DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant, startHere,
   draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftLocationHref, gapLabel,
   GUIDES_PATH, guideStaticPaths, guidesNav, guidePages, guideGroups, GUIDE_TRACKS,
   guidePath, guideLangPaths, guideIn, plannedLabel, validateGuideTranslations, TRANSLATIONS, GUIDE_WORDS,
@@ -147,6 +147,37 @@ test('copy rules catch banned phrases (positive control)', () => {
   for (const s of ['the best lens', 'most children', '90% of kids', 'ortho-k', 'Opening soon', 'open 9 am', 'colour']) {
     assert.ok(RULES.some((r) => r.test(s)), s);
   }
+});
+
+test('startHere: pages whose questions are all listed, in the order they are cleared; shared questions shown once', () => {
+  const d = {
+    ...data(
+      [page({ slug: 'a', questions: ['Q3', 'Q1'] }), page({ slug: 'b', questions: ['Q1', 'Q4'] }), page({ slug: 'c', questions: ['Q2'] }), page({ slug: 'g', guide: true, questions: ['Q1'] })],
+      [q('Q1'), q('Q2'), q('Q3'), q('Q4')],
+    ),
+    startHere: ['Q1', 'Q3', 'Q4'],
+  };
+  const s = startHere(d);
+  assert.deepStrictEqual(s.questions.map((x) => x.id), ['Q1', 'Q3', 'Q4']);
+  assert.deepStrictEqual(s.pages.map((e) => [e.page.slug, e.questions.map((x) => x.id), e.shared.map((x) => x.id)]), [['a', ['Q1', 'Q3'], []], ['b', ['Q4'], ['Q1']]]);
+  assert.deepStrictEqual(startHere(data([page()])).pages, []);
+});
+
+test('the real startHere: twelve practice questions that clear Alhambra, cost, first visit and lens care', () => {
+  const s = startHere(DRAFTS);
+  assert.strictEqual(s.questions.length, 12);
+  assert.ok(s.questions.every((x) => x.for === 'practice'));
+  assert.deepStrictEqual(s.pages.map((e) => e.page.slug), ['alhambra', 'cost-insurance', 'first-visit', 'lens-care']);
+});
+
+test('validateDrafts checks startHere', () => {
+  const qs = [q('Q1'), { ...q('Q2'), for: 'attorney' }];
+  const base = data([page({ slug: 'a', questions: ['Q1', 'Q2'] })], qs);
+  const errs = (startHere) => validateDrafts({ ...base, startHere }).filter((e) => e.startsWith('startHere'));
+  assert.deepStrictEqual(errs(['Q9']), ['startHere: "Q9" is not a question', 'startHere: the questions clear no page; add the rest of a page\'s questions']);
+  assert.ok(errs(['Q1', 'Q2']).includes("startHere: Q2 is for the attorney; Dr. Woo can't answer it"));
+  assert.ok(errs(['Q1', 'Q1']).includes('startHere: a question is listed twice'));
+  assert.deepStrictEqual(errs(undefined), []);
 });
 
 test('mostImportant picks the question on most pages; ties go to lowest', () => {

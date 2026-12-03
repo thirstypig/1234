@@ -1142,6 +1142,28 @@ test.describe('review footer and Review tab', () => {
     await expect(tab).toBeFocused();
   });
 
+  // 2026-12-03: "Start here" on the questions page: the twelve questions to answer first, grouped by the four pages
+  // they clear, each a 44px link to its question (and answer box) in the full list.
+  test('the questions page starts Dr. Woo with twelve questions that clear four pages', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(QUESTIONS_PATH);
+    const box = page.locator('[data-start-here]');
+    await expect(box.locator('h2')).toHaveText('Start here: 12 questions');
+    await expect(page.locator('text=Most important')).toHaveCount(0);
+    await expect(box.locator('[data-start-page]')).toHaveCount(4);
+    await expect(box.locator('[data-start-page] h3 a')).toHaveText(['Our Alhambra clinic', 'Cost and insurance', 'Your first visit', 'Caring for Ortho-K lenses']);
+    const links = box.locator('[data-start-q]');
+    await expect(links).toHaveCount(12);
+    await expect(links.first()).toHaveText('Q13. Alhambra parking and transit');
+    await expect(box.locator('[data-start-page="first-visit"] .c-start-shared')).toHaveText('Also needs Q3, above.');
+    for (const h of await links.evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(44);
+    // Each link lands on its question, which has an answer box.
+    await links.first().click();
+    await expect(page).toHaveURL(/#Q13$/);
+    await expect(page.locator('#Q13 [data-answer="Q13"]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
   // 2026-12-02: one "Next for you:" line at the top of the panel, from live data: answer questions first, then approve
   // pages, then nothing waiting. Each state from a fake Worker (never the real one).
   test('the Review panel starts with "Next for you:" from live data: answer, then approve, then nothing waiting', async ({ page }) => {
@@ -1167,10 +1189,13 @@ test.describe('review footer and Review tab', () => {
     const next = page.locator('#review-tab-panel [data-review-tab-next]');
     const openPanel = async () => { await page.goto('/en/about/'); await page.click('#review-tab'); await expect(page.locator('#review-tab-panel')).toBeVisible(); };
 
+    // The "Start here" questions come first (2026-12-03), linking to that list on the questions page.
+    const start = (DRAFTS as { startHere?: string[] }).startHere ?? [];
+    expect(start.length).toBe(12);
     answered = ['Q1', 'Q2'];
     await openPanel();
-    await expect(next).toHaveText(`Next for you: answer ${practice.length - 2} questions`);
-    await expect(next.getByRole('link', { name: `answer ${practice.length - 2} questions` })).toHaveAttribute('href', QUESTIONS_PATH);
+    await expect(next).toHaveText('Next for you: answer the 12 “Start here” questions');
+    await expect(next.getByRole('link', { name: 'answer the 12 “Start here” questions' })).toHaveAttribute('href', `${QUESTIONS_PATH}#start-here`);
     // It is the first thing under the title.
     const order = await page.locator('#review-tab-panel').evaluate((p) => [...p.children].map((c) => c.className));
     expect(order.slice(0, 2)).toEqual(['c-rt-head', 'c-rt-next']);
@@ -1179,8 +1204,15 @@ test.describe('review footer and Review tab', () => {
     // Questions James marked answered (email or phone) count too, in the line and the count alike.
     marks = ['Q3'];
     await openPanel();
-    await expect(next).toHaveText(`Next for you: answer ${practice.length - 3} questions`);
+    await expect(next).toHaveText('Next for you: answer the 11 “Start here” questions');
     await expect(page.locator('[data-review-tab-count]')).toHaveText(`3 of ${practice.length} answered`);
+
+    // With every "Start here" question answered, the line counts all the rest.
+    answered = start;
+    marks = [];
+    await openPanel();
+    await expect(next).toHaveText(`Next for you: answer ${practice.length - 12} questions`);
+    await expect(next.getByRole('link', { name: `answer ${practice.length - 12} questions` })).toHaveAttribute('href', QUESTIONS_PATH);
 
     answered = practice.slice(0, -1);
     marks = practice.slice(-1);

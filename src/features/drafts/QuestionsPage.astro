@@ -1,14 +1,16 @@
 ---
 // /en/questions/ on the review copy: what Dr. Woo and the attorney need to answer before the draft pages go live.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { DRAFTS, QUESTIONS_PATH, draftPath, mostImportant, questionPages, type DraftStatus } from '../../lib/drafts';
+import { DRAFTS, QUESTIONS_PATH, draftPath, mostImportant, questionPages, startHere, type DraftStatus } from '../../lib/drafts';
 import Questions from './Questions.astro';
 import Icon from '../../components/Icon.astro';
 import { GLOSSARY, NEEDS_APPROVAL, glossaryPath } from '../../lib/glossary';
 
 const TITLE = 'Questions for Dr. Woo and the attorney';
 const STATUS: Record<DraftStatus, string> = { draft: 'draft', 'english-approved': 'English approved', translating: 'being translated' };
-const top = DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
+// "Start here" (2026-12-03) replaces "Most important" while startHere lists questions; the old callout is the fallback.
+const start = startHere(DRAFTS);
+const top = !start.pages.length && DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
 const topPages = top ? questionPages(DRAFTS, top.id) : [];
 const batches = ([1, 2, 3] as const).map((n) => ({ n, pages: DRAFTS.pages.filter((p) => p.batch === n) })).filter((b) => b.pages.length);
 const pageCount = DRAFTS.pages.filter((p) => !p.guide).length;
@@ -31,6 +33,21 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
         <p class="ui-body c-answer-count" data-answer-count>{forPractice} questions for Dr. Woo.</p>
         <p class="ui-body">To comment, use the feedback panel or place a pin on any page, just as on the rest of the review site.</p>
         <p class="ui-body">Nothing here is on the live site. Each page goes live only after you approve it and it has been translated into <span lang="zh-Hans">简体</span> and <span lang="zh-Hant">繁體</span>.</p>
+        {start.pages.length > 0 && (
+          <div class="c-draft-callout ui-stack" id="start-here" data-start-here>
+            <h2 class="ui-h3">Start here: {start.questions.length} questions</h2>
+            <p class="ui-body">People find the clinic on Google by searching for an optometrist or eye doctor in Alhambra, for Ortho-K lenses, and for cost and insurance. Answering these {start.questions.length} questions first lets these {start.pages.length} pages be approved. Each link goes to the question and its answer box in the list below.</p>
+            {start.pages.map((e) => (
+              <div class="ui-stack c-start-page" data-start-page={e.page.slug}>
+                <h3 class="ui-h3"><a href={draftPath(e.page.slug)}>{e.page.title}</a></h3>
+                <ul class="c-start-list">
+                  {e.questions.map((q) => <li><a href={`#${q.id}`} data-start-q={q.id}>{q.id}. {q.topic}</a></li>)}
+                </ul>
+                {e.shared.length > 0 && <p class="ui-body c-start-shared">Also needs {e.shared.map((q) => q.id).join(' and ')}, above.</p>}
+              </div>
+            ))}
+          </div>
+        )}
         {top && (
           <div class="c-draft-callout ui-stack">
             <h2 class="ui-h3">Most important</h2>
@@ -101,6 +118,10 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
   .c-draft-pages { margin: 0; padding-left: 0; list-style: none; }
   .c-draft-pages > li { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
   .c-draft-docs { margin: 0; padding-left: var(--space-4); list-style: disc; }
+  .c-start-page h3 { margin: 0; }
+  .c-start-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .c-start-list a { display: flex; align-items: center; min-height: 44px; } /* tap targets, as on the approve cards */
+  .c-start-shared { margin: 0; color: var(--text-secondary); }
   .c-answer-panel { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
   .c-answer-msg:empty { display: none; }
   .c-answer-count { font-weight: var(--w-label); }

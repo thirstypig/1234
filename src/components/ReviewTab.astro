@@ -68,7 +68,7 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
         <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2>
         <button type="button" class="c-rt-close" data-review-tab-close aria-label="Close">×</button>
       </div>
-      <p class="c-rt-next" data-review-tab-next data-questions-href={items.questions.href} aria-live="polite" hidden></p>
+      <p class="c-rt-next" data-review-tab-next data-questions-href={items.questions.href} data-start-ids={JSON.stringify(items.questions.startIds)} aria-live="polite" hidden></p>
       <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them.</p>
       <p class="c-rt-key" data-review-tab-key><span class="c-rt-sq" aria-hidden="true"></span><span>A small yellow square after a link means the link itself is proposed.</span></p>
       <p class="c-rt-count c-rt-approved" data-review-tab-approved data-keys={JSON.stringify(items.approvalKeys)} hidden></p>
