@@ -141,21 +141,21 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     await expect(nav.locator('[data-sn-group="eyeCare"] .c-sn-drop')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(eye).toHaveAttribute('aria-expanded', 'false');
-    // One visible call-to-book button in the desktop viewport (the header), dialing the main office.
-    const cta = page.locator('a[href="tel:+16262825388"][data-cta="book"]');
-    await expect(page.locator('header [data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    // One visible call-to-book button in the desktop viewport (the header), dialing the primary (toll-free) number.
+    const cta = page.locator('a[href="tel:+18009918881"][data-cta="book"]');
+    await expect(page.locator('header [data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
     await expect(page.locator('header [data-cta="book"]')).toBeVisible();
     expect(await cta.evaluateAll((as) => as.filter((a) => a.closest('header') && (a as HTMLElement).offsetParent !== null).length)).toBe(1);
-    await expect(page.locator('.ui-utility a[href="tel:+16262825388"]')).toBeVisible();
+    await expect(page.locator('.ui-utility a[href="tel:+18009918881"]')).toBeVisible();
     expect(await reviewOnlyLinks(page)).toEqual([]);
     await expect(page.locator('[data-glossary], .c-term, .c-term-pop, [data-review-nav]')).toHaveCount(0);
   });
 
-  // The short label carries the number (2026-12-02): "Call (626) 282-5388" / 致電 / 致电 (626) 282-5388 in the sticky
+  // The short label carries the number (2026-12-02): "Call (800) 991-8881" / 致電 / 致电 (800) 991-8881 in the sticky
   // bar, the header at 1024–1180px and the footer's Walnut link, on one line with no overflow; the Walnut link is
   // underlined like Directions under it.
   test(`/${lang}/ short call label: carries the number, one line in the sticky bar and narrow header; Walnut link underlined`, async ({ page }) => {
-    expect(w.ctaShort).toContain('(626) 282-5388');
+    expect(w.ctaShort).toContain('(800) 991-8881');
     expect(COPY[lang].cta.message).toBe(w.ctaShort);
     const oneLine = (sel: string) => page.locator(sel).evaluate((el) => {
       const span = [...el.querySelectorAll('span')].find((s) => getComputedStyle(s).display !== 'none')!;
@@ -201,9 +201,9 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     await expect(page.locator('[data-sn-menu]')).toHaveAttribute('aria-expanded', 'false');
     await page.mouse.wheel(0, 3000);
     const bar = page.locator('[data-sticky-bar]');
-    await expect(bar.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(bar.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
     await expect(bar.locator('[data-cta="book"]')).toBeVisible();
-    expect(await page.locator('[data-cta="book"][href="tel:+16262825388"]').evaluateAll((as) => as.filter((a) => (a as HTMLElement).offsetParent !== null && a.closest('header, [data-sticky-bar]')).length)).toBe(1);
+    expect(await page.locator('[data-cta="book"][href="tel:+18009918881"]').evaluateAll((as) => as.filter((a) => (a as HTMLElement).offsetParent !== null && a.closest('header, [data-sticky-bar]')).length)).toBe(1);
     expect(await reviewOnlyLinks(page)).toEqual([]);
   });
 
@@ -219,8 +219,8 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     await expect(f.locator('[data-rf-col="learn"] a[aria-current="page"]')).toHaveAttribute('href', `/${lang}/about/`);
     const brand = f.locator('[data-rf-col="brand"]');
     await expect(brand).toContainText(copy.site.name);
-    await expect(brand.locator('a[href="tel:+18009918881"]')).toContainText(w.phoneTollFree);
-    await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(brand.locator('a[href="tel:+18009918881"]').first()).toContainText(w.phoneTollFree);
+    await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
     await expect(brand.locator('[data-cta="book"]')).toHaveText(w.cta);
     await expect(f.locator('[data-rf-col="visit"] h3 a')).toHaveCount(0);
     await expect(f.locator('[data-hours]')).toHaveCount(1);
@@ -321,7 +321,7 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     expect(tops.map((t) => t[0])).toEqual(['brand', 'visit', 'care', 'learn']);
     expect(tops.every((t, i) => i === 0 || t[1] > tops[i - 1][1])).toBe(true);
     const firstLink = f.locator('a').first();
-    await expect(firstLink).toHaveAttribute('href', 'tel:+16262825388');
+    await expect(firstLink).toHaveAttribute('href', 'tel:+18009918881');
     // Tap targets.
     const heights = await f.locator('a, button').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => [e.textContent!.trim().slice(0, 30), e.getBoundingClientRect().height]));
     expect(heights.length).toBeGreaterThan(15);
@@ -342,8 +342,8 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
   });
 
   // Page bodies use the same call-to-book button as the header (2026-12-02): the hero, the doctor card and the
-  // booking band dial the main office; no body button says "Book a consultation" or links to Contact to book.
-  test(`/${lang}/ body booking buttons dial (626) 282-5388; none says "Book a consultation"`, async ({ page }) => {
+  // booking band dial the primary (toll-free) number; no body button says "Book a consultation" or links to Contact to book.
+  test(`/${lang}/ body booking buttons dial (800) 991-8881; none says "Book a consultation"`, async ({ page }) => {
     const copy = COPY[lang];
     for (const slug of ['home', 'about', 'contact', 'ortho-k', 'testimonials'] as const) {
       const path = pathFor(lang, slug);
@@ -352,7 +352,7 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
       const n = await books.count();
       expect(n, path).toBeGreaterThan(0);
       for (const b of await books.all()) {
-        await expect(b, path).toHaveAttribute('href', 'tel:+16262825388');
+        await expect(b, path).toHaveAttribute('href', 'tel:+18009918881');
         await expect(b, path).toHaveText(w.cta);
       }
       await expect(page.locator('section.ui-hero [data-cta="book"]'), path).toHaveCount(1);

@@ -76,8 +76,8 @@ test('About Person has alumniOf from the live bio and no memberOf', () => {
 });
 
 test('phones equal what the live components show', () => {
-  // The header and footer show the numbers from src/lib/nav.ts (PHONE_MAIN, PHONE_TOLL_FREE).
-  for (const f of ['../components/LocationCard.astro', './nav.ts']) {
+  // The header and footer show the numbers from src/lib/phones.ts (PHONE_TOLL_FREE first, then PHONE_LOCAL).
+  for (const f of ['../components/LocationCard.astro', './phones.ts']) {
     const src = readFileSync(new URL(f, import.meta.url), 'utf8');
     for (const ph of PHONES) assert.ok(src.includes(ph), `${f} shows ${ph}`);
   }

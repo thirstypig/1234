@@ -71,9 +71,7 @@ export function footerColumns(lang: Lang, review: boolean, d: DraftData = DRAFTS
   return { care: [...(g.orthoK ?? []), ...(g.eyeCare ?? [])], learn: [...(g.learn ?? []), ...(g.about ?? [])], learnTitle: g.learn ? w.learnCol : w.groups.about };
 }
 
-/** The phone numbers as the site shows and dials them. */
-export const PHONE_MAIN = { label: '(626) 282-5388', tel: 'tel:+16262825388' };
-export const PHONE_TOLL_FREE = { label: '(800) 991-8881', tel: 'tel:+18009918881' };
+export { PHONE_LOCAL, PHONE_PRIMARY, PHONE_TOLL_FREE } from './phones';
 /** Google Maps directions to an address as the site writes it (street line, city line). */
 export const directionsHref = (street: string, city: string) =>
   'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${street}, ${city}`);

@@ -31,18 +31,18 @@ for (const l of LANGS) {
     test(`/${l}/contact/ has no booking form and every Book link goes to Call`, async ({ page }) => {
       await page.goto(`/${l}/contact/`);
       await expect(page.locator('form')).toHaveCount(0);
-      await expect(page.locator('#call a[href="tel:+16262825388"]')).toBeVisible();
+      await expect(page.locator('#call a[href="tel:+18009918881"]')).toBeVisible();
       await expect(page.locator('a[href$="#book"]')).toHaveCount(0);
       for (const card of await page.locator('#locations .ui-loc').all()) {
-        await expect(card.locator('a[href="tel:+16262825388"]')).toHaveCount(1);
+        await expect(card.locator('a[href="tel:+18009918881"]')).toHaveCount(1);
       }
     });
 
-    test(`/${l}/ every body Book button dials the main office`, async ({ page }) => {
+    test(`/${l}/ every body Book button dials the primary (toll-free) number`, async ({ page }) => {
       await page.goto(`/${l}/`);
       const books = page.locator('main [data-cta="book"]');
       expect(await books.count()).toBeGreaterThan(0);
-      for (const b of await books.all()) await expect(b).toHaveAttribute('href', 'tel:+16262825388');
+      for (const b of await books.all()) await expect(b).toHaveAttribute('href', 'tel:+18009918881');
     });
   });
 }

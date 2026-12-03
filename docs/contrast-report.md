@@ -42,7 +42,7 @@ The same CSS serves both builds, so the live pairs are identical on the review c
 | Header nav links and menu buttons | #22304A | #FFF8EE | 12.53:1 | 4.5 |
 | Dropdown menu links (open) | #22304A | #FFFFFF | 13.21:1 | 4.5 |
 | Phone Menu sheet links and section titles | #22304A | #FFFFFF | 13.21:1 | 4.5 |
-| Header CTA "Book: call (626) 282-5388" | #FFFFFF | #1F3563 | 12.02:1 | 4.5 |
+| Header CTA "Book: call (800) 991-8881" | #FFFFFF | #1F3563 | 12.02:1 | 4.5 |
 | Booking buttons on light backgrounds and in the header (booking band, doctor card, sticky bar; navy on light, owner 2026-12-02) | #FFFFFF | #1F3563 | 12.02:1 | 4.5 |
 | Same, hover | #FFFFFF | #2B4680 | 9.17:1 | 4.5 |
 | Same, navy button against the cream page (non-text) | #1F3563 | #FFF8EE | 11.39:1 | 3 |
