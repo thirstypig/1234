@@ -19,8 +19,9 @@
     "ctaShort": "Call (800) 991-8881",
     "utility": "Alhambra and Walnut",
     "menu": "Menu",
-    "phoneMain": "Alhambra and Walnut",
+    "phoneMain": "Local number",
     "phoneTollFree": "Toll-free",
+    "phoneBoth": "Appointments, both clinics",
     "directions": "Directions",
     "locationsBtn": "Locations",
     "careCol": "Ortho-K and eye care"
@@ -45,8 +46,9 @@
     "ctaShort": "致電 (800) 991-8881",
     "utility": "阿罕布拉・核桃市",
     "menu": "選單",
-    "phoneMain": "阿罕布拉與核桃市",
+    "phoneMain": "本地電話",
     "phoneTollFree": "免付費電話",
+    "phoneBoth": "兩間診所預約專線",
     "directions": "路線",
     "locationsBtn": "門診地點",
     "careCol": "角膜塑型與眼睛照護"
@@ -71,8 +73,9 @@
     "ctaShort": "致电 (800) 991-8881",
     "utility": "阿罕布拉・核桃市",
     "menu": "菜单",
-    "phoneMain": "阿罕布拉与核桃市",
+    "phoneMain": "本地电话",
     "phoneTollFree": "免费电话",
+    "phoneBoth": "两家诊所预约专线",
     "directions": "路线",
     "locationsBtn": "门诊地点",
     "careCol": "角膜塑形镜与眼睛护理"

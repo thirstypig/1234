@@ -47,7 +47,7 @@ const current = (href: string) => (href === here ? 'page' : undefined);
         <p class="ui-brand ui-brand--footer">{t('site.name')}</p>
         <p lang="zh-Hant" class="ui-footer-zh">{t('site.nameZh')}</p>
         <ul class="c-rf-links c-rf-phones">
-          <li><a href={PHONE_TOLL_FREE.tel}><Icon name="phone" />{PHONE_TOLL_FREE.label}<small>{w.phoneTollFree}</small></a></li>
+          <li><a href={PHONE_TOLL_FREE.tel}><Icon name="phone" />{PHONE_TOLL_FREE.label}<small>{w.phoneBoth}</small></a></li>
           <li><a href={PHONE_LOCAL.tel}><Icon name="phone" />{PHONE_LOCAL.label}<small>{w.phoneMain}</small></a></li>
         </ul>
         <a class="ui-btn ui-btn--primary" href={book.href} data-cta="book"><Icon name="phone" /><span>{bookBefore}<span style="white-space:nowrap">{PHONE_PRIMARY.label}</span>{bookAfter}</span></a>

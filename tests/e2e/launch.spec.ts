@@ -219,7 +219,7 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     await expect(f.locator('[data-rf-col="learn"] a[aria-current="page"]')).toHaveAttribute('href', `/${lang}/about/`);
     const brand = f.locator('[data-rf-col="brand"]');
     await expect(brand).toContainText(copy.site.name);
-    await expect(brand.locator('a[href="tel:+18009918881"]').first()).toContainText(w.phoneTollFree);
+    await expect(brand.locator('a[href="tel:+18009918881"]').first()).toContainText(w.phoneBoth);
     await expect(brand.locator('[data-cta="book"]')).toHaveAttribute('href', 'tel:+18009918881');
     await expect(brand.locator('[data-cta="book"]')).toHaveText(w.cta);
     await expect(f.locator('[data-rf-col="visit"] h3 a')).toHaveCount(0);
