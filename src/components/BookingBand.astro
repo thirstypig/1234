@@ -4,12 +4,15 @@ import SchoolScene from './scenes/SchoolScene.astro';
 import type { Lang } from '../i18n/locales';
 import { makeT } from '../i18n/t';
 import { BOOKING_FORM_ENABLED, callToBook } from '../lib/cta';
+import { PHONE_MAIN } from '../lib/nav';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = makeT(lang);
 // One call-to-book button (callToBook, N-30), the same as the header, footer and sticky bar.
 const book = callToBook(lang);
+// On narrow phones the label may wrap; the number stays on one line (as in the footer's button).
+const [bookBefore, bookAfter] = book.label.split(PHONE_MAIN.label);
 ---
 <section class="ui-section ui-section--band c-paper" data-cta-bottom>
   <div class="ui-wrap">
@@ -18,7 +21,7 @@ const book = callToBook(lang);
       <div class="ui-band-text"><h2 class="ui-h2">{t('cta.book')}</h2><p class="ui-body ui-muted">{t(BOOKING_FORM_ENABLED ? 'band.body' : 'band.bodyCall')}</p></div>
       <div class="c-band-call">
         <div class="ui-btn-row">
-          <Button href={book.href} icon="phone" cta="book">{book.label}</Button>
+          <Button href={book.href} icon="phone" cta="book">{bookBefore}<span style="white-space:nowrap">{PHONE_MAIN.label}</span>{bookAfter}</Button>
         </div>
         <!-- The one number rings both clinics (the footer labels it "Alhambra and Walnut"); no hours here (Walnut has none). -->
         <p class="ui-body c-band-number" data-band-number>{t('band.oneNumber')}</p>
@@ -28,6 +31,12 @@ const book = callToBook(lang);
 </section>
 <style>
   .c-band-call { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
-  .c-band-number { margin: 0; color: var(--text-primary); font-weight: var(--w-label); text-align: center; }
-  @media (max-width: 767px) { .c-band-call { align-items: stretch; } }
+  /* Regular weight so it doesn't compete with the button (2026-12-02); navy on butter, 11.06:1. */
+  .c-band-number { margin: 0; color: var(--text-primary); font-weight: 400; text-align: center; }
+  /* Phones: the full label is wider than the band's text column in Chinese (it ran 13px past the right padding at
+     390), so the button gets slimmer side padding and may wrap, keeping equal gaps on both sides. */
+  @media (max-width: 767px) {
+    .c-band-call { align-items: stretch; }
+    .c-band-call :global(.ui-btn) { min-width: 0; max-width: 100%; padding-left: var(--space-2); padding-right: var(--space-2); white-space: normal; text-align: center; line-height: 1.3; }
+  }
 </style>

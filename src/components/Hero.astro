@@ -15,13 +15,15 @@ interface Props {
   trust?: string;
   /** Short hero for inner pages: no scene art. */
   short?: boolean;
+  /** Home hero: its English headline is one step smaller on phones (site.css, .c-hero-home). */
+  home?: boolean;
 }
-const { lang, eyebrow, title, mark, lead, trust, short = false } = Astro.props;
+const { lang, eyebrow, title, mark, lead, trust, short = false, home = false } = Astro.props;
 const t = makeT(lang);
 // One call-to-book button (callToBook, N-30), the same as the header, footer and sticky bar.
 const book = callToBook(lang);
 ---
-<section class="ui-hero c-night">
+<section class={`ui-hero c-night${home ? ' c-hero-home' : ''}`}>
   <div class="ui-wrap ui-hero-grid">
     <div class="ui-hero-text">
       {eyebrow && <p class="ui-eyebrow"><Icon name="eye" /><span>{eyebrow}</span></p>}

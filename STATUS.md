@@ -38,11 +38,12 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - #71 polish (2026-12-02): desktop menus also open on mouse hover (click, tap and keyboard unchanged; phone menu unchanged); phone footer's notice links one per line; the hidden booking form and its script removed from the live contact pages, and the deploy guard now fails on any mention of the Worker host; contrast audit (no failures, `docs/contrast-report.md`); reviewer how-to for Dr. Woo (`docs/reviewer-note.md`).
 - #72: STATUS names #71 and records the approvals decision (passphrase only).
 - #73: on phones the sticky call bar waits until the hero's call button is off screen (shows on load where that button is below the first screen); the hero's "Dr. Paul T. Woo · Over 30 years" line is plain text, not a pill.
-- #74: every booking button says "Book: call (626) 282-5388" ("Book: call" where tight) in all three languages; booking buttons are yellow on dark sections and navy on light ones (owner); the Chinese footer button fits on one line at 1280px.
+- #74: every booking button says "Book: call (626) 282-5388" ("Book: call" where tight, until the PR below) in all three languages; booking buttons are yellow on dark sections and navy on light ones (owner); the Chinese footer button fits on one line at 1280px.
 - #75 (staging): phone text clears the Feedback/Review tabs; 44px overlay and password-screen buttons (error clears as you type); "Answer N questions to approve" with 44px question links; guides-index spacing; Review tab key for the yellow proposed-link square; proposal frames inset from screen edges.
 - #76 (staging): Q80 asks Dr. Woo to keep, soften or remove the live Home sentence "best option for effective control" / 最佳方案 (all three languages; attorney may want to see it); questions can now point at live pages.
 - #77: booking band says "One number for both clinics" under its button.
 - #78 (staging): the Review panel stops above the phone sticky call bar; the review overlay's pin layer no longer inflates page height (it had pushed the bar up since #73).
+- PR `polish/short-label-band-headline` (open): the short booking label now carries the number, "Call (626) 282-5388" / 致電 / 致电 (626) 282-5388 (sticky bar, header at 1024–1180px, footer Walnut link, now underlined); booking band's English body "Call us and we’ll find a time…" (no longer "Call either clinic" beside "One number for both clinics", which is now regular weight), band button even on phones; English Home headline 34px on phones so the hero call button is on the first screen at 390×844; the sticky bar shows unless that button is wholly on screen.
 
 ## In progress
 - Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79, and Q80: keep, soften or remove the live Home sentence 最佳方案 / "the best option for effective control", attorney may want to see it) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.
@@ -56,6 +57,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Confirm the §3078 permit covers the DBA (attorney checklist).
 - Abiliti logo file and a vector practice logo not yet supplied (N-13).
 - Amblyopia threshold (0.8 vs 0.7) waiting on the practice (N-17).
+- English Home at 1280×900: the hero call button sits just below the first screen (the header's call button is visible); not changed.
 
 ## Next phases (in order)
 1. Attorney review; apply changes on the live site.

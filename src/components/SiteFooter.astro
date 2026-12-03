@@ -103,11 +103,12 @@ const current = (href: string) => (href === here ? 'page' : undefined);
   const cta = document.querySelector('.ui-hero [data-cta="book"]');
   if (!bar || !cta || !('IntersectionObserver' in window)) return;
   bar.classList.add('c-sn-bar--armed');
-  // The bar shows whenever the hero's button is off screen: below the first screen (some phones) or scrolled past.
+  // The bar shows unless the hero's button is wholly on screen: below or cut off by the first screen (some phones),
+  // or scrolled past. A sliver peeking above the fold counts as off screen (English Home at 360×844 shows 3px).
   // The slide is switched on after the first answer, so nothing moves while the page loads.
   new IntersectionObserver(([e]) => {
-    bar.classList.toggle('c-sn-bar--shown', !e.isIntersecting);
+    bar.classList.toggle('c-sn-bar--shown', e.intersectionRatio < 0.99);
     if (!bar.classList.contains('c-sn-bar--ready')) requestAnimationFrame(() => bar.classList.add('c-sn-bar--ready'));
-  }).observe(cta);
+  }, { threshold: [0, 0.99] }).observe(cta);
 })();
 </script>
