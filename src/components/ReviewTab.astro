@@ -46,8 +46,9 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
 .c-rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .c-rt-close{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;border-radius:10px;background:transparent;color:#1F3563;font:400 26px/1 sans-serif;cursor:pointer}
 .c-rt-close:hover{background:#F6EDDF}
-/* Phones: stop above the sticky Book/Message bar (about 76px tall with its margin). */
-@media (max-width:767px){.c-rt-panel{max-height:calc(100% - var(--rt-top) - 100px - env(safe-area-inset-bottom,0px))}.c-rt-list a,.c-rt-list summary{min-height:44px}}`;
+/* Phones: stop 12px above the sticky call bar, shown or not. review-tab-client.ts sets --rt-bar-space to the bar's
+   measured height plus its sticky offset from the bottom (66px + 12px at 390px); 78px is only a no-script fallback. */
+@media (max-width:767px){.c-rt-panel{max-height:calc(100% - var(--rt-top) - var(--rt-bar-space,78px) - 12px - env(safe-area-inset-bottom,0px))}.c-rt-list a,.c-rt-list summary{min-height:44px}}`;
 ---
 {items && (
   <div class="c-rt" data-review-tab lang="en">

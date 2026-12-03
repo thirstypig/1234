@@ -64,6 +64,18 @@ async function loadApprovals(panel: HTMLElement) {
   }
 }
 
+// Phones: the panel must end above the sticky call bar (SiteFooter.astro) whether or not the bar is showing right
+// now (it slides away while the hero's call button is on screen, .c-sn-bar--armed). Reserve the bar's real height
+// plus its sticky offset from the bottom, for ReviewTab.astro's max-height. offsetHeight ignores the slide transform;
+// above 767px the bar is display:none (0) and the rule doesn't apply.
+function reserveStickyBar(panel: HTMLElement) {
+  const bar = document.querySelector<HTMLElement>('[data-sticky-bar]');
+  const height = bar?.offsetHeight ?? 0;
+  if (!bar || !height) { panel.style.removeProperty('--rt-bar-space'); return; }
+  const offset = parseFloat(getComputedStyle(bar).bottom) || 0;
+  panel.style.setProperty('--rt-bar-space', `${Math.ceil(height + offset)}px`);
+}
+
 function init(tab: HTMLButtonElement, panel: HTMLElement) {
   document.addEventListener('review:approvals-changed', (e) => showApprovals(panel, parseApprovalsDoc((e as CustomEvent).detail)));
   const title = panel.querySelector<HTMLElement>('#review-tab-title');
@@ -73,6 +85,7 @@ function init(tab: HTMLButtonElement, panel: HTMLElement) {
   const isOpen = () => tab.getAttribute('aria-expanded') === 'true';
   function open() {
     tab.setAttribute('aria-expanded', 'true');
+    reserveStickyBar(panel);
     panel.hidden = false;
     // The Feedback sidebar (public/_review/site-review.js) closes when this panel opens.
     document.dispatchEvent(new CustomEvent('review-tab:open'));
@@ -86,6 +99,7 @@ function init(tab: HTMLButtonElement, panel: HTMLElement) {
   }
 
   tab.addEventListener('click', () => (isOpen() ? close(true) : open()));
+  window.addEventListener('resize', () => { if (isOpen()) reserveStickyBar(panel); });
   panel.querySelector('[data-review-tab-close]')?.addEventListener('click', () => close(true));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); }

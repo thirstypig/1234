@@ -101,6 +101,13 @@ function buildSidebarShell() {
   return aside;
 }
 
+// The page's own height, for the pin layer and pin positions. Not documentElement.scrollHeight: on phones the sticky
+// call bar slides away with a transform while the hero's call button is on screen (site.css .c-sn-bar--armed,
+// 2026-12-02), which adds about 90px of scroll overflow below the page. A pin layer sized to that kept the extra strip
+// after the bar came back, so at the end of a page the bar parked about 68px above the bottom of the screen, over the
+// Review panel. body.offsetHeight counts only the page's flow, not transforms or this absolutely placed layer.
+const pageHeight = () => document.body.offsetHeight;
+
 function buildPinLayer() {
   const layer = document.createElement('div');
   layer.id = 'review-pin-layer';
@@ -175,7 +182,7 @@ async function init() {
     // Addressed comments leave the page; the feedback log (LOG_PATH) still lists them.
     const comments = openComments(await loadComments(key));
     // Images load lazily, so size the pin layer to the page each time it's redrawn.
-    pinLayer.style.height = `${document.documentElement.scrollHeight}px`;
+    pinLayer.style.height = `${pageHeight()}px`;
     renderSidebar(list, comments);
     renderPins(pinLayer, comments, (comment) => {
       closeOverlay();
@@ -209,7 +216,7 @@ async function init() {
         pageX: event.pageX,
         pageY: event.pageY,
         fullWidth: document.documentElement.scrollWidth,
-        fullHeight: document.documentElement.scrollHeight,
+        fullHeight: pageHeight(),
       });
       showOverlay(createPinComposer(position, {
         onSubmit: async (text) => {
