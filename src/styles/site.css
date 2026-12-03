@@ -62,6 +62,8 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
 .c-rf-links a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--butter);text-decoration-thickness:2px;text-underline-offset:5px}
 .c-rf-links .ui-ico,.c-rf-call .ui-ico{width:18px;height:18px;flex:none;color:var(--butter)}
 .c-rf-place .c-rf-call,.c-rf-dir{display:flex;width:fit-content}
+/* The Walnut call link is underlined like Directions under it, so it reads as tappable (2026-12-02). */
+.c-rf-place .c-rf-call{text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .c-rf-dir{align-items:center;gap:8px;min-height:44px;color:var(--footer-fg);text-underline-offset:4px}
 .c-rf-dir .ui-ico{width:18px;height:18px;color:var(--butter)}
 .c-rf-ext{color:var(--footer-muted)}
@@ -88,6 +90,10 @@ main p:lang(zh), main li:lang(zh), main dd:lang(zh) { font-size: max(17px, 1em);
 .c-sn-bar--ready{transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
 .c-sn-bar--ready.c-sn-bar--shown{transition:transform .25s ease,opacity .25s ease,visibility 0s}
 @media (prefers-reduced-motion:reduce){.c-sn-bar--ready,.c-sn-bar--ready.c-sn-bar--shown{transition:none}}
+
+/* English Home hero headline one step smaller on phones (40px in Concept C's bundle), so the hero call button
+   is on the first screen at 390×844 (2026-12-02). Chinese headlines and inner-page heroes keep the bundle's size. */
+@media (max-width:767px){.c-hero-home .ui-display:not(:lang(zh)){font-size:34px}}
 
 /* Home hero trust line (Hero.astro): plain text, not a pill, so it doesn't look like a button (2026-12-02).
    Concept C's bundle draws it as a chip; its wording stays as approved. */

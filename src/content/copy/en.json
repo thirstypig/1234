@@ -15,7 +15,7 @@
   },
   "cta": {
     "book": "Book a consultation",
-    "message": "Book: call"
+    "message": "Call (626) 282-5388"
   },
   "footer": {
     "contact": "Contact",
@@ -66,7 +66,7 @@
   "band": {
     "sceneLabel": "Illustration: off to school, no glasses.",
     "body": "Book online, or give us a call.",
-    "bodyCall": "Call either clinic and we’ll find a time that works for your family.",
+    "bodyCall": "Call us and we’ll find a time that works for your family.",
     "oneNumber": "One number for both clinics"
   },
   "scenes": {

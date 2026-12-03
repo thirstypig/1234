@@ -151,6 +151,39 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     await expect(page.locator('[data-glossary], .c-term, .c-term-pop, [data-review-nav]')).toHaveCount(0);
   });
 
+  // The short label carries the number (2026-12-02): "Call (626) 282-5388" / 致電 / 致电 (626) 282-5388 in the sticky
+  // bar, the header at 1024–1180px and the footer's Walnut link, on one line with no overflow; the Walnut link is
+  // underlined like Directions under it.
+  test(`/${lang}/ short call label: carries the number, one line in the sticky bar and narrow header; Walnut link underlined`, async ({ page }) => {
+    expect(w.ctaShort).toContain('(626) 282-5388');
+    expect(COPY[lang].cta.message).toBe(w.ctaShort);
+    const oneLine = (sel: string) => page.locator(sel).evaluate((el) => {
+      const span = [...el.querySelectorAll('span')].find((s) => getComputedStyle(s).display !== 'none')!;
+      const a = el.getBoundingClientRect(), s = span.getBoundingClientRect();
+      return { text: span.textContent, fits: s.left >= a.left && s.right <= a.right && el.scrollWidth <= el.clientWidth + 1, lines: Math.round(s.height / parseFloat(getComputedStyle(span).lineHeight)) };
+    });
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`/${lang}/contact/`);
+      await page.mouse.wheel(0, 1500);
+      await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
+      expect(await oneLine('[data-sticky-bar] [data-cta="book"]'), `bar at ${width}`).toEqual({ text: w.ctaShort, fits: true, lines: 1 });
+    }
+    for (const width of [1024, 1180]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${lang}/`);
+      expect(await oneLine('header .c-sn-cta'), `header at ${width}`).toEqual({ text: w.ctaShort, fits: true, lines: 1 });
+      const nav = (await page.locator('.c-sn-nav').boundingBox())!;
+      const cta = (await page.locator('header .c-sn-cta').boundingBox())!;
+      expect(nav.x + nav.width, `header at ${width}`).toBeLessThanOrEqual(cta.x);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    const walnut = page.locator('footer [data-rf-col="visit"] .c-rf-place').nth(1);
+    await expect(walnut.locator('a.c-rf-call')).toHaveText(w.ctaShort);
+    await expect(walnut.locator('a.c-rf-call')).toHaveCSS('text-decoration-line', 'underline');
+    await expect(walnut.locator('a.c-rf-dir')).toHaveCSS('text-decoration-line', 'underline');
+  });
+
   test(`/${lang}/ live phone menu: the live groups as sections, one call-to-book button in the sticky bar`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${lang}/`);
@@ -333,8 +366,9 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
     }
   });
 
-  // The band says "Call either clinic" over one number, so a line under the button says it rings both
-  // (2026-12-02, PR polish/one-number-both-clinics). No hours in the band: Walnut has none anywhere.
+  // One number serves both clinics, so a line under the button says it rings both (2026-12-02, PR
+  // polish/one-number-both-clinics; the English body said "Call either clinic" beside it until PR
+  // polish/short-label-band-headline made it "Call us …"). No hours in the band: Walnut has none anywhere.
   test(`/${lang}/ booking band says one number serves both clinics, readable at 1280 and 390, no hours`, async ({ page }) => {
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 });
@@ -363,6 +397,13 @@ for (const lang of ['en', 'zh-hant', 'zh-hans'] as const) {
       expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(4.5);
       await expect(band.locator('[data-hours]')).toHaveCount(0);
       await expect(band).not.toContainText(/\d\s*(am|pm)|週|周[一二三四五六日]|營業|营业|門診時間|门诊时间/i);
+      // Regular weight, so it doesn't compete with the button (2026-12-02).
+      await expect(line).toHaveCSS('font-weight', '400');
+      // On phones the button sits with equal gaps inside the band (the Chinese label once ran 13px into the right one).
+      if (width < 768) {
+        const inner = (await band.locator('.ui-band').boundingBox())!;
+        expect(Math.abs((btn.x - inner.x) - (inner.x + inner.width - btn.x - btn.width)), 'band button gaps').toBeLessThanOrEqual(1);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   });
