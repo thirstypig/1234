@@ -70,7 +70,8 @@ for (const path of ALL) {
       await page.goto(path);
       const heroCta = page.locator('.ui-hero [data-cta="book"]');
       await expect(page.locator('[data-sticky-bar].c-sn-bar--armed')).toHaveCount(1);
-      if (await heroCta.evaluate((a) => { const r = a.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })) {
+      // Hidden only while the whole hero button is on screen (a sliver above the fold counts as off screen).
+      if (await heroCta.evaluate((a) => { const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })) {
         await expect(page.locator('[data-sticky-bar]')).toBeHidden();
       } else {
         await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
@@ -113,6 +114,21 @@ test.describe('mobile sticky bar fallbacks', () => {
     await page.goto('/en/contact/');
     await expect(page.locator('.ui-hero')).toHaveCount(0);
     await expect(page.locator('[data-sticky-bar].c-sn-bar--armed')).toHaveCount(0);
+    await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
+  });
+
+  // English Home's headline is 34px on phones (2026-12-02), so at 390×844 the hero call button is wholly on the first
+  // screen and the bar waits; at 360×844 only a sliver shows, which counts as off screen, so the bar shows on load.
+  test('English Home: hero call button on the first screen at 390×844; bar on load at 360×844', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/');
+    const hero = page.locator('.ui-hero [data-cta="book"]');
+    expect(await hero.evaluate((a) => { const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })).toBe(true);
+    await expect(page.locator('.ui-hero h1')).toHaveCSS('font-size', '34px');
+    await expect(page.locator('[data-sticky-bar]')).toBeHidden();
+    await page.setViewportSize({ width: 360, height: 844 });
+    await page.goto('/en/');
+    expect(await hero.evaluate((a) => a.getBoundingClientRect().bottom > innerHeight)).toBe(true);
     await expect(page.locator('[data-sticky-bar] [data-cta="book"]')).toBeInViewport();
   });
 
