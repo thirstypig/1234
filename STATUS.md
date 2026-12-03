@@ -45,7 +45,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - #78 (staging): the Review panel stops above the phone sticky call bar; the review overlay's pin layer no longer inflates page height (it had pushed the bar up since #73).
 - #80: the short booking label now carries the number, "Call (626) 282-5388" / 致電 / 致电 (626) 282-5388 (sticky bar, header at 1024–1180px, footer Walnut link, now underlined); booking band's English body "Call us and we’ll find a time…" (no longer "Call either clinic" beside "One number for both clinics", which is now regular weight), band button even on phones; English Home headline 34px on phones so the hero call button is on the first screen at 390×844; the sticky bar shows unless that button is wholly on screen.
 - #81 (staging): approve cards list open questions as full-width "Question 4: <topic> →" rows (six, then "+N more"), clear of the phone call bar; the Review panel opens with "Next for you: …" and shows "More below" while it scrolls; a test pins the proposed hero's trust line to the live plain-text look (it already matched).
-- Primary number (owner, 2026-12-03): every booking button, the header phone, the Contact page's first button and the location cards' Call buttons now dial the toll-free (800) 991-8881, matching the Google listing; (626) 282-5388 is listed second.
+- Primary number (owner, 2026-12-03): every booking button, the header phone, the Contact page's first button and the location cards' Call buttons now dial the toll-free (800) 991-8881, matching the Google listing; (626) 282-5388 is listed second. Footer labels (owner, 2026-12-03, both numbers reach both clinics): 800 "Appointments, both clinics", 626 "Local number" (Chinese labels are Claude's draft for Paul).
 - Staging (2026-12-03): "Start here: 12 questions" on `/en/questions/` (Q13, Q14, Q3, Q4, Q10–Q12, Q7–Q9, Q25, Q26), chosen from the Google listing's search terms; answering them clears Alhambra, cost and insurance, first visit and lens care. The Review tab's "Next for you:" points at them first.
 - Staging (2026-12-03): guide schedule from November's Search Console data: "Calcium deposits" moves to March 16, 2027 and "Red eyes, pain or blur with Ortho-K" to March 2 (swapped with "Ingrown eyelashes" and "How long does Ortho-K last", now September and October).
 
@@ -57,7 +57,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 ## Open bugs / known issues
 - No online booking until the practice names a service covered by a BAA.
-- Google profile: no Walnut listing; a duplicate "Paul T. Woo, OD" listing; add (626) 282-5388 as the second number (the old review replies were replaced 2026-11-30).
+- Google profile: no Walnut listing; a duplicate "Paul T. Woo, OD" listing (the old review replies were replaced 2026-11-30; (626) 282-5388 added as the second number 2026-12-03).
 - Confirm the §3078 permit covers the DBA (attorney checklist).
 - Abiliti logo file and a vector practice logo not yet supplied (N-13).
 - Amblyopia threshold (0.8 vs 0.7) waiting on the practice (N-17).
