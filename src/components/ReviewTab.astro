@@ -43,6 +43,15 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
 .c-rt-list summary{cursor:pointer;font-weight:700;color:#1F3563;min-height:32px;display:flex;align-items:center;gap:6px}
 .c-rt-list details ul{list-style:none;margin:6px 0 0;padding:0 0 0 14px;border-left:2px solid #EADCC8}
 .c-rt-list details li a{font-weight:600}
+/* "Next for you:" (2026-12-02): one starting point, from the Worker's answers and approvals (review-tab-client.ts). */
+.c-rt-next{margin:10px 0 0;padding:8px 12px;border-left:4px solid #1F5C4A;border-radius:8px;background:#EEF8F1;color:#14532D;font-size:15px}
+.c-rt-next[hidden]{display:none}
+.c-rt-next a{color:#1F3563;font-weight:700;text-underline-offset:3px}
+/* "More below": a fade and a small label pinned to the panel's bottom edge while the list runs past it; the script
+   drops data-rt-more at the end. It overlaps the list's last 56px (negative top margin), so it adds no height. */
+.c-rt-more{position:sticky;bottom:-20px;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;height:56px;margin:-56px -20px 0;padding-bottom:8px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 62%);color:#1F3563;font-size:13px;font-weight:700;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s linear .15s}
+.c-rt-panel[data-rt-more] .c-rt-more{opacity:1;visibility:visible;transition:opacity .15s}
+@media (prefers-reduced-motion:reduce){.c-rt-more,.c-rt-panel[data-rt-more] .c-rt-more{transition:none}}
 .c-rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .c-rt-close{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;border-radius:10px;background:transparent;color:#1F3563;font:400 26px/1 sans-serif;cursor:pointer}
 .c-rt-close:hover{background:#F6EDDF}
@@ -59,6 +68,7 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
         <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2>
         <button type="button" class="c-rt-close" data-review-tab-close aria-label="Close">×</button>
       </div>
+      <p class="c-rt-next" data-review-tab-next data-questions-href={items.questions.href} aria-live="polite" hidden></p>
       <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them.</p>
       <p class="c-rt-key" data-review-tab-key><span class="c-rt-sq" aria-hidden="true"></span><span>A small yellow square after a link means the link itself is proposed.</span></p>
       <p class="c-rt-count c-rt-approved" data-review-tab-approved data-keys={JSON.stringify(items.approvalKeys)} hidden></p>
@@ -85,6 +95,7 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
         </li>
         <li data-rt-item="log"><a href={items.log.href}>{items.log.label}</a><span class="c-rt-note">{items.log.note}</span></li>
       </ul>
+      <div class="c-rt-more" data-review-tab-more aria-hidden="true"><span>More below ↓</span></div>
     </div>
   </div>
 )}

@@ -6,9 +6,11 @@
 // the count and the approval come from the comments Worker (GET /approvals and the answers thread), read by
 // approvals-client.ts; the server-rendered state is "needs review" with the button disabled, so a page whose
 // Worker can't be reached says so quietly and offers nothing to click. Guides keep their planned date here.
+// "Still to answer" lists each open question as a full-width 44px row, "Question 4: <topic> →" (topic from the
+// registry), at most six, then "+N more on the questions page" (approvals-client.ts picks which rows show).
 // `compact` (the guides index) shows only the state and the planned date; the index renders the CSS once itself. English on every language: it is for
 // Dr. Woo and James, like the Review tab. scripts/draft-guard.mjs fails the production deploy on data-approval.
-import { APPROVERS, NOT_A_SIGNATURE, REGISTRY, itemKeyFor } from '../../lib/approvals';
+import { APPROVERS, NOT_A_SIGNATURE, REGISTRY, itemKeyFor, questionRowLabel } from '../../lib/approvals';
 import { QUESTIONS_PATH, plannedLabel, type DraftPage } from '../../lib/drafts';
 import { STATUS_BANNER_CSS } from './status-banner-css';
 import type { Lang } from '../../i18n/locales';
@@ -39,10 +41,13 @@ const scope = page.guide ? ' This covers the English page and both Chinese versi
           </button>
         ))}
       </div>
-      <p class="c-approval-todo" data-approval-todo hidden>
-        <span>Still to answer:</span>
-        {page.questions.map((q) => <a href={`${QUESTIONS_PATH}#${q}`} data-approval-q={q} hidden>{q}</a>)}
-      </p>
+      <div class="c-approval-todo" data-approval-todo hidden>
+        <p id={`approval-todo-${page.slug}`}>Still to answer:</p>
+        <ul aria-labelledby={`approval-todo-${page.slug}`}>
+          {page.questions.map((q) => <li data-approval-q={q} hidden><a href={`${QUESTIONS_PATH}#${q}`}><span>{questionRowLabel(q)}</span><span class="c-approval-arrow" aria-hidden="true">→</span></a></li>)}
+          <li data-approval-more hidden><a href={QUESTIONS_PATH}><span data-approval-more-text></span><span class="c-approval-arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
       <div class="c-approval-confirm" data-approval-confirm role="group" aria-labelledby={`approval-confirm-${page.slug}`} hidden>
         <p id={`approval-confirm-${page.slug}`} data-approval-confirm-text></p>
         <div class="c-approval-actions">

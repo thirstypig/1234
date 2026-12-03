@@ -43,6 +43,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - #76 (staging): Q80 asks Dr. Woo to keep, soften or remove the live Home sentence "best option for effective control" / 最佳方案 (all three languages; attorney may want to see it); questions can now point at live pages.
 - #77: booking band says "One number for both clinics" under its button.
 - #78 (staging): the Review panel stops above the phone sticky call bar; the review overlay's pin layer no longer inflates page height (it had pushed the bar up since #73).
+- `review/woo-review-ux` (staging): approve cards list open questions as full-width "Question 4: <topic> →" rows (six, then "+N more"), clear of the phone call bar; the Review panel opens with "Next for you: …" and shows "More below" while it scrolls; a test pins the proposed hero's trust line to the live plain-text look (it already matched).
 
 ## In progress
 - Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79, and Q80: keep, soften or remove the live Home sentence 最佳方案 / "the best option for effective control", attorney may want to see it) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.

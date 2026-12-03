@@ -915,6 +915,24 @@ test.describe('review-copy proposals', () => {
     }
   });
 
+  // #73 made the live hero's trust line plain text; the proposed hero must show it the same way, so what Dr. Woo
+  // approves is what would ship (2026-12-02). Compared with the Chinese home page, which keeps the live hero.
+  test('the proposed hero\'s trust line is plain text like the live one: no pill border, fill, rounding or padding', async ({ page }) => {
+    const look = () => page.locator('.ui-hero .c-trust-chip').evaluate((el) => {
+      const c = getComputedStyle(el);
+      return { border: c.borderTopWidth, bg: c.backgroundColor, radius: c.borderTopLeftRadius, padding: c.paddingLeft, shadow: c.boxShadow };
+    });
+    const plain = { border: '0px', bg: 'rgba(0, 0, 0, 0)', radius: '0px', padding: '0px', shadow: 'none' };
+    for (const w of [1280, 390]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto('/en/');
+      await expect(page.locator('.ui-hero .c-trust-chip')).toHaveText(en.home.trust);
+      expect(await look(), `/en/ at ${w}px`).toEqual(plain);
+      await page.goto('/zh-hant/');
+      expect(await look(), `/zh-hant/ at ${w}px`).toEqual(plain);
+    }
+  });
+
   test('/en/ with the proposed hero passes axe and fits 390px', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto('/en/');
@@ -1124,6 +1142,65 @@ test.describe('review footer and Review tab', () => {
     await expect(tab).toBeFocused();
   });
 
+  // 2026-12-02: one "Next for you:" line at the top of the panel, from live data: answer questions first, then approve
+  // pages, then nothing waiting. Each state from a fake Worker (never the real one).
+  test('the Review panel starts with "Next for you:" from live data: answer, then approve, then nothing waiting', async ({ page }) => {
+    const practice = DRAFTS.questions.filter((q) => q.for === 'practice').map((q) => q.id);
+    const approvable = DRAFTS.pages.map((p) => `${(p as { guide?: boolean }).guide ? 'guide' : 'draft'}:${p.slug}`);
+    let answered: string[] = [];
+    let marks: string[] = [];
+    let approved: string[] = [];
+    let approvalsFail = false;
+    await page.route(`${WORKER}/**`, (route) => {
+      const url = new URL(route.request().url());
+      const H = { 'Access-Control-Allow-Origin': '*' };
+      if (url.pathname === '/approvals') {
+        if (approvalsFail) return route.abort('failed');
+        return route.fulfill({ headers: H, json: {
+          approvals: Object.fromEntries(approved.map((k) => [k, { approver: 'Dr. Woo', approvedAt: '2026-12-02T18:00:00.000Z' }])),
+          answered: Object.fromEntries(marks.map((q) => [q, { at: '2026-12-01T00:00:00.000Z' }])), events: [],
+        } });
+      }
+      const isAnswers = url.searchParams.get('page') === 'en/questions/answers';
+      return route.fulfill({ headers: H, json: { comments: isAnswers ? answered.map((q) => ({ text: `${q} · T\nA.`, createdAt: '2026-12-01T18:00:00.000Z' })) : [] } });
+    });
+    const next = page.locator('#review-tab-panel [data-review-tab-next]');
+    const openPanel = async () => { await page.goto('/en/about/'); await page.click('#review-tab'); await expect(page.locator('#review-tab-panel')).toBeVisible(); };
+
+    answered = ['Q1', 'Q2'];
+    await openPanel();
+    await expect(next).toHaveText(`Next for you: answer ${practice.length - 2} questions`);
+    await expect(next.getByRole('link', { name: `answer ${practice.length - 2} questions` })).toHaveAttribute('href', QUESTIONS_PATH);
+    // It is the first thing under the title.
+    const order = await page.locator('#review-tab-panel').evaluate((p) => [...p.children].map((c) => c.className));
+    expect(order.slice(0, 2)).toEqual(['c-rt-head', 'c-rt-next']);
+    await expect(page.locator('[data-review-tab-count]')).toHaveText(`2 of ${practice.length} answered`);
+
+    // Questions James marked answered (email or phone) count too, in the line and the count alike.
+    marks = ['Q3'];
+    await openPanel();
+    await expect(next).toHaveText(`Next for you: answer ${practice.length - 3} questions`);
+    await expect(page.locator('[data-review-tab-count]')).toHaveText(`3 of ${practice.length} answered`);
+
+    answered = practice.slice(0, -1);
+    marks = practice.slice(-1);
+    approved = approvable.slice(0, 3);
+    await openPanel();
+    await expect(next).toHaveText(`Next for you: approve ${approvable.length - 3} pages`);
+    await expect(next.locator('a')).toHaveCount(0);
+
+    approved = approvable;
+    await openPanel();
+    await expect(next).toHaveText('Nothing waiting — thank you.');
+
+    // Approvals unreadable and nothing left to answer: no line rather than a wrong one.
+    answered = practice;
+    approvalsFail = true;
+    await openPanel();
+    await page.waitForTimeout(300);
+    await expect(next).toBeHidden();
+  });
+
   test('the Review tab hides the answered count when the Worker can\'t be reached', async ({ page }) => {
     answersFail = true;
     await page.goto('/zh-hant/');
@@ -1132,7 +1209,47 @@ test.describe('review footer and Review tab', () => {
     await expect(page.locator('[data-rt-item="questions"] a')).toBeVisible();
     await page.waitForTimeout(300);
     await expect(page.locator('[data-review-tab-count]')).toBeHidden();
+    await expect(page.locator('[data-review-tab-next]')).toBeHidden();
   });
+
+  // 2026-12-02: the panel scrolls, and nothing said so. A fade with "More below ↓" sits on its bottom edge while the list
+  // runs past it and goes at the end. It is decorative (aria-hidden): everything it hints at is in the list itself.
+  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
+    test(`at ${w}px the Review panel shows "More below" while its list runs past the bottom, and not at the end`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto('/en/about/');
+      await page.click('#review-tab');
+      const panel = page.locator('#review-tab-panel');
+      const more = panel.locator('[data-review-tab-more]');
+      await expect(more).toHaveAttribute('aria-hidden', 'true');
+      await expect(more).toHaveText('More below ↓');
+      for (const s of await panel.locator('summary').all()) await s.click();
+      const scroll = () => panel.evaluate((p) => ({ over: p.scrollHeight > p.clientHeight + 4, top: p.scrollTop }));
+      expect((await scroll()).over).toBe(true);
+      const shown = () => more.evaluate((el) => getComputedStyle(el).visibility === 'visible' && getComputedStyle(el).opacity === '1');
+      await expect.poll(shown).toBe(true);
+      // Pinned to the panel's bottom edge, inside it.
+      const pb = (await panel.boundingBox())!;
+      const mb = (await more.boundingBox())!;
+      expect(Math.abs(mb.y + mb.height - (pb.y + pb.height))).toBeLessThanOrEqual(2);
+      expect(mb.x).toBeGreaterThanOrEqual(pb.x - 1);
+      expect(mb.x + mb.width).toBeLessThanOrEqual(pb.x + pb.width + 1);
+      await panel.evaluate((p) => { p.scrollTop = p.scrollHeight; });
+      await expect.poll(shown).toBe(false);
+      await expect(panel).not.toHaveAttribute('data-rt-more', /.*/);
+      // The last link is fully visible at the end, not under the fade.
+      const last = (await panel.locator('[data-rt-item="log"] a').boundingBox())!;
+      expect(last.y + last.height).toBeLessThanOrEqual(pb.y + pb.height);
+      await panel.evaluate((p) => { p.scrollTop = 0; });
+      await expect.poll(shown).toBe(true);
+      if (w < 768) {
+        const barH = await page.locator('[data-sticky-bar]').evaluate((el) => (el as HTMLElement).offsetHeight);
+        expect(pb.y + pb.height).toBeLessThanOrEqual(h - 12 - barH);
+      }
+      const r = await new AxeBuilder({ page }).include('#review-tab-panel').withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
 
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
     test(`at ${w}px the Review tab sits clear of the Feedback tab and the sticky bar; footer and panel pass axe and fit`, async ({ page }) => {
@@ -1662,13 +1779,28 @@ test.describe('approvals', () => {
       const left = FAQ.questions.slice(3);
       await expect(btn.locator('[data-approval-left]')).toHaveText(`Answer ${left.length} questions to approve`);
       await expect(btn).toBeDisabled();
-      const todo = banner.locator('[data-approval-todo] a:visible');
-      await expect(todo).toHaveText(left);
+      // One full-width row per open question, "Question 4: <topic> →" (2026-12-02; they were 44px "Q4" boxes).
+      const todo = banner.locator('[data-approval-q]:visible a');
+      const topic = (id: string) => DRAFTS.questions.find((x) => x.id === id)!.topic;
+      await expect(todo).toHaveText(left.map((q) => `Question ${q.slice(1)}: ${topic(q)}→`));
+      await expect(banner.getByRole('link', { name: `Question ${left[0].slice(1)}: ${topic(left[0])}`, exact: true })).toBeVisible();
       for (const [i, q] of left.entries()) await expect(todo.nth(i)).toHaveAttribute('href', `${QUESTIONS_PATH}#${q}`);
+      await expect(banner.locator('[data-approval-more]')).toBeHidden();
+      const listW = (await banner.locator('[data-approval-todo] ul').boundingBox())!.width;
       for (const a of await todo.all()) {
         const box = (await a.boundingBox())!;
         expect(box.height).toBeGreaterThanOrEqual(44);
-        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(Math.abs(box.width - listW)).toBeLessThanOrEqual(1);
+      }
+      const xs = await Promise.all((await todo.all()).map(async (a) => (await a.boundingBox())!.x));
+      expect(new Set(xs.map(Math.round)).size).toBe(1);
+      if (w < 768) {
+        // Brought into view (as a tap on "to confirm" or a keyboard focus does), the last row stops above the place the
+        // sticky call bar rests (12px up from the bottom), whether or not the bar has slid in yet.
+        await todo.last().evaluate((el) => el.scrollIntoView({ block: 'end' }));
+        const barH = await page.locator('[data-sticky-bar]').evaluate((el) => (el as HTMLElement).offsetHeight);
+        const last = (await todo.last().boundingBox())!;
+        expect(last.y + last.height).toBeLessThanOrEqual(h - 12 - barH);
       }
       await expect(banner.locator('[data-approval-note]')).toContainText('It is not a signature.');
       await expect(banner.locator('[data-approval-note]')).toContainText('Only James can undo an approval.');
@@ -1767,6 +1899,39 @@ test.describe('approvals', () => {
     await expect(item.locator('a')).toHaveAttribute('href', `/en/guides/${AGE.slug}/`);
     await expect(page.locator('#approvals-state')).toHaveText('1 approved');
     expect(dialogs).toEqual([]);
+  });
+
+  test('with more than six open questions the banner lists six, then "+N more on the questions page"', async ({ page }) => {
+    // No draft has more than six questions yet: serve /en/faq/ with three extra (real) question ids on its banner.
+    const extra = DRAFTS.questions.map((x) => x.id).filter((id) => !FAQ.questions.includes(id)).slice(0, 3);
+    await page.route('**/en/faq/', async (route) => {
+      const res = await route.fetch();
+      const all = JSON.stringify([...FAQ.questions, ...extra]).replace(/"/g, '&quot;');
+      const rows = extra.map((id) => `<li data-approval-q="${id}" hidden><a href="${QUESTIONS_PATH}#${id}"><span>Question ${id.slice(1)}</span></a></li>`).join('');
+      const html = (await res.text())
+        .replace(/data-approval-questions="[^"]*"/, `data-approval-questions="${all}"`)
+        .replace('<li data-approval-more', `${rows}<li data-approval-more`);
+      await route.fulfill({ response: res, body: html });
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/en/faq/');
+    const banner = page.locator('[data-approval-banner]');
+    await expect(banner.locator('[data-approval-left]')).toHaveText(`Answer ${FAQ.questions.length + 3} questions to approve`);
+    await expect(banner.locator('[data-approval-q]:visible')).toHaveCount(6);
+    const more = banner.locator('[data-approval-more]');
+    await expect(more).toBeVisible();
+    await expect(more.locator('a')).toHaveText('+3 more on the questions page→');
+    await expect(more.locator('a')).toHaveAttribute('href', QUESTIONS_PATH);
+    expect((await more.locator('a').boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // Answer two of the six shown: the next two move up, and the "more" count drops.
+    answers = [answer(FAQ.questions[0]), answer(FAQ.questions[1])];
+    await page.reload();
+    await expect(banner.locator('[data-approval-q]:visible')).toHaveCount(6);
+    await expect(banner.locator('[data-approval-q]:visible').first()).toHaveAttribute('data-approval-q', FAQ.questions[2]);
+    await expect(more.locator('a')).toHaveText('+1 more on the questions page→');
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
   test('a posted page says so with the date; the button never shows', async ({ page }) => {
