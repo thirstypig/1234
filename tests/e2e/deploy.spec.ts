@@ -1179,6 +1179,11 @@ test.describe('review footer and Review tab', () => {
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
       if (w < 768) {
+        // The bar slides in (0.25s) once the hero's call button is off screen; measure it at rest. It rests 12px above
+        // the bottom of the screen at the page's end too: the review overlay's pin layer once froze the hidden bar's
+        // slide-away overflow into the page height, so the bar parked 68px up, over the Review panel.
+        const barBottom = async () => { const b = await page.locator('[data-sticky-bar]').boundingBox(); return Math.round(b!.y + b!.height); };
+        await expect.poll(barBottom).toBe(h - 12);
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
         const last = await page.locator('.ui-footer-legal a').last().boundingBox();
         expect(last!.y + last!.height).toBeLessThanOrEqual(bar!.y);
@@ -1199,6 +1204,15 @@ test.describe('review footer and Review tab', () => {
         expect(panel!.y + panel!.height).toBeLessThanOrEqual(bar!.y);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+      if (w < 768) {
+        // Back at the top the bar is slid away (the hero's call button is on screen); the panel still stops above the
+        // place the bar slides back into, so it never ends up under it.
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(page.locator('[data-sticky-bar]')).toBeHidden();
+        const barH = await page.locator('[data-sticky-bar]').evaluate((el) => (el as HTMLElement).offsetHeight);
+        const top = (await page.locator('#review-tab-panel').boundingBox())!;
+        expect(top.y + top.height).toBeLessThanOrEqual(h - 12 - barH);
+      }
       const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     });
