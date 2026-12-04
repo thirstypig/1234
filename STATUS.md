@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-04
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -66,9 +66,11 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 ## Next phases (in order)
 1. Attorney review; apply changes on the live site.
 2. Launch draft pages as Dr. Woo approves them (clinic pages first), then the guides from January 2027 (needs a live guides route).
-3. Pick a booking service covered by a BAA; re-enable the form (`BOOKING_FORM_ENABLED`) and the Worker route, restore the notices' form wording.
+3. Early January 2027: re-check Search Console (December data; read through the Windsor.ai connector, `sc-domain:1234orthok.com`) against November’s baseline of 33 clicks and 2,787 impressions, and re-rank the guides if needed.
+4. Pick a booking service covered by a BAA; re-enable the form (`BOOKING_FORM_ENABLED`) and the Worker route, restore the notices' form wording.
 
 ## Decisions changed recently
+- Toll-free (800) 991-8881 is the primary number on the site and Google (owner, 2026-12-03, #82, #85): it is the appointment line for both clinics; (626) 282-5388 is second, "Local number", and also reaches both clinics. Before this, 626 was primary.
 - Approvals on staging are protected by the staging passphrase only, not a per-approver key (owner, 2026-12-02): approvals are logged, and only James can undo one or mark a page posted, with the resolve token.
 - Booking form code no longer ships on the live site while booking is off (2026-12-02): the form is a separate component rendered only when `BOOKING_FORM_ENABLED` is on; the guard allows no Worker URL at all.
 - Alhambra hours back (owner, 2026-11-30, N-25); Walnut call-only.
