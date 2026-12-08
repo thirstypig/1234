@@ -90,6 +90,25 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
           <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
           <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
         </div>
+        {/* Phone-first send bar (2026-12-08): replaces the site's sticky Call bar on this page only, so the count and
+            "Send answers" are always in reach. It is a third answer panel: answers-client.ts fills the count. */}
+        <div class="c-answer-bar" role="region" aria-label="Your answers" data-answer-panel="bar" data-answer-bar data-start={start.questions.map((q) => q.id).join(',')}>
+          <div class="c-answer-bar-row">
+            <span class="c-answer-bar-count" data-answer-bar-count></span>
+            <button class="ui-btn ui-btn--primary" type="button" data-answer-send>Send answers</button>
+          </div>
+          <p class="c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
+          <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
+        </div>
+        <style is:inline>
+          [data-sticky-bar] { display: none !important; }
+          .c-answer-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid #1F3563; box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
+          .c-answer-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 960px; margin: 0 auto; }
+          .c-answer-bar-count { font-weight: 700; color: #1F3563; }
+          .c-answer-bar .c-answer-msg, .c-answer-bar .ui-error { max-width: 960px; margin: 6px auto 0; }
+          .c-answer-bar .c-answer-msg:empty { display: none; }
+          main { padding-bottom: 120px; }
+        </style>
         <h2 class="ui-h2" id="eye-care-terms">Eye care terms: notes for Dr. Woo</h2>
         <p class="ui-body">The new <a href={glossaryPath('en')}>Eye care terms</a> page explains {GLOSSARY.terms.length} words in plain language, in English and both Chinese scripts. On this review copy, the first use of each term on a page is underlined and opens a short definition. Please read the definitions; these need your attention:</p>
         <ul class="c-draft-docs" data-glossary-notes>

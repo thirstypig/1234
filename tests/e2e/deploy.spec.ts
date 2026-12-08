@@ -761,7 +761,7 @@ test.describe('answer form on /en/questions/', () => {
       await expect(page.locator(`#${q.id}`)).toContainText('We’ll send this one to the attorney.');
     }
     await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
-    await expect(page.locator('[data-answer-send]')).toHaveCount(2);
+    await expect(page.locator('[data-answer-send]')).toHaveCount(3); // top, bottom and the sticky send bar
     await expect(page.locator('h1')).toHaveCount(1);
   });
 
@@ -800,6 +800,31 @@ test.describe('answer form on /en/questions/', () => {
     await page.reload();
     await expect(item.getByRole('radio', { name: `${rec.label} Recommended` })).toBeChecked();
     await expect(box(page, 'Q3')).toHaveValue('Includes the first exam and lenses.');
+  });
+
+  test('phone layout: choice questions fold their text, the send bar replaces the Call bar, and sent answers get a chip', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(QUESTIONS_PATH);
+    const q3 = page.locator('#Q3');
+    await expect(q3.locator('.c-q-head b')).toHaveText('Q3. Price and what it includes');
+    await expect(q3.locator('.c-q-text')).toBeHidden(); // folded until he asks for it
+    await q3.getByText('Read the full question').click();
+    await expect(q3.locator('.c-q-text')).toBeVisible();
+    // Questions without choices keep their text in view.
+    await expect(page.locator('#Q1')).toContainText(DRAFTS.questions.find((x) => x.id === 'Q1')!.text);
+
+    await expect(page.locator('[data-sticky-bar]')).toBeHidden();
+    const bar = page.locator('[data-answer-bar]');
+    await expect(bar).toBeVisible();
+    await expect(bar.locator('[data-answer-bar-count]')).toHaveText('0 of 12 “Start here” answered');
+
+    await expect(q3.locator('[data-answer-chip="Q3"]')).toBeHidden();
+    await q3.getByRole('radio').first().check();
+    await bar.locator('[data-answer-send]').click();
+    await expect.poll(() => worker.posted.length).toBe(1);
+    await expect(bar.locator('[data-answer-msg]')).toHaveText('Sent 1 answer. Thank you!');
+    await expect(bar.locator('[data-answer-bar-count]')).toHaveText('1 of 12 “Start here” answered');
+    await expect(q3.locator('[data-answer-chip="Q3"]')).toBeVisible();
   });
 
   test('every choice row is at least 44px tall and nothing scrolls sideways at 390px', async ({ page }) => {

@@ -77,8 +77,23 @@ function init() {
   for (const id of ids) if (typeof drafts[id] === 'string') setValue(id, drafts[id]);
   syncClear();
 
+  const bar = document.querySelector<HTMLElement>('[data-answer-bar]');
+  const barCount = document.querySelector<HTMLElement>('[data-answer-bar-count]');
+  const startIds = (bar?.dataset.start ?? '').split(',').filter((id) => byId.has(id));
+
   function render() {
     if (count) count.textContent = `${answeredCount(ids, sent)} of ${ids.length} answered`;
+    // The send bar counts the "Start here" questions until they are all answered, then every question.
+    if (barCount) {
+      const startDone = answeredCount(startIds, sent);
+      barCount.textContent = startIds.length && startDone < startIds.length
+        ? `${startDone} of ${startIds.length} “Start here” answered`
+        : `${answeredCount(ids, sent)} of ${ids.length} answered`;
+    }
+    for (const id of ids) {
+      const chip = document.querySelector<HTMLElement>(`[data-answer-chip="${id}"]`);
+      if (chip) chip.hidden = !sent[id];
+    }
     for (const id of ids) {
       const status = document.querySelector<HTMLElement>(`[data-answer-status="${id}"]`);
       if (!status) continue;
