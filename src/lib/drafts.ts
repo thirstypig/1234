@@ -103,7 +103,12 @@ export type GuideTrack = (typeof GUIDE_TRACKS_BASE)[number]['id'];
 // instead of a draft page; it counts as used, and the questions page lists the pages under "Asked about".
 // The live page itself is not changed or highlighted (the live build stays identical).
 export type LiveRef = { href: string; label: string };
-export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string; live?: LiveRef[] };
+// choices (2026-12-08): multiple-choice groups for Dr. Woo, shown above the answer box on /en/questions/.
+// An option marked recommended needs the group's `why`. Recommend only what the site should SAY (wording,
+// what to publish); never recommend a fact only the practice knows (a price, a plan, a time).
+export type ChoiceOption = { label: string; recommended?: boolean };
+export type ChoiceGroup = { ask: string; options: ChoiceOption[]; why?: string };
+export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string; live?: LiveRef[]; choices?: ChoiceGroup[]; notePrompt?: string };
 /** startHere (2026-12-03): the practice questions Dr. Woo should answer first, in order. Picked from the Google
  *  listing's search terms (optometrist, eye doctor, Alhambra; cost and insurance; Ortho-K lenses): together they clear
  *  every open question on four clinic pages. Shown as "Start here" on /en/questions/ and in the Review tab. */
@@ -226,6 +231,7 @@ export function validateDrafts(d: DraftData, tr: GuideTranslations = d === DRAFT
       if (!LOCALES.some((lang) => linkTargets(lang).has(l?.href))) errs.push(`${q.id}: "${l?.href}" is not a live page`);
     }
   }
+  for (const q of d.questions) errs.push(...validateChoices(q));
   for (const id of qIds) if (!used.has(id)) errs.push(`Question "${id}" is used by no page`);
   const start = d.startHere ?? [];
   for (const id of start) {
@@ -432,4 +438,35 @@ export function gapLabel(id: string, d: DraftData = DRAFTS): string {
   const q = d.questions.find((x) => x.id === id);
   const n = id.replace(/\D/g, '');
   return q ? `To confirm: ${q.topic} (question ${n})` : `To confirm (question ${n})`;
+}
+
+/** Multiple-choice groups: practice questions only, 1–6 options, unique asks and labels, at most one recommended
+ *  option per group and a `why` with it. "→" and line breaks are reserved by composeAnswer (src/lib/answers.ts). */
+export function validateChoices(q: DraftQuestion): string[] {
+  const errs: string[] = [];
+  if (q.notePrompt !== undefined && (typeof q.notePrompt !== 'string' || !q.notePrompt.trim() || q.choices === undefined))
+    errs.push(`${q.id}: "notePrompt" must be text, on a question with choices`);
+  if (q.choices === undefined) return errs;
+  const bad = (t: string) => !t || !t.trim() || t.includes('→') || t.includes('\n');
+  if (q.for !== 'practice') errs.push(`${q.id}: choices are for Dr. Woo's questions only`);
+  if (!Array.isArray(q.choices) || !q.choices.length) return [...errs, `${q.id}: "choices" must list at least one group`];
+  const asks = new Set<string>();
+  for (const g of q.choices) {
+    if (bad(g?.ask)) errs.push(`${q.id}: a choice group needs an "ask" without "→" or line breaks`);
+    else if (asks.has(g.ask)) errs.push(`${q.id}: the ask "${g.ask}" is listed twice`);
+    asks.add(g?.ask);
+    const opts = Array.isArray(g?.options) ? g.options : [];
+    if (opts.length < 2 || opts.length > 6) errs.push(`${q.id}: "${g?.ask}" needs 2 to 6 options`);
+    const labels = new Set<string>();
+    for (const o of opts) {
+      if (bad(o?.label)) errs.push(`${q.id}: an option in "${g?.ask}" needs a label without "→" or line breaks`);
+      else if (labels.has(o.label)) errs.push(`${q.id}: the option "${o.label}" is listed twice`);
+      labels.add(o?.label);
+    }
+    const rec = opts.filter((o) => o?.recommended).length;
+    if (rec > 1) errs.push(`${q.id}: "${g?.ask}" recommends more than one option`);
+    if (rec && !g.why?.trim()) errs.push(`${q.id}: "${g?.ask}" recommends an option but gives no "why"`);
+    if (!rec && g?.why) errs.push(`${q.id}: "${g?.ask}" has a "why" but recommends nothing`);
+  }
+  return errs;
 }

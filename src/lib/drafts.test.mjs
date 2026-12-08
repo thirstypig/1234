@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import {
-  DRAFTS, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant, startHere,
+  DRAFTS, validateChoices, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant, startHere,
   draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftLocationHref, gapLabel,
   GUIDES_PATH, guideStaticPaths, guidesNav, guidePages, guideGroups, GUIDE_TRACKS,
   guidePath, guideLangPaths, guideIn, plannedLabel, validateGuideTranslations, TRANSLATIONS, GUIDE_WORDS,
@@ -319,4 +319,18 @@ test('the real guides have both translations and guideIn merges them', () => {
   assert.strictEqual(guideIn('how-often-eye-exams', 'en').title, 'How often should my child get an eye exam?');
   assert.strictEqual(guideIn('how-often-eye-exams', 'en').plannedDate, '2027-01-05');
   assert.strictEqual(TRANSLATIONS['zh-hant'].length, DRAFTS.pages.filter((p) => p.guide).length);
+});
+
+test('validateChoices: practice only, 2–6 options, one recommended with a why, no reserved characters', () => {
+  const q = (choices, extra = {}) => ({ id: 'Q1', topic: 't', text: 't', for: 'practice', forNow: 'n', choices, ...extra });
+  const ok = [{ ask: 'A?', options: [{ label: 'x', recommended: true }, { label: 'y' }], why: 'Because.' }];
+  assert.deepEqual(validateChoices(q(ok)), []);
+  assert.deepEqual(validateChoices(q(undefined)), []);
+  assert.match(validateChoices(q(ok, { for: 'attorney' })).join(), /Dr. Woo's questions only/);
+  assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x', recommended: true }, { label: 'y' }] }])).join(), /no "why"/);
+  assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x', recommended: true }, { label: 'y', recommended: true }], why: 'w' }])).join(), /more than one/);
+  assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x' }] }])).join(), /2 to 6/);
+  assert.match(validateChoices(q([{ ask: 'A → B', options: [{ label: 'x' }, { label: 'y' }] }])).join(), /without "→"/);
+  assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x' }, { label: 'x' }] }])).join(), /twice/);
+  assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x' }, { label: 'y' }], why: 'w' }])).join(), /recommends nothing/);
 });

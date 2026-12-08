@@ -4643,14 +4643,84 @@
       "topic": "Price and what it includes",
       "text": "What does a full Ortho-K fitting cost, as a range parents can plan around (for example, “from $X to $Y for both eyes”)? What does that price include: the first exam, the lenses, follow-up visits (for how many months), a care kit, replacement within a set period? Is there a separate fee for the first consultation? This is the question parents ask first on the phone.",
       "for": "practice",
-      "forNow": "No prices anywhere. The pages say fees are settled with the consultant after the full eye exam (from the live treatment steps) and invite parents to call."
+      "forNow": "No prices anywhere. The pages say fees are settled with the consultant after the full eye exam (from the live treatment steps) and invite parents to call.",
+      "choices": [
+        {
+          "ask": "Show Ortho-K prices on the site?",
+          "options": [
+            {
+              "label": "No: keep “call the office about the cost”",
+              "recommended": true
+            },
+            {
+              "label": "Yes: show a price range (type it below)"
+            },
+            {
+              "label": "Yes: show a “starting at” price (type it below)"
+            }
+          ],
+          "why": "It matches the live site, which says fees are set with the consultant after the full eye exam. A posted number goes out of date when prices change, and parents quote it back on the phone. A range does help parents who search for cost, so pick it if you are happy to keep it current."
+        },
+        {
+          "ask": "Is there a separate fee for the first visit?",
+          "options": [
+            {
+              "label": "No separate fee"
+            },
+            {
+              "label": "Yes, a separate exam fee"
+            },
+            {
+              "label": "Yes, but it counts toward the lenses"
+            }
+          ]
+        }
+      ],
+      "notePrompt": "If you chose to show a price, type it here. What does the fitting price include: first exam, lenses, follow-up visits (for how many months), care kit, replacement? (optional)"
     },
     {
       "id": "Q4",
       "topic": "Replacement lenses",
       "text": "What does a replacement lens cost if one is lost or broken, how soon can a new one be ready, and is there a warranty or replacement plan? How often are lenses normally replaced? Please also confirm two things the FAQ answer could say: that a child should not wear a chipped or cracked lens, and that the office helps families get a replacement.",
       "for": "practice",
-      "forNow": "The FAQ answer only asks parents to call the office. The cost page says the office explains the cost of a new lens."
+      "forNow": "The FAQ answer only asks parents to call the office. The cost page says the office explains the cost of a new lens.",
+      "choices": [
+        {
+          "ask": "Show the replacement-lens cost on the site?",
+          "options": [
+            {
+              "label": "No: keep “call the office”",
+              "recommended": true
+            },
+            {
+              "label": "Yes (cost and how soon, in the box below)"
+            }
+          ],
+          "why": "Same reason as the fitting price: the answer stays right even when the cost changes, and the office can explain it on the phone."
+        },
+        {
+          "ask": "Is there a warranty or replacement plan?",
+          "options": [
+            {
+              "label": "Yes (terms in the box below)"
+            },
+            {
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "ask": "The page would say a child should not wear a chipped or cracked lens, and that the office helps get a replacement. Is that OK?",
+          "options": [
+            {
+              "label": "Yes, use both sentences"
+            },
+            {
+              "label": "Change them (in the box below)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "Q5",
@@ -4671,56 +4741,300 @@
       "topic": "Visit length",
       "text": "How long should a family plan for the first visit, including the dilated exam? Are the screening, the full eye exam and the results meeting on the same day, or on separate visits? Parents ask whether to take their child out of school for the day.",
       "for": "practice",
-      "forNow": "The page lists the first three treatment steps from the live site and says the office will tell families how much time to set aside."
+      "forNow": "The page lists the first three treatment steps from the live site and says the office will tell families how much time to set aside.",
+      "choices": [
+        {
+          "ask": "How long is the first visit, with the dilated exam?",
+          "options": [
+            {
+              "label": "About 1 hour"
+            },
+            {
+              "label": "About 1½ hours"
+            },
+            {
+              "label": "About 2 hours"
+            },
+            {
+              "label": "Longer (how long, below)"
+            }
+          ]
+        },
+        {
+          "ask": "Are the screening, the eye exam and the results on the same day?",
+          "options": [
+            {
+              "label": "Yes, all on one day"
+            },
+            {
+              "label": "No, on separate visits"
+            },
+            {
+              "label": "It depends (below)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "Q8",
       "topic": "What to bring",
       "text": "What should families bring to the first visit? For example: insurance card, the child’s current glasses or contact lenses, earlier eye records or prescriptions, a list of medicines, and a parent or legal guardian to sign consent. Can the medical history form be filled in before the visit? If so, please send it, and we can offer it on the site.",
       "for": "practice",
-      "forNow": "The page says the office will explain what to bring when the family calls to book."
+      "forNow": "The page says the office will explain what to bring when the family calls to book.",
+      "choices": [
+        {
+          "ask": "Should the page list these: insurance card, current glasses or contacts, earlier eye records, a list of medicines, and a parent or guardian to sign?",
+          "options": [
+            {
+              "label": "Yes, the whole list"
+            },
+            {
+              "label": "Yes, with changes (below)"
+            },
+            {
+              "label": "No list; the office explains when families call"
+            }
+          ]
+        },
+        {
+          "ask": "Can families fill in the medical history form before the visit?",
+          "options": [
+            {
+              "label": "Yes (I’ll send the form to James)"
+            },
+            {
+              "label": "No, it is filled in at the office"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "Q9",
       "topic": "Follow-up schedule",
       "text": "After the lenses are fitted, when are the follow-up visits? For example: the morning after the first night, then after one week, one month and three months. How often after the correction phase ends? Does the child come in wearing the lenses for the first check?",
       "for": "practice",
-      "forNow": "The page repeats the live site: routine checks during the three-to-six-month correction phase, then regular follow-up visits."
+      "forNow": "The page repeats the live site: routine checks during the three-to-six-month correction phase, then regular follow-up visits.",
+      "choices": [
+        {
+          "ask": "Is this follow-up schedule right: the morning after the first night, then after 1 week, 1 month and 3 months?",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "Close; changes below"
+            },
+            {
+              "label": "No; our schedule is below"
+            }
+          ]
+        },
+        {
+          "ask": "After the correction phase, how often are check-ups?",
+          "options": [
+            {
+              "label": "Every 3 months"
+            },
+            {
+              "label": "Every 6 months"
+            },
+            {
+              "label": "Once a year"
+            },
+            {
+              "label": "Something else (below)"
+            }
+          ]
+        },
+        {
+          "ask": "Does the child wear the lenses to the first check?",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "Q10",
       "topic": "Insurance",
       "text": "Does the practice accept any vision or medical insurance plans, for the eye exam or for Ortho-K? If so, please list them. If not, does the office give families an itemized receipt they can send to their own plan for out-of-network reimbursement? Is the eye exam ever billed to insurance when the lenses are not?",
       "for": "practice",
-      "forNow": "The page asks families to call the office about insurance and promises no coverage."
+      "forNow": "The page asks families to call the office about insurance and promises no coverage.",
+      "choices": [
+        {
+          "ask": "Does the practice take insurance?",
+          "options": [
+            {
+              "label": "No plans; we give an itemized receipt families can send to their plan"
+            },
+            {
+              "label": "No plans, and no receipt for claims"
+            },
+            {
+              "label": "Yes, some plans (list them below)"
+            },
+            {
+              "label": "For the eye exam only, not the lenses (list plans below)"
+            }
+          ]
+        },
+        {
+          "ask": "What should the site say about insurance?",
+          "options": [
+            {
+              "label": "Keep “call us to check your plan”; promise no coverage",
+              "recommended": true
+            },
+            {
+              "label": "List the plans we take"
+            }
+          ],
+          "why": "Plans and coverage change, and every family’s plan is different. Asking families to call keeps the site from promising coverage a plan may not give."
+        }
+      ]
     },
     {
       "id": "Q11",
       "topic": "Payment plans",
       "text": "Does the practice let families pay for Ortho-K in installments, or work with a medical financing service? If so, what may the site say about the terms? Which payment methods does the office take (cash, check, credit cards)?",
       "for": "practice",
-      "forNow": "The page mentions no payment plans and asks families to call about payment options."
+      "forNow": "The page mentions no payment plans and asks families to call about payment options.",
+      "choices": [
+        {
+          "ask": "Can families pay over time?",
+          "options": [
+            {
+              "label": "No payment plans"
+            },
+            {
+              "label": "Yes, in-house installments (terms below)"
+            },
+            {
+              "label": "Yes, through a financing company (name below)"
+            }
+          ]
+        },
+        {
+          "ask": "Which payment methods does the office take?",
+          "options": [
+            {
+              "label": "Cash, check and credit cards"
+            },
+            {
+              "label": "Cash and credit cards"
+            },
+            {
+              "label": "Something else (below)"
+            }
+          ]
+        },
+        {
+          "ask": "What should the site say about payment?",
+          "options": [
+            {
+              "label": "Only the payment methods we take",
+              "recommended": true
+            },
+            {
+              "label": "Payment methods and the payment plan (if we offer one)"
+            },
+            {
+              "label": "Nothing; families ask when they call"
+            }
+          ],
+          "why": "Payment methods rarely change and need no fine print. Stating plan terms on a website, such as a monthly amount, brings legal disclosure rules into play, so the attorney would need to see that wording first."
+        }
+      ]
     },
     {
       "id": "Q12",
       "topic": "FSA and HSA",
       "text": "Do families pay for Ortho-K with a Flexible Spending Account (FSA) or Health Savings Account (HSA) card at your office? Whether a cost is eligible depends on each family’s plan, so the site would only say that families can ask, unless you tell us more.",
       "for": "practice",
-      "forNow": "The page asks families to check with the office about FSA and HSA."
+      "forNow": "The page asks families to check with the office about FSA and HSA.",
+      "choices": [
+        {
+          "ask": "Can families pay with an FSA or HSA card at your office?",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            },
+            {
+              "label": "Not sure; the office will check"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "Q13",
       "topic": "Alhambra parking and transit",
       "text": "Where should families park at 1234 S. Garfield Ave.: a lot, a garage or the street? Is parking free or validated? How do families find suite #105: which entrance, and which floor? Is the clinic near a bus line families use?",
       "for": "practice",
-      "forNow": "The page gives the address and suite number only."
+      "forNow": "The page gives the address and suite number only.",
+      "choices": [
+        {
+          "ask": "Where do families park?",
+          "options": [
+            {
+              "label": "Free parking lot at the building"
+            },
+            {
+              "label": "Lot or garage, and we validate"
+            },
+            {
+              "label": "Paid lot or garage, no validation"
+            },
+            {
+              "label": "Street parking only"
+            }
+          ]
+        },
+        {
+          "ask": "What should the Alhambra page say?",
+          "options": [
+            {
+              "label": "Add where to park and how to find suite #105",
+              "recommended": true
+            },
+            {
+              "label": "Leave it as is: address and suite only"
+            }
+          ],
+          "why": "A family coming for the first time has to find the building and the suite. One line on parking and the entrance answers that before they call, so the front desk gets fewer of these calls."
+        }
+      ],
+      "notePrompt": "Which entrance and floor is suite #105, and is there a bus line nearby? (optional)"
     },
     {
       "id": "Q14",
       "topic": "Services at Alhambra",
       "text": "Are all the services listed on How it works offered at the Alhambra clinic (eye exams, Ortho-K, atropine, flipper vision therapy, strabismus and amblyopia treatment, dry eye care), or only some?",
       "for": "practice",
-      "forNow": "The page lists services drawn from How it works, introduced as “Services include,” and marks the list with this question."
+      "forNow": "The page lists services drawn from How it works, introduced as “Services include,” and marks the list with this question.",
+      "choices": [
+        {
+          "ask": "Which services does the Alhambra clinic offer?",
+          "options": [
+            {
+              "label": "All of them"
+            },
+            {
+              "label": "Only some (list which in the box below)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "Q15",
@@ -4797,14 +5111,75 @@
       "topic": "Lens-care routine and supplies",
       "text": "Which cleaning and storage solutions, drops and lens cases do you give families for Ortho-K lenses? Please confirm or correct the night and morning steps on the page, word by word: at night, are the lenses rinsed or cleaned before they go in, and with what? Is there a neutralizing step (for example, with a peroxide system) and how long must it take before the lenses are worn? In the morning, what are the steps after the lenses come out? Is there a weekly cleaning step, and how often should the lens case and the solutions be replaced? Brand names stay off the page unless you want them shown. How often the lenses themselves are replaced is asked in Q4.",
       "for": "practice",
-      "forNow": "The night and morning steps are general and marked for your check. The rest uses only what the site already says (wash hands, use only the solutions we give you, never tap water, replace the case on schedule) and leaves the weekly step and the schedule open."
+      "forNow": "The night and morning steps are general and marked for your check. The rest uses only what the site already says (wash hands, use only the solutions we give you, never tap water, replace the case on schedule) and leaves the weekly step and the schedule open.",
+      "choices": [
+        {
+          "ask": "Are the night and morning steps on the lens-care page right?",
+          "options": [
+            {
+              "label": "Yes, word for word"
+            },
+            {
+              "label": "Mostly; changes below"
+            },
+            {
+              "label": "I’ll go over them with James by phone"
+            }
+          ]
+        },
+        {
+          "ask": "What do families use to clean and store the lenses?",
+          "options": [
+            {
+              "label": "A peroxide system (with a neutralizing step)"
+            },
+            {
+              "label": "A multipurpose solution"
+            },
+            {
+              "label": "Both, or something else (below)"
+            }
+          ]
+        },
+        {
+          "ask": "Show product brand names on the page?",
+          "options": [
+            {
+              "label": "No brand names",
+              "recommended": true
+            },
+            {
+              "label": "Yes, name the products (below)"
+            }
+          ],
+          "why": "Products change and get discontinued. Without names the page stays right, and the office tells each family what to buy."
+        }
+      ]
     },
     {
       "id": "Q26",
       "topic": "Where the aftercare tips live",
       "text": "This page repeats, word for word, the two lists of office tips now on How it works (from the aftercare flyer). When this page goes live, should the How it works section stay as it is, shrink to a short link to this page, or move here entirely?",
       "for": "practice",
-      "forNow": "Both pages show the same tips. Nothing on How it works changes until you decide."
+      "forNow": "Both pages show the same tips. Nothing on How it works changes until you decide.",
+      "choices": [
+        {
+          "ask": "When the lens-care page goes live, what happens to the tips on How it works?",
+          "options": [
+            {
+              "label": "Shrink to a short link to the lens-care page",
+              "recommended": true
+            },
+            {
+              "label": "Keep both as they are"
+            },
+            {
+              "label": "Move them to the lens-care page entirely"
+            }
+          ],
+          "why": "Families find the tips in one place, there is one copy to keep up to date, and Google sees the text on only one page."
+        }
+      ]
     },
     {
       "id": "Q27",

@@ -751,7 +751,9 @@ test.describe('answer form on /en/questions/', () => {
     await page.goto(QUESTIONS_PATH);
     await expect(page.locator('textarea[data-answer]')).toHaveCount(practice.length);
     for (const q of practice) {
-      await expect(page.getByLabel(`Your answer to ${q.id}`, { exact: true })).toHaveCount(1);
+      // Multiple-choice questions label the box as a note; the rest ask for the answer itself.
+      const name = q.choices ? (q.notePrompt ?? 'Something else, or more detail (optional)') : `Your answer to ${q.id}`;
+      await expect(box(page, q.id)).toHaveAccessibleName(name);
       await expect(box(page, q.id)).toBeVisible();
     }
     for (const q of attorney) {
@@ -761,6 +763,52 @@ test.describe('answer form on /en/questions/', () => {
     await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
     await expect(page.locator('[data-answer-send]')).toHaveCount(2);
     await expect(page.locator('h1')).toHaveCount(1);
+  });
+
+  test('multiple choice: picks and the note go out as one answer, survive a reload, and come back from the Worker', async ({ page }) => {
+    const q = DRAFTS.questions.find((x) => x.id === 'Q3')!;
+    const [g0, g1] = q.choices!;
+    const rec = g0.options.find((o) => o.recommended)!;
+    await page.goto(QUESTIONS_PATH);
+    const item = page.locator('#Q3');
+    // The recommended option is tagged and its reason is tied to it.
+    await expect(item.getByRole('radio', { name: `${rec.label} Recommended` })).toHaveAttribute('aria-describedby', 'why-Q3-0');
+    await expect(item.locator('#why-Q3-0')).toContainText(g0.why!);
+    await item.getByRole('radio', { name: g1.options[2].label }).check();
+    await expect(item.locator('[data-choice-clear="Q3:1"]')).toBeVisible();
+    await item.getByRole('radio', { name: `${rec.label} Recommended` }).check();
+    await box(page, 'Q3').fill('Includes the first exam and lenses.');
+    await expect(status(page, 'Q3')).toHaveText('Saved on this device. Not sent yet.');
+    await page.reload();
+    await expect(item.getByRole('radio', { name: `${rec.label} Recommended` })).toBeChecked();
+    await expect(item.getByRole('radio', { name: g1.options[2].label })).toBeChecked();
+    await expect(box(page, 'Q3')).toHaveValue('Includes the first exam and lenses.');
+
+    // Clear undoes a mis-tap.
+    await item.locator('[data-choice-clear="Q3:1"]').click();
+    await expect(item.getByRole('radio', { name: g1.options[2].label })).not.toBeChecked();
+    await expect(item.locator('[data-choice-clear="Q3:1"]')).toBeHidden();
+
+    await panel(page, 'top').locator('[data-answer-send]').click();
+    await expect.poll(() => worker.posted.length).toBe(1);
+    expect(worker.posted[0].text).toBe(`Q3 · ${q.topic}\n${g0.ask} → ${rec.label}\nIncludes the first exam and lenses.`);
+    await expect(status(page, 'Q3')).toHaveText('Answered November 30, 2026.');
+
+    // On another device (empty localStorage), the sent answer fills the choices back in.
+    await page.evaluate(() => { localStorage.removeItem('1234-review-answer-drafts'); localStorage.removeItem('1234-review-answers-sent'); });
+    worker.answers = [{ text: worker.posted[0].text, createdAt: '2026-11-30T18:00:00.000Z' }];
+    await page.reload();
+    await expect(item.getByRole('radio', { name: `${rec.label} Recommended` })).toBeChecked();
+    await expect(box(page, 'Q3')).toHaveValue('Includes the first exam and lenses.');
+  });
+
+  test('every choice row is at least 44px tall and nothing scrolls sideways at 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(QUESTIONS_PATH);
+    const heights = await page.locator('.c-choice-opt').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+    expect(heights.length).toBeGreaterThan(30);
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
   test('typing is saved on this device and survives a reload', async ({ page }) => {
