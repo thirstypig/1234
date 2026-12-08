@@ -4676,7 +4676,7 @@
           ]
         }
       ],
-      "notePrompt": "What does the fitting price include: first exam, lenses, follow-up visits (for how many months), care kit, replacement? (optional)"
+      "notePrompt": "If you chose to show a price, type it here. What does the fitting price include: first exam, lenses, follow-up visits (for how many months), care kit, replacement? (optional)"
     },
     {
       "id": "Q4",
@@ -4943,7 +4943,7 @@
               "recommended": true
             },
             {
-              "label": "Payment methods and the payment plan"
+              "label": "Payment methods and the payment plan (if we offer one)"
             },
             {
               "label": "Nothing; families ask when they call"
