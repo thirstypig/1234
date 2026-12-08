@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-08
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -50,6 +50,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Staging (2026-12-03): guide schedule from November's Search Console data: "Calcium deposits" moves to March 16, 2027 and "Red eyes, pain or blur with Ortho-K" to March 2 (swapped with "Ingrown eyelashes" and "How long does Ortho-K last", now September and October).
 
 ## In progress
+- Staging (2026-12-08, `review/answer-choices`): the 12 “Start here” questions are multiple choice, with a Recommended option and its reason where the choice is about what the site says (never for prices, plans or times), and a box for anything else. Choices for the other 44 questions are next.
 - Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79, and Q80: keep, soften or remove the live Home sentence 最佳方案 / "the best option for effective control", attorney may want to see it) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.
 - Waiting on Dr. Woo: the "Eye care terms" glossary (N-31; atropine and hyperopic reserve especially). Until then it and the Learn menu stay review-only.
 - Waiting on the attorney: Q6, Q24 and N-7 (VIPOK disclosure; the footer's VIPOK link stays review-only), plus the notices and testimonials (T-1).

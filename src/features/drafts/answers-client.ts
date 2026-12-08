@@ -3,8 +3,8 @@
 // comments Worker as its own comment, and the Worker's thread says which questions are answered.
 import { COMMENTS_API } from '../../lib/review-api';
 import {
-  ANSWERS_CONCEPT, ANSWERS_PAGE, ANSWERS_SENT_KEY, answerComment, answersUrl, answeredCount, answeredDate, changedAnswers, mergeSent, parseAnswered,
-  type SentAnswers, type WorkerComment,
+  ANSWERS_CONCEPT, ANSWERS_PAGE, ANSWERS_SENT_KEY, answerComment, composeAnswer, splitAnswer, answersUrl, answeredCount, answeredDate, changedAnswers, mergeSent, parseAnswered,
+  type ChoiceGroupLike, type SentAnswers, type WorkerComment,
 } from '../../lib/answers';
 
 const DRAFTS_KEY = '1234-review-answer-drafts';
@@ -43,7 +43,39 @@ function init() {
   const panels = [...document.querySelectorAll<HTMLElement>('[data-answer-panel]')];
   const panelOf = (el: Element) => el.closest<HTMLElement>('[data-answer-panel]') ?? panels[0];
 
-  for (const b of boxes) if (typeof drafts[b.dataset.answer!] === 'string') b.value = drafts[b.dataset.answer!];
+  // Multiple-choice groups (2026-12-08): an answer is still one text, composeAnswer(picks, note), so drafts,
+  // the Worker thread and the counts are unchanged. Questions without choices use the box alone.
+  const sets = new Map<string, HTMLFieldSetElement[]>();
+  for (const id of ids) {
+    const fs = [...document.querySelectorAll<HTMLFieldSetElement>(`fieldset[data-choice-group^="${id}:"]`)];
+    if (fs.length) sets.set(id, fs);
+  }
+  const radiosOf = (f: HTMLFieldSetElement) => [...f.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+  const groupsOf = (id: string): ChoiceGroupLike[] =>
+    (sets.get(id) ?? []).map((f) => ({ ask: f.querySelector('legend')!.textContent!.trim(), options: radiosOf(f).map((r) => ({ label: r.value })) }));
+  const valueOf = (id: string): string => {
+    const box = byId.get(id)!;
+    const fs = sets.get(id);
+    if (!fs) return box.value;
+    return composeAnswer(groupsOf(id), fs.map((f) => radiosOf(f).find((r) => r.checked)?.value ?? null), box.value);
+  };
+  const setValue = (id: string, text: string) => {
+    const box = byId.get(id)!;
+    const fs = sets.get(id);
+    if (!fs) { box.value = text; return; }
+    const { picks, note } = splitAnswer(groupsOf(id), text);
+    fs.forEach((f, i) => { for (const r of radiosOf(f)) r.checked = r.value === picks[i]; });
+    box.value = note;
+  };
+  const syncClear = () => {
+    for (const fs of sets.values()) for (const f of fs) {
+      const clear = f.querySelector<HTMLButtonElement>('[data-choice-clear]');
+      if (clear) clear.hidden = !radiosOf(f).some((r) => r.checked);
+    }
+  };
+
+  for (const id of ids) if (typeof drafts[id] === 'string') setValue(id, drafts[id]);
+  syncClear();
 
   function render() {
     if (count) count.textContent = `${answeredCount(ids, sent)} of ${ids.length} answered`;
@@ -51,12 +83,12 @@ function init() {
       const status = document.querySelector<HTMLElement>(`[data-answer-status="${id}"]`);
       if (!status) continue;
       const s = sent[id];
-      const box = byId.get(id)!;
-      const edited = s && box.value.trim() !== '' && box.value.trim() !== s.text.trim();
+      const v = valueOf(id).trim();
+      const edited = s && v !== '' && v !== s.text.trim();
       status.classList.toggle('is-answered', Boolean(s));
       status.textContent = s
         ? `Answered ${answeredDate(s.at)}.${edited ? ' You’ve changed it since; press “Send answers” to send the new version.' : ''}`
-        : box.value.trim() ? 'Saved on this device. Not sent yet.' : 'Not answered yet.';
+        : v ? 'Saved on this device. Not sent yet.' : 'Not answered yet.';
     }
   }
 
@@ -74,14 +106,22 @@ function init() {
   }
 
   let storageWarned = false;
-  for (const b of boxes) {
-    b.addEventListener('input', () => {
-      drafts[b.dataset.answer!] = b.value;
-      if (!writeJson(DRAFTS_KEY, drafts) && !storageWarned) {
-        storageWarned = true;
-        say(panelOf(b), '', 'This browser isn’t letting the page save drafts, so please send your answers before closing it.');
-      }
-      render();
+  function saveDraft(id: string) {
+    drafts[id] = valueOf(id);
+    if (!writeJson(DRAFTS_KEY, drafts) && !storageWarned) {
+      storageWarned = true;
+      say(panels[0], '', 'This browser isn’t letting the page save drafts, so please send your answers before closing it.');
+    }
+    syncClear();
+    render();
+  }
+  for (const b of boxes) b.addEventListener('input', () => saveDraft(b.dataset.answer!));
+  for (const [id, fs] of sets) for (const f of fs) {
+    for (const r of radiosOf(f)) r.addEventListener('change', () => saveDraft(id));
+    f.querySelector<HTMLButtonElement>('[data-choice-clear]')?.addEventListener('click', () => {
+      for (const r of radiosOf(f)) r.checked = false;
+      saveDraft(id);
+      radiosOf(f)[0]?.focus();
     });
   }
 
@@ -96,7 +136,7 @@ function init() {
       // On a new device, show what was already sent; never overwrite a draft typed here.
       for (const [id, s] of Object.entries(sent)) {
         const box = byId.get(id);
-        if (box && typeof drafts[id] !== 'string' && !box.value) box.value = s.text;
+        if (box && typeof drafts[id] !== 'string' && !valueOf(id)) setValue(id, s.text);
       }
     } catch {
       say(panels[0], '', 'We couldn’t check which answers have already been sent. Your drafts are safe on this device. Please reload the page in a minute to try again.');
@@ -106,11 +146,11 @@ function init() {
 
   async function send(panel: HTMLElement) {
     if (sending) return;
-    const todo = changedAnswers(ids, Object.fromEntries(boxes.map((b) => [b.dataset.answer!, b.value])), sent);
+    const todo = changedAnswers(ids, Object.fromEntries(ids.map((id) => [id, valueOf(id)])), sent);
     if (!todo.length) {
-      say(panel, ids.some((id) => byId.get(id)!.value.trim())
+      say(panel, ids.some((id) => valueOf(id).trim())
         ? 'Nothing new to send: every answer here has already been sent.'
-        : 'There’s nothing to send yet. Type an answer in any box below, then press “Send answers.”');
+        : 'There’s nothing to send yet. Pick a choice or type an answer below, then press “Send answers.”');
       return;
     }
     sending = true;
@@ -120,7 +160,7 @@ function init() {
     let failed = false;
     for (const id of todo) {
       const box = byId.get(id)!;
-      const text = box.value.trim();
+      const text = valueOf(id).trim();
       try {
         const res = await fetch(`${COMMENTS_API}/comments`, {
           method: 'POST',

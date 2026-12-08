@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   answerComment, parseAnswered, mergeSent, changedAnswers, answeredCount, answeredDate, ANSWERS_CONCEPT, ANSWERS_PAGE,
+  composeAnswer, splitAnswer,
 } from './answers.ts';
 
 test('the thread is C-site:en/questions/answers (the Worker only accepts concepts starting A–E)', () => {
@@ -61,4 +62,24 @@ test('answeredCount counts questions with a sent answer', () => {
 
 test('answeredDate is a plain American date', () => {
   assert.equal(answeredDate('2026-11-30T10:00:00.000Z', 'America/Los_Angeles'), 'November 30, 2026');
+});
+
+const GROUPS = [
+  { ask: 'Prices on the site?', options: [{ label: 'Keep “call the office”' }, { label: 'Show a range' }] },
+  { ask: 'Consultation fee?', options: [{ label: 'No separate fee' }, { label: 'Separate fee' }] },
+];
+
+test('composeAnswer: one "<ask> → <label>" line per picked group, then the note', () => {
+  assert.equal(composeAnswer(GROUPS, ['Show a range', null], ' $3,000 to $4,500 \n'),
+    'Prices on the site? → Show a range\n$3,000 to $4,500');
+  assert.equal(composeAnswer(GROUPS, [null, null], ''), '');
+  assert.equal(composeAnswer(GROUPS, [null, 'No separate fee'], ''), 'Consultation fee? → No separate fee');
+});
+
+test('splitAnswer reverses composeAnswer, and keeps unknown lines (older typed answers) in the note', () => {
+  const text = composeAnswer(GROUPS, ['Keep “call the office”', 'Separate fee'], 'Fee is credited\ntoward lenses');
+  assert.deepEqual(splitAnswer(GROUPS, text), { picks: ['Keep “call the office”', 'Separate fee'], note: 'Fee is credited\ntoward lenses' });
+  assert.deepEqual(splitAnswer(GROUPS, 'Just typed text → with an arrow'), { picks: [null, null], note: 'Just typed text → with an arrow' });
+  // A label that is no longer offered goes back to the note instead of vanishing.
+  assert.deepEqual(splitAnswer(GROUPS, 'Prices on the site? → Old label'), { picks: [null, null], note: 'Prices on the site? → Old label' });
 });

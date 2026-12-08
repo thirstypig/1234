@@ -50,6 +50,33 @@ export function changedAnswers(ids: string[], drafts: Record<string, string>, se
   });
 }
 
+/* Multiple-choice answers (2026-12-08). A question can carry choice groups (`choices` in drafts/en.json); the
+ * answer stays one text, so the Worker, parseAnswered and the answered counts are unchanged:
+ *   "<ask> → <picked label>" per answered group, in group order, then the free-text note on the lines after.
+ * splitAnswer reverses it; a line that isn't "<known ask> → <known label>" belongs to the note, so answers
+ * typed before the choices existed come back whole in the text box. */
+export const CHOICE_ARROW = ' → ';
+export type ChoiceGroupLike = { ask: string; options: { label: string }[] };
+
+export function composeAnswer(groups: ChoiceGroupLike[], picks: (string | null | undefined)[], note: string): string {
+  const lines = groups.flatMap((g, i) => (picks[i] ? [`${g.ask}${CHOICE_ARROW}${picks[i]}`] : []));
+  const n = note.trim();
+  return [...lines, ...(n ? [n] : [])].join('\n');
+}
+
+export function splitAnswer(groups: ChoiceGroupLike[], text: string): { picks: (string | null)[]; note: string } {
+  const picks: (string | null)[] = groups.map(() => null);
+  const rest: string[] = [];
+  for (const line of text.split('\n')) {
+    const at = line.indexOf(CHOICE_ARROW);
+    const gi = at < 0 ? -1 : groups.findIndex((g) => g.ask === line.slice(0, at));
+    const label = at < 0 ? '' : line.slice(at + CHOICE_ARROW.length).trim();
+    if (gi >= 0 && picks[gi] === null && groups[gi].options.some((o) => o.label === label)) picks[gi] = label;
+    else rest.push(line);
+  }
+  return { picks, note: rest.join('\n').trim() };
+}
+
 export function answeredCount(ids: string[], sent: SentAnswers): number {
   return ids.filter((id) => sent[id]).length;
 }
