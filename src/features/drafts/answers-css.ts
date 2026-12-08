@@ -1,0 +1,28 @@
+// The multiple-choice and question-card CSS for the answer form on /en/questions/ (Questions.astro with `answers`).
+// An is:inline <style>, rendered only with the form: Astro inlines a component's scoped CSS only while it is under
+// 4 KB, and past that it writes an _astro/*.css file into the LIVE build even though no live page renders it
+// (these rules took Questions.astro to 4,693 bytes on 2026-12-08 and broke the byte-identical live build; same
+// lesson as status-banner-css.ts). Not scoped, so every class here starts c-choice or c-q-.
+export const ANSWERS_CSS = `
+  .c-choice ~ .c-answer-box { min-height: 72px; }
+  .c-choice { border: 0; padding: 0; margin: 0 0 var(--space-3); min-width: 0; }
+  .c-choice legend { padding: 0; margin-bottom: var(--space-1); }
+  /* Whole row is the tap target, at least 44px tall, so a choice is easy to hit on a phone. */
+  .c-choice-opt { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 8px var(--space-2); margin-top: 6px;
+    border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; scroll-margin-bottom: 100px; }
+  .c-choice-opt input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--text-primary); }
+  /* Picked row: pale navy fill and a navy edge, readable at a glance (navy text on #E3E9F5 is far above AA). */
+  .c-choice-opt:has(input:checked) { background: #E3E9F5; border-color: #1F3563; box-shadow: inset 0 0 0 1px #1F3563; font-weight: var(--w-label); }
+  .c-choice-opt:has(input:focus-visible) { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+  .c-choice-rec { display: inline-block; margin-left: var(--space-1); padding: 1px 8px; border-radius: 999px; background: #1F3563; color: #fff; font-size: 0.8125rem; font-weight: var(--w-label); white-space: nowrap; }
+  .c-choice-why { margin: var(--space-1) 0 0; color: var(--text-secondary); }
+  .c-choice-clear { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-primary); text-decoration: underline; cursor: pointer; font: inherit; }
+  .c-q-card { list-style: none; } /* the heading already says "Q3."; the list number repeated it */
+  .c-q-card + .c-q-card { border-top: 2px solid var(--border); padding-top: var(--space-3); }
+  .c-q-head { margin: 0 0 var(--space-1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+  .c-q-chip { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #1F6B3A; color: #fff; font-size: 0.8125rem; font-weight: var(--w-label); font-style: normal; white-space: nowrap; }
+  .c-q-chip[hidden] { display: none; }
+  .c-q-details { margin-bottom: var(--space-2); }
+  .c-q-details summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--text-primary); text-decoration: underline; }
+  .c-q-text { margin: 0 0 4px; }
+`;

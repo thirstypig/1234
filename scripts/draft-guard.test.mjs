@@ -387,3 +387,9 @@ test('the approval banner\'s script file is a leak', () => {
 test('ordinary live words near "approval" are not leaks', () => {
   assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<p>FDA approved lenses. Insurance approvals vary. Published 2026.</p><a href="/en/approvalsfaq">x</a>' })), []);
 });
+
+test('the answer form\'s CSS in the live build is a leak (a scoped style past the 4 KB inline limit)', () => {
+  const leaks = findDraftLeaks(dist({ 'en/index.html': '<p>ok</p>', '_astro/_draft_.abc.css': '.c-answer-box[data-astro-cid-x]{display:block}' }));
+  assert.ok(leaks.some((l) => l.includes('_astro/_draft_.abc.css: answer form CSS')), leaks.join('; '));
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<p class="c-answer">ok</p>' })), []);
+});
