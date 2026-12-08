@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-08
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity: 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Built from design Concept C ("Picture Book").
@@ -45,9 +45,9 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - #78 (staging): the Review panel stops above the phone sticky call bar; the review overlay's pin layer no longer inflates page height (it had pushed the bar up since #73).
 - #80: the short booking label now carries the number, "Call (626) 282-5388" / 致電 / 致电 (626) 282-5388 (sticky bar, header at 1024–1180px, footer Walnut link, now underlined); booking band's English body "Call us and we’ll find a time…" (no longer "Call either clinic" beside "One number for both clinics", which is now regular weight), band button even on phones; English Home headline 34px on phones so the hero call button is on the first screen at 390×844; the sticky bar shows unless that button is wholly on screen.
 - #81 (staging): approve cards list open questions as full-width "Question 4: <topic> →" rows (six, then "+N more"), clear of the phone call bar; the Review panel opens with "Next for you: …" and shows "More below" while it scrolls; a test pins the proposed hero's trust line to the live plain-text look (it already matched).
-- Primary number (owner, 2026-12-03): every booking button, the header phone, the Contact page's first button and the location cards' Call buttons now dial the toll-free (800) 991-8881, matching the Google listing; (626) 282-5388 is listed second. Footer labels (owner, 2026-12-03, both numbers reach both clinics): 800 "Appointments, both clinics", 626 "Local number" (Chinese labels are Claude's draft for Paul).
-- Staging (2026-12-03): "Start here: 12 questions" on `/en/questions/` (Q13, Q14, Q3, Q4, Q10–Q12, Q7–Q9, Q25, Q26), chosen from the Google listing's search terms; answering them clears Alhambra, cost and insurance, first visit and lens care. The Review tab's "Next for you:" points at them first.
-- Staging (2026-12-03): guide schedule from November's Search Console data: "Calcium deposits" moves to March 16, 2027 and "Red eyes, pain or blur with Ortho-K" to March 2 (swapped with "Ingrown eyelashes" and "How long does Ortho-K last", now September and October).
+- #82, #85: primary number (owner, 2026-12-03): every booking button, the header phone, the Contact page's first button and the location cards' Call buttons now dial the toll-free (800) 991-8881, matching the Google listing; (626) 282-5388 is listed second. Footer labels (owner, 2026-12-03, both numbers reach both clinics): 800 "Appointments, both clinics", 626 "Local number" (Chinese labels are Claude's draft for Paul).
+- #83 (staging): "Start here: 12 questions" on `/en/questions/` (Q13, Q14, Q3, Q4, Q10–Q12, Q7–Q9, Q25, Q26), chosen from the Google listing's search terms; answering them clears Alhambra, cost and insurance, first visit and lens care. The Review tab's "Next for you:" points at them first.
+- #84 (staging): guide schedule from November's Search Console data: "Calcium deposits" moves to March 16, 2027 and "Red eyes, pain or blur with Ortho-K" to March 2 (swapped with "Ingrown eyelashes" and "How long does Ortho-K last", now September and October).
 
 ## In progress
 - Waiting on Dr. Woo: answers on `/en/questions/` (draft pages Q1–Q26, guides Q27–Q79, and Q80: keep, soften or remove the live Home sentence 最佳方案 / "the best option for effective control", attorney may want to see it) and approvals for the nine draft pages and 24 eye care guides; the proposed Home wording, logo options, simpler wording and drawings.
@@ -66,9 +66,11 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 ## Next phases (in order)
 1. Attorney review; apply changes on the live site.
 2. Launch draft pages as Dr. Woo approves them (clinic pages first), then the guides from January 2027 (needs a live guides route).
-3. Pick a booking service covered by a BAA; re-enable the form (`BOOKING_FORM_ENABLED`) and the Worker route, restore the notices' form wording.
+3. Early January 2027: re-check Search Console (December data; read through the Windsor.ai connector, `sc-domain:1234orthok.com`) against November’s baseline of 33 clicks and 2,787 impressions, and re-rank the guides if needed.
+4. Pick a booking service covered by a BAA; re-enable the form (`BOOKING_FORM_ENABLED`) and the Worker route, restore the notices' form wording.
 
 ## Decisions changed recently
+- Toll-free (800) 991-8881 is the primary number on the site and Google (owner, 2026-12-03, #82, #85): it is the appointment line for both clinics; (626) 282-5388 is second, "Local number", and also reaches both clinics. Before this, 626 was primary.
 - Approvals on staging are protected by the staging passphrase only, not a per-approver key (owner, 2026-12-02): approvals are logged, and only James can undo one or mark a page posted, with the resolve token.
 - Booking form code no longer ships on the live site while booking is off (2026-12-02): the form is a separate component rendered only when `BOOKING_FORM_ENABLED` is on; the guard allows no Worker URL at all.
 - Alhambra hours back (owner, 2026-11-30, N-25); Walnut call-only.
