@@ -5062,15 +5062,22 @@
           "ask": "Which payment methods does the office take?",
           "options": [
             {
-              "label": "Cash, check and credit cards"
+              "label": "Cash"
             },
             {
-              "label": "Cash and credit cards"
+              "label": "Check"
+            },
+            {
+              "label": "Credit cards"
+            },
+            {
+              "label": "Debit cards"
             },
             {
               "label": "Something else (below)"
             }
-          ]
+          ],
+          "multi": true
         },
         {
           "ask": "What should the site say about payment?",
@@ -5424,18 +5431,22 @@
           "ask": "Which options does the practice offer or prescribe?",
           "options": [
             {
-              "label": "All five"
+              "label": "Glasses"
             },
             {
-              "label": "All but daytime myopia-control soft lenses"
+              "label": "Daytime soft contact lenses"
             },
             {
-              "label": "Glasses, atropine and Ortho-K only"
+              "label": "Daytime soft lenses designed for nearsighted children"
             },
             {
-              "label": "Something else (below)"
+              "label": "Atropine eye drops"
+            },
+            {
+              "label": "Ortho-K"
             }
-          ]
+          ],
+          "multi": true
         },
         {
           "ask": "For options the practice doesn’t offer, the page should",

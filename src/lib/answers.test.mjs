@@ -83,3 +83,13 @@ test('splitAnswer reverses composeAnswer, and keeps unknown lines (older typed a
   // A label that is no longer offered goes back to the note instead of vanishing.
   assert.deepEqual(splitAnswer(GROUPS, 'Prices on the site? → Old label'), { picks: [null, null], note: 'Prices on the site? → Old label' });
 });
+
+test('a multi (pick-all-that-apply) group writes one line per ticked label and reads them back in option order', () => {
+  const groups = [...GROUPS, { ask: 'Payment methods?', multi: true, options: [{ label: 'Cash' }, { label: 'Check' }, { label: 'Credit cards' }] }];
+  const text = composeAnswer(groups, [null, 'Separate fee', ['Credit cards', 'Cash']], 'Also Zelle');
+  assert.equal(text, 'Consultation fee? → Separate fee\nPayment methods? → Credit cards\nPayment methods? → Cash\nAlso Zelle');
+  assert.deepEqual(splitAnswer(groups, text), { picks: [null, 'Separate fee', ['Cash', 'Credit cards']], note: 'Also Zelle' });
+  assert.deepEqual(splitAnswer(groups, ''), { picks: [null, null, []], note: '' });
+  // A second line for a single-choice group is not a pick; it stays in the note.
+  assert.deepEqual(splitAnswer(GROUPS, 'Consultation fee? → Separate fee\nConsultation fee? → No separate fee').note, 'Consultation fee? → No separate fee');
+});

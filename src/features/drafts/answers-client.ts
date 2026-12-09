@@ -50,21 +50,29 @@ function init() {
     const fs = [...document.querySelectorAll<HTMLFieldSetElement>(`fieldset[data-choice-group^="${id}:"]`)];
     if (fs.length) sets.set(id, fs);
   }
-  const radiosOf = (f: HTMLFieldSetElement) => [...f.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+  // Radios, or checkboxes in a pick-all-that-apply group (data-multi).
+  const radiosOf = (f: HTMLFieldSetElement) => [...f.querySelectorAll<HTMLInputElement>('input[type="radio"], input[type="checkbox"]')];
+  const isMulti = (f: HTMLFieldSetElement) => f.dataset.multi !== undefined;
   const groupsOf = (id: string): ChoiceGroupLike[] =>
-    (sets.get(id) ?? []).map((f) => ({ ask: f.querySelector('legend')!.textContent!.trim(), options: radiosOf(f).map((r) => ({ label: r.value })) }));
+    (sets.get(id) ?? []).map((f) => ({ ask: f.querySelector('legend')!.textContent!.trim(), options: radiosOf(f).map((r) => ({ label: r.value })), multi: isMulti(f) }));
   const valueOf = (id: string): string => {
     const box = byId.get(id)!;
     const fs = sets.get(id);
     if (!fs) return box.value;
-    return composeAnswer(groupsOf(id), fs.map((f) => radiosOf(f).find((r) => r.checked)?.value ?? null), box.value);
+    return composeAnswer(groupsOf(id), fs.map((f) => {
+      const on = radiosOf(f).filter((r) => r.checked).map((r) => r.value);
+      return isMulti(f) ? on : on[0] ?? null;
+    }), box.value);
   };
   const setValue = (id: string, text: string) => {
     const box = byId.get(id)!;
     const fs = sets.get(id);
     if (!fs) { box.value = text; return; }
     const { picks, note } = splitAnswer(groupsOf(id), text);
-    fs.forEach((f, i) => { for (const r of radiosOf(f)) r.checked = r.value === picks[i]; });
+    fs.forEach((f, i) => {
+      const p = picks[i];
+      for (const r of radiosOf(f)) r.checked = Array.isArray(p) ? p.includes(r.value) : r.value === p;
+    });
     box.value = note;
   };
   const syncClear = () => {
@@ -79,6 +87,7 @@ function init() {
 
   const bar = document.querySelector<HTMLElement>('[data-answer-bar]');
   const barCount = document.querySelector<HTMLElement>('[data-answer-bar-count]');
+  const barUnsent = document.querySelector<HTMLElement>('[data-answer-bar-unsent]');
   const startIds = (bar?.dataset.start ?? '').split(',').filter((id) => byId.has(id));
 
   function render() {
@@ -89,6 +98,12 @@ function init() {
       barCount.textContent = startIds.length && startDone < startIds.length
         ? `${startDone} of ${startIds.length} “Start here” answered`
         : `${answeredCount(ids, sent)} of ${ids.length} answered`;
+    }
+    // Drafts stay in this browser until sent, so the bar says how many are waiting.
+    if (barUnsent) {
+      const waiting = changedAnswers(ids, Object.fromEntries(ids.map((id) => [id, valueOf(id)])), sent).length;
+      barUnsent.hidden = !waiting;
+      barUnsent.textContent = waiting ? `${waiting} saved on this device, not sent yet` : '';
     }
     for (const id of ids) {
       const chip = document.querySelector<HTMLElement>(`[data-answer-chip="${id}"]`);
@@ -172,6 +187,7 @@ function init() {
     for (const b of buttons) { b.disabled = true; b.setAttribute('aria-busy', 'true'); }
     say(panel, `Sending ${todo.length} ${todo.length === 1 ? 'answer' : 'answers'}…`);
     let done = 0;
+    const sentIds: string[] = [];
     let failed = false;
     for (const id of todo) {
       const box = byId.get(id)!;
@@ -189,6 +205,7 @@ function init() {
         sent = { ...sent, [id]: { text, at } };
         writeJson(SENT_KEY, localSent);
         done++;
+        sentIds.push(id);
         render();
       } catch {
         failed = true;
@@ -204,7 +221,7 @@ function init() {
       say(panel, done ? `Sent ${n(done)}.` : '',
         `We couldn’t send ${n(left)}. Your text is still here and saved on this device. Please check your internet connection and press “Send answers” again.`);
     } else {
-      say(panel, `Sent ${n(done)}. Thank you!`);
+      say(panel, `Sent ${n(done)} (${sentIds.join(', ')}). Thank you!`);
     }
   }
 

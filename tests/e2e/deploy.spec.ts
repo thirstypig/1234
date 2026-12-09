@@ -822,9 +822,50 @@ test.describe('answer form on /en/questions/', () => {
     await q3.getByRole('radio').first().check();
     await bar.locator('[data-answer-send]').click();
     await expect.poll(() => worker.posted.length).toBe(1);
-    await expect(bar.locator('[data-answer-msg]')).toHaveText('Sent 1 answer. Thank you!');
+    await expect(bar.locator('[data-answer-msg]')).toHaveText('Sent 1 answer (Q3). Thank you!');
     await expect(bar.locator('[data-answer-bar-count]')).toHaveText('1 of 12 “Start here” answered');
     await expect(q3.locator('[data-answer-chip="Q3"]')).toBeVisible();
+  });
+
+  test('pick-all-that-apply: Q11’s payment methods are checkboxes, each ticked box is its own line, and the bar counts unsent drafts', async ({ page }) => {
+    const q = DRAFTS.questions.find((x) => x.id === 'Q11')!;
+    const gi = q.choices!.findIndex((g) => g.multi);
+    const g = q.choices![gi];
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(QUESTIONS_PATH);
+    const item = page.locator('#Q11');
+    const set = item.locator(`[data-choice-group="Q11:${gi}"]`);
+    await expect(set).toContainText('Pick all that apply.');
+    await expect(set.getByRole('radio')).toHaveCount(0);
+    const unsent = page.locator('[data-answer-bar-unsent]');
+    await expect(unsent).toBeHidden();
+    await set.getByRole('checkbox', { name: g.options[2].label }).check();
+    await set.getByRole('checkbox', { name: g.options[0].label }).check();
+    await expect(unsent).toHaveText('1 saved on this device, not sent yet');
+    await expect(set.locator(`[data-choice-clear="Q11:${gi}"]`)).toHaveText('Clear these choices');
+    await page.reload();
+    await expect(set.getByRole('checkbox', { name: g.options[0].label })).toBeChecked();
+    await expect(set.getByRole('checkbox', { name: g.options[2].label })).toBeChecked();
+    await page.locator('[data-answer-bar] [data-answer-send]').click();
+    await expect.poll(() => worker.posted.length).toBe(1);
+    // Option order, not tick order.
+    expect(worker.posted[0].text).toBe(`Q11 · ${q.topic}\n${g.ask} → ${g.options[0].label}\n${g.ask} → ${g.options[2].label}`);
+    await expect(unsent).toBeHidden();
+
+    // On another device the sent answer ticks the same boxes.
+    await page.evaluate(() => { localStorage.removeItem('1234-review-answer-drafts'); localStorage.removeItem('1234-review-answers-sent'); });
+    worker.answers = [{ text: worker.posted[0].text, createdAt: '2026-11-30T18:00:00.000Z' }];
+    await page.reload();
+    await expect(set.getByRole('checkbox', { name: g.options[0].label })).toBeChecked();
+    await expect(set.getByRole('checkbox', { name: g.options[2].label })).toBeChecked();
+    await expect(set.getByRole('checkbox', { name: g.options[1].label })).not.toBeChecked();
+  });
+
+  test('question cards stay at a reading width on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(QUESTIONS_PATH);
+    const widths = await page.locator('.c-q-card').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
+    expect(Math.max(...widths)).toBeLessThanOrEqual(680);
   });
 
   test('every choice row is at least 44px tall and nothing scrolls sideways at 390px', async ({ page }) => {
@@ -856,7 +897,7 @@ test.describe('answer form on /en/questions/', () => {
       { concept: 'C-site', page: ANSWERS_PAGE, text: `${a.id} · ${a.topic}\nFirst answer.` },
       { concept: 'C-site', page: ANSWERS_PAGE, text: `${b.id} · ${b.topic}\nSecond answer,\non two lines.` },
     ]);
-    await expect(panel(page, 'top').locator('[data-answer-msg]')).toHaveText('Sent 2 answers. Thank you!');
+    await expect(panel(page, 'top').locator('[data-answer-msg]')).toHaveText(`Sent 2 answers (${a.id}, ${b.id}). Thank you!`);
     await expect(status(page, a.id)).toHaveText('Answered November 30, 2026.');
     await expect(page.locator('[data-answer-count]')).toHaveText(`2 of ${practice.length} answered`);
 

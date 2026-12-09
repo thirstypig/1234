@@ -107,7 +107,7 @@ export type LiveRef = { href: string; label: string };
 // An option marked recommended needs the group's `why`. Recommend only what the site should SAY (wording,
 // what to publish); never recommend a fact only the practice knows (a price, a plan, a time).
 export type ChoiceOption = { label: string; recommended?: boolean };
-export type ChoiceGroup = { ask: string; options: ChoiceOption[]; why?: string };
+export type ChoiceGroup = { ask: string; options: ChoiceOption[]; why?: string; multi?: boolean };
 export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string; live?: LiveRef[]; choices?: ChoiceGroup[]; notePrompt?: string };
 /** startHere (2026-12-03): the practice questions Dr. Woo should answer first, in order. Picked from the Google
  *  listing's search terms (optometrist, eye doctor, Alhambra; cost and insurance; Ortho-K lenses): together they clear
@@ -441,7 +441,7 @@ export function gapLabel(id: string, d: DraftData = DRAFTS): string {
 }
 
 /** Multiple-choice groups: practice questions only, 1–6 options, unique asks and labels, at most one recommended
- *  option per group and a `why` with it. "→" and line breaks are reserved by composeAnswer (src/lib/answers.ts). */
+ *  option per group and a `why` with it (none on a `multi` pick-all-that-apply group). "→" and line breaks are reserved by composeAnswer (src/lib/answers.ts). */
 export function validateChoices(q: DraftQuestion): string[] {
   const errs: string[] = [];
   if (q.notePrompt !== undefined && (typeof q.notePrompt !== 'string' || !q.notePrompt.trim() || q.choices === undefined))
@@ -467,6 +467,8 @@ export function validateChoices(q: DraftQuestion): string[] {
     if (rec > 1) errs.push(`${q.id}: "${g?.ask}" recommends more than one option`);
     if (rec && !g.why?.trim()) errs.push(`${q.id}: "${g?.ask}" recommends an option but gives no "why"`);
     if (!rec && g?.why) errs.push(`${q.id}: "${g?.ask}" has a "why" but recommends nothing`);
+    if (g?.multi !== undefined && g.multi !== true) errs.push(`${q.id}: "${g?.ask}": "multi" is true or left out`);
+    if (g?.multi && rec) errs.push(`${q.id}: "${g?.ask}" is pick-all-that-apply, so it can't recommend one option`);
   }
   return errs;
 }
