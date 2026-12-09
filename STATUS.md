@@ -25,7 +25,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - New navigation live (#64); one booking button style (#65, #74, #80); toll-free (800) 991-8881 primary, 626 second (#82, #85).
 - Staging safety: hashed passphrase, `noindex`, deploy guard, hardened Worker (#66–#68).
 - Staging review tools: approvals (#69), proposal marking (#70), Review tab "Next for you" (#81), "Start here: 12 questions" (#83), guide schedule from Search Console (#84).
-- Dr. Woo's questions page (2026-12-08): all 56 practice questions multiple choice, with a Recommended option and reason only for what the site should say, plus a fill-in box (#87, #89); phone layout with folded text, a sticky "N of 12 answered · Send" bar and Answered chips (#88); checkboxes where several answers apply, unsent-drafts count, sent summary (#90). "Start here" questions answered in place (#92).
+- Dr. Woo's questions page (2026-12-08): all 56 practice questions multiple choice, with a Recommended option and reason only for what the site should say, plus a fill-in box (#87, #89); phone layout with folded text, a sticky "N of 12 answered · Send" bar and Answered chips (#88); checkboxes where several answers apply, unsent-drafts count, sent summary (#90). "Start here" questions answered in place, numbered 1–12 (#92, #94).
 
 ## In progress
 - Waiting on Dr. Woo: answers on `/en/questions/` (start with the 12 "Start here"), then approvals for 9 draft pages and 24 guides; proposals and glossary (N-31). Q80: keep, soften or remove the live Home sentence "best option for effective control".

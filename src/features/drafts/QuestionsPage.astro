@@ -10,6 +10,7 @@ const TITLE = 'Questions for Dr. Woo and the attorney';
 const STATUS: Record<DraftStatus, string> = { draft: 'draft', 'english-approved': 'English approved', translating: 'being translated' };
 // "Start here" (2026-12-03) replaces "Most important" while startHere lists questions; the old callout is the fallback.
 const start = startHere(DRAFTS);
+const startNumbers: Record<string, number> = Object.fromEntries(start.pages.flatMap((e) => e.questions).map((q, i) => [q.id, i + 1]));
 const startIds = new Set(start.pages.flatMap((e) => e.questions.map((q) => q.id))); // shown in the Start here box, so left out of the full list
 const top = !start.pages.length && DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
 const topPages = top ? questionPages(DRAFTS, top.id) : [];
@@ -37,14 +38,15 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
         {start.pages.length > 0 && (
           <div class="c-draft-callout ui-stack" id="start-here" data-start-here>
             <h2 class="ui-h3">Start here: {start.questions.length} questions</h2>
-            <p class="ui-body">People find the clinic on Google by searching for an optometrist or eye doctor in Alhambra, for Ortho-K lenses, and for cost and insurance. Answering these {start.questions.length} questions first lets these {start.pages.length} pages be approved. Tap the answers that fit; press “Send answers” at the bottom of the screen when you’re ready.</p>
+            <p class="ui-body">Answering these {start.questions.length} first lets {start.pages.length} pages be approved. Tap the answers that fit, then press “Send answers” at the bottom of the screen.</p>
+            <p class="ui-body">You can send a few now and the rest later. To change an answer, change it and press “Send answers” again.</p>
             {/* 2026-12-08: the twelve questions are answered right here (they were links to the full list); the full list
                 below leaves them out, so each answer box exists once on the page. */}
             {start.pages.map((e, i) => (
               <div class="ui-stack c-start-page" data-start-page={e.page.slug}>
-                <h3 class="ui-h3">For <a href={draftPath(e.page.slug)}>{e.page.title}</a></h3>
-                <Questions questions={e.questions} after={after} answers css={i === 0} />
-                {e.shared.length > 0 && <p class="ui-body c-start-shared">Also needs {e.shared.map((q) => q.id).join(' and ')}, above.</p>}
+                <h3 class="ui-h3">For the page “{e.page.title}”</h3>
+                <Questions questions={e.questions} after={after} answers css={i === 0} numbers={startNumbers} />
+                {e.shared.length > 0 && <p class="ui-body c-start-shared">Also needs {e.shared.map((q) => `question ${startNumbers[q.id]}`).join(' and ')}, above.</p>}
               </div>
             ))}
           </div>
