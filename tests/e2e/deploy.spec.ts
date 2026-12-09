@@ -1257,8 +1257,8 @@ test.describe('review footer and Review tab', () => {
   });
 
   // 2026-12-03: "Start here" on the questions page: the twelve questions to answer first, grouped by the four pages
-  // they clear, each a 44px link to its question (and answer box) in the full list.
-  test('the questions page starts Dr. Woo with twelve questions that clear four pages', async ({ page }) => {
+  // they clear. Since 2026-12-08 they are answered in the box itself (choices and all), and the full list leaves them out.
+  test('the questions page starts Dr. Woo with twelve multiple-choice questions that clear four pages', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(QUESTIONS_PATH);
     const box = page.locator('[data-start-here]');
@@ -1266,15 +1266,18 @@ test.describe('review footer and Review tab', () => {
     await expect(page.locator('text=Most important')).toHaveCount(0);
     await expect(box.locator('[data-start-page]')).toHaveCount(4);
     await expect(box.locator('[data-start-page] h3 a')).toHaveText(['Our Alhambra clinic', 'Cost and insurance', 'Your first visit', 'Caring for Ortho-K lenses']);
-    const links = box.locator('[data-start-q]');
-    await expect(links).toHaveCount(12);
-    await expect(links.first()).toHaveText('Q13. Alhambra parking and transit');
+    const cards = box.locator('.c-q-card');
+    await expect(cards).toHaveCount(12);
+    await expect(cards.first().locator('.c-q-head b')).toHaveText('Q13. Alhambra parking and transit');
     await expect(box.locator('[data-start-page="first-visit"] .c-start-shared')).toHaveText('Also needs Q3, above.');
-    for (const h of await links.evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(44);
-    // Each link lands on its question, which has an answer box.
-    await links.first().click();
-    await expect(page).toHaveURL(/#Q13$/);
-    await expect(page.locator('#Q13 [data-answer="Q13"]')).toBeVisible();
+    // Every card has its choices and box right there; each answer box exists once on the page.
+    for (let i = 0; i < 12; i++) await expect(cards.nth(i).locator('fieldset.c-choice').first()).toBeVisible();
+    await expect(box.locator('#Q13 [data-answer="Q13"]')).toBeVisible();
+    await expect(page.locator('[data-answer="Q13"]')).toHaveCount(1);
+    await expect(page.locator('textarea[data-answer]')).toHaveCount(56);
+    await expect(page.locator('[data-start-note]')).toContainText('12 “Start here” questions');
+    // The answer form's style is rendered once.
+    expect(await page.locator('style').evaluateAll((ss) => ss.filter((s) => s.textContent!.includes('.c-q-card')).length)).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
