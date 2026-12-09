@@ -806,7 +806,8 @@ test.describe('answer form on /en/questions/', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(QUESTIONS_PATH);
     const q3 = page.locator('#Q3');
-    await expect(q3.locator('.c-q-head b')).toHaveText('Q3. Price and what it includes');
+    await expect(q3.locator('.c-q-head b')).toHaveText('3. Price and what it includes');
+    await expect(q3.locator('.c-q-ref')).toHaveText('Q3');
     await expect(q3.locator('.c-q-text')).toBeHidden(); // folded until he asks for it
     await q3.getByText('Read the full question').click();
     await expect(q3.locator('.c-q-text')).toBeVisible();
@@ -1265,11 +1266,19 @@ test.describe('review footer and Review tab', () => {
     await expect(box.locator('h2')).toHaveText('Start here: 12 questions');
     await expect(page.locator('text=Most important')).toHaveCount(0);
     await expect(box.locator('[data-start-page]')).toHaveCount(4);
-    await expect(box.locator('[data-start-page] h3 a')).toHaveText(['Our Alhambra clinic', 'Cost and insurance', 'Your first visit', 'Caring for Ortho-K lenses']);
+    await expect(box.locator('[data-start-page] h3')).toHaveText(['For the page “Our Alhambra clinic”', 'For the page “Cost and insurance”', 'For the page “Your first visit”', 'For the page “Caring for Ortho-K lenses”']);
+    // Panel titles are plain text, so a tap can't leave a half-filled form (design review, 2026-12-08).
+    await expect(box.locator('[data-start-page] h3 a')).toHaveCount(0);
     const cards = box.locator('.c-q-card');
     await expect(cards).toHaveCount(12);
-    await expect(cards.first().locator('.c-q-head b')).toHaveText('Q13. Alhambra parking and transit');
-    await expect(box.locator('[data-start-page="first-visit"] .c-start-shared')).toHaveText('Also needs Q3, above.');
+    // Numbered 1–12 in the order he sees them, the registry id small after.
+    await expect(box.locator('.c-q-head b')).toHaveText(Array.from({ length: 12 }, (_, i) => new RegExp(`^${i + 1}\\. `)));
+    await expect(cards.first().locator('.c-q-head b')).toHaveText('1. Alhambra parking and transit');
+    await expect(cards.first().locator('.c-q-ref')).toHaveText('Q13');
+    await expect(box).toContainText('You can send a few now and the rest later.');
+    // On phones the yellow box gives up its border and side padding.
+    expect(await box.evaluate((el) => { const cs = getComputedStyle(el); return [cs.borderTopStyle, cs.paddingLeft]; })).toEqual(['none', '0px']);
+    await expect(box.locator('[data-start-page="first-visit"] .c-start-shared')).toHaveText('Also needs question 3, above.');
     // Every card has its choices and box right there; each answer box exists once on the page.
     for (let i = 0; i < 12; i++) await expect(cards.nth(i).locator('fieldset.c-choice').first()).toBeVisible();
     await expect(box.locator('#Q13 [data-answer="Q13"]')).toBeVisible();

@@ -4,8 +4,9 @@ import { ANSWERS_CSS } from './answers-css';
 
 // answers: the full list on /en/questions/ gives each practice question an answer box
 // (answers-client.ts, loaded by QuestionsPage.astro, saves and sends them).
-interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean; answers?: boolean; css?: boolean }
-const { questions, after, anchors = true, answers = false, css = answers } = Astro.props;
+interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean; answers?: boolean; css?: boolean; numbers?: Record<string, number> }
+const { questions, after, anchors = true, answers = false, css = answers, numbers } = Astro.props;
+// numbers: the Start here box shows its twelve as 1–12 in the order he sees them, with the registry id small after.
 // css: the answer form's inline style, rendered once per page (the Start here box passes false to the lists after the first).
 ---
 {answers && css && <style is:inline set:html={ANSWERS_CSS} />}
@@ -15,7 +16,7 @@ const { questions, after, anchors = true, answers = false, css = answers } = Ast
       {answers && q.choices ? (
         /* Multiple choice (2026-12-08): the choices ask the question, so the long text folds away on phones. */
         <Fragment>
-          <p class="c-q-head"><b>{q.id}. {q.topic}</b><span class="c-q-chip" data-answer-chip={q.id} hidden>✓ Answered</span></p>
+          <p class="c-q-head">{numbers?.[q.id] ? <Fragment><b>{numbers[q.id]}. {q.topic}</b><span class="c-q-ref">{q.id}</span></Fragment> : <b>{q.id}. {q.topic}</b>}<span class="c-q-chip" data-answer-chip={q.id} hidden>✓ Answered</span></p>
           <details class="c-q-details" data-question-details={q.id}>
             <summary>Read the full question</summary>
             <p class="c-q-text">{q.text}</p>

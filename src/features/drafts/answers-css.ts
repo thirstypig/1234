@@ -25,11 +25,18 @@ export const ANSWERS_CSS = `
   .c-q-chip { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #1F6B3A; color: #fff; font-size: 0.8125rem; font-weight: var(--w-label); font-style: normal; white-space: nowrap; }
   .c-q-chip[hidden] { display: none; }
   .c-q-details { margin-bottom: var(--space-2); }
-  .c-q-details summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--text-primary); text-decoration: underline; }
+  /* A fold, drawn as a button with a chevron so it doesn't look like a link that leaves the page. */
+  .c-q-details summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); cursor: pointer; color: var(--text-primary); list-style: none; }
+  .c-q-details summary::-webkit-details-marker { display: none; }
+  .c-q-details summary::before { content: '▸'; transition: transform .15s; }
+  .c-q-details[open] summary::before { transform: rotate(90deg); }
+  .c-q-details[open] summary { margin-bottom: var(--space-1); }
+  .c-q-ref { color: var(--text-secondary); font-size: 0.875rem; }
   .c-q-text { margin: 0 0 4px; }
   /* The Start here box answers its twelve questions in place: white panels, no list indent, slim padding on phones. */
   .c-start-page { padding: var(--space-3); background: var(--surface); border-radius: var(--radius-md); }
   .c-start-page h3 { margin: 0; }
   .c-start-page .c-draft-questions { padding-left: 0; }
-  @media (max-width: 640px) { .c-start-page { padding: var(--space-2); } .c-draft-callout[data-start-here] { padding: var(--space-2); } }
+  /* Phones: the yellow box gives up its border and side padding so the answer rows get the width. */
+  @media (max-width: 640px) { .c-start-page { padding: var(--space-2); } .c-draft-callout[data-start-here] { padding: var(--space-2) 0; border: 0; background: none; } }
 `;
