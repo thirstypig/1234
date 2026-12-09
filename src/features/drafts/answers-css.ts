@@ -27,4 +27,9 @@ export const ANSWERS_CSS = `
   .c-q-details { margin-bottom: var(--space-2); }
   .c-q-details summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--text-primary); text-decoration: underline; }
   .c-q-text { margin: 0 0 4px; }
+  /* The Start here box answers its twelve questions in place: white panels, no list indent, slim padding on phones. */
+  .c-start-page { padding: var(--space-3); background: var(--surface); border-radius: var(--radius-md); }
+  .c-start-page h3 { margin: 0; }
+  .c-start-page .c-draft-questions { padding-left: 0; }
+  @media (max-width: 640px) { .c-start-page { padding: var(--space-2); } .c-draft-callout[data-start-here] { padding: var(--space-2); } }
 `;

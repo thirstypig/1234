@@ -10,6 +10,7 @@ const TITLE = 'Questions for Dr. Woo and the attorney';
 const STATUS: Record<DraftStatus, string> = { draft: 'draft', 'english-approved': 'English approved', translating: 'being translated' };
 // "Start here" (2026-12-03) replaces "Most important" while startHere lists questions; the old callout is the fallback.
 const start = startHere(DRAFTS);
+const startIds = new Set(start.pages.flatMap((e) => e.questions.map((q) => q.id))); // shown in the Start here box, so left out of the full list
 const top = !start.pages.length && DRAFTS.questions.length ? mostImportant(DRAFTS) : undefined;
 const topPages = top ? questionPages(DRAFTS, top.id) : [];
 const batches = ([1, 2, 3] as const).map((n) => ({ n, pages: DRAFTS.pages.filter((p) => p.batch === n) })).filter((b) => b.pages.length);
@@ -29,20 +30,20 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
         <p class="ui-body">Each page covers a topic parents look up on Google or ask the office about by phone. Once approved, the pages can help more families find the site through Google, and save the front desk from answering the same questions again and again.</p>
         <p class="ui-body">On this review site, each page is at the address it would have on the live site and is listed in the menu, so you can see it as parents would.</p>
         <p class="ui-body">Where a page needs a fact only the practice or its attorney can give, it shows a small yellow “to confirm” highlight. Each highlight links to its question below, with what the page says until it’s answered.</p>
-        <p class="ui-body">Dr. Woo, you can answer your questions right on this page. Most of the “Start here” questions are multiple choice: tap the answer that fits. Where we suggest one, it is marked “Recommended,” with the reason under it. Each question also has a box for anything else you want to tell us. Your choices are saved on this device as you go, so you can stop and come back later. Nothing reaches our web team until you press “Send answers.”</p>
+        <p class="ui-body">Dr. Woo, you can answer your questions right on this page. Every question is multiple choice: tap the answer that fits. Where we suggest one, it is marked “Recommended,” with the reason under it. Each question also has a box for anything else you want to tell us. Your choices are saved on this device as you go, so you can stop and come back later. Nothing reaches our web team until you press “Send answers.”</p>
         <p class="ui-body c-answer-count" data-answer-count>{forPractice} questions for Dr. Woo.</p>
         <p class="ui-body">To comment, use the feedback panel or place a pin on any page, just as on the rest of the review site.</p>
         <p class="ui-body">Nothing here is on the live site. Each page goes live only after you approve it and it has been translated into <span lang="zh-Hans">简体</span> and <span lang="zh-Hant">繁體</span>.</p>
         {start.pages.length > 0 && (
           <div class="c-draft-callout ui-stack" id="start-here" data-start-here>
             <h2 class="ui-h3">Start here: {start.questions.length} questions</h2>
-            <p class="ui-body">People find the clinic on Google by searching for an optometrist or eye doctor in Alhambra, for Ortho-K lenses, and for cost and insurance. Answering these {start.questions.length} questions first lets these {start.pages.length} pages be approved. Each link goes to the question and its choices in the list below.</p>
-            {start.pages.map((e) => (
+            <p class="ui-body">People find the clinic on Google by searching for an optometrist or eye doctor in Alhambra, for Ortho-K lenses, and for cost and insurance. Answering these {start.questions.length} questions first lets these {start.pages.length} pages be approved. Tap the answers that fit; press “Send answers” at the bottom of the screen when you’re ready.</p>
+            {/* 2026-12-08: the twelve questions are answered right here (they were links to the full list); the full list
+                below leaves them out, so each answer box exists once on the page. */}
+            {start.pages.map((e, i) => (
               <div class="ui-stack c-start-page" data-start-page={e.page.slug}>
-                <h3 class="ui-h3"><a href={draftPath(e.page.slug)}>{e.page.title}</a></h3>
-                <ul class="c-start-list">
-                  {e.questions.map((q) => <li><a href={`#${q.id}`} data-start-q={q.id}>{q.id}. {q.topic}</a></li>)}
-                </ul>
+                <h3 class="ui-h3">For <a href={draftPath(e.page.slug)}>{e.page.title}</a></h3>
+                <Questions questions={e.questions} after={after} answers css={i === 0} />
                 {e.shared.length > 0 && <p class="ui-body c-start-shared">Also needs {e.shared.map((q) => q.id).join(' and ')}, above.</p>}
               </div>
             ))}
@@ -84,7 +85,8 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
           <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
           <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
         </div>
-        <Questions questions={DRAFTS.questions} after={after} answers />
+        {start.questions.length > 0 && <p class="ui-body" data-start-note>The {start.questions.length} “Start here” questions are <a href="#start-here">at the top of the page</a>; here are the rest.</p>}
+        <Questions questions={DRAFTS.questions.filter((q) => !startIds.has(q.id))} after={after} answers css={!start.pages.length} />
         <div class="c-answer-panel ui-stack" data-answer-panel="bottom">
           <div><button class="ui-btn ui-btn--primary" type="button" data-answer-send>Send answers</button></div>
           <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
@@ -139,9 +141,6 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
   .c-draft-pages { margin: 0; padding-left: 0; list-style: none; }
   .c-draft-pages > li { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
   .c-draft-docs { margin: 0; padding-left: var(--space-4); list-style: disc; }
-  .c-start-page h3 { margin: 0; }
-  .c-start-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-  .c-start-list a { display: flex; align-items: center; min-height: 44px; } /* tap targets, as on the approve cards */
   .c-start-shared { margin: 0; color: var(--text-secondary); }
   .c-answer-panel { padding: var(--space-3); background: var(--surface); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); }
   .c-answer-msg:empty { display: none; }

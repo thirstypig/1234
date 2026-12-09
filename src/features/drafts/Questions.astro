@@ -4,10 +4,11 @@ import { ANSWERS_CSS } from './answers-css';
 
 // answers: the full list on /en/questions/ gives each practice question an answer box
 // (answers-client.ts, loaded by QuestionsPage.astro, saves and sends them).
-interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean; answers?: boolean }
-const { questions, after, anchors = true, answers = false } = Astro.props;
+interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean; answers?: boolean; css?: boolean }
+const { questions, after, anchors = true, answers = false, css = answers } = Astro.props;
+// css: the answer form's inline style, rendered once per page (the Start here box passes false to the lists after the first).
 ---
-{answers && <style is:inline set:html={ANSWERS_CSS} />}
+{answers && css && <style is:inline set:html={ANSWERS_CSS} />}
 <ol class="c-draft-questions ui-stack">
   {questions.map((q) => (
     <li id={anchors ? q.id : undefined} class={answers && q.for === 'practice' ? 'c-q-card' : undefined}>
