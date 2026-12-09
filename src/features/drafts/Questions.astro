@@ -1,22 +1,42 @@
 ---
 import { draftPath, type DraftQuestion } from '../../lib/drafts';
+import { ANSWERS_CSS } from './answers-css';
 
 // answers: the full list on /en/questions/ gives each practice question an answer box
 // (answers-client.ts, loaded by QuestionsPage.astro, saves and sends them).
 interface Props { questions: DraftQuestion[]; after?: Record<string, { slug: string; title: string }[]>; anchors?: boolean; answers?: boolean }
 const { questions, after, anchors = true, answers = false } = Astro.props;
 ---
+{answers && <style is:inline set:html={ANSWERS_CSS} />}
 <ol class="c-draft-questions ui-stack">
   {questions.map((q) => (
-    <li id={anchors ? q.id : undefined}>
-      <b>{q.id}. {q.topic}.</b> {q.text}{' '}
-      {q.for === 'practice' ? <em>For Dr. Woo.</em> : <em>For the attorney.</em>}
-      <span class="c-until">For now: {q.forNow}</span>
-      {after?.[q.id] && (
-        <span class="c-asked">Asked on: {after[q.id].map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}</span>
-      )}
-      {q.live && (
-        <span class="c-asked" data-question-live={q.id}>About the live site: {q.live.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.href}>{l.label}</a></Fragment>)}</span>
+    <li id={anchors ? q.id : undefined} class={answers && q.for === 'practice' ? 'c-q-card' : undefined}>
+      {answers && q.choices ? (
+        /* Multiple choice (2026-12-08): the choices ask the question, so the long text folds away on phones. */
+        <Fragment>
+          <p class="c-q-head"><b>{q.id}. {q.topic}</b><span class="c-q-chip" data-answer-chip={q.id} hidden>✓ Answered</span></p>
+          <details class="c-q-details" data-question-details={q.id}>
+            <summary>Read the full question</summary>
+            <p class="c-q-text">{q.text}</p>
+            <span class="c-until">For now: {q.forNow}</span>
+            {after?.[q.id] && (
+              <span class="c-asked">Asked on: {after[q.id].map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}</span>
+            )}
+          </details>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <b>{q.id}. {q.topic}.</b> {q.text}{' '}
+          {q.for === 'practice' ? <em>For Dr. Woo.</em> : <em>For the attorney.</em>}
+          {answers && q.for === 'practice' && <span class="c-q-chip" data-answer-chip={q.id} hidden>✓ Answered</span>}
+          <span class="c-until">For now: {q.forNow}</span>
+          {after?.[q.id] && (
+            <span class="c-asked">Asked on: {after[q.id].map((p, i) => <Fragment>{i > 0 && ', '}<a href={draftPath(p.slug)}>{p.title}</a></Fragment>)}</span>
+          )}
+          {q.live && (
+            <span class="c-asked" data-question-live={q.id}>About the live site: {q.live.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.href}>{l.label}</a></Fragment>)}</span>
+          )}
+        </Fragment>
       )}
       {answers && (q.for === 'practice' ? (
         <div class="ui-field c-answer" data-answer-field={q.id}>
@@ -50,19 +70,7 @@ const { questions, after, anchors = true, answers = false } = Astro.props;
   .c-until, .c-asked { display: block; color: var(--text-secondary); }
   .c-answer { margin-top: var(--space-2); }
   .c-answer-box { display: block; min-height: 120px; padding: var(--space-2); resize: vertical; line-height: 1.5; scroll-margin-bottom: 100px; } /* clear of the mobile sticky Book bar */
-  .c-choice ~ .c-answer-box { min-height: 72px; }
   .c-answer-status { margin: 4px 0 0; }
   .c-answer-status.is-answered { color: var(--text-primary); font-weight: var(--w-label); }
-  .c-choice { border: 0; padding: 0; margin: 0 0 var(--space-3); min-width: 0; }
-  .c-choice legend { padding: 0; margin-bottom: var(--space-1); }
-  /* Whole row is the tap target, at least 44px tall, so a choice is easy to hit on a phone. */
-  .c-choice-opt { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 8px var(--space-2); margin-top: 6px;
-    border: var(--border-hairline) solid var(--border); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; scroll-margin-bottom: 100px; }
-  .c-choice-opt input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--text-primary); }
-  .c-choice-opt:has(input:checked) { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
-  .c-choice-opt:has(input:focus-visible) { outline: 2px solid var(--text-primary); outline-offset: 2px; }
-  .c-choice-rec { display: inline-block; margin-left: var(--space-1); padding: 1px 8px; border-radius: 999px; background: #1F3563; color: #fff; font-size: 0.8125rem; font-weight: var(--w-label); white-space: nowrap; }
-  .c-choice-why { margin: var(--space-1) 0 0; color: var(--text-secondary); }
-  .c-choice-clear { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-primary); text-decoration: underline; cursor: pointer; font: inherit; }
   .c-answer-attorney { margin: var(--space-1) 0 0; font-style: italic; color: var(--text-secondary); }
 </style>

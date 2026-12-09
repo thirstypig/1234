@@ -101,6 +101,8 @@ const htmlForms = (s) => [...new Set([s, s.replace(/&/g, '&amp;').replace(/</g, 
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+const ANSWER_FORM_CSS = /\.c-(?:answer-box|answer-status|choice|q-chip|q-card)\b/;
+
 function* walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
@@ -173,6 +175,9 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     const text = readFileSync(file, 'utf8');
     if (MARKER.test(text)) leaks.push(`${rel}: open-question marker`);
     if (GAP.test(text)) leaks.push(`${rel}: "to confirm" highlight`);
+    // The answer form's CSS (2026-12-08): a scoped <style> past Astro's 4 KB inline limit is written to _astro/ in the
+    // live build even though no live page renders it. Keep it in answers-css.ts (is:inline) instead.
+    if (ANSWER_FORM_CSS.test(text)) leaks.push(`${rel}: answer form CSS`);
     if (ANSWERS.test(text)) leaks.push(`${rel}: answer-form script`);
     if (VIPOK.test(text)) leaks.push(`${rel}: VIPOK link`);
     if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
