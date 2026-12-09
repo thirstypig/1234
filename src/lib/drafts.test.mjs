@@ -333,4 +333,7 @@ test('validateChoices: practice only, 2–6 options, one recommended with a why,
   assert.match(validateChoices(q([{ ask: 'A → B', options: [{ label: 'x' }, { label: 'y' }] }])).join(), /without "→"/);
   assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x' }, { label: 'x' }] }])).join(), /twice/);
   assert.match(validateChoices(q([{ ask: 'A?', options: [{ label: 'x' }, { label: 'y' }], why: 'w' }])).join(), /recommends nothing/);
+  assert.deepEqual(validateChoices(q([{ ask: 'A?', multi: true, options: [{ label: 'x' }, { label: 'y' }] }])), []);
+  assert.match(validateChoices(q([{ ask: 'A?', multi: true, options: [{ label: 'x', recommended: true }, { label: 'y' }], why: 'w' }])).join(), /pick-all-that-apply/);
+  assert.match(validateChoices(q([{ ask: 'A?', multi: 'yes', options: [{ label: 'x' }, { label: 'y' }] }])).join(), /"multi" is true/);
 });

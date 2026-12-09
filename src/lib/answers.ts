@@ -56,24 +56,39 @@ export function changedAnswers(ids: string[], drafts: Record<string, string>, se
  * splitAnswer reverses it; a line that isn't "<known ask> → <known label>" belongs to the note, so answers
  * typed before the choices existed come back whole in the text box. */
 export const CHOICE_ARROW = ' → ';
-export type ChoiceGroupLike = { ask: string; options: { label: string }[] };
+export type ChoiceGroupLike = { ask: string; options: { label: string }[]; multi?: boolean };
+export type ChoicePick = string | string[] | null | undefined;
 
-export function composeAnswer(groups: ChoiceGroupLike[], picks: (string | null | undefined)[], note: string): string {
-  const lines = groups.flatMap((g, i) => (picks[i] ? [`${g.ask}${CHOICE_ARROW}${picks[i]}`] : []));
+/** One "<ask> → <label>" line per pick (a multi group gives one line per ticked label), then the note. */
+export function composeAnswer(groups: ChoiceGroupLike[], picks: ChoicePick[], note: string): string {
+  const lines = groups.flatMap((g, i) => {
+    const p = picks[i];
+    const labels = Array.isArray(p) ? p : p ? [p] : [];
+    return labels.map((l) => `${g.ask}${CHOICE_ARROW}${l}`);
+  });
   const n = note.trim();
   return [...lines, ...(n ? [n] : [])].join('\n');
 }
 
-export function splitAnswer(groups: ChoiceGroupLike[], text: string): { picks: (string | null)[]; note: string } {
-  const picks: (string | null)[] = groups.map(() => null);
+/** Reverses composeAnswer: a multi group's pick is the list of its labels (in option order), any other group's a
+ *  label or null. Lines that don't name a known ask and label (older typed answers) go back to the note. */
+export function splitAnswer(groups: ChoiceGroupLike[], text: string): { picks: (string | string[] | null)[]; note: string } {
+  const picks: (string | string[] | null)[] = groups.map((g) => (g.multi ? [] : null));
   const rest: string[] = [];
   for (const line of text.split('\n')) {
     const at = line.indexOf(CHOICE_ARROW);
     const gi = at < 0 ? -1 : groups.findIndex((g) => g.ask === line.slice(0, at));
     const label = at < 0 ? '' : line.slice(at + CHOICE_ARROW.length).trim();
-    if (gi >= 0 && picks[gi] === null && groups[gi].options.some((o) => o.label === label)) picks[gi] = label;
+    const known = gi >= 0 && groups[gi].options.some((o) => o.label === label);
+    const cur = gi >= 0 ? picks[gi] : null;
+    if (known && Array.isArray(cur) && !cur.includes(label)) cur.push(label);
+    else if (known && cur === null) picks[gi] = label;
     else rest.push(line);
   }
+  groups.forEach((g, i) => {
+    const cur = picks[i];
+    if (Array.isArray(cur)) cur.sort((a, b) => g.options.findIndex((o) => o.label === a) - g.options.findIndex((o) => o.label === b));
+  });
   return { picks, note: rest.join('\n').trim() };
 }
 

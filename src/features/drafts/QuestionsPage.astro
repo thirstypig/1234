@@ -94,7 +94,7 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
             "Send answers" are always in reach. It is a third answer panel: answers-client.ts fills the count. */}
         <div class="c-answer-bar" role="region" aria-label="Your answers" data-answer-panel="bar" data-answer-bar data-start={start.questions.map((q) => q.id).join(',')}>
           <div class="c-answer-bar-row">
-            <span class="c-answer-bar-count" data-answer-bar-count></span>
+            <span class="c-answer-bar-text"><span class="c-answer-bar-count" data-answer-bar-count></span><span class="c-answer-bar-unsent" data-answer-bar-unsent hidden></span></span>
             <button class="ui-btn ui-btn--primary" type="button" data-answer-send>Send answers</button>
           </div>
           <p class="c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
@@ -104,7 +104,9 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
           [data-sticky-bar] { display: none !important; }
           .c-answer-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid #1F3563; box-shadow: 0 -4px 12px rgba(0,0,0,.08); }
           .c-answer-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 960px; margin: 0 auto; }
-          .c-answer-bar-count { font-weight: 700; color: #1F3563; }
+          .c-answer-bar-count { font-weight: 700; color: #1F3563; display: block; }
+          .c-answer-bar-unsent { display: block; font-size: 14px; color: #22304A; }
+          .c-answer-bar-unsent[hidden] { display: none; }
           .c-answer-bar .c-answer-msg, .c-answer-bar .ui-error { max-width: 960px; margin: 6px auto 0; }
           .c-answer-bar .c-answer-msg:empty { display: none; }
           main { padding-bottom: 120px; }

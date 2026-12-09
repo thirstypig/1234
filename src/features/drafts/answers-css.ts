@@ -15,9 +15,11 @@ export const ANSWERS_CSS = `
   .c-choice-opt:has(input:checked) { background: #E3E9F5; border-color: #1F3563; box-shadow: inset 0 0 0 1px #1F3563; font-weight: var(--w-label); }
   .c-choice-opt:has(input:focus-visible) { outline: 2px solid var(--text-primary); outline-offset: 2px; }
   .c-choice-rec { display: inline-block; margin-left: var(--space-1); padding: 1px 8px; border-radius: 999px; background: #1F3563; color: #fff; font-size: 0.8125rem; font-weight: var(--w-label); white-space: nowrap; }
+  .c-choice-hint { margin: 0 0 2px; color: var(--text-secondary); }
   .c-choice-why { margin: var(--space-1) 0 0; color: var(--text-secondary); }
   .c-choice-clear { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-primary); text-decoration: underline; cursor: pointer; font: inherit; }
-  .c-q-card { list-style: none; } /* the heading already says "Q3."; the list number repeated it */
+  /* A comfortable reading width on wide screens (about 70 characters); phones are narrower anyway. */
+  .c-q-card { list-style: none; max-width: 680px; } /* the heading already says "Q3."; the list number repeated it */
   .c-q-card + .c-q-card { border-top: 2px solid var(--border); padding-top: var(--space-3); }
   .c-q-head { margin: 0 0 var(--space-1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
   .c-q-chip { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #1F6B3A; color: #fff; font-size: 0.8125rem; font-weight: var(--w-label); font-style: normal; white-space: nowrap; }

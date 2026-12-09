@@ -41,17 +41,18 @@ const { questions, after, anchors = true, answers = false } = Astro.props;
       {answers && (q.for === 'practice' ? (
         <div class="ui-field c-answer" data-answer-field={q.id}>
           {q.choices?.map((g, gi) => (
-            <fieldset class="c-choice" data-choice-group={`${q.id}:${gi}`}>
+            <fieldset class="c-choice" data-choice-group={`${q.id}:${gi}`} data-multi={g.multi ? '' : undefined}>
               <legend class="ui-label">{g.ask}</legend>
+              {g.multi && <p class="c-choice-hint">Pick all that apply.</p>}
               {g.options.map((opt, oi) => (
                 <label class={`c-choice-opt${opt.recommended ? ' is-recommended' : ''}`}>
-                  <input type="radio" name={`choice-${q.id}-${gi}`} value={opt.label} data-choice={q.id} data-group={gi}
+                  <input type={g.multi ? 'checkbox' : 'radio'} name={`choice-${q.id}-${gi}`} value={opt.label} data-choice={q.id} data-group={gi}
                     aria-describedby={opt.recommended ? `why-${q.id}-${gi}` : undefined} />
                   <span>{opt.label}{opt.recommended && <span class="c-choice-rec">Recommended</span>}</span>
                 </label>
               ))}
               {g.why && <p class="c-choice-why" id={`why-${q.id}-${gi}`}><b>Why we recommend it:</b> {g.why}</p>}
-              <button type="button" class="c-choice-clear" data-choice-clear={`${q.id}:${gi}`} hidden>Clear this choice</button>
+              <button type="button" class="c-choice-clear" data-choice-clear={`${q.id}:${gi}`} hidden>{g.multi ? 'Clear these choices' : 'Clear this choice'}</button>
             </fieldset>
           ))}
           <label class="ui-label" for={`answer-${q.id}`}>{q.choices ? (q.notePrompt ?? 'Something else, or more detail (optional)') : `Your answer to ${q.id}`}</label>
