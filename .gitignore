@@ -31,7 +31,6 @@ design/legacy-catalog/img/
 # design/concepts/_review/ needs a line here too.
 public/_review/gate.js
 public/_review/inject.js
-public/_review/sidebar.js
 public/_review/seo-plan.html
 test-results/
 

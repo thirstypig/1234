@@ -3,7 +3,7 @@
 // src/content/drafts/en.json) plus /en/questions/, so the guard fails on any of those pages, any
 // link to them (including the review copy's menu links), any sitemap entry for them, any
 // "to confirm" highlight (data-draft-gap), any raw [PRACTICE:/[ATTORNEY: marker and the questions
-// page's answer-form script (any file naming its thread, en/questions/answers). The eye care guides
+// page's answer-form script (any file with its draft store's name, 1234-review-answer-drafts). The eye care guides
 // (/en/guides/ and /en/guides/<slug>/) are covered the same way.
 // It also covers the review-copy proposals (src/content/proposals/en.json): the logo options page
 // (/en/logo-options/, its links and sitemap entry), any proposal art file (logo-option-*, guide-art-*), and any
@@ -31,8 +31,11 @@ import { fileURLToPath } from 'node:url';
 
 const MARKER = /\[(PRACTICE|ATTORNEY):/;
 const GAP = /data-draft-gap/;
-// The questions page's answer-form script (src/features/drafts/answers-client.ts) names its thread.
-const ANSWERS = /en\/questions\/answers/;
+// The questions page's answer-form script (src/features/drafts/answers-client.ts), by the name it stores drafts under;
+// before 2026-12-21, by the comment thread it named.
+const ANSWERS = /en\/questions\/answers|1234-review-answer-drafts/;
+// Nodding, the review tool (src/lib/nodding.ts): its script, its panel, or any script that uses it.
+const NODDING = /nodding\.pasadenaworks\.com|data-nodding|window\.nodding|nodding:(?:ready|changed|signedout)/;
 const VIPOK = /vipok\.com/i;
 const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
@@ -191,6 +194,7 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (PROPOSED_MARKS.test(text)) leaks.push(`${rel}: proposed-wording marks`);
     if (PROPOSAL_MARKING.test(text)) leaks.push(`${rel}: proposal tag or frame`);
     if (WORKER_HOST.test(text)) leaks.push(`${rel}: comments Worker`);
+    if (NODDING.test(text)) leaks.push(`${rel}: Nodding`);
     const statusHit = status.find(({ forms }) => forms.some((f) => text.includes(f)));
     if (statusHit) leaks.push(`${rel}: guide status banner ("${statusHit.s}")`);
     if (isHtml && glossary.link.test(text)) leaks.push(`${rel}: link to the glossary`);

@@ -35,10 +35,20 @@ export async function tryUnlock(phrase, expected = PASSPHRASE_SHA256) {
 export function installGate(rootDocument) {
   if (isUnlocked()) return;
 
+  // Nodding's Feedback tab draws itself above everything, this screen included, so it is hidden by name until unlocked.
+  const root = rootDocument.documentElement;
+  if (!rootDocument.getElementById('review-gate-style')) {
+    const style = rootDocument.createElement('style');
+    style.id = 'review-gate-style';
+    style.textContent = 'html.review-locked [data-nodding]{display:none!important}';
+    rootDocument.head.appendChild(style);
+  }
+  root.classList.add('review-locked');
+
   const overlay = rootDocument.createElement('div');
   overlay.id = 'review-gate-overlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;gap:12px;padding:16px;box-sizing:border-box;text-align:center;';
-  // Field and button at least 44px tall, the button in the overlay's purple (same look as sidebar.js BUTTON_PRIMARY).
+  // Field and button at least 44px tall, the button purple.
   overlay.innerHTML = `
     <p style="margin:0;font-size:18px;">Enter the review password</p>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
@@ -55,6 +65,7 @@ export function installGate(rootDocument) {
     const input = rootDocument.getElementById('review-gate-input');
     if (await tryUnlock(input.value)) {
       overlay.remove();
+      root.classList.remove('review-locked');
       rootDocument.body.style.overflow = '';
     } else {
       rootDocument.getElementById('review-gate-error').style.display = 'block';

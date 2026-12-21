@@ -1,11 +1,12 @@
 # How to review the new pages
 
-For Dr. Woo (and the attorney, where a question is marked for the attorney). Updated December 2, 2026.
+For Dr. Woo (and the attorney, where a question is marked for the attorney). Updated December 21, 2026.
 
 ## Short version (for a text message)
 
 > The draft pages are at 1234.pasadenaworks.com. Use the passphrase I gave you.
-> On the right edge of the screen: purple Feedback tab to comment, green Review tab for your to-do list.
+> On the right edge of the screen: yellow Feedback tab to comment, green To do tab for your list.
+> The first time, sign in with your email: you get a link from Nodding. Open it in the same browser.
 > Answer questions at 1234.pasadenaworks.com/en/questions/, then press "Approve for publishing" on each page. Nothing there is public.
 
 ## Where to go
@@ -14,37 +15,38 @@ For Dr. Woo (and the attorney, where a question is marked for the attorney). Upd
 - Type **the passphrase James gave you**. The browser remembers it after that.
 - This is a private review copy of the website. Nothing you see or write there is on the public site, and search engines are kept out. The public site, www.1234orthok.com, changes only when James publishes something.
 
+## Signing in (once)
+
+- Before you comment, answer or approve, the site asks for your email. Type it in, and you will get an email from **Nodding** with a link.
+- **Open the link in the same browser** you are reviewing in. If the passphrase screen appears again, you are in a different browser.
+- James has to add your email first. If no link arrives, check spam, then tell James.
+
 ## The two tabs on the right edge
 
-Halfway down the right edge of every page:
-
-- **Purple "Feedback" tab**: opens a side panel for your comments on the page you are looking at.
-- **Green "Review" tab** (just above it): your to-do list. It links the questions page, the new pages, the eye care guides and the proposed changes, and shows how many are answered or approved.
+- **Yellow "Feedback" tab**: opens a side panel for your comments on the page you are looking at, and for approving it.
+- **Green "To do" tab** (just below it): links the questions page, the new pages, the eye care guides and the proposed changes, and shows how many are answered or approved.
 
 ## How to comment
 
-1. Press the purple **Feedback** tab.
-2. **About the whole page:** type in the box and press **Add comment**.
-3. **About one spot:** press **Pin on page**, click the spot, type your comment and save it. A red pin marks it.
-
-James reads every comment. When one is dealt with, it moves to the feedback log with a note saying what changed.
+1. Press the yellow **Feedback** tab.
+2. Type your comment about the page. To point at one spot, use the pin button and click the spot.
+3. **Please don't include patient names or details.**
 
 ## How to answer questions
 
-- Go to **https://1234.pasadenaworks.com/en/questions/** (also listed in the green Review tab).
-- Each of your questions has an answer box. Type your answer and press **Send answers**. Your typing is saved in your browser until you send it, and you can change an answer later.
+- Go to **https://1234.pasadenaworks.com/en/questions/** (also listed in the green To do tab).
+- Tap the answers that fit, or type in the box, and press **Send answers**. Until you send them they are saved only in your browser. You can change an answer later and send it again.
 - Questions for the attorney say "We’ll send this one to the attorney" instead of an answer box; James passes them on.
-- You can also answer by email or phone; James will mark those as answered.
 
 ## How to approve a page for publishing
 
 - Each new page and guide has a box under its title that says **Not published — needs review**.
-- The **Approve for publishing** button stays grey and says how many questions are left until every question on that page is answered.
-- When it unlocks, press it, read the short confirmation and press **Yes, approve** (or **Cancel**).
+- The **Approve for publishing** button stays gray and says how many questions are left until every question on that page is answered.
+- When it unlocks, press it. The Feedback panel opens at **Review**; press **Approve** there. To ask for a change instead, write a note and press **Ask for changes**.
 - The box then says **✓ Approved — OK to post**, with your name and the date.
 - An approval means you read the page and it is OK to post. **It is not a signature.**
 - Approving does not publish anything by itself: **James publishes** approved pages to the public site.
-- One approval covers a guide's English and both Chinese versions.
+- Approve a guide on its English page. One approval covers the English and both Chinese versions.
 
 ## What the yellow marks mean
 

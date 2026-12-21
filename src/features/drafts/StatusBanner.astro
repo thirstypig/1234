@@ -1,30 +1,28 @@
 ---
 // The status banner on every draft page and guide (2026-12-02, review copy only; these pages never build live).
 // Three states: "Not published — needs review" → "✓ Approved — OK to post (by Name, date)" → "✓ Posted (date)".
-// Below it, one "Approve for publishing" button per approver (src/content/review/approvers.json), disabled with
-// "Answer N questions to approve" until every question on the page is answered, then an inline confirmation step. The state,
-// the count and the approval come from the comments Worker (GET /approvals and the answers thread), read by
-// approvals-client.ts; the server-rendered state is "needs review" with the button disabled, so a page whose
-// Worker can't be reached says so quietly and offers nothing to click. Guides keep their planned date here.
+// Below it, an "Approve for publishing" button, disabled with "Answer N questions to approve" until every question on the
+// page is answered; it opens Nodding's Feedback panel at Review, where the approver presses Approve. Approving happens
+// on the English page, so a guide's Chinese versions link there. The state, the count and the approval come from Nodding
+// (src/lib/nodding.ts), read by approvals-client.ts for a signed-in reviewer. The server-rendered state is "needs
+// review" with the button disabled, so a page that can't reach Nodding says so quietly and offers nothing to click.
+// Guides keep their planned date here.
 // "Still to answer" lists each open question as a full-width 44px row, "Question 4: <topic> →" (topic from the
 // registry), at most six, then "+N more on the questions page" (approvals-client.ts picks which rows show).
 // `compact` (the guides index) shows only the state and the planned date; the index renders the CSS once itself. English on every language: it is for
 // Dr. Woo and James, like the Review tab. scripts/draft-guard.mjs fails the production deploy on data-approval.
-import { APPROVERS, NOT_A_SIGNATURE, REGISTRY, itemKeyFor, questionRowLabel } from '../../lib/approvals';
-import { QUESTIONS_PATH, plannedLabel, type DraftPage } from '../../lib/drafts';
+import { NOT_A_SIGNATURE, itemKeyFor, questionRowLabel } from '../../lib/approvals';
+import { QUESTIONS_PATH, draftPath, plannedLabel, type DraftPage } from '../../lib/drafts';
 import { STATUS_BANNER_CSS } from './status-banner-css';
 import type { Lang } from '../../i18n/locales';
 
 interface Props { page: DraftPage; lang?: Lang; compact?: boolean }
 const { page, lang = 'en', compact = false } = Astro.props;
 const key = itemKeyFor(page);
-const many = APPROVERS.length > 1;
-// The confirmation names the page in English (what Dr. Woo reads); a guide's one approval covers all three languages.
-const title = REGISTRY.items.find((i) => i.key === key)?.title ?? page.title;
-const scope = page.guide ? ' This covers the English page and both Chinese versions.' : '';
+const scope = page.guide ? ' One approval covers the English page and both Chinese versions.' : '';
 ---
 <div class:list={['c-approval', { 'c-approval-compact': compact }]} data-approval-banner data-approval-item={key}
-  data-approval-questions={JSON.stringify(page.questions)} data-approval-title={title} data-approval-scope={scope} data-approval-state="needs-review" lang="en" tabindex={compact ? undefined : -1}>
+  data-approval-questions={JSON.stringify(page.questions)} data-approval-state="needs-review" lang="en">
   <p class="c-approval-line" aria-live="polite">
     <span class="c-approval-state" data-approval-status>Not published — needs review</span>
     <span class="c-approval-detail" data-approval-detail hidden></span>
@@ -34,12 +32,9 @@ const scope = page.guide ? ' This covers the English page and both Chinese versi
   {!compact && (
     <div class="c-approval-body">
       <div class="c-approval-actions" data-approval-actions>
-        {APPROVERS.map((name) => (
-          <button type="button" class="c-approval-btn" data-approve={name} disabled>
-            <span>Approve for publishing{many ? ` as ${name}` : ''}</span>
-            <span class="c-approval-left" data-approval-left hidden></span>
-          </button>
-        ))}
+        {lang === 'en'
+          ? <button type="button" class="c-approval-btn" data-approve disabled><span>Approve for publishing</span><span class="c-approval-left" data-approval-left hidden></span></button>
+          : <Fragment><a class="c-approval-btn" href={draftPath(page.slug)} data-approval-english hidden>Approve on the English page</a><span class="c-approval-left" data-approval-left hidden></span></Fragment>}
       </div>
       <div class="c-approval-todo" data-approval-todo hidden>
         <p id={`approval-todo-${page.slug}`}>Still to answer:</p>
@@ -48,16 +43,12 @@ const scope = page.guide ? ' This covers the English page and both Chinese versi
           <li data-approval-more hidden><a href={QUESTIONS_PATH}><span data-approval-more-text></span><span class="c-approval-arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
-      <div class="c-approval-confirm" data-approval-confirm role="group" aria-labelledby={`approval-confirm-${page.slug}`} hidden>
-        <p id={`approval-confirm-${page.slug}`} data-approval-confirm-text></p>
-        <div class="c-approval-actions">
-          <button type="button" class="c-approval-btn" data-approval-yes>Yes, approve</button>
-          <button type="button" class="c-approval-btn c-approval-secondary" data-approval-cancel>Cancel</button>
-        </div>
+      <div class="c-approval-actions" data-approval-signin hidden>
+        <button type="button" class="c-approval-btn">Sign in with your email</button>
+        <span class="c-approval-left">We’ll email you a link. Open it in this same browser.</span>
       </div>
-      <p class="c-approval-msg" data-approval-error role="alert" hidden></p>
       <p class="c-approval-msg" data-approval-offline hidden>Couldn’t check the approval status right now. Please try again later.</p>
-      <p class="c-approval-note" data-approval-note>{NOT_A_SIGNATURE} Only James can undo an approval.</p>
+      <p class="c-approval-note" data-approval-note>{lang === 'en' && <span data-approval-how hidden>The button opens the Feedback panel, where you press Approve. </span>}{NOT_A_SIGNATURE}{scope} Only James can undo an approval.</p>
     </div>
   )}
 </div>

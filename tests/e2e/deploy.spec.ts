@@ -14,11 +14,14 @@ import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import GUIDES_ZH_HANT from '../../src/content/drafts/zh-hant.json' with { type: 'json' };
 import GUIDES_ZH_HANS from '../../src/content/drafts/zh-hans.json' with { type: 'json' };
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { commentKeyFor } from '../../public/_review/site-key.js';
-import { pageAllowed, maxTextFor } from '../../workers/comments/src/rules';
-import { ANSWERS_CONCEPT, ANSWERS_PAGE } from '../../src/lib/answers';
+import { fakeNodding, signInElsewhere, type FakeNodding } from './fake-nodding';
+
+// Comments, answers and approvals are in Nodding (2026-12-21). Every test gets a stand-in for it, signed in, and fails if a
+// page still calls the old comments Worker.
+let nodding: FakeNodding;
+test.beforeEach(async ({ page }) => { nodding = await fakeNodding(page); });
+test.afterEach(() => { expect(nodding.old).toEqual([]); });
+const noddingTab = (page: Page) => page.locator('[data-nodding] button');
 
 test('concept homepage keeps its old URL and still loads the review script and gate', async ({ page }) => {
   await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
@@ -37,12 +40,10 @@ for (const path of [
   '/concepts/C-picture-book/preview/Hero%20block/preview.html',
   '/concepts/A-friendly-notebook/project/components/Footer/preview.html',
   '/concepts/legacy-images/',
-  '/_review/comments.html',
   '/_review/seo-plan.html',
   '/404.html',
 ]) {
   test(`${decodeURI(path)} is noindex, nofollow and gated`, async ({ page }) => {
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [] } }));
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
@@ -101,7 +102,7 @@ test('the gate says it is a courtesy screen, rejects a wrong password, and remem
 // 2026-12-02: Pages caches /_review/*.js for 10 minutes, so every review script URL and inner import carries
 // ?v=<short commit sha> (scripts/review/stamp.mjs, run by assemble.sh in review mode).
 test('every review script URL and inner import carries ?v=', async ({ page, request }) => {
-  const pages = ['/en/about/', '/_review/comments.html', '/_review/seo-plan.html',
+  const pages = ['/en/about/', '/_review/seo-plan.html',
     '/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html', '/concepts/legacy-images/'];
   const refs = /["'](\/_review\/[\w.-]+\.js)(\?v=[0-9a-z]+)?["']/g;
   let version = '';
@@ -115,7 +116,7 @@ test('every review script URL and inner import carries ?v=', async ({ page, requ
       expect(m[2], `${p}: one stamp for every file`).toBe(version);
     }
   }
-  for (const f of ['site-review.js', 'comments-log.js', 'inject.js', 'gate-only.js']) {
+  for (const f of ['site-review.js', 'inject.js', 'gate-only.js']) {
     const js = await (await request.get(`/_review/${f}${version}`)).text();
     const imports = [...js.matchAll(/\bfrom\s*["']([^"']+)["']/g)].map((m) => m[1]);
     expect(imports.length, f).toBeGreaterThan(0);
@@ -124,38 +125,10 @@ test('every review script URL and inner import carries ?v=', async ({ page, requ
   // In the browser, every /_review/ script request (inner imports included) is stamped.
   const requested: string[] = [];
   page.on('request', (r) => { if (new URL(r.url()).pathname.startsWith('/_review/') && r.url().includes('.js')) requested.push(r.url()); });
-  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [] } }));
   await page.goto('/en/about/');
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  await expect.poll(() => requested.length).toBeGreaterThanOrEqual(5);
+  await expect.poll(() => requested.length).toBeGreaterThanOrEqual(2);
   for (const u of requested) expect(u).toContain(version);
-});
-
-// The comments Worker rejects any thread key outside its patterns (workers/comments/src/rules.ts). Every page of the
-// assembled review copy that loads an overlay must produce a key it accepts, or that page's comments would be refused.
-test('every comment thread key the review copy produces is one the Worker accepts', () => {
-  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true })
-    .flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []);
-  const keys: { concept: string; page: string; file: string }[] = [];
-  for (const file of walk('dist')) {
-    const html = readFileSync(file, 'utf8');
-    const pathname = '/' + relative('dist', file).split('/').map(encodeURIComponent).join('/');
-    if (/\/_review\/site-review\.js/.test(html)) keys.push({ ...commentKeyFor(pathname.replace(/\/index\.html$/, '/')), file });
-    if (/\/_review\/inject\.js/.test(html)) {
-      // The same two patterns as currentConceptAndPage() in design/concepts/_review/inject.js.
-      const preview = pathname.match(/\/concepts\/([A-E][^/]*)\/preview\/([^/]+)\//);
-      const home = pathname.match(/\/concepts\/([A-E][^/]*)\/Concept[^/]*-homepage-([^/.]+)\.html/);
-      if (preview) keys.push({ concept: preview[1], page: preview[2], file });
-      else if (home) keys.push({ concept: home[1], page: `homepage-${home[2]}`, file });
-      else keys.push({ concept: 'unknown', page: 'unknown', file });
-    }
-  }
-  keys.push({ concept: ANSWERS_CONCEPT, page: ANSWERS_PAGE, file: 'src/lib/answers.ts' });
-  // 3 languages × the live pages, plus the draft pages, guides and glossary, the answers thread and 5 mockups.
-  expect(keys.length).toBeGreaterThan(120);
-  expect(keys.filter((k) => k.concept !== 'C-site').length).toBe(5);
-  expect(keys.filter((k) => !pageAllowed(k.concept, k.page)).map((k) => `${k.concept}:${k.page} (${k.file})`)).toEqual([]);
-  expect(maxTextFor(ANSWERS_CONCEPT, ANSWERS_PAGE)).toBeGreaterThan(2_000);
 });
 
 test('patient photos are not published', async ({ request }) => {
@@ -163,201 +136,35 @@ test('patient photos are not published', async ({ request }) => {
   expect(res.status()).toBe(404);
 });
 
-test('site pages stay gated and, once unlocked, have the feedback sidebar with pins', async ({ page }) => {
-  // Never touch the real comments Worker from tests.
-  const posted: any[] = [];
-  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', async (route) => {
-    const req = route.request();
-    if (req.method() === 'POST') posted.push(req.postDataJSON());
-    await route.fulfill({ json: req.method() === 'POST' ? {} : { comments: [] } });
-  });
-
+test('Nodding loads for this site on every page and is hidden until the password is entered', async ({ page }) => {
   await page.goto('/en/about/');
+  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await expect(noddingTab(page)).toHaveCount(1);
+  await expect(noddingTab(page)).toBeHidden();
+  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  for (const path of ['/en/about/', '/zh-hant/', '/en/questions/', '/en/faq/', '/zh-hans/guides/ortho-k-age/']) {
+    await page.goto(path);
+    await expect(noddingTab(page)).toBeVisible();
+  }
+  expect(new Set(nodding.sites)).toEqual(new Set(['ortho-1234']));
+  // The old purple sidebar is gone.
+  await expect(page.locator('#review-sidebar, #review-sidebar-toggle, #review-pin-layer')).toHaveCount(0);
+});
+
+test('the old mockups keep the password screen and have no comment boxes', async ({ page }) => {
+  await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
   await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
   await page.reload();
   await expect(page.locator('#review-gate-overlay')).toHaveCount(0);
-
-  await page.click('#review-sidebar-toggle');
-  await expect(page.locator('#review-sidebar')).toBeVisible();
-  // Every button in the panel is a 44px tap target (2026-12-02).
-  for (const sel of ['#review-sidebar-close', '#review-comment-submit', '#review-pin-button']) {
-    const box = (await page.locator(sel).boundingBox())!;
-    expect(box.height, sel).toBeGreaterThanOrEqual(44);
-    expect(box.width, sel).toBeGreaterThanOrEqual(44);
-  }
-  await page.fill('#review-comment-input', 'General note');
-  await page.click('#review-comment-submit');
-  await expect.poll(() => posted.length).toBe(1);
-  expect(posted[0]).toMatchObject({ concept: 'C-site', text: 'General note' });
-
-  // Placing a pin on a link must not follow the link.
-  await page.click('#review-pin-button');
-  await page.locator('header a').first().click();
-  await expect(page).toHaveURL(/\/en\/about\/$/);
-  await expect(page.locator('.review-pin-composer')).toBeVisible();
-  for (const sel of ['.review-pin-composer-save', '.review-pin-composer-cancel']) {
-    expect((await page.locator(sel).boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
-  }
+  await expect(page.locator('#review-sidebar, #review-comment-input, [data-nodding]')).toHaveCount(0);
 });
 
-// The comment box (2026-12-02): capped at the Worker's 2,000 characters with a counter, and a refused post keeps the
-// reviewer's text and shows why (the Worker's message, or a generic one). Mocked Worker only.
-for (const width of [1280, 390]) {
-  test(`at ${width}px the comment box counts to 2,000 and a refused comment keeps its text and shows the error`, async ({ page }, testInfo) => {
-    await page.setViewportSize({ width, height: 900 });
-    const replies: { status: number; body?: unknown }[] = [];
-    const posted: any[] = [];
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', async (route) => {
-      const req = route.request();
-      if (req.method() !== 'POST') return route.fulfill({ json: { comments: [] } });
-      posted.push(req.postDataJSON());
-      const r = replies.shift() ?? { status: 201, body: { text: 'ok', createdAt: '2026-12-02T00:00:00.000Z' } };
-      return r.body === undefined ? route.fulfill({ status: r.status, body: 'Internal error' }) : route.fulfill({ status: r.status, json: r.body });
-    });
-    const dialogs: string[] = [];
-    page.on('dialog', (d) => { dialogs.push(d.message()); void d.dismiss(); });
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.goto('/en/about/');
-    await page.click('#review-sidebar-toggle');
-
-    const input = page.locator('#review-comment-input');
-    const count = page.locator('#review-comment-count');
-    const error = page.locator('#review-comment-error');
-    await expect(input).toHaveAttribute('maxlength', '2000');
-    await expect(count).toHaveText('0 / 2,000');
-    await expect(count).not.toHaveAttribute('data-near-limit');
-    await input.fill('x'.repeat(1840));
-    await expect(count).toHaveText('1,840 / 2,000');
-    await expect(count).toHaveAttribute('data-near-limit', '');
-    await input.fill('x'.repeat(2100));
-    await expect(input).toHaveValue('x'.repeat(2000));
-
-    // A 400 with the Worker's message: the message shows, the text stays.
-    const message = 'Comments can be at most 2,000 characters; this one has 2,001. Please shorten it or split it into two comments.';
-    replies.push({ status: 400, body: { error: message } });
-    await input.fill('Please make the photo bigger');
-    await page.click('#review-comment-submit');
-    await expect(error).toBeVisible();
-    await expect(error).toHaveText(message);
-    await expect(input).toHaveValue('Please make the photo bigger');
-    await page.locator('#review-sidebar').screenshot({ path: testInfo.outputPath(`comment-error-${width}.png`) });
-    await page.screenshot({ path: testInfo.outputPath(`comment-error-page-${width}.png`) });
-
-    // A reply with no message (and a 403): the generic message.
-    replies.push({ status: 500 });
-    await page.click('#review-comment-submit');
-    await expect(error).toHaveText('Couldn’t send your comment. Please try again.');
-    replies.push({ status: 403, body: { error: 'origin not allowed' } });
-    await page.click('#review-comment-submit');
-    await expect(error).toHaveText('origin not allowed');
-    await expect(input).toHaveValue('Please make the photo bigger');
-
-    // OK: as before, the box clears and the error goes.
-    await page.click('#review-comment-submit');
-    await expect(input).toHaveValue('');
-    await expect(error).toBeHidden();
-    await expect(count).toHaveText('0 / 2,000');
-    expect(posted).toHaveLength(4);
-
-    // The pin composer: same limit, counter and error path; it stays open with the text on a refusal.
-    await page.click('#review-pin-button');
-    await page.mouse.click(20, 400); // left of the sidebar at both widths
-    const composer = page.locator('.review-pin-composer');
-    await expect(composer.locator('textarea')).toHaveAttribute('maxlength', '2000');
-    await expect(composer.locator('.review-comment-count')).toHaveText('0 / 2,000');
-    replies.push({ status: 400, body: { error: 'xPercent and yPercent must both be numbers from 0 to 100' } });
-    await composer.locator('textarea').fill('Spot note');
-    await composer.locator('.review-pin-composer-save').click();
-    await expect(composer.locator('.review-comment-error')).toHaveText('xPercent and yPercent must both be numbers from 0 to 100');
-    await expect(composer.locator('textarea')).toHaveValue('Spot note');
-    await composer.locator('.review-pin-composer-save').click();
-    await expect(composer).toHaveCount(0);
-    expect(posted).toHaveLength(6);
-    expect(dialogs).toEqual([]);
-  });
-}
-
-test('the answers form can send long answers: no maxlength on its boxes', async ({ page }) => {
-  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [] } }));
-  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-  await page.goto('/en/questions/');
-  const boxes = page.locator('main textarea');
-  expect(await boxes.count()).toBeGreaterThan(0);
-  expect(await page.locator('main textarea[maxlength]').count()).toBe(0);
+test('the old feedback log is gone', async ({ request }) => {
+  expect((await request.get('/_review/comments.html')).status()).toBe(404);
 });
 
-// Feedback instructions, addressed comments and the feedback log (2026-12-01). Mocked Worker only.
-test('the sidebar explains how to leave feedback, links the log, and hides addressed comments and pins', async ({ page }) => {
-  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ json: { comments: [
-    { text: 'Still open, pinned', createdAt: '2026-11-20T18:00:00.000Z', xPercent: 30, yPercent: 10 },
-    { text: 'Fixed already', createdAt: '2026-11-10T18:00:00.000Z', xPercent: 50, yPercent: 20, resolvedAt: '2026-11-12T18:00:00.000Z' },
-  ] } }));
-  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-  await page.goto('/en/about/');
-  await page.click('#review-sidebar-toggle');
-  const help = page.locator('#review-instructions');
-  await expect(help).toHaveAttribute('open', '');
-  await expect(help).toContainText('Pin on page');
-  await expect(help).toContainText('Addressed');
-  await expect(page.locator('#review-log-link')).toHaveAttribute('href', '/_review/comments.html');
-  await expect(page.locator('#review-comment-list')).toContainText('Still open, pinned');
-  await expect(page.locator('#review-comment-list')).not.toContainText('Fixed already');
-  await expect(page.locator('.review-pin')).toHaveCount(1);
-  await expect(page.locator('#review-sidebar-toggle')).toHaveCount(1);
-  // Closing the instructions is remembered.
-  await help.locator('summary').click();
-  // The sidebar stays open across the reload (its own saved state).
-  await page.reload();
-  await expect(page.locator('#review-sidebar')).toBeVisible();
-  await expect(page.locator('#review-instructions')).not.toHaveAttribute('open', '');
-});
-
-test('the feedback log is gated and lists every comment, open first, addressed with dates, without the answers thread', async ({ page }) => {
-  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => {
-    const path = new URL(route.request().url()).pathname;
-    // The log also reads the approvals (its Approvals section, 2026-12-02); none yet here.
-    if (path === '/approvals') return route.fulfill({ json: { approvals: {}, answered: {}, events: [] } });
-    expect(path).toBe('/comments/all');
-    return route.fulfill({ json: { comments: [
-      { page: 'en/questions/answers', text: 'Q1 · Age\nUsually 7.', createdAt: '2026-11-25T18:00:00.000Z' },
-      { page: 'zh-hant', text: '<img src=x onerror=alert(1)>字太小', createdAt: '2026-11-21T18:00:00.000Z' },
-      { page: 'en/about', text: 'Typo in bio', createdAt: '2026-11-02T18:00:00.000Z', resolvedAt: '2026-11-10T18:00:00.000Z', resolvedNote: 'Fixed the spelling.' },
-      { page: 'en', text: 'Bigger photo', createdAt: '2026-11-01T18:00:00.000Z', xPercent: 10, yPercent: 20 },
-    ] } });
-  });
-  await page.goto('/_review/comments.html');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
-  await page.reload();
-  const rows = page.locator('#log-body tr');
-  await expect(rows).toHaveCount(3);
-  await expect(page.locator('#log-counts')).toHaveText('3 comments: 2 open, 1 addressed');
-  await expect(rows.nth(0)).toHaveAttribute('data-status', 'open');
-  await expect(rows.nth(0)).toContainText('<img src=x onerror=alert(1)>字太小');
-  await expect(rows.nth(0).locator('img')).toHaveCount(0);
-  await expect(rows.nth(1).locator('a')).toHaveAttribute('href', '/en/');
-  await expect(rows.nth(1)).toContainText('Pinned on the page');
-  await expect(rows.nth(2)).toHaveAttribute('data-status', 'addressed');
-  await expect(rows.nth(2)).toContainText('Addressed Nov 10, 2026');
-  await expect(rows.nth(2)).toContainText('Fixed the spelling.');
-  await expect(rows.nth(2)).toContainText('Nov 2, 2026');
-  await expect(page.locator('body')).not.toContainText('Usually 7.');
-  await expect(page.locator('#approvals-state')).toHaveText('Nothing approved yet.');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-  expect(results.violations).toEqual([]);
-});
-
-test('the feedback log says so when the Worker cannot be reached', async ({ page }) => {
-  await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.abort('failed'));
-  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-  await page.goto('/_review/comments.html');
-  await expect(page.locator('#log-state')).toContainText('could not be loaded');
-  await expect(page.locator('#log-table')).toBeHidden();
-});
-
-// The SEO plan page for Dr. Woo (2026-12-01): generated from the drafts file, behind the gate, linked from the Review tab.
+// The SEO plan page for Dr. Woo (2026-12-01): generated from the drafts file, behind the gate, linked from the To do tab.
 test('the SEO plan page is gated, lists every guide in date order, passes axe, fits 390px and never names Elaine', async ({ page }) => {
   await page.goto('/_review/seo-plan.html');
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
@@ -377,7 +184,7 @@ test('the SEO plan page is gated, lists every guide in date order, passes axe, f
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('the Review tab links the SEO plan first, and the questions page no longer names Elaine', async ({ page }) => {
+test('the To do tab links the SEO plan first, and the questions page no longer names Elaine', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   await page.goto('/en/');
   await page.click('#review-tab');
@@ -418,9 +225,6 @@ const BANNED = /\d+\s*%|success rate|most \w+|\bbest\b|\bfinest\b|\d[\d,]* patie
 test.describe('draft pages', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    // Never touch the real comments Worker (the sidebar and the questions page's answer form both read it).
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
-      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   for (const p of DRAFTS.pages) {
@@ -473,10 +277,10 @@ test.describe('draft pages', () => {
     expect(total).toBeGreaterThan(0);
   });
 
-  test('/en/faq/ has gaps inside FAQ answers, the feedback sidebar, its own canonical and no hreflang', async ({ page }) => {
+  test('/en/faq/ has gaps inside FAQ answers, the Feedback tab, its own canonical and no hreflang', async ({ page }) => {
     await page.goto('/en/faq/');
     expect(await page.locator('.ui-answer [data-draft-gap]').count()).toBeGreaterThan(0);
-    await expect(page.locator('#review-sidebar-toggle')).toBeVisible();
+    await expect(noddingTab(page)).toBeVisible();
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://1234.pasadenaworks.com/en/faq/');
     // The FAQ ("Parent questions", in the Learn menu) is current; no live page is.
@@ -517,7 +321,7 @@ test.describe('draft pages', () => {
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toContainText(en.locations.alhambra.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toContainText(en.locations.walnut.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] a[href^="https://www.google.com/maps/dir/"]')).toHaveCount(2);
-    // Dr. Woo's draft page and the questions page are not in the menus or footer (the Review tab lists them).
+    // Dr. Woo's draft page and the questions page are not in the menus or footer (the To do tab lists them).
     await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"], .c-sn-nav a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
   });
 
@@ -553,7 +357,7 @@ test.describe('draft pages', () => {
     }
   });
 
-  test('the review copy\'s Chinese pages show no draft links outside the Review tab', async ({ page }) => {
+  test('the review copy\'s Chinese pages show no draft links outside the To do tab', async ({ page }) => {
     await page.goto('/zh-hant/');
     const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH, GUIDES_PATH];
     for (const h of hrefs) await expect(page.locator(`a[href="${h}"]:not([data-review-tab] a)`)).toHaveCount(0);
@@ -568,8 +372,6 @@ test.describe('eye care guides', () => {
   const TRACKS = [['ortho-k', 'Ortho-K'], ['children', 'Children’s vision'], ['family', 'Family eye health']];
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
-      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   test('/en/guides/ lists every guide under its track, only tracks with guides, one h1, passes axe and fits 390px', async ({ page }) => {
@@ -716,31 +518,10 @@ test.describe('eye care guides', () => {
 // The answer form on /en/questions/ (src/features/drafts/answers-client.ts). The Worker is always
 // mocked; the thread mirrors ANSWERS_PAGE in src/lib/answers.ts.
 test.describe('answer form on /en/questions/', () => {
-  const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
-  const ANSWERS_PAGE = 'en/questions/answers';
-  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
   const practice = DRAFTS.questions.filter((q) => q.for === 'practice');
   const attorney = DRAFTS.questions.filter((q) => q.for === 'attorney');
-  type Worker = { answers: { text: string; createdAt: string }[]; fail: boolean; posted: any[] };
-  let worker: Worker;
-
   test.beforeEach(async ({ page }) => {
-    worker = { answers: [], fail: false, posted: [] };
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route(`${WORKER}/**`, async (route) => {
-      const req = route.request();
-      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
-      const body = req.method() === 'POST' ? req.postDataJSON() : null;
-      const isAnswers = (body?.page ?? new URL(req.url()).searchParams.get('page')) === ANSWERS_PAGE;
-      // The feedback sidebar's own thread (en/questions): always empty.
-      if (!isAnswers) return route.fulfill({ headers: CORS, json: body ? {} : { comments: [] } });
-      if (worker.fail) return route.abort('failed');
-      if (body) {
-        worker.posted.push(body);
-        return route.fulfill({ status: 201, headers: CORS, json: { text: body.text, createdAt: '2026-11-30T18:00:00.000Z' } });
-      }
-      return route.fulfill({ headers: CORS, json: { comments: worker.answers } });
-    });
   });
 
   const box = (page: Page, id: string) => page.locator(`#${id} textarea[data-answer="${id}"]`);
@@ -761,11 +542,12 @@ test.describe('answer form on /en/questions/', () => {
       await expect(page.locator(`#${q.id}`)).toContainText('We’ll send this one to the attorney.');
     }
     await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
+    await expect(page.locator('main')).toContainText('Please don’t include patient names or details');
     await expect(page.locator('[data-answer-send]')).toHaveCount(3); // top, bottom and the sticky send bar
     await expect(page.locator('h1')).toHaveCount(1);
   });
 
-  test('multiple choice: picks and the note go out as one answer, survive a reload, and come back from the Worker', async ({ page }) => {
+  test('multiple choice: picks and the note go out as one answer, survive a reload, and come back from Nodding', async ({ page }) => {
     const q = DRAFTS.questions.find((x) => x.id === 'Q3')!;
     const [g0, g1] = q.choices!;
     const rec = g0.options.find((o) => o.recommended)!;
@@ -790,13 +572,12 @@ test.describe('answer form on /en/questions/', () => {
     await expect(item.locator('[data-choice-clear="Q3:1"]')).toBeHidden();
 
     await panel(page, 'top').locator('[data-answer-send]').click();
-    await expect.poll(() => worker.posted.length).toBe(1);
-    expect(worker.posted[0].text).toBe(`Q3 · ${q.topic}\n${g0.ask} → ${rec.label}\nIncludes the first exam and lenses.`);
+    await expect.poll(() => nodding.saved.length).toBe(1);
+    expect(nodding.saved[0]).toEqual({ slug: 'q3', text: `${g0.ask} → ${rec.label}\nIncludes the first exam and lenses.` });
     await expect(status(page, 'Q3')).toHaveText('Answered November 30, 2026.');
 
     // On another device (empty localStorage), the sent answer fills the choices back in.
-    await page.evaluate(() => { localStorage.removeItem('1234-review-answer-drafts'); localStorage.removeItem('1234-review-answers-sent'); });
-    worker.answers = [{ text: worker.posted[0].text, createdAt: '2026-11-30T18:00:00.000Z' }];
+    await page.evaluate(() => localStorage.removeItem('1234-review-answer-drafts'));
     await page.reload();
     await expect(item.getByRole('radio', { name: `${rec.label} Recommended` })).toBeChecked();
     await expect(box(page, 'Q3')).toHaveValue('Includes the first exam and lenses.');
@@ -822,7 +603,7 @@ test.describe('answer form on /en/questions/', () => {
     await expect(q3.locator('[data-answer-chip="Q3"]')).toBeHidden();
     await q3.getByRole('radio').first().check();
     await bar.locator('[data-answer-send]').click();
-    await expect.poll(() => worker.posted.length).toBe(1);
+    await expect.poll(() => nodding.saved.length).toBe(1);
     await expect(bar.locator('[data-answer-msg]')).toHaveText('Sent 1 answer (Q3). Thank you!');
     await expect(bar.locator('[data-answer-bar-count]')).toHaveText('1 of 12 “Start here” answered');
     await expect(q3.locator('[data-answer-chip="Q3"]')).toBeVisible();
@@ -848,14 +629,13 @@ test.describe('answer form on /en/questions/', () => {
     await expect(set.getByRole('checkbox', { name: g.options[0].label })).toBeChecked();
     await expect(set.getByRole('checkbox', { name: g.options[2].label })).toBeChecked();
     await page.locator('[data-answer-bar] [data-answer-send]').click();
-    await expect.poll(() => worker.posted.length).toBe(1);
+    await expect.poll(() => nodding.saved.length).toBe(1);
     // Option order, not tick order.
-    expect(worker.posted[0].text).toBe(`Q11 · ${q.topic}\n${g.ask} → ${g.options[0].label}\n${g.ask} → ${g.options[2].label}`);
+    expect(nodding.saved[0].text).toBe(`${g.ask} → ${g.options[0].label}\n${g.ask} → ${g.options[2].label}`);
     await expect(unsent).toBeHidden();
 
     // On another device the sent answer ticks the same boxes.
-    await page.evaluate(() => { localStorage.removeItem('1234-review-answer-drafts'); localStorage.removeItem('1234-review-answers-sent'); });
-    worker.answers = [{ text: worker.posted[0].text, createdAt: '2026-11-30T18:00:00.000Z' }];
+    await page.evaluate(() => localStorage.removeItem('1234-review-answer-drafts'));
     await page.reload();
     await expect(set.getByRole('checkbox', { name: g.options[0].label })).toBeChecked();
     await expect(set.getByRole('checkbox', { name: g.options[2].label })).toBeChecked();
@@ -884,19 +664,19 @@ test.describe('answer form on /en/questions/', () => {
     await expect(status(page, 'Q1')).toHaveText('Saved on this device. Not sent yet.');
     await page.reload();
     await expect(box(page, 'Q1')).toHaveValue('Usually around age 7.');
-    expect(worker.posted).toEqual([]);
+    expect(nodding.saved).toEqual([]);
   });
 
-  test('Send posts one comment per new answer, marks them answered, and re-sends only edits as "(updated)"', async ({ page }) => {
+  test('Send saves each new answer, marks them answered, and re-sends only edits', async ({ page }) => {
     const [a, b] = practice;
     await page.goto(QUESTIONS_PATH);
     await box(page, a.id).fill('  First answer.  ');
     await box(page, b.id).fill('Second answer,\non two lines.');
     await panel(page, 'top').locator('[data-answer-send]').click();
-    await expect.poll(() => worker.posted.length).toBe(2);
-    expect(worker.posted).toEqual([
-      { concept: 'C-site', page: ANSWERS_PAGE, text: `${a.id} · ${a.topic}\nFirst answer.` },
-      { concept: 'C-site', page: ANSWERS_PAGE, text: `${b.id} · ${b.topic}\nSecond answer,\non two lines.` },
+    await expect.poll(() => nodding.saved.length).toBe(2);
+    expect(nodding.saved).toEqual([
+      { slug: a.id.toLowerCase(), text: 'First answer.' },
+      { slug: b.id.toLowerCase(), text: 'Second answer,\non two lines.' },
     ]);
     await expect(panel(page, 'top').locator('[data-answer-msg]')).toHaveText(`Sent 2 answers (${a.id}, ${b.id}). Thank you!`);
     await expect(status(page, a.id)).toHaveText('Answered November 30, 2026.');
@@ -905,23 +685,22 @@ test.describe('answer form on /en/questions/', () => {
     // Nothing changed: nothing is sent.
     await panel(page, 'bottom').locator('[data-answer-send]').click();
     await expect(panel(page, 'bottom').locator('[data-answer-msg]')).toContainText('Nothing new to send');
-    expect(worker.posted).toHaveLength(2);
+    expect(nodding.saved).toHaveLength(2);
 
-    // Edit one: only it goes again, marked (updated).
+    // Edit one: only it goes again.
     await box(page, b.id).fill('A better second answer.');
     await expect(status(page, b.id)).toContainText('changed it since');
     await panel(page, 'bottom').locator('[data-answer-send]').click();
-    await expect.poll(() => worker.posted.length).toBe(3);
-    expect(worker.posted[2]).toEqual({ concept: 'C-site', page: ANSWERS_PAGE, text: `${b.id} · ${b.topic} (updated)\nA better second answer.` });
+    await expect.poll(() => nodding.saved.length).toBe(3);
+    expect(nodding.saved[2]).toEqual({ slug: b.id.toLowerCase(), text: 'A better second answer.' });
   });
 
   test('answers already sent (from any device) are marked answered when the page loads', async ({ page }) => {
     const [a, b] = practice;
-    worker.answers = [
-      { text: `${b.id} · ${b.topic} (updated)\nNewest.`, createdAt: '2026-11-30T19:00:00.000Z' },
-      { text: `${b.id} · ${b.topic}\nOlder.`, createdAt: '2026-11-29T19:00:00.000Z' },
-      { text: `${a.id} · ${a.topic}\nFrom the office computer.`, createdAt: '2026-11-28T19:00:00.000Z' },
-    ];
+    nodding.answers = {
+      [b.id]: [{ text: 'Newest.', at: '2026-11-30T19:00:00.000Z' }, { text: 'Older.', at: '2026-11-29T19:00:00.000Z' }],
+      [a.id]: [{ text: 'From the office computer.', at: '2026-11-28T19:00:00.000Z' }],
+    };
     await page.goto(QUESTIONS_PATH);
     await expect(page.locator('[data-answer-count]')).toHaveText(`2 of ${practice.length} answered`);
     await expect(status(page, a.id)).toHaveText('Answered November 28, 2026.');
@@ -931,26 +710,91 @@ test.describe('answer form on /en/questions/', () => {
     await expect(status(page, practice[2].id)).toHaveText('Not answered yet.');
   });
 
-  test('when the Worker can\'t be reached, the page says so and keeps every word', async ({ page }) => {
-    worker.fail = true;
+  test('a sent answer\'s draft is dropped, so an old one here never replaces a newer answer from someone else', async ({ page }) => {
+    const [a, b] = practice;
     await page.goto(QUESTIONS_PATH);
-    const topError = panel(page, 'top').locator('[data-answer-error]');
-    await expect(topError).toBeVisible();
-    await expect(topError).toContainText('drafts are safe');
+    await box(page, a.id).fill('Mine.');
+    await panel(page, 'top').locator('[data-answer-send]').click();
+    await expect(status(page, a.id)).toHaveText('Answered November 30, 2026.');
+    nodding.answers[a.id].push({ text: 'Elaine’s newer one.', at: '2026-12-05T18:00:00.000Z' });
+    await box(page, b.id).fill('Unsent.');
+    await page.reload();
+    await expect(box(page, a.id)).toHaveValue('Elaine’s newer one.');
+    await expect(status(page, a.id)).toHaveText('Answered December 5, 2026.');
+    await expect(box(page, b.id)).toHaveValue('Unsent.'); // a draft not sent yet always stays
+  });
+
+  test('signed out: Send asks for the email sign-in and keeps what was typed; after signing in, Send works', async ({ page }) => {
+    nodding.signedIn = false;
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator('[data-signin-note]')).toBeVisible();
+    await expect(page.locator('[data-answer-count]')).toHaveText(`${practice.length} questions for Dr. Woo.`);
+    const bar = panel(page, 'bar');
+    await expect(bar.locator('[data-answer-bar-count]')).toHaveText('Sign in to send your answers');
     await box(page, 'Q2').fill('Please keep this.');
-    await panel(page, 'bottom').locator('[data-answer-send]').click();
-    const bottomError = panel(page, 'bottom').locator('[data-answer-error]');
-    await expect(bottomError).toContainText('We couldn’t send 1 answer');
-    await expect(topError).toBeHidden();
+    await expect(bar.locator('[data-answer-signin]')).toBeHidden();
+    await bar.locator('[data-answer-send]').click();
+    await expect(bar.locator('[data-answer-error]')).toContainText('sign in with your email first');
+    expect(nodding.saved).toEqual([]);
+    await bar.locator('[data-answer-signin]').click();
+    await expect.poll(() => nodding.signIns).toBe(1);
+    // The emailed link opens in another tab; coming back to this one picks the sign-in up.
+    await signInElsewhere(page, nodding);
+    await expect(page.locator('[data-signin-note]')).toBeHidden();
+    await expect(bar.locator('[data-answer-error]')).toBeHidden();
+    await expect(bar.locator('[data-answer-signin]')).toBeHidden();
+    await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
+    await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
+    await bar.locator('[data-answer-send]').click();
+    await expect(bar.locator('[data-answer-msg]')).toHaveText('Sent 1 answer (Q2). Thank you!');
+    expect(nodding.saved).toEqual([{ slug: 'q2', text: 'Please keep this.' }]);
+  });
+
+  test('if the sign-in runs out while sending, the page asks again and keeps every word', async ({ page }) => {
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
+    await box(page, 'Q2').fill('Please keep this.');
+    nodding.fail = { status: 401, message: 'sign in required' };
+    await panel(page, 'top').locator('[data-answer-send]').click();
+    await expect(panel(page, 'top').locator('[data-answer-error]')).toContainText('sign in with your email first');
+    await expect(panel(page, 'top').locator('[data-answer-signin]')).toBeVisible();
     await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
     await expect(status(page, 'Q2')).toHaveText('Saved on this device. Not sent yet.');
-    await page.reload();
-    await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
   });
+
+  test('an answer Nodding refuses is named, with the reason, and stays in its box', async ({ page }) => {
+    await page.goto(QUESTIONS_PATH);
+    await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
+    await box(page, 'Q2').fill('Too long.');
+    nodding.fail = { status: 400, message: 'answer longer than 5000 characters' };
+    await panel(page, 'top').locator('[data-answer-send]').click();
+    await expect(panel(page, 'top').locator('[data-answer-error]')).toContainText('We couldn’t send Q2: answer longer than 5000 characters.');
+    await expect(box(page, 'Q2')).toHaveValue('Too long.');
+  });
+
+  for (const how of ['its calls fail', 'it never loads'] as const) {
+    test(`when Nodding can't be reached (${how}), the page says so and keeps every word`, async ({ page }) => {
+      if (how === 'it never loads') nodding.missing = true;
+      else nodding.fail = { status: 0, message: 'offline' };
+      await page.goto(QUESTIONS_PATH);
+      const topError = panel(page, 'top').locator('[data-answer-error]');
+      await expect(topError).toBeVisible({ timeout: 10_000 });
+      await expect(topError).toContainText('drafts are safe');
+      await box(page, 'Q2').fill('Please keep this.');
+      await panel(page, 'bottom').locator('[data-answer-send]').click();
+      const bottomError = panel(page, 'bottom').locator('[data-answer-error]');
+      await expect(bottomError).toContainText('We couldn’t send 1 answer');
+      await expect(topError).toBeHidden();
+      await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
+      await expect(status(page, 'Q2')).toHaveText('Saved on this device. Not sent yet.');
+      await page.reload();
+      await expect(box(page, 'Q2')).toHaveValue('Please keep this.');
+    });
+  }
 
   test('passes axe with answers and errors showing, and fits 390px', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    worker.answers = [{ text: `${practice[0].id} · ${practice[0].topic}\nDone.`, createdAt: '2026-11-30T18:00:00.000Z' }];
+    nodding.answers = { [practice[0].id]: [{ text: 'Done.', at: '2026-11-30T18:00:00.000Z' }] };
     await page.goto(QUESTIONS_PATH);
     await expect(status(page, practice[0].id)).toContainText('Answered');
     await box(page, practice[1].id).fill('Draft');
@@ -960,9 +804,12 @@ test.describe('answer form on /en/questions/', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-    worker.fail = true;
+    nodding.signedIn = false;
     await page.reload();
+    await box(page, practice[1].id).fill('Draft 2');
+    await panel(page, 'top').locator('[data-answer-send]').click();
     await expect(panel(page, 'top').locator('[data-answer-error]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
@@ -996,8 +843,6 @@ test.describe('review-copy proposals', () => {
   const LOGO_PAGE = `/en/${PROPOSALS.logos.slug}/`;
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
-      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   test('/en/ shows the proposed hero and intro, and none of the live hero and intro', async ({ page }) => {
@@ -1104,7 +949,7 @@ test.describe('review-copy proposals', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
-  test('the logo options page is linked from the Review tab only, and it is not in the sitemap', async ({ page, request }) => {
+  test('the logo options page is linked from the To do tab only, and it is not in the sitemap', async ({ page, request }) => {
     await page.goto('/en/');
     await expect(page.locator(`[data-review-tab] a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
     await expect(page.locator(`a[href="${LOGO_PAGE}"]:not([data-review-tab] a)`)).toHaveCount(0);
@@ -1115,23 +960,12 @@ test.describe('review-copy proposals', () => {
 
 // The footer as the review copy shows it (src/components/SiteFooter.astro with review items: draft, guide and glossary links and the VIPOK link)
 // and the "Review" tab (src/components/ReviewTab.astro). The live build has neither extra (launch.spec.ts).
-test.describe('review footer and Review tab', () => {
-  const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
+test.describe('review footer and To do tab', () => {
   const PRACTICE_COUNT = DRAFTS.questions.filter((q) => q.for === 'practice').length;
-  let answersFail = false;
+  const sent = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, [{ text: 'A.', at: '2026-11-30T18:00:00.000Z' }]]));
   test.beforeEach(async ({ page }) => {
-    answersFail = false;
+    nodding.answers = sent('Q1', 'Q2');
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route(`${WORKER}/**`, (route) => {
-      const isAnswers = new URL(route.request().url()).searchParams.get('page') === 'en/questions/answers';
-      if (isAnswers && answersFail) return route.abort('failed');
-      const comments = isAnswers ? [
-        { text: 'Q1 · Age\nUsually 7.', createdAt: '2026-11-30T18:00:00.000Z' },
-        { text: 'Q2 · Visits\nThree.', createdAt: '2026-11-30T18:00:00.000Z' },
-        { text: 'A general note', createdAt: '2026-11-30T18:00:00.000Z' },
-      ] : [];
-      return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments } });
-    });
   });
 
   for (const [path, copy, lang] of [['/en/about/', en, 'en'], ['/zh-hant/about/', zhHant, 'zh-hant'], ['/zh-hans/about/', zhHans, 'zh-hans']] as const) {
@@ -1205,11 +1039,11 @@ test.describe('review footer and Review tab', () => {
     await expect(bar.locator('[data-cta="locations"]')).toHaveAttribute('href', '/en/contact/#locations');
   });
 
-  test('the Review tab opens and closes from the keyboard and lists what Dr. Woo has to review', async ({ page }) => {
+  test('the To do tab opens and closes from the keyboard and lists what Dr. Woo has to review', async ({ page }) => {
     await page.goto('/en/about/');
     const tab = page.locator('#review-tab');
     const panel = page.locator('#review-tab-panel');
-    await expect(tab).toHaveText('Review');
+    await expect(tab).toHaveText('To do');
     await expect(tab).toHaveAttribute('aria-expanded', 'false');
     await expect(panel).toBeHidden();
     await tab.focus();
@@ -1229,7 +1063,7 @@ test.describe('review footer and Review tab', () => {
     await expect(panel.locator('[data-rt-item="home"] a')).toHaveAttribute('href', '/en/');
     await expect(panel.locator('[data-rt-item="home"]')).toContainText('Proposed simpler wording');
     await expect(panel.locator('[data-rt-item="home"]')).toContainText(/\d+ passages on Home/);
-    await expect(panel.locator('[data-rt-item="log"] a')).toHaveAttribute('href', '/_review/comments.html');
+    await expect(panel.locator('[data-rt-item="log"]')).toHaveCount(0);
     // The nine new pages, behind a keyboard-operable disclosure.
     const summary = panel.locator('[data-rt-item="pages"] summary');
     await expect(summary).toHaveText(`New pages (${NON_GUIDES.length})`);
@@ -1292,33 +1126,17 @@ test.describe('review footer and Review tab', () => {
 
   // 2026-12-02: one "Next for you:" line at the top of the panel, from live data: answer questions first, then approve
   // pages, then nothing waiting. Each state from a fake Worker (never the real one).
-  test('the Review panel starts with "Next for you:" from live data: answer, then approve, then nothing waiting', async ({ page }) => {
+  test('the To do panel starts with "Next for you:" from live data: answer, then approve, then nothing waiting', async ({ page }) => {
     const practice = DRAFTS.questions.filter((q) => q.for === 'practice').map((q) => q.id);
-    const approvable = DRAFTS.pages.map((p) => `${(p as { guide?: boolean }).guide ? 'guide' : 'draft'}:${p.slug}`);
-    let answered: string[] = [];
-    let marks: string[] = [];
-    let approved: string[] = [];
-    let approvalsFail = false;
-    await page.route(`${WORKER}/**`, (route) => {
-      const url = new URL(route.request().url());
-      const H = { 'Access-Control-Allow-Origin': '*' };
-      if (url.pathname === '/approvals') {
-        if (approvalsFail) return route.abort('failed');
-        return route.fulfill({ headers: H, json: {
-          approvals: Object.fromEntries(approved.map((k) => [k, { approver: 'Dr. Woo', approvedAt: '2026-12-02T18:00:00.000Z' }])),
-          answered: Object.fromEntries(marks.map((q) => [q, { at: '2026-12-01T00:00:00.000Z' }])), events: [],
-        } });
-      }
-      const isAnswers = url.searchParams.get('page') === 'en/questions/answers';
-      return route.fulfill({ headers: H, json: { comments: isAnswers ? answered.map((q) => ({ text: `${q} · T\nA.`, createdAt: '2026-12-01T18:00:00.000Z' })) : [] } });
-    });
+    const approvable = DRAFTS.pages.map((p) => draftPath(p.slug));
+    const approve = (pages: string[]) => { nodding.items = Object.fromEntries(approvable.map((p) => [p, { state: pages.includes(p) ? 'approved' : 'needs_review' }])); };
+    approve([]);
     const next = page.locator('#review-tab-panel [data-review-tab-next]');
     const openPanel = async () => { await page.goto('/en/about/'); await page.click('#review-tab'); await expect(page.locator('#review-tab-panel')).toBeVisible(); };
 
     // The "Start here" questions come first (2026-12-03), linking to that list on the questions page.
     const start = (DRAFTS as { startHere?: string[] }).startHere ?? [];
     expect(start.length).toBe(12);
-    answered = ['Q1', 'Q2'];
     await openPanel();
     await expect(next).toHaveText('Next for you: answer the 12 “Start here” questions');
     await expect(next.getByRole('link', { name: 'answer the 12 “Start here” questions' })).toHaveAttribute('href', `${QUESTIONS_PATH}#start-here`);
@@ -1327,40 +1145,44 @@ test.describe('review footer and Review tab', () => {
     expect(order.slice(0, 2)).toEqual(['c-rt-head', 'c-rt-next']);
     await expect(page.locator('[data-review-tab-count]')).toHaveText(`2 of ${practice.length} answered`);
 
-    // Questions James marked answered (email or phone) count too, in the line and the count alike.
-    marks = ['Q3'];
-    await openPanel();
-    await expect(next).toHaveText('Next for you: answer the 11 “Start here” questions');
-    await expect(page.locator('[data-review-tab-count]')).toHaveText(`3 of ${practice.length} answered`);
-
     // With every "Start here" question answered, the line counts all the rest.
-    answered = start;
-    marks = [];
+    nodding.answers = sent(...start);
     await openPanel();
     await expect(next).toHaveText(`Next for you: answer ${practice.length - 12} questions`);
     await expect(next.getByRole('link', { name: `answer ${practice.length - 12} questions` })).toHaveAttribute('href', QUESTIONS_PATH);
 
-    answered = practice.slice(0, -1);
-    marks = practice.slice(-1);
-    approved = approvable.slice(0, 3);
+    nodding.answers = sent(...practice);
+    approve(approvable.slice(0, 3));
     await openPanel();
     await expect(next).toHaveText(`Next for you: approve ${approvable.length - 3} pages`);
     await expect(next.locator('a')).toHaveCount(0);
 
-    approved = approvable;
+    approve(approvable);
     await openPanel();
     await expect(next).toHaveText('Nothing waiting — thank you.');
 
-    // Approvals unreadable and nothing left to answer: no line rather than a wrong one.
-    answered = practice;
-    approvalsFail = true;
-    await openPanel();
-    await page.waitForTimeout(300);
-    await expect(next).toBeHidden();
+    // Saving something in Nodding while the panel is open brings it up to date.
+    approve(approvable.slice(1));
+    await page.evaluate(() => document.dispatchEvent(new CustomEvent('nodding:changed')));
+    await expect(next).toHaveText('Next for you: approve 1 page');
   });
 
-  test('the Review tab hides the answered count when the Worker can\'t be reached', async ({ page }) => {
-    answersFail = true;
+  test('signed out, the To do panel asks for the email sign-in and shows no counts; signed in, it shows them', async ({ page }) => {
+    nodding.signedIn = false;
+    await page.goto('/en/about/');
+    await page.click('#review-tab');
+    const ask = page.locator('[data-review-tab-signin]');
+    await expect(ask).toContainText('sign in with your email');
+    for (const sel of ['[data-review-tab-count]', '[data-review-tab-approved]', '[data-review-tab-next]']) await expect(page.locator(sel)).toBeHidden();
+    await ask.getByRole('button', { name: 'Sign in' }).click();
+    await expect.poll(() => nodding.signIns).toBe(1);
+    await signInElsewhere(page, nodding);
+    await expect(ask).toBeHidden();
+    await expect(page.locator('[data-review-tab-count]')).toHaveText(`2 of ${PRACTICE_COUNT} answered`);
+  });
+
+  test('the To do tab hides the answered count when Nodding can\'t be reached', async ({ page }) => {
+    nodding.fail = { status: 0, message: 'offline' };
     await page.goto('/zh-hant/');
     await page.click('#review-tab');
     await expect(page.locator('#review-tab-panel')).toBeVisible();
@@ -1373,7 +1195,7 @@ test.describe('review footer and Review tab', () => {
   // 2026-12-02: the panel scrolls, and nothing said so. A fade with "More below ↓" sits on its bottom edge while the list
   // runs past it and goes at the end. It is decorative (aria-hidden): everything it hints at is in the list itself.
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px the Review panel shows "More below" while its list runs past the bottom, and not at the end`, async ({ page }) => {
+    test(`at ${w}px the To do panel shows "More below" while its list runs past the bottom, and not at the end`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/en/about/');
       await page.click('#review-tab');
@@ -1396,7 +1218,7 @@ test.describe('review footer and Review tab', () => {
       await expect.poll(shown).toBe(false);
       await expect(panel).not.toHaveAttribute('data-rt-more', /.*/);
       // The last link is fully visible at the end, not under the fade.
-      const last = (await panel.locator('[data-rt-item="log"] a').boundingBox())!;
+      const last = (await panel.locator('.c-rt-list a').last().boundingBox())!;
       expect(last.y + last.height).toBeLessThanOrEqual(pb.y + pb.height);
       await panel.evaluate((p) => { p.scrollTop = 0; });
       await expect.poll(shown).toBe(true);
@@ -1410,40 +1232,29 @@ test.describe('review footer and Review tab', () => {
   }
 
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px the Review tab sits clear of the Feedback tab and the sticky bar; footer and panel pass axe and fit`, async ({ page }) => {
+    test(`at ${w}px the To do tab sits clear of the Feedback tab and the sticky bar; footer and panel pass axe and fit`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/en/about/');
       const review = await page.locator('#review-tab').boundingBox();
-      const feedback = await page.locator('#review-sidebar-toggle').boundingBox();
+      const feedback = await noddingTab(page).boundingBox();
       expect(review && feedback).toBeTruthy();
       const overlap = (a: NonNullable<typeof review>, b: NonNullable<typeof review>) =>
         a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
       expect(overlap(review!, feedback!)).toBe(false);
-      expect(review!.y + review!.height).toBeLessThan(feedback!.y);
-      // Both tabs at the karmart size: 19px bold; on phones (≤640px) a slim 12px tab that covers less text (UX review D9).
-      for (const sel of ['#review-tab', '#review-sidebar-toggle']) {
-        const st = await page.locator(sel).evaluate((e) => { const c = getComputedStyle(e); return { size: c.fontSize, weight: c.fontWeight }; });
-        expect(st, sel).toEqual({ size: w <= 640 ? '12px' : '19px', weight: '700' });
-      }
-      await page.locator('#review-sidebar-toggle').evaluate((e) => { e.textContent = 'Feedback (99)'; });
-      const longest = await page.locator('#review-sidebar-toggle').boundingBox();
-      expect(review!.y + review!.height).toBeLessThan(longest!.y);
-      expect(longest!.width).toBeGreaterThanOrEqual(w <= 640 ? 24 : 44);
-      expect(longest!.height).toBeGreaterThanOrEqual(44);
+      expect(review!.y).toBeGreaterThan(feedback!.y + feedback!.height);
+      // 19px bold; on phones (≤640px) a slim 12px tab that covers less text (UX review D9).
+      const st = await page.locator('#review-tab').evaluate((e) => { const c = getComputedStyle(e); return { size: c.fontSize, weight: c.fontWeight }; });
+      expect(st).toEqual({ size: w <= 640 ? '12px' : '19px', weight: '700' });
       expect(review!.height).toBeGreaterThanOrEqual(44);
       if (w <= 640) {
         // The text column stops short of the tabs (2026-12-02): no text in main runs under them.
-        const tabLeft = Math.min(review!.x, longest!.x);
+        const tabLeft = Math.min(review!.x, feedback!.x);
         const rights = await page.locator('main .ui-wrap').evaluateAll((wraps) => wraps.map((el) => {
           const r = el.getBoundingClientRect();
           return r.right - parseFloat(getComputedStyle(el).paddingRight);
         }));
         expect(rights.length).toBeGreaterThan(0);
         for (const r of rights) expect(r).toBeLessThanOrEqual(tabLeft);
-      }
-      if (w < 768) {
-        const bar = await page.locator('[data-sticky-bar]').boundingBox();
-        expect(overlap(longest!, bar!)).toBe(false);
       }
       expect(review!.x + review!.width).toBeLessThanOrEqual(w);
       if (w < 768) {
@@ -1456,7 +1267,7 @@ test.describe('review footer and Review tab', () => {
       if (w < 768) {
         // The bar slides in (0.25s) once the hero's call button is off screen; measure it at rest. It rests 12px above
         // the bottom of the screen at the page's end too: the review overlay's pin layer once froze the hidden bar's
-        // slide-away overflow into the page height, so the bar parked 68px up, over the Review panel.
+        // slide-away overflow into the page height, so the bar parked 68px up, over the To do panel.
         const barBottom = async () => { const b = await page.locator('[data-sticky-bar]').boundingBox(); return Math.round(b!.y + b!.height); };
         await expect.poll(barBottom).toBe(h - 12);
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
@@ -1493,46 +1304,20 @@ test.describe('review footer and Review tab', () => {
     });
   }
 
-  // 2026-12-02: the open Feedback sidebar used to cover the Review tab. Now the tab moves to the sidebar's edge,
-  // and opening either panel closes the other, so a reviewer can switch directly in both directions.
+  // Nodding draws its tab and panel above everything, so they step aside while the To do panel is open.
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px both tabs stay reachable: Feedback open → Review, and Review open → Feedback`, async ({ page }) => {
+    test(`at ${w}px opening To do hides Nodding, and closing it any way brings Nodding back`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/en/about/');
-      const sidebar = page.locator('#review-sidebar');
       const panel = page.locator('#review-tab-panel');
-      const tab = page.locator('#review-tab');
-      const feedback = page.locator('#review-sidebar-toggle');
-      const topAt = (sel: string) => page.locator(sel).evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-        return !!hit && (hit === el || el.contains(hit));
-      });
-
-      await feedback.click();
-      await expect(sidebar).toBeVisible();
-      await expect(tab).toBeVisible();
-      expect(await topAt('#review-tab')).toBe(true);
-      const t = (await tab.boundingBox())!;
-      const s = (await sidebar.boundingBox())!;
-      expect(t.x).toBeGreaterThanOrEqual(0);
-      expect(t.x + t.width).toBeLessThanOrEqual(s.x + 1);
-
-      await tab.click();
-      await expect(panel).toBeVisible();
-      await expect(sidebar).toBeHidden();
-      await expect(feedback).toBeVisible();
-      expect(await topAt('#review-sidebar-toggle')).toBe(true);
-
-      await feedback.click();
-      await expect(sidebar).toBeVisible();
-      await expect(panel).toBeHidden();
-      expect(await topAt('#review-tab')).toBe(true);
-
-      await tab.click();
-      await expect(panel).toBeVisible();
-      await expect(sidebar).toBeHidden();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+      for (const close of [() => page.keyboard.press('Escape'), () => page.click('[data-review-tab-close]'), () => page.click('#review-tab'), () => page.mouse.click(5, 300)]) {
+        await page.click('#review-tab');
+        await expect(panel).toBeVisible();
+        await expect(noddingTab(page)).toBeHidden();
+        await close();
+        await expect(panel).toBeHidden();
+        await expect(noddingTab(page)).toBeVisible();
+      }
     });
   }
 
@@ -1554,8 +1339,6 @@ test.describe('draft and guide pictures', () => {
   const pathOf = (slug: string, guide: boolean, lang = 'en') => guide ? `/${lang}/guides/${slug}/` : `/en/${slug}/`;
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
-      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   test('every guide shows Dr. Woo’s portrait beside its review line, in all three languages', async ({ page }) => {
@@ -1654,8 +1437,6 @@ test.describe('proposal marking', () => {
   const PASSAGES = Object.keys(PROPOSALS.copy).length + Object.values(OLD).reduce((n, m) => n + Object.keys(m).length, 0);
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) =>
-      route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   // Every [data-proposed] passage sits in exactly one area; every area has one frame with one tag.
@@ -1806,7 +1587,6 @@ test.describe('proposal marking', () => {
 test.describe('glossary and term pop-ups', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route('https://1234-review-comments.jimmyc316.workers.dev/**', (route) => route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: { comments: [] } }));
   });
 
   for (const [lang, title] of [['en', 'Eye care terms'], ['zh-hant', '護眼名詞解釋'], ['zh-hans', '护眼名词解释']] as const) {
@@ -1861,6 +1641,7 @@ test.describe('glossary and term pop-ups', () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     await ctx.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
     const page = await ctx.newPage();
+    await fakeNodding(page);
     await page.goto('/zh-hant/ortho-k/eye-exams/');
     const term = page.locator('main .c-term').first();
     await term.scrollIntoViewIfNeeded();
@@ -1876,60 +1657,31 @@ test.describe('glossary and term pop-ups', () => {
   });
 });
 
-// Approvals (2026-12-02): the status banner on every draft page and guide, "Approve for publishing" with its inline
-// confirmation, and the ✓ in the banner, the Review tab, the guides index and the feedback log. The Worker is a fake
-// with state (page.route); its rules mirror workers/comments/src/approvals.ts (tested there with vitest).
+// Approvals: the status banner on every draft page and guide, its button (which opens Nodding, where the approver presses
+// Approve), and the ✓ in the banner, the To do tab and the guides index.
 test.describe('approvals', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
-  const WORKER = 'https://1234-review-comments.jimmyc316.workers.dev';
-  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
-  type Doc = { approvals: Record<string, { approver: string; approvedAt: string; postedOn?: string; title?: string; href?: string }>; answered: Record<string, { at: string; note?: string }>; events: unknown[] };
   const page_ = (slug: string) => DRAFTS.pages.find((p) => p.slug === slug)! as typeof DRAFTS.pages[number] & { guide?: boolean; plannedDate?: string };
   const FAQ = page_('faq');
   const AGE = page_('ortho-k-age');
-  const answer = (id: string) => ({ text: `${id} · Topic\nAn answer.`, createdAt: '2026-12-01T18:00:00.000Z' });
-  let doc: Doc;
-  let answers: { text: string; createdAt: string }[];
-  let posts: { body: unknown; origin: string | null }[];
-  let fail: boolean;
-  let dialogs: string[];
+  const AGE_PATH = draftPath(AGE.slug);
+  const AT = '2026-12-02T18:00:00.000Z';
+  const answer = (...ids: string[]) => { for (const id of ids) nodding.answers[id] = [{ text: 'An answer.', at: AT }]; };
+  const banner = (page: Page) => page.locator('[data-approval-banner]');
+  const approveBtn = (page: Page) => banner(page).getByRole('button', { name: /Approve for publishing/ });
+  const axe = async (page: Page) => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 
   test.beforeEach(async ({ page }) => {
-    doc = { approvals: {}, answered: {}, events: [] };
-    answers = [];
-    posts = [];
-    fail = false;
-    dialogs = [];
-    page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
     await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-    await page.route(`${WORKER}/**`, async (route) => {
-      const req = route.request();
-      const url = new URL(req.url());
-      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
-      if (fail && (url.pathname === '/approvals' || url.searchParams.get('page') === 'en/questions/answers')) return route.abort('failed');
-      if (url.pathname === '/approvals' && req.method() === 'GET') return route.fulfill({ headers: CORS, json: doc });
-      if (url.pathname === '/approvals' && req.method() === 'POST') {
-        const body = req.postDataJSON() as { item: string; approver: string };
-        posts.push({ body, origin: await req.headerValue('origin') });
-        const p = DRAFTS.pages.find((x) => `${(x as { guide?: boolean }).guide ? 'guide' : 'draft'}:${x.slug}` === body.item)!;
-        const done = new Set([...answers.map((a) => a.text.split(' ')[0]), ...Object.keys(doc.answered)]);
-        const left = p.questions.filter((q) => !done.has(q));
-        if (left.length) return route.fulfill({ status: 409, headers: CORS, json: { error: `${left.length} questions still unanswered`, left } });
-        doc.approvals[body.item] = { approver: body.approver, approvedAt: '2026-12-02T18:00:00.000Z', title: p.title, href: draftPath(p.slug) };
-        return route.fulfill({ status: 201, headers: CORS, json: { item: body.item, approver: body.approver, approvedAt: '2026-12-02T18:00:00.000Z' } });
-      }
-      const comments = url.searchParams.get('page') === 'en/questions/answers' ? answers : [];
-      return route.fulfill({ headers: CORS, json: { comments } });
-    });
   });
 
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
     test(`at ${w}px a draft page with open questions shows "needs review" and a disabled button with the count; axe and fit`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
-      answers = [answer(FAQ.questions[0]), answer(FAQ.questions[1])];
-      doc.answered = { [FAQ.questions[2]]: { at: '2026-12-01T00:00:00.000Z', note: 'by phone' } };
+      answer(...FAQ.questions.slice(0, 3));
       await page.goto('/en/faq/');
       const banner = page.locator('[data-approval-banner]');
+      await expect(banner.locator('[data-approval-left]')).toBeVisible();
       await expect(banner).toHaveAttribute('data-approval-item', 'draft:faq');
       await expect(banner.locator('[data-approval-status]')).toHaveText('Not published — needs review');
       const btn = banner.getByRole('button', { name: /Approve for publishing/ });
@@ -1969,65 +1721,60 @@ test.describe('approvals', () => {
   }
 
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px approving a draft page: confirm step, Cancel, then Yes; ✓ in the banner and the Review tab, no dialogs`, async ({ page }) => {
+    test(`at ${w}px with every question answered the button opens Nodding at Review; once approved there, the ✓ shows`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
-      answers = FAQ.questions.map(answer);
+      answer(...FAQ.questions);
       await page.goto('/en/faq/');
-      const banner = page.locator('[data-approval-banner]');
-      const btn = banner.getByRole('button', { name: 'Approve for publishing' });
-      await expect(btn).toBeEnabled();
-      await expect(banner.locator('[data-approval-left]')).toBeHidden();
-      await expect(banner.locator('[data-approval-todo]')).toBeHidden();
-      await btn.click();
-      const confirm = banner.locator('[data-approval-confirm]');
-      await expect(confirm).toBeVisible();
-      await expect(confirm).toContainText(`Approve “${FAQ.title}” for publishing as Dr. Woo?`);
-      await expect(confirm).toContainText('It is not a signature.');
-      await expect(confirm.getByRole('button', { name: 'Yes, approve' })).toBeFocused();
-      await expect(btn).toBeHidden();
-      await confirm.getByRole('button', { name: 'Cancel' }).click();
-      await expect(confirm).toBeHidden();
-      await expect(btn).toBeFocused();
-      expect(posts).toEqual([]);
-      await btn.click();
-      await confirm.getByRole('button', { name: 'Yes, approve' }).click();
-      await expect(banner.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
-      await expect(banner.locator('[data-approval-detail]')).toHaveText('by Dr. Woo, December 2, 2026');
-      await expect(banner).toHaveAttribute('data-approval-state', 'approved');
-      await expect(banner.locator('[data-approval-actions]')).toBeHidden();
-      await expect(confirm).toBeHidden();
-      expect(posts).toEqual([{ body: { item: 'draft:faq', approver: 'Dr. Woo' }, origin: 'http://localhost:' + new URL(page.url()).port }]);
-      // The Review tab on the same page: the count and the ✓ beside the page.
+      await expect(approveBtn(page)).toBeEnabled();
+      await expect(banner(page).locator('[data-approval-todo]')).toBeHidden();
+      const how = banner(page).getByText('The button opens the Feedback panel, where you press Approve.');
+      await expect(how).toBeVisible();
+      await approveBtn(page).click();
+      await expect.poll(() => nodding.opened).toEqual(['review']);
+      await expect(banner(page)).toHaveAttribute('data-approval-state', 'needs-review'); // opening it approves nothing
+
+      nodding.items['/en/faq/'] = { state: 'approved', at: AT };
+      await page.evaluate(() => document.dispatchEvent(new CustomEvent('nodding:changed')));
+      await expect(banner(page).locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
+      await expect(banner(page).locator('[data-approval-detail]')).toHaveText('by Dr. Woo, December 2, 2026');
+      await expect(banner(page)).toHaveAttribute('data-approval-state', 'approved');
+      await expect(approveBtn(page)).toBeHidden();
+      await expect(how).toBeHidden(); // it goes with the button
       await page.click('#review-tab');
       const panel = page.locator('#review-tab-panel');
       await expect(panel.locator('[data-review-tab-approved]')).toHaveText('1 of 33 approved');
       await panel.locator('[data-rt-item="pages"] summary').click();
-      await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toBeVisible();
       await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toHaveText('✓ approved');
+      await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toBeVisible();
       await expect(panel.locator('[data-approval-key="draft:first-visit"] [data-approval-mark]')).toBeHidden();
-      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      await axe(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
-      expect(dialogs).toEqual([]);
     });
   }
 
-  test('a guide approved once shows ✓ in all three languages, on the guides index, in the Review tab and in the feedback log', async ({ page }) => {
-    answers = AGE.questions.map(answer);
-    await page.goto(`/en/guides/${AGE.slug}/`);
-    const banner = page.locator('[data-approval-banner]');
-    await expect(banner.locator('[data-guide-planned]')).toHaveText(plannedEn(AGE.plannedDate!));
-    await banner.getByRole('button', { name: 'Approve for publishing' }).click();
-    await expect(banner.locator('[data-approval-confirm]')).toContainText('This covers the English page and both Chinese versions.');
-    await banner.getByRole('button', { name: 'Yes, approve' }).click();
-    await expect(banner.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
-    expect(posts.map((p) => p.body)).toEqual([{ item: `guide:${AGE.slug}`, approver: 'Dr. Woo' }]);
+  test('a guide\'s Chinese pages link to the English one to approve; its one approval shows in all three languages and on the index', async ({ page }) => {
+    for (const lang of ['zh-hant', 'zh-hans']) {
+      await page.goto(`/${lang}/guides/${AGE.slug}/`);
+      await expect(banner(page).locator('[data-approval-left]')).toHaveText(`Answer ${AGE.questions.length} questions to approve`);
+      await expect(banner(page).locator('[data-approval-english]')).toBeHidden();
+    }
+    answer(...AGE.questions);
+    await page.goto(`/zh-hant/guides/${AGE.slug}/`);
+    await expect(approveBtn(page)).toHaveCount(0);
+    await axe(page);
+    await banner(page).getByRole('link', { name: 'Approve on the English page' }).click();
+    await expect(page).toHaveURL(new RegExp(`${AGE_PATH}$`));
+    await expect(approveBtn(page)).toBeEnabled();
+    await expect(banner(page).locator('[data-guide-planned]')).toHaveText(plannedEn(AGE.plannedDate!));
+    await expect(banner(page).locator('[data-approval-note]')).toContainText('One approval covers the English page and both Chinese versions.');
+
+    nodding.items[AGE_PATH] = { state: 'approved', at: AT };
     for (const lang of ['zh-hant', 'zh-hans']) {
       await page.goto(`/${lang}/guides/${AGE.slug}/`);
       await expect(page.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
       await expect(page.locator('[data-approval-detail]')).toHaveText('by Dr. Woo, December 2, 2026');
       await expect(page.locator('[data-guide-planned]')).toHaveText(plannedZh(AGE.plannedDate!, lang));
-      await expect(page.getByRole('button', { name: 'Approve for publishing' })).toBeHidden();
+      await expect(banner(page).locator('[data-approval-english]')).toBeHidden();
     }
     for (const [w, h] of [[1280, 900], [390, 844]] as const) {
       await page.setViewportSize({ width: w, height: h });
@@ -2041,22 +1788,36 @@ test.describe('approvals', () => {
       const gap = await page.locator(`[data-guide="${AGE.slug}"]`).evaluate((li) =>
         li.querySelector('[data-approval-banner]')!.getBoundingClientRect().top - li.querySelector('h3')!.getBoundingClientRect().bottom);
       expect(gap).toBeGreaterThanOrEqual(8);
-      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+      await axe(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     }
     await page.click('#review-tab');
     await expect(page.locator('[data-review-tab-approved]')).toHaveText('1 of 33 approved');
     await page.locator('[data-rt-item="guides"] summary').click();
     await expect(page.locator(`[data-rt-item="guides"] [data-approval-key="guide:${AGE.slug}"] [data-approval-mark]`)).toBeVisible();
-    await page.goto('/_review/comments.html');
-    const item = page.locator(`#approvals-list [data-approval="guide:${AGE.slug}"]`);
-    await expect(item).toContainText('✓ Approved');
-    await expect(item).toContainText(AGE.title);
-    await expect(item).toContainText('by Dr. Woo, Dec 2, 2026');
-    await expect(item.locator('a')).toHaveAttribute('href', `/en/guides/${AGE.slug}/`);
-    await expect(page.locator('#approvals-state')).toHaveText('1 approved');
-    expect(dialogs).toEqual([]);
+  });
+
+  test('changes asked for: the banner says who and when, and the page can still be approved', async ({ page }) => {
+    answer(...FAQ.questions);
+    nodding.items['/en/faq/'] = { state: 'changes', by: 'Elaine', at: AT };
+    await page.goto('/en/faq/');
+    await expect(page.locator('[data-approval-status]')).toHaveText('Changes asked for');
+    await expect(page.locator('[data-approval-detail]')).toHaveText('by Elaine, December 2, 2026');
+    await expect(approveBtn(page)).toBeEnabled();
+  });
+
+  test('signed out: the banner asks for the email sign-in instead of guessing the status; signed in, it shows it', async ({ page }) => {
+    nodding.signedIn = false;
+    nodding.items['/en/faq/'] = { state: 'approved', at: AT };
+    await page.goto('/en/faq/');
+    await expect(page.locator('[data-approval-status]')).toHaveText('Sign in to see its status');
+    await expect(approveBtn(page)).toBeHidden();
+    await axe(page);
+    await banner(page).getByRole('button', { name: 'Sign in with your email' }).click();
+    await expect.poll(() => nodding.signIns).toBe(1);
+    await signInElsewhere(page, nodding);
+    await expect(page.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
+    await expect(banner(page).getByRole('button', { name: 'Sign in with your email' })).toBeHidden();
   });
 
   test('with more than six open questions the banner lists six, then "+N more on the questions page"', async ({ page }) => {
@@ -2082,7 +1843,7 @@ test.describe('approvals', () => {
     await expect(more.locator('a')).toHaveAttribute('href', QUESTIONS_PATH);
     expect((await more.locator('a').boundingBox())!.height).toBeGreaterThanOrEqual(44);
     // Answer two of the six shown: the next two move up, and the "more" count drops.
-    answers = [answer(FAQ.questions[0]), answer(FAQ.questions[1])];
+    answer(FAQ.questions[0], FAQ.questions[1]);
     await page.reload();
     await expect(banner.locator('[data-approval-q]:visible')).toHaveCount(6);
     await expect(banner.locator('[data-approval-q]:visible').first()).toHaveAttribute('data-approval-q', FAQ.questions[2]);
@@ -2093,7 +1854,7 @@ test.describe('approvals', () => {
   });
 
   test('a posted page says so with the date; the button never shows', async ({ page }) => {
-    doc.approvals['draft:faq'] = { approver: 'Dr. Woo', approvedAt: '2026-12-02T18:00:00.000Z', postedOn: '2027-01-05' };
+    nodding.items['/en/faq/'] = { state: 'posted', at: AT, postedAt: '2027-01-05T18:00:00.000Z' };
     await page.goto('/en/faq/');
     await expect(page.locator('[data-approval-status]')).toHaveText('✓ Posted (January 5, 2027)');
     await expect(page.locator('[data-approval-detail]')).toHaveText('Approved by Dr. Woo, December 2, 2026');
@@ -2101,28 +1862,18 @@ test.describe('approvals', () => {
     await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeHidden();
   });
 
-  test('if the server refuses (questions left), the page says so and shows the questions again', async ({ page }) => {
-    answers = FAQ.questions.map(answer);
-    await page.goto('/en/faq/');
-    answers = [];
-    await page.getByRole('button', { name: 'Approve for publishing' }).click();
-    await page.getByRole('button', { name: 'Yes, approve' }).click();
-    await expect(page.locator('[data-approval-error]')).toHaveText(`Not approved: ${FAQ.questions.length} questions still unanswered.`);
-    await expect(page.locator('[data-approval-left]')).toHaveText(`Answer ${FAQ.questions.length} questions to approve`);
-    await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeDisabled();
-    await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
-  });
-
-  test('when the Worker can\'t be reached: a quiet note, no button to press, no count in the Review tab', async ({ page }) => {
-    fail = true;
-    await page.goto('/en/faq/');
-    await expect(page.locator('[data-approval-offline]')).toHaveText('Couldn’t check the approval status right now. Please try again later.');
-    await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
-    await expect(page.getByRole('button', { name: /Approve for publishing/ })).toBeDisabled();
-    await page.click('#review-tab');
-    await page.waitForTimeout(300);
-    await expect(page.locator('[data-review-tab-approved]')).toBeHidden();
-    await page.goto('/_review/comments.html');
-    await expect(page.locator('#approvals-state')).toHaveText('Approvals could not be loaded right now.');
-  });
+  for (const how of ['its calls fail', 'it never loads'] as const) {
+    test(`when Nodding can't be reached (${how}): a quiet note, no button to press, no count in the To do tab`, async ({ page }) => {
+      if (how === 'it never loads') nodding.missing = true;
+      else nodding.fail = { status: 0, message: 'offline' };
+      await page.goto('/en/faq/');
+      await expect(page.locator('[data-approval-offline]')).toBeVisible({ timeout: 10_000 });
+      await expect(page.locator('[data-approval-offline]')).toHaveText('Couldn’t check the approval status right now. Please try again later.');
+      await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
+      await expect(approveBtn(page)).toBeHidden();
+      await page.click('#review-tab');
+      await page.waitForTimeout(300);
+      await expect(page.locator('[data-review-tab-approved]')).toBeHidden();
+    });
+  }
 });

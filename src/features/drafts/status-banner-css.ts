@@ -6,8 +6,6 @@
 export const STATUS_BANNER_CSS = `
   .c-approval { margin: 0; display: grid; gap: var(--space-2); }
   .c-approval [hidden] { display: none !important; }
-  .c-approval:focus { outline: none; }
-  .c-approval:focus-visible { outline: 3px solid #1F3563; outline-offset: 2px; }
   .c-approval:not(.c-approval-compact) { padding: var(--space-3); border: 2px solid #E8D27A; border-radius: var(--radius-md, 12px); background: #FFFBEA; }
   .c-approval[data-approval-state='approved']:not(.c-approval-compact), .c-approval[data-approval-state='posted']:not(.c-approval-compact) { border-color: #8CCBA4; background: #EEF8F1; }
   .c-approval-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; }
@@ -17,11 +15,11 @@ export const STATUS_BANNER_CSS = `
   .c-approval-detail, .c-approval-planned { color: var(--text-primary); font-weight: var(--w-label, 600); font-size: 0.9375rem; }
   .c-approval-body { display: grid; gap: var(--space-2); }
   .c-approval-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .c-approval-btn { display: inline-flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 8px 16px; border: 2px solid #1F3563; border-radius: 12px; background: #1F3563; color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+  .c-approval-btn { display: inline-flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 8px 16px; border: 2px solid #1F3563; border-radius: 12px; background: #1F3563; color: #fff; font: inherit; font-weight: 700; cursor: pointer; text-align: left; text-decoration: none; justify-content: center; }
   .c-approval-btn:hover:not(:disabled) { background: #172849; }
   .c-approval-btn:focus-visible { outline: 3px solid #1F3563; outline-offset: 3px; }
   .c-approval-btn:disabled { background: #EDEDED; border-color: #C9C9C9; color: #3F4A5E; cursor: not-allowed; }
-  .c-approval-secondary { background: #fff; color: #1F3563; }
+  .c-approval-actions > .c-approval-left { align-self: center; }
   .c-approval-left { font-weight: 600; font-size: 0.9375rem; }
   /* The questions still open: one full-width row each, "Question 4: <topic> →", at least 44px tall (2026-12-02;
      they were 44px "Q4" boxes that wrapped into rows and said nothing about the question). */
@@ -45,8 +43,7 @@ export const STATUS_BANNER_CSS = `
      and between a track's intro line and its first guide. */
   .c-guides > li > .c-approval-compact { margin-top: 12px; }
   ul.c-guides.ui-stack-lg { margin-top: var(--space-4); }
-  .c-approval-confirm { display: grid; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-left: 4px solid #1F3563; background: #fff; }
-  .c-approval-confirm p, .c-approval-msg, .c-approval-note { margin: 0; }
+  .c-approval-msg, .c-approval-note { margin: 0; }
   .c-approval-msg { color: #8A1C1C; font-weight: 600; }
   .c-approval-note { color: #3F4A5E; font-size: 0.875rem; }
 `;

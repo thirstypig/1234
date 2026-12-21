@@ -25,7 +25,7 @@ src/components/          one component per Concept C component
 src/content/copy/        all page text, one JSON file per language
 assets/legacy/           old-site image catalog (originals stay local)
 design/concepts/         the five design concepts (never edited)
-workers/comments/        Cloudflare Worker: review comments + booking requests
+workers/comments/        old Cloudflare Worker (unused; reviews are in Nodding)
 docs/copy-review.md      old-site claims and copy changes awaiting client sign-off
 ```
 

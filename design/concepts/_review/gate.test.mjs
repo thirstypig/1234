@@ -58,3 +58,17 @@ test('the password screen has 44px controls and clears "Incorrect password." as 
   assert.strictEqual(error.style.display, 'none');
   document.body.innerHTML = '';
 });
+
+test('while locked, Nodding is hidden too (it draws itself above everything); unlocked, it shows', async () => {
+  localStorage.clear();
+  document.body.innerHTML = '';
+  installGate(document);
+  assert.ok(document.documentElement.classList.contains('review-locked'));
+  assert.match(document.getElementById('review-gate-style').textContent, /html\.review-locked \[data-nodding\]\{display:none!important\}/);
+  document.body.innerHTML = '';
+  document.documentElement.classList.remove('review-locked');
+  localStorage.setItem('1234-review-unlocked', 'true');
+  installGate(document);
+  assert.ok(!document.documentElement.classList.contains('review-locked'));
+  localStorage.clear();
+});

@@ -113,7 +113,7 @@ ${rows}
     <h2>What we need from Dr. Woo</h2>
     <ul>
       <li><b>Answer the questions page</b> (Review tab, “Questions for the practice”). Two answers unlock the most: <b>Q30</b>, which Ortho-K age range is right (the site says 5–45 in one place and 7–18 in another), and <b>Q38</b>, same-day and after-hours care.</li>
-      <li><b>Read the guides,</b> two at a time, starting with January’s. Leave notes with the purple Feedback tab.</li>
+      <li><b>Read the guides,</b> two at a time, starting with January’s. Leave notes with the yellow Feedback tab.</li>
       <li><b>Pick a logo</b> (Review tab, “Logo options”).</li>
       <li><b>Approve the new homepage wording</b> (Review tab, “New homepage wording”).</li>
       <li><b>Confirm the current Chinese name:</b> 兒童近視防治中心 (on the logo) or 1234兒童視力矯正中心 (on the site).</li>

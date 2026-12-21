@@ -393,3 +393,20 @@ test('the answer form\'s CSS in the live build is a leak (a scoped style past th
   assert.ok(leaks.some((l) => l.includes('_astro/_draft_.abc.css: answer form CSS')), leaks.join('; '));
   assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<p class="c-answer">ok</p>' })), []);
 });
+
+// 2026-12-21: comments, answers and approvals moved to Nodding (nodding.pasadenaworks.com), on the review copy only.
+test('Nodding is a leak anywhere in the live build: its script, its panel, or a script that uses it', () => {
+  for (const html of ['<script src="https://nodding.pasadenaworks.com/v1/nodding.js" data-site="ortho-1234" defer></script>',
+    '<style>html.x [data-nodding]{display:none}</style>']) {
+    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: Nodding']);
+  }
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/a.js': 'window.nodding.questions()' })), ['_astro/a.js: Nodding']);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/a.js': 'document.addEventListener("nodding:ready",f)' })), ['_astro/a.js: Nodding']);
+  assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': '<p>A nodding smile.</p>' })), []);
+});
+
+test('the answer form\'s script is a leak by the name it stores drafts under (it no longer names the old thread)', () => {
+  const src = readFileSync(new URL('../src/features/drafts/answers-client.ts', import.meta.url), 'utf8');
+  assert.match(src, /'1234-review-answer-drafts'/);
+  assert.deepEqual(findDraftLeaks(dist({ '_astro/x.js': "const k='1234-review-answer-drafts'" })), ['_astro/x.js: answer-form script']);
+});

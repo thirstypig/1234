@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-21
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Design Concept C ("Picture Book").
@@ -13,7 +13,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 ## Stack & hosting
 - Astro 7, Node ≥ 22.12; Playwright + axe in CI before every deploy.
 - Live: GitHub Pages from `main` (`deploy-site.yml`). Review copy: separate repo `thirstypig/1234-review`.
-- Cloudflare Worker + KV: review comments, Dr. Woo's answers, approvals; booking route off.
+- Nodding (nodding.pasadenaworks.com, Cloudflare free tier): review comments, Dr. Woo's answers, approvals, email sign-in. The old comments Worker + KV still runs, unused; booking route off.
 - DNS at Squarespace. GA4 on the live site only.
 
 ## URLs
@@ -26,8 +26,10 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Staging safety: hashed passphrase, `noindex`, deploy guard, hardened Worker (#66–#68).
 - Staging review tools: approvals (#69), proposal marking (#70), Review tab "Next for you" (#81), "Start here: 12 questions" (#83), guide schedule from Search Console (#84).
 - Dr. Woo's questions page (2026-12-08): all 56 practice questions multiple choice, with a Recommended option and reason only for what the site should say, plus a fill-in box (#87, #89); phone layout with folded text, a sticky "N of 12 answered · Send" bar and Answered chips (#88); checkboxes where several answers apply, unsent-drafts count, sent summary (#90). "Start here" questions answered in place, numbered 1–12 (#92, #94).
+- Review moved to Nodding (2026-12-21): yellow Feedback tab for comments and pins, green To do tab, answers and approvals with email sign-in. The purple sidebar, the feedback log and the mockups' comment boxes are gone.
 
 ## In progress
+- After the Nodding change is live: add Dr. Woo and Elaine as approvers in Nodding's admin and tell them to expect a sign-in email; make the old comments Worker read-only.
 - Waiting on Dr. Woo: answers on `/en/questions/` (start with the 12 "Start here"), then approvals for 9 draft pages and 24 guides; proposals and glossary (N-31). Q80: keep, soften or remove the live Home sentence "best option for effective control".
 - Waiting on the attorney: Q6, Q24, N-7 (VIPOK disclosure; VIPOK link stays review-only), notices, testimonials.
 
@@ -46,4 +48,4 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 ## Decisions changed recently
 - Dr. Woo answers by multiple choice; never recommend facts only the practice knows (owner, 2026-12-08).
 - Toll-free number primary (owner, 2026-12-03).
-- Approvals protected by the staging passphrase only (owner, 2026-12-02).
+- Answering and approving need an email sign-in; Dr. Woo and Elaine can both approve (owner, 2026-12-21). Replaces "passphrase only" (2026-12-02).
