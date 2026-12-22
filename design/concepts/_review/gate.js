@@ -1,9 +1,9 @@
 const STORAGE_KEY = '1234-review-unlocked';
 // SHA-256 (hex) of the staging passphrase after normalize(): only the hash is in the repo, never the word
-// (2026-12-02). Ask James for the passphrase. To change it, put the hex SHA-256 of the new word here,
+// (2026-12-02; changed 2026-12-22 to the one kept in the Nodding admin for 1234). Ask James for the passphrase. To change it, put the hex SHA-256 of the new word here,
 // lowercased and with spaces removed. The gate is a courtesy screen that keeps the drafts out of search
 // engines, not security: anyone can read this file and skip it.
-export const PASSPHRASE_SHA256 = '3072c9efc4158f770338c9f78850df6cd670791e81784b27ee610b915eea2682';
+export const PASSPHRASE_SHA256 = '0357513deb903a056e74a7e475247fc1ffe31d8be4c1d4a31f58dd47ae484100';
 
 // Case- and space-insensitive: " Word ", "WORD" and "wo rd" all match "word".
 export function normalize(phrase) {
