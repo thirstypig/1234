@@ -54,6 +54,10 @@ html[data-todo-open] [data-nodding]{display:none!important}
 .c-rt-panel[data-rt-more] .c-rt-more{opacity:1;visibility:visible;transition:opacity .15s}
 @media (prefers-reduced-motion:reduce){.c-rt-more,.c-rt-panel[data-rt-more] .c-rt-more{transition:none}}
 .c-rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.c-rt-brand{display:flex;align-items:center;gap:6px;margin:0 0 2px;font:700 14px/20px system-ui,sans-serif;color:#1F1F1F}
+.c-rt-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#1f4fd1;animation:c-rt-nod 6s ease-in-out infinite}
+@keyframes c-rt-nod{0%,88%,100%{transform:translateY(0)}91%{transform:translateY(3px)}94%{transform:translateY(-1px)}97%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.c-rt-dot{animation:none}}
 .c-rt-close{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;border-radius:10px;background:transparent;color:#1F3563;font:400 26px/1 sans-serif;cursor:pointer}
 .c-rt-close:hover{background:#F6EDDF}
 /* Phones: stop 12px above the sticky call bar, shown or not. review-tab-client.ts sets --rt-bar-space to the bar's
@@ -66,7 +70,8 @@ html[data-todo-open] [data-nodding]{display:none!important}
     <button type="button" class="c-rt-tab" id="review-tab" aria-expanded="false" aria-controls="review-tab-panel">To do</button>
     <div class="c-rt-panel" id="review-tab-panel" role="dialog" aria-modal="false" aria-labelledby="review-tab-title" hidden>
       <div class="c-rt-head">
-        <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2>
+        <div><p class="c-rt-brand"><span class="c-rt-dot" aria-hidden="true"></span>Nodding</p>
+        <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2></div>
         <button type="button" class="c-rt-close" data-review-tab-close aria-label="Close">×</button>
       </div>
       <p class="c-rt-next" data-review-tab-next data-questions-href={items.questions.href} data-start-ids={JSON.stringify(items.questions.startIds)} aria-live="polite" hidden></p>

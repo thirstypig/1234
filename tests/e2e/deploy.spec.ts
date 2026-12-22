@@ -1052,6 +1052,7 @@ test.describe('review footer and To do tab', () => {
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAttribute('role', 'dialog');
     await expect(page.getByRole('dialog', { name: 'For Dr. Woo to review' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'For Dr. Woo to review' }).locator('.c-rt-brand')).toHaveText('Nodding');
     await expect(page.locator('#review-tab-title')).toBeFocused();
     // A key to the proposed-link marker, with a sample square (2026-12-02).
     await expect(panel.locator('[data-review-tab-key]')).toHaveText('A small yellow square after a link means the link itself is proposed.');
