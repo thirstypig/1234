@@ -251,17 +251,11 @@ new `.js` file in `design/concepts/_review/` needs its own `.gitignore` line.
 `gate-only.js` stays: the legacy image catalog still loads it. Nodding
 doesn't show on localhost: it answers only the site's listed addresses.
 
-`workers/comments/` (Cloudflare Worker + KV) serves `/comments` (keys
-`<concept>:<page>`, concept must start A–E) and `/booking` (booking
-requests, 30-day TTL; name, phone, location and preferred time only).
-Write rules for `POST /comments` (2026-12-02, `workers/comments/src/rules.ts`, PR `worker/harden-comments`): the
-`Origin` header must be exactly `ALLOWED_ORIGIN` (403 otherwise; CORS alone never stopped curl); `page` must match
-the overlay's keys (`C-site`: `root` or `en|zh-hans|zh-hant` plus up to three lowercase-hyphen segments, as
-`site-key.js` makes them; other concepts: `homepage-<lang>` from `inject.js`; at most 120 characters), else 400;
-text at most 2,000 characters (20,000 in the answers thread `C-site:en/questions/answers`); `xPercent`/`yPercent`
-both or neither, numbers 0–100; bad JSON is 400. GET reads stay public; `/comments/resolve` keeps its token and
-ignores Origin; `/booking` is unchanged. A new page shape (a deeper path, a new language) needs `SITE_PAGE`
-widened first.
+`workers/comments/` (Cloudflare Worker `1234-review-comments` + KV) held review comments, answers and approvals
+until reviews moved to Nodding. Since 2026-12-22 it is read-only (`src/read-only.test.ts`): `GET /comments`,
+`/comments/all` and `/approvals` still return the old data (keys `<concept>:<page>`, concept must start A–E),
+and every `POST` answers 410 and stores nothing, except `/booking` (below). Don't delete the Worker or its KV
+namespace: James decides about them.
 The password screen has its own 44px field and button and hides "Incorrect password." on the next keystroke (2026-12-02).
 The booking form is hidden on the site (`BOOKING_FORM_ENABLED = false` in
 `src/lib/cta.ts`, owner 2026-11-07, N-24): "Book" links go to the contact page's
@@ -374,7 +368,7 @@ Approvals (2026-12-02; in Nodding since 2026-12-21). Every draft page and guide 
   `tests/e2e/launch.spec.ts` and `scripts/site-files.test.mjs`
   CI on `main` does not run it, so a live change can break staging unnoticed (#73 broke the phone
   Review panel; #78 fixed it): run it for any change to shared components (header, footer, sticky bar).
-- `cd workers/comments && npx vitest run`: Worker
+- `cd workers/comments && npx vitest run`: the retired Worker (read-only, booking closed)
 
 ## Status file
 
