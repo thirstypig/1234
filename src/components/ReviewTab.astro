@@ -1,26 +1,24 @@
 ---
-// The review copy's "Review" tab (2026-11-30): a small fixed tab on the right edge, just above the review
-// overlay's purple "Feedback" tab (public/_review/site-review.js), opening a panel of what Dr. Woo has to
-// review. BaseLayout renders it only when REVIEW. Its CSS is is:inline and its script sits behind
-// import.meta.env.REVIEW_COPY, so the live build gets none of it; scripts/draft-guard.mjs fails the
-// production deploy on data-review-tab or the panel's title. English on every locale: it is for the practice.
+// The review copy's "To do" tab ("Review" until 2026-12-21): a small fixed tab on the right edge, just below
+// Nodding's yellow "Feedback" tab, opening a panel of what Dr. Woo has to review. BaseLayout renders it only when
+// REVIEW. Its CSS is is:inline and its script sits behind import.meta.env.REVIEW_COPY, so the live build gets none of
+// it; scripts/draft-guard.mjs fails the production deploy on data-review-tab or the panel's title. English on every
+// locale: it is for the practice.
 import { reviewTabItems } from '../lib/review-links';
 import { REVIEW } from '../lib/site-mode';
 
 const items = reviewTabItems(REVIEW);
-// Both tabs are sized like the karmart review tab (2026-12-01): 19px bold, 26px × 15px padding, smaller at 640px and narrower.
-// The Feedback tab is centred on the right edge and at most ~200px tall at that size ("Feedback (99)"; ~140px on
-// phones); this tab ends 120px above the centre line, so they never touch. z-index 9997 keeps it under the gate.
-// While the Feedback sidebar (z-index 9999, 340px wide) is open, site-review.js sets data-review-feedback-open on
-// <html> and this tab moves to the sidebar's left edge, raised above it, so it stays clickable (2026-12-02).
+// Nodding's tab starts at 40% of the window's height and is about 112px tall, so this one starts 120px below that.
+// z-index 9997 keeps this under the password screen. While the panel is open Nodding is hidden (data-todo-open,
+// review-tab-client.ts): it draws itself above everything and would cover the list.
 const CSS = `
-.c-rt-tab{position:fixed;right:env(safe-area-inset-right,0px);bottom:calc(50% + 120px);z-index:9997;writing-mode:vertical-rl;transform:rotate(180deg);padding:26px 15px;min-width:44px;background:#1F5C4A;color:#fff;border:0;border-radius:0 12px 12px 0;font:700 19px/1 sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}
+.c-rt-tab{position:fixed;right:env(safe-area-inset-right,0px);top:calc(40% + 120px);z-index:9997;writing-mode:vertical-rl;transform:rotate(180deg);padding:26px 15px;min-width:44px;background:#1F5C4A;color:#fff;border:0;border-radius:0 12px 12px 0;font:700 19px/1 sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.3)}
 @media (max-width:640px){.c-rt-tab{padding:12px 6px;font-size:12px;border-radius:0 8px 8px 0;min-width:26px}}
-/* Phones: both tabs (about 26px wide) sit over the right edge, so the review copy moves the page's text column in from
+/* Phones: both tabs (Nodding's is about 37px wide) sit over the right edge, so the review copy moves the page's text column in from
    the right (2026-12-02); section backgrounds still run edge to edge, and the header (above the tabs) is unchanged.
    The live site keeps its 20px gutter. */
-@media (max-width:640px){main .ui-wrap,footer.ui-footer .ui-wrap{padding-right:36px}}
-html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-index:10000}
+@media (max-width:640px){main .ui-wrap,footer.ui-footer .ui-wrap{padding-right:44px}}
+html[data-todo-open] [data-nodding]{display:none!important}
 .c-rt-tab:hover{background:#174A3B}
 .c-rt-tab:focus-visible{outline:3px solid #1F3563;outline-offset:2px}
 .c-rt-tab[aria-expanded="true"]{background:#174A3B}
@@ -43,9 +41,12 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
 .c-rt-list summary{cursor:pointer;font-weight:700;color:#1F3563;min-height:32px;display:flex;align-items:center;gap:6px}
 .c-rt-list details ul{list-style:none;margin:6px 0 0;padding:0 0 0 14px;border-left:2px solid #EADCC8}
 .c-rt-list details li a{font-weight:600}
-/* "Next for you:" (2026-12-02): one starting point, from the Worker's answers and approvals (review-tab-client.ts). */
+/* "Next for you:" (2026-12-02): one starting point, from Nodding's answers and approvals (review-tab-client.ts). */
 .c-rt-next{margin:10px 0 0;padding:8px 12px;border-left:4px solid #1F5C4A;border-radius:8px;background:#EEF8F1;color:#14532D;font-size:15px}
 .c-rt-next[hidden]{display:none}
+.c-rt-signin{display:block;min-height:44px;margin:8px 0 2px;padding:8px 18px;border:0;border-radius:10px;background:#1F5C4A;color:#fff;font:700 15px/1.2 Quicksand,system-ui,sans-serif;cursor:pointer}
+.c-rt-signin:hover{background:#174A3B}
+.c-rt-signin:focus-visible{outline:3px solid #1F3563;outline-offset:2px}
 .c-rt-next a{color:#1F3563;font-weight:700;text-underline-offset:3px}
 /* "More below": a fade and a small label pinned to the panel's bottom edge while the list runs past it; the script
    drops data-rt-more at the end. It overlaps the list's last 56px (negative top margin), so it adds no height. */
@@ -53,6 +54,10 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
 .c-rt-panel[data-rt-more] .c-rt-more{opacity:1;visibility:visible;transition:opacity .15s}
 @media (prefers-reduced-motion:reduce){.c-rt-more,.c-rt-panel[data-rt-more] .c-rt-more{transition:none}}
 .c-rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.c-rt-brand{display:flex;align-items:center;gap:6px;margin:0 0 2px;font:700 14px/20px system-ui,sans-serif;color:#1F1F1F}
+.c-rt-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#1f4fd1;animation:c-rt-nod 6s ease-in-out infinite}
+@keyframes c-rt-nod{0%,88%,100%{transform:translateY(0)}91%{transform:translateY(3px)}94%{transform:translateY(-1px)}97%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.c-rt-dot{animation:none}}
 .c-rt-close{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;border-radius:10px;background:transparent;color:#1F3563;font:400 26px/1 sans-serif;cursor:pointer}
 .c-rt-close:hover{background:#F6EDDF}
 /* Phones: stop 12px above the sticky call bar, shown or not. review-tab-client.ts sets --rt-bar-space to the bar's
@@ -62,14 +67,16 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
 {items && (
   <div class="c-rt" data-review-tab lang="en">
     <style is:inline set:html={CSS} />
-    <button type="button" class="c-rt-tab" id="review-tab" aria-expanded="false" aria-controls="review-tab-panel">Review</button>
+    <button type="button" class="c-rt-tab" id="review-tab" aria-expanded="false" aria-controls="review-tab-panel">To do</button>
     <div class="c-rt-panel" id="review-tab-panel" role="dialog" aria-modal="false" aria-labelledby="review-tab-title" hidden>
       <div class="c-rt-head">
-        <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2>
+        <div><p class="c-rt-brand"><span class="c-rt-dot" aria-hidden="true"></span>Nodding</p>
+        <h2 id="review-tab-title" tabindex="-1">For Dr. Woo to review</h2></div>
         <button type="button" class="c-rt-close" data-review-tab-close aria-label="Close">×</button>
       </div>
       <p class="c-rt-next" data-review-tab-next data-questions-href={items.questions.href} data-start-ids={JSON.stringify(items.questions.startIds)} aria-live="polite" hidden></p>
-      <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them.</p>
+      <div class="c-rt-next" data-review-tab-signin hidden><strong>First, sign in with your email.</strong> We’ll email you a link; open it in this same browser. <button type="button" class="c-rt-signin">Sign in</button></div>
+      <p class="c-rt-sub">Proposals on this review copy. The live site doesn’t show them. To comment on a page, use the yellow Feedback tab.</p>
       <p class="c-rt-key" data-review-tab-key><span class="c-rt-sq" aria-hidden="true"></span><span>A small yellow square after a link means the link itself is proposed.</span></p>
       <p class="c-rt-count c-rt-approved" data-review-tab-approved data-keys={JSON.stringify(items.approvalKeys)} hidden></p>
       <ul class="c-rt-list">
@@ -93,7 +100,6 @@ html[data-review-feedback-open] .c-rt-tab{right:min(340px,calc(100vw - 44px));z-
             <ul>{items.pages.map((p) => <li data-approval-key={p.key}><a href={p.href}>{p.label}</a><span class="c-rt-check" data-approval-mark hidden>✓ approved</span></li>)}</ul>
           </details>
         </li>
-        <li data-rt-item="log"><a href={items.log.href}>{items.log.label}</a><span class="c-rt-note">{items.log.note}</span></li>
       </ul>
       <div class="c-rt-more" data-review-tab-more aria-hidden="true"><span>More below ↓</span></div>
     </div>

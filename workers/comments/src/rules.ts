@@ -1,7 +1,7 @@
 // Input rules for comment writes. Pure, so the review e2e test (tests/e2e/deploy.spec.ts) can check every
 // thread key the built review copy produces against the same patterns the Worker enforces.
 
-// The Concept C site's threads (public/_review/site-key.js, commentKeyFor): '<lang>' or '<lang>/<path>', path
+// The Concept C site's threads (old-site-key.js, commentKeyFor): '<lang>' or '<lang>/<path>', path
 // segments lowercase words joined by hyphens, at most three deep ('en/questions/answers', the questions page's
 // answers thread, is the deepest today). 'root' is what commentKeyFor returns for '/'.
 export const SITE_CONCEPT = 'C-site';

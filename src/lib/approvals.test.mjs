@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   REGISTRY, APPROVERS, approvableItem, knownQuestion, approverAllowed, itemKeyFor, parseApprovalsDoc, answeredIds,
-  questionsLeft, statusOf, bannerText, leftLabel, approvedCount, approvableItems, ymdLabel, NOT_A_SIGNATURE,
+  questionsLeft, leftLabel, approvableItems, NOT_A_SIGNATURE,
   todoView, questionRowLabel, moreLabel, TODO_MAX,
 } from './approvals.ts';
 import { DRAFTS } from './drafts.ts';
@@ -48,23 +48,9 @@ test('parseApprovalsDoc never throws and drops malformed entries', () => {
   assert.equal(doc.events.length, 1);
 });
 
-test('the three banner states', () => {
-  assert.equal(statusOf(undefined), 'needs-review');
-  assert.deepEqual(bannerText(undefined), { title: 'Not published — needs review', detail: '' });
-  const a = { approver: 'Dr. Woo', approvedAt: '2026-12-02T18:00:00Z' };
-  assert.equal(statusOf(a), 'approved');
-  assert.deepEqual(bannerText(a, 'America/Los_Angeles'), { title: '✓ Approved — OK to post', detail: 'by Dr. Woo, December 2, 2026' });
-  const p = { ...a, postedOn: '2027-01-05' };
-  assert.equal(statusOf(p), 'posted');
-  assert.deepEqual(bannerText(p, 'America/Los_Angeles'), { title: '✓ Posted (January 5, 2027)', detail: 'Approved by Dr. Woo, December 2, 2026' });
-  assert.match(NOT_A_SIGNATURE, /not a signature/);
-});
-
 test('labels and counts', () => {
   assert.equal(leftLabel(1), 'Answer 1 question to approve');
   assert.equal(leftLabel(3), 'Answer 3 questions to approve');
-  assert.equal(ymdLabel('2027-12-21'), 'December 21, 2027');
-  assert.equal(approvedCount(['draft:faq', 'guide:ortho-k-age'], { 'draft:faq': { approver: 'Dr. Woo', approvedAt: 'x' } }), 1);
   assert.equal(REGISTRY.items.length, 38);
 });
 

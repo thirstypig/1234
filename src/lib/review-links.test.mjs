@@ -28,8 +28,7 @@ test('reviewTabItems: null in production; questions, logos, home wording, the ni
   assert.equal(r.pages.length, 9);
   assert.deepEqual(r.pages.map((p) => p.href), DRAFTS.pages.filter((p) => !p.guide).map((p) => `/en/${p.slug}/`));
   assert.deepEqual(r.guides, { href: '/en/guides/', label: 'Eye care guides', note: '24 drafted so far; two a month, each reviewed by Dr. Woo.' });
-  assert.equal(r.log.href, '/_review/comments.html');
-  assert.equal(r.log.label, 'Feedback log');
+  assert.equal('log' in r, false); // the feedback log went away with the old comment tool; Nodding lists comments
   assert.deepEqual([r.seoPlan.href, r.seoPlan.label], ['/_review/seo-plan.html', 'SEO plan and next steps']);
 });
 

@@ -1,3 +1,4 @@
+// The old overlay's thread names, kept for this Worker's tests: the overlay itself went away on 2026-12-21.
 // Which comment thread a page of the preview site belongs to.
 //
 // The Worker stores comments under `<concept>:<page>` and only accepts a concept that

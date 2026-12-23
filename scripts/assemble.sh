@@ -8,11 +8,11 @@
 #
 #   SITE_MODE=review — the practice's review copy, https://1234.pasadenaworks.com
 #   (thirstypig/1234-review builds this from main):
-#     /                          Astro site behind the password gate, with feedback sidebar + pins, noindex, nofollow
+#     /                          Astro site behind the password gate, with Nodding's Feedback tab, noindex, nofollow
 #     /concepts/<X>/...          the five concepts, at the same URLs the client already has
 #     /concepts/                 the concept gallery (links made root-relative in this copy only)
 #     /concepts/legacy-images/   legacy image catalog
-#     /_review/                  review gate + comments scripts
+#     /_review/                  review gate + SEO plan page
 #
 # The production build runs scripts/draft-guard.mjs and fails the deploy if any draft page, the questions page,
 # a link to them, a "to confirm" highlight or a [PRACTICE:]/[ATTORNEY:] marker leaks, or any review-copy

@@ -69,10 +69,10 @@ test('hardenDir rewrites every HTML file, including paths with spaces', () => {
 });
 
 test('checkReviewDist names each page that is not hidden', () => {
-  const d = dir({ 'en/index.html': GATED, 'concepts/index.html': '<html><head></head><body></body></html>', '_review/comments.html': '<meta name="robots" content="noindex"><script type="module" src="/_review/comments-log.js"></script>' });
+  const d = dir({ 'en/index.html': GATED, 'concepts/index.html': '<html><head></head><body></body></html>', '_review/plan.html': '<meta name="robots" content="noindex"><script type="module" src="/_review/gate-only.js"></script>' });
   const { pages, problems } = checkReviewDist(d);
   assert.equal(pages, 3);
-  assert.deepEqual(problems.sort(), ['_review/comments.html: no noindex, nofollow robots tag', 'concepts/index.html: no noindex, nofollow robots tag', 'concepts/index.html: no review gate']);
+  assert.deepEqual(problems.sort(), ['_review/plan.html: no noindex, nofollow robots tag', 'concepts/index.html: no noindex, nofollow robots tag', 'concepts/index.html: no review gate']);
 });
 
 test('CLI exits 1 on an unhidden page and 0 on a hidden dist', () => {

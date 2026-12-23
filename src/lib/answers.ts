@@ -1,25 +1,13 @@
-// Dr. Woo's answers on /en/questions/ (review copy only). Each sent answer is one comment in the
-// comments Worker's thread C-site:en/questions/answers, text "Q3 · <topic>\n<answer>" (first line
-// ends " (updated)" when an edited answer is re-sent). Pure helpers; the page script is
-// src/features/drafts/answers-client.ts.
+// Dr. Woo's answers on /en/questions/ (review copy only). Pure helpers; the page script is
+// src/features/drafts/answers-client.ts, and Nodding keeps the answers (src/lib/nodding.ts). The old comments Worker
+// (workers/comments/) still uses the thread names and parseAnswered: each answer was one comment, text
+// "Q3 · <topic>\n<answer>".
 export const ANSWERS_CONCEPT = 'C-site';
 export const ANSWERS_PAGE = 'en/questions/answers';
-// This browser's record of answers it sent (the answer form writes it; the Review tab's count reads it).
-export const ANSWERS_SENT_KEY = '1234-review-answers-sent';
-
-/** The Worker URL that lists the answers thread. */
-export function answersUrl(api: string): string {
-  return `${api}/comments?concept=${encodeURIComponent(ANSWERS_CONCEPT)}&page=${encodeURIComponent(ANSWERS_PAGE)}`;
-}
-
 export type WorkerComment = { text: string; createdAt: string };
 /** The most recent answer sent for a question: its text and when it was sent (ISO). */
 export type SentAnswer = { text: string; at: string };
 export type SentAnswers = Record<string, SentAnswer>;
-
-export function answerComment(id: string, topic: string, answer: string, updated: boolean): string {
-  return `${id} · ${topic}${updated ? ' (updated)' : ''}\n${answer.trim()}`;
-}
 
 const ANSWER = /^(Q\d+) · [^\n]*\n([\s\S]*)$/;
 
@@ -35,7 +23,7 @@ export function parseAnswered(comments: WorkerComment[]): SentAnswers {
   return out;
 }
 
-/** Per question, whichever sent record is newer: the Worker's, or this browser's own. */
+/** Per question, whichever sent record is newer: what Nodding listed, or what this page just sent. */
 export function mergeSent(a: SentAnswers, b: SentAnswers): SentAnswers {
   const out: SentAnswers = { ...a };
   for (const [id, s] of Object.entries(b)) if (!out[id] || s.at > out[id].at) out[id] = s;
@@ -51,7 +39,7 @@ export function changedAnswers(ids: string[], drafts: Record<string, string>, se
 }
 
 /* Multiple-choice answers (2026-12-08). A question can carry choice groups (`choices` in drafts/en.json); the
- * answer stays one text, so the Worker, parseAnswered and the answered counts are unchanged:
+ * answer stays one text:
  *   "<ask> → <picked label>" per answered group, in group order, then the free-text note on the lines after.
  * splitAnswer reverses it; a line that isn't "<known ask> → <known label>" belongs to the note, so answers
  * typed before the choices existed come back whole in the text box. */

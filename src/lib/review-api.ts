@@ -1,4 +1,3 @@
-// The review comments Worker (workers/comments/), shared by the site's bundled scripts.
-// The review overlay (public/_review/site-review.js, design/concepts/_review/inject.js) is
-// plain static JS outside the bundle and keeps its own copy: change all three together.
+// The old comments Worker (workers/comments/). Only the switched-off booking form still names it (src/features/contact/
+// booking.js); comments, answers and approvals moved to Nodding on 2026-12-21 (src/lib/nodding.ts).
 export const COMMENTS_API = 'https://1234-review-comments.jimmyc316.workers.dev';

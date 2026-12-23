@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import worker from './index';
 import { pageAllowed, maxTextFor, MAX_TEXT, MAX_ANSWER_TEXT } from './rules';
-// The overlay's own key function, so these tests follow it if it changes.
-import { commentKeyFor } from '../../../public/_review/site-key.js';
+// The old overlay's key function.
+import { commentKeyFor } from './old-site-key.js';
 
 const ORIGIN = 'https://1234.pasadenaworks.com';
 const TOKEN = 'test-token-123';

@@ -1,14 +1,14 @@
 // Answer boxes on /en/questions/ (review copy only; bundled into that page by QuestionsPage.astro).
-// Drafts live in this browser's localStorage; "Send answers" posts each new or edited answer to the
-// comments Worker as its own comment, and the Worker's thread says which questions are answered.
-import { COMMENTS_API } from '../../lib/review-api';
+// Drafts live in this browser's localStorage; "Send answers" saves each new or edited answer to Nodding
+// (src/lib/nodding.ts), which also says which questions are answered. Sending needs an email sign-in; what is typed
+// stays on this device until it has been sent, and a sent answer's draft is dropped, so an old draft here can't
+// replace a newer answer someone else sent.
 import {
-  ANSWERS_CONCEPT, ANSWERS_PAGE, ANSWERS_SENT_KEY, answerComment, composeAnswer, splitAnswer, answersUrl, answeredCount, answeredDate, changedAnswers, mergeSent, parseAnswered,
-  type ChoiceGroupLike, type SentAnswers, type WorkerComment,
+  composeAnswer, splitAnswer, answeredCount, answeredDate, changedAnswers, mergeSent, type ChoiceGroupLike, type SentAnswers,
 } from '../../lib/answers';
+import { errorStatus, latestAnswers, onNoddingChange, whenNodding, type Nodding } from '../../lib/nodding';
 
 const DRAFTS_KEY = '1234-review-answer-drafts';
-const SENT_KEY = ANSWERS_SENT_KEY;
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -35,16 +35,20 @@ function init() {
   const ids = boxes.map((b) => b.dataset.answer!);
   const byId = new Map(boxes.map((b) => [b.dataset.answer!, b]));
   const drafts: Record<string, string> = readJson(DRAFTS_KEY, {});
-  let localSent: SentAnswers = readJson(SENT_KEY, {});
-  let sent: SentAnswers = localSent;
+  let sent: SentAnswers = {};
+  let nodding: Nodding | null = null;
+  let known = false; // whether Nodding has told us what was sent
   let sending = false;
   const count = document.querySelector<HTMLElement>('[data-answer-count]');
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-answer-send]')];
   const panels = [...document.querySelectorAll<HTMLElement>('[data-answer-panel]')];
+  const signIns = [...document.querySelectorAll<HTMLButtonElement>('[data-answer-signin]')];
+  const signInNote = document.querySelector<HTMLElement>('[data-signin-note]');
+  const signedOut = () => Boolean(nodding && !nodding.signedIn());
   const panelOf = (el: Element) => el.closest<HTMLElement>('[data-answer-panel]') ?? panels[0];
 
   // Multiple-choice groups (2026-12-08): an answer is still one text, composeAnswer(picks, note), so drafts,
-  // the Worker thread and the counts are unchanged. Questions without choices use the box alone.
+  // what is sent and the counts are unchanged. Questions without choices use the box alone.
   const sets = new Map<string, HTMLFieldSetElement[]>();
   for (const id of ids) {
     const fs = [...document.querySelectorAll<HTMLFieldSetElement>(`fieldset[data-choice-group^="${id}:"]`)];
@@ -91,17 +95,19 @@ function init() {
   const startIds = (bar?.dataset.start ?? '').split(',').filter((id) => byId.has(id));
 
   function render() {
-    if (count) count.textContent = `${answeredCount(ids, sent)} of ${ids.length} answered`;
+    if (signInNote) signInNote.hidden = !signedOut();
+    if (!signedOut()) for (const b of signIns) if (!signInNote?.contains(b)) b.hidden = true;
+    if (count) count.textContent = known ? `${answeredCount(ids, sent)} of ${ids.length} answered` : `${ids.length} questions for Dr. Woo.`;
     // The send bar counts the "Start here" questions until they are all answered, then every question.
     if (barCount) {
       const startDone = answeredCount(startIds, sent);
-      barCount.textContent = startIds.length && startDone < startIds.length
+      barCount.textContent = signedOut() ? 'Sign in to send your answers' : !known ? '' : startIds.length && startDone < startIds.length
         ? `${startDone} of ${startIds.length} “Start here” answered`
         : `${answeredCount(ids, sent)} of ${ids.length} answered`;
     }
     // Drafts stay in this browser until sent, so the bar says how many are waiting.
     if (barUnsent) {
-      const waiting = changedAnswers(ids, Object.fromEntries(ids.map((id) => [id, valueOf(id)])), sent).length;
+      const waiting = !known && !signedOut() ? 0 : changedAnswers(ids, Object.fromEntries(ids.map((id) => [id, valueOf(id)])), sent).length;
       barUnsent.hidden = !waiting;
       barUnsent.textContent = waiting ? `${waiting} saved on this device, not sent yet` : '';
     }
@@ -118,7 +124,7 @@ function init() {
       status.classList.toggle('is-answered', Boolean(s));
       status.textContent = s
         ? `Answered ${answeredDate(s.at)}.${edited ? ' You’ve changed it since; press “Send answers” to send the new version.' : ''}`
-        : v ? 'Saved on this device. Not sent yet.' : 'Not answered yet.';
+        : v ? 'Saved on this device. Not sent yet.' : known ? 'Not answered yet.' : '';
     }
   }
 
@@ -155,21 +161,25 @@ function init() {
     });
   }
 
+  const SIGN_IN = 'Please sign in with your email first, then press “Send answers” again. What you picked and typed is saved on this device.';
+  const UNREACHABLE = 'We couldn’t check which answers have already been sent. Your drafts are safe on this device. Please reload the page in a minute to try again.';
+
+  function askToSignIn(panel: HTMLElement, msg = '') {
+    say(panel, msg, SIGN_IN);
+    for (const b of signIns) if (panel.contains(b)) b.hidden = false;
+  }
+
   async function load() {
-    const url = answersUrl(COMMENTS_API);
+    if (!nodding) return;
+    if (!nodding.signedIn()) { known = false; sent = {}; render(); return; }
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(String(res.status));
-      const body = await res.json();
-      const server = parseAnswered(Array.isArray(body?.comments) ? (body.comments as WorkerComment[]) : []);
-      sent = mergeSent(server, localSent);
-      // On a new device, show what was already sent; never overwrite a draft typed here.
-      for (const [id, s] of Object.entries(sent)) {
-        const box = byId.get(id);
-        if (box && typeof drafts[id] !== 'string' && !valueOf(id)) setValue(id, s.text);
-      }
-    } catch {
-      say(panels[0], '', 'We couldn’t check which answers have already been sent. Your drafts are safe on this device. Please reload the page in a minute to try again.');
+      sent = mergeSent(latestAnswers(await nodding.questions()), sent);
+      known = true;
+      // Show what was already sent, from any device or person; never overwrite a draft typed here.
+      for (const [id, s] of Object.entries(sent)) if (byId.has(id) && typeof drafts[id] !== 'string') setValue(id, s.text);
+      syncClear();
+    } catch (e) {
+      if (errorStatus(e) !== 401) say(panels[0], '', UNREACHABLE); // 401: the sign-in ran out, and the note says so
     }
     render();
   }
@@ -183,32 +193,24 @@ function init() {
         : 'There’s nothing to send yet. Pick a choice or type an answer below, then press “Send answers.”');
       return;
     }
+    if (signedOut()) { askToSignIn(panel); return; }
     sending = true;
     for (const b of buttons) { b.disabled = true; b.setAttribute('aria-busy', 'true'); }
     say(panel, `Sending ${todo.length} ${todo.length === 1 ? 'answer' : 'answers'}…`);
-    let done = 0;
     const sentIds: string[] = [];
-    let failed = false;
+    let problem = null as { id: string; status: number; message: string } | null;
     for (const id of todo) {
-      const box = byId.get(id)!;
       const text = valueOf(id).trim();
       try {
-        const res = await fetch(`${COMMENTS_API}/comments`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ concept: ANSWERS_CONCEPT, page: ANSWERS_PAGE, text: answerComment(id, box.dataset.topic ?? '', text, Boolean(sent[id])) }),
-        });
-        if (!res.ok) throw new Error(String(res.status));
-        const created = await res.json().catch(() => null);
-        const at = typeof created?.createdAt === 'string' ? created.createdAt : new Date().toISOString();
-        localSent = { ...localSent, [id]: { text, at } };
-        sent = { ...sent, [id]: { text, at } };
-        writeJson(SENT_KEY, localSent);
-        done++;
+        if (!nodding) throw new Error('Nodding is not on the page');
+        const { created_at } = await nodding.answer(id.toLowerCase(), text);
+        sent = { ...sent, [id]: { text, at: created_at } };
+        // Sent, so it is no longer a draft, unless it was edited while it was on its way.
+        if (valueOf(id).trim() === text) { delete drafts[id]; writeJson(DRAFTS_KEY, drafts); }
         sentIds.push(id);
         render();
-      } catch {
-        failed = true;
+      } catch (e) {
+        problem = { id, status: errorStatus(e), message: e instanceof Error ? e.message : '' };
         break;
       }
     }
@@ -216,13 +218,12 @@ function init() {
     for (const b of buttons) { b.disabled = false; b.removeAttribute('aria-busy'); }
     render();
     const n = (k: number) => `${k} ${k === 1 ? 'answer' : 'answers'}`;
-    if (failed) {
-      const left = todo.length - done;
-      say(panel, done ? `Sent ${n(done)}.` : '',
-        `We couldn’t send ${n(left)}. Your text is still here and saved on this device. Please check your internet connection and press “Send answers” again.`);
-    } else {
-      say(panel, `Sent ${n(done)} (${sentIds.join(', ')}). Thank you!`);
-    }
+    const done = sentIds.length ? `Sent ${n(sentIds.length)}.` : '';
+    if (!problem) say(panel, `Sent ${n(sentIds.length)} (${sentIds.join(', ')}). Thank you!`);
+    else if (problem.status === 401) askToSignIn(panel, done);
+    // Nodding refused this one answer (for example, it is too long): say which and why.
+    else if (problem.status === 400) say(panel, done, `We couldn’t send ${problem.id}: ${problem.message}. Your text is still here. Please change it and press “Send answers” again.`);
+    else say(panel, done, `We couldn’t send ${n(todo.length - sentIds.length)}. Your text is still here and saved on this device. Please check your internet connection and press “Send answers” again.`);
   }
 
   // A yellow "to confirm" link jumps to #Qn with the question at the top; on a phone a long question
@@ -238,6 +239,16 @@ function init() {
   window.addEventListener('hashchange', () => requestAnimationFrame(revealBox));
   if (document.readyState === 'complete') requestAnimationFrame(revealBox);
   else window.addEventListener('load', () => requestAnimationFrame(revealBox), { once: true });
+  for (const b of signIns) b.addEventListener('click', () => nodding?.signIn());
   render();
-  load();
+  whenNodding((n) => {
+    nodding = n;
+    for (const p of panels) if (p.querySelector('[data-answer-error] span')?.textContent === UNREACHABLE) say(p, '');
+    onNoddingChange(n, () => {
+      if (sending) return;
+      if (n.signedIn() && !known) say(panels[0], ''); // just signed in: clear "please sign in"
+      load();
+    });
+    load();
+  }, () => say(panels[0], '', UNREACHABLE));
 }

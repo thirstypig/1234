@@ -1,99 +1,55 @@
-// The review copy's "Review" tab (src/components/ReviewTab.astro): opens and closes the panel (button,
-// Esc, click outside, focus to the title and back), and on first open shows "N of 24 answered" for
-// /en/questions/, read the way the answer form reads it (src/features/drafts/answers-client.ts): the
-// Worker's answers thread merged with this browser's own sent record, plus the questions James marked answered
-// (email or phone answers, GET /approvals). If the Worker can't be reached the count stays hidden.
-// Above the list, one "Next for you:" line (2026-12-02, nextForYou in src/lib/review-next.ts), and a "More below"
+// The review copy's "To do" tab (src/components/ReviewTab.astro): opens and closes the panel (button, Esc, click
+// outside, focus to the title and back), and shows "N of 56 answered", "X of 33 approved" and a ✓ beside each approved
+// page, from Nodding (src/lib/nodding.ts). Signed out, it asks for the email sign-in instead; if Nodding can't be
+// reached the counts stay hidden. Nodding's own Feedback tab sits just above this one and is hidden while the panel
+// is open. Above the list, one "Next for you:" line (nextForYou in src/lib/review-next.ts), and a "More below"
 // fade at the panel's bottom edge while the list runs past it. Review copy only: ReviewTab.astro imports this
 // behind import.meta.env.REVIEW_COPY. Every word is set with textContent.
-import { COMMENTS_API } from '../../lib/review-api';
-import { ANSWERS_SENT_KEY, answersUrl, mergeSent, parseAnswered, type SentAnswers, type WorkerComment } from '../../lib/answers';
-import { approvedCount, parseApprovalsDoc, type ApprovalsDoc } from '../../lib/approvals';
+import { itemStates, latestAnswers, onNoddingChange, whenNodding, type BannerWords, type Nodding } from '../../lib/nodding';
 import { nextForYou } from '../../lib/review-next';
 
 const tab = document.getElementById('review-tab') as HTMLButtonElement | null;
 const panel = document.getElementById('review-tab-panel');
 if (tab && panel) init(tab, panel);
 
-function localSent(): SentAnswers {
-  try {
-    const v = JSON.parse(localStorage.getItem(ANSWERS_SENT_KEY) ?? 'null');
-    return v && typeof v === 'object' ? v : {};
-  } catch {
-    return {};
-  }
-}
-
 const parseIds = (el: HTMLElement | null, attr: 'ids' | 'keys' | 'startIds'): string[] => {
   try { const v = JSON.parse(el?.dataset[attr] ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
 };
 
-/** Answered question ids from the Worker's answers thread and this browser's sent record; null if unreachable. */
-async function loadAnswered(): Promise<Set<string> | null> {
-  try {
-    const res = await fetch(answersUrl(COMMENTS_API));
-    if (!res.ok) throw new Error(String(res.status));
-    const body = await res.json();
-    const server = parseAnswered(Array.isArray(body?.comments) ? (body.comments as WorkerComment[]) : []);
-    return new Set(Object.keys(mergeSent(server, localSent())));
-  } catch {
-    return null;
-  }
+/** What Nodding said: answered question ids, and each page's state by approval key. Null: not read (signed out, or offline). */
+type Live = { answered: Set<string>; items: Record<string, BannerWords> } | null;
+const isApproved = (live: NonNullable<Live>, key: string) => ['approved', 'posted'].includes(live.items[key]?.state);
+
+function showCount(el: HTMLElement | null, text: string | null) {
+  if (!el) return;
+  el.hidden = text === null;
+  el.textContent = text ?? '';
 }
 
-async function loadApprovalsDoc(): Promise<ApprovalsDoc | null> {
-  try {
-    const res = await fetch(`${COMMENTS_API}/approvals`);
-    if (!res.ok) throw new Error(String(res.status));
-    return parseApprovalsDoc(await res.json());
-  } catch {
-    return null;
-  }
-}
-
-type Live = { answered: Set<string> | null; doc: ApprovalsDoc | null };
-
-/** Answered ids, James's marks included; null if the answers thread couldn't be read. */
-const answeredSet = (live: Live) => live.answered ? new Set([...live.answered, ...Object.keys(live.doc?.answered ?? {})]) : null;
-
-function showCount(panel: HTMLElement, live: Live) {
-  const el = panel.querySelector<HTMLElement>('[data-review-tab-count]');
-  const ids = parseIds(el, 'ids');
-  const answered = answeredSet(live);
-  if (!el || !ids.length || !answered) { if (el) el.hidden = true; return; }
-  el.textContent = `${ids.filter((id) => answered.has(id)).length} of ${ids.length} answered`;
-  el.hidden = false;
-}
-
-// Approvals (2026-12-02): "X of Y approved" and a ✓ beside each approved draft page and guide, from the Worker's
-// GET /approvals. Hidden if the Worker can't be reached. A banner on the same page that approves something
-// dispatches review:approvals-changed, which updates the tab without another request.
-function showApprovals(panel: HTMLElement, doc: ApprovalsDoc | null) {
-  const count = panel.querySelector<HTMLElement>('[data-review-tab-approved]');
-  const keys = parseIds(count, 'keys');
-  if (count) {
-    count.hidden = !doc || !keys.length;
-    if (doc && keys.length) count.textContent = `${approvedCount(keys, doc.approvals)} of ${keys.length} approved`;
-  }
-  if (!doc) return;
+function showCounts(panel: HTMLElement, live: Live) {
+  const questions = panel.querySelector<HTMLElement>('[data-review-tab-count]');
+  const ids = parseIds(questions, 'ids');
+  showCount(questions, live && `${ids.filter((id) => live.answered.has(id)).length} of ${ids.length} answered`);
+  const approvals = panel.querySelector<HTMLElement>('[data-review-tab-approved]');
+  const keys = parseIds(approvals, 'keys');
+  showCount(approvals, live && `${keys.filter((k) => isApproved(live, k)).length} of ${keys.length} approved`);
   for (const li of panel.querySelectorAll<HTMLElement>('[data-approval-key]')) {
-    const mark = li.querySelector<HTMLElement>('[data-approval-mark]');
-    if (mark) mark.hidden = !doc.approvals[li.dataset.approvalKey!];
+    li.querySelector<HTMLElement>('[data-approval-mark]')!.hidden = !live || !isApproved(live, li.dataset.approvalKey!);
   }
 }
 
 /** "Next for you: answer the 12 “Start here” questions" (→ /en/questions/#start-here) → "answer 54 questions" (a link to
  *  the questions page) → "Next for you: approve 33 pages" →
- *  "Nothing waiting — thank you." Hidden when the Worker couldn't be read. */
+ *  "Nothing waiting — thank you." Hidden when Nodding wasn't read. */
 function showNext(panel: HTMLElement, live: Live) {
   const el = panel.querySelector<HTMLElement>('[data-review-tab-next]');
   if (!el) return;
   const ids = parseIds(panel.querySelector<HTMLElement>('[data-review-tab-count]'), 'ids');
   const keys = parseIds(panel.querySelector<HTMLElement>('[data-review-tab-approved]'), 'keys');
-  const answered = answeredSet(live);
-  const unanswered = answered ? ids.filter((id) => !answered.has(id)).length : null;
-  const startLeft = answered ? parseIds(el, 'startIds').filter((id) => !answered.has(id)).length : 0;
-  const unapproved = live.doc ? keys.length - approvedCount(keys, live.doc.approvals) : null;
+  const open = (list: string[]) => (live ? list.filter((id) => !live.answered.has(id)).length : 0);
+  const unanswered = live ? open(ids) : null;
+  const startLeft = open(parseIds(el, 'startIds'));
+  const unapproved = live ? keys.filter((k) => !isApproved(live, k)).length : null;
   const next = nextForYou(unanswered, unapproved, startLeft);
   el.replaceChildren();
   el.dataset.next = next?.kind ?? '';
@@ -137,22 +93,26 @@ function reserveStickyBar(panel: HTMLElement) {
 }
 
 function init(tab: HTMLButtonElement, panel: HTMLElement) {
-  const live: Live = { answered: null, doc: null };
-  document.addEventListener('review:approvals-changed', (e) => {
-    live.doc = parseApprovalsDoc((e as CustomEvent).detail);
-    showApprovals(panel, live.doc);
-    showNext(panel, live);
-    updateMore(panel);
-  });
   const title = panel.querySelector<HTMLElement>('#review-tab-title');
+  const signIn = panel.querySelector<HTMLElement>('[data-review-tab-signin]')!;
+  let nodding: Nodding | null = null;
   let loaded = false;
+  let latest = 0;
 
   async function load() {
-    const [answered, doc] = await Promise.all([loadAnswered(), loadApprovalsDoc()]);
-    live.answered = answered;
-    live.doc = doc;
-    showCount(panel, live);
-    showApprovals(panel, doc);
+    if (!nodding) return;
+    loaded = true;
+    const mine = ++latest; // a slower, older reply must not replace a newer one
+    let live: Live = null;
+    if (nodding.signedIn()) {
+      try {
+        const [items, questions] = await Promise.all([nodding.items(), nodding.questions()]);
+        live = { answered: new Set(Object.keys(latestAnswers(questions))), items: itemStates(items) };
+      } catch { loaded = false; /* no counts rather than wrong ones; read again when next opened */ }
+      if (mine !== latest) return;
+    }
+    signIn.hidden = nodding.signedIn();
+    showCounts(panel, live);
     showNext(panel, live);
     updateMore(panel);
   }
@@ -162,15 +122,15 @@ function init(tab: HTMLButtonElement, panel: HTMLElement) {
     tab.setAttribute('aria-expanded', 'true');
     reserveStickyBar(panel);
     panel.hidden = false;
-    // The Feedback sidebar (public/_review/site-review.js) closes when this panel opens.
-    document.dispatchEvent(new CustomEvent('review-tab:open'));
+    document.documentElement.toggleAttribute('data-todo-open', true); // hides Nodding's tab and panel (ReviewTab.astro)
     title?.focus();
     updateMore(panel);
-    if (!loaded) { loaded = true; load(); }
+    if (!loaded) load();
   }
   function close(returnFocus: boolean) {
     tab.setAttribute('aria-expanded', 'false');
     panel.hidden = true;
+    document.documentElement.toggleAttribute('data-todo-open', false);
     if (returnFocus) tab.focus();
   }
 
@@ -192,4 +152,12 @@ function init(tab: HTMLButtonElement, panel: HTMLElement) {
     const next = e.relatedTarget as Node | null;
     if (next && !panel.contains(next) && next !== tab) close(false);
   });
+
+  whenNodding((n) => {
+    nodding = n;
+    signIn.querySelector('button')!.addEventListener('click', () => n.signIn());
+    // Closed, the panel reads again when it is next opened.
+    onNoddingChange(n, () => { if (isOpen()) load(); else loaded = false; });
+    if (isOpen()) load();
+  }, () => { /* no counts */ });
 }

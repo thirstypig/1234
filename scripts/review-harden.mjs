@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 
 export const ROBOTS_TAG = '<meta name="robots" content="noindex, nofollow">';
 export const GATE_TAG = '<script type="module" src="/_review/gate-only.js"></script>';
-// Every review script that installs the gate (site-review.js, inject.js, gate-only.js, comments-log.js import gate.js).
-export const GATE_SCRIPT = /\/_review\/(?:site-review|inject|gate-only|gate|comments-log)\.js/;
+// Every review script that installs the gate (site-review.js, inject.js and gate-only.js import gate.js).
+export const GATE_SCRIPT = /\/_review\/(?:site-review|inject|gate-only|gate)\.js/;
 // ...actually loaded: a <script src> or a module import, not just mentioned in text.
 export const GATE_LOAD = new RegExp(
   `<script\\b[^>]*\\bsrc\\s*=\\s*["']?(?:${GATE_SCRIPT.source})|\\bimport\\b[^;'"]*["'](?:${GATE_SCRIPT.source})`,

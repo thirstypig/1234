@@ -5,6 +5,8 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: ['deploy.spec.ts'],
+  // Every test opens its own page with its own fake Nodding, so they can run side by side.
+  fullyParallel: true,
   webServer: {
     command: 'SITE_MODE=review bash scripts/assemble.sh && node scripts/serve-dist.mjs 4330',
     port: 4330,
