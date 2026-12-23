@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { heroProposal, logoOptionsStaticPaths, proposalNav, proposalStrings, LOGO_OPTIONS_PATH, PROPOSALS } from './proposals.ts';
+import { heroProposal, logoOptionsStaticPaths, proposalStrings, LOGO_OPTIONS_PATH, PROPOSALS } from './proposals.ts';
 import { PAGES, pathFor } from '../i18n/locales.ts';
 
 const art = JSON.parse(readFileSync('assets/client/art.json', 'utf8'));
@@ -18,13 +18,11 @@ test('the proposed hero makes none of the claims under attorney review', () => {
   assert.doesNotMatch(text, /\b30\b|years|best|effective|slow|stop|increas|hyperopic|corneal|oxygen|reshap/i);
 });
 
-test('the logo options page exists only on the review copy, off every live URL, and in the Review tab', () => {
+test('the logo options page exists only on the review copy, and off every live URL', () => {
   assert.deepEqual(logoOptionsStaticPaths(false), []);
   assert.deepEqual(logoOptionsStaticPaths(true), [{ params: { view: undefined } }]);
   assert.equal(LOGO_OPTIONS_PATH, '/en/logo-options/');
   assert.ok(!PAGES.map((p) => pathFor('en', p)).includes(LOGO_OPTIONS_PATH));
-  assert.deepEqual(proposalNav(false), []);
-  assert.deepEqual(proposalNav(true), [{ href: LOGO_OPTIONS_PATH, label: 'Logo options' }]);
 });
 
 test('each logo option is a file in assets/client listed in art.json as a proposal', () => {

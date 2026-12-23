@@ -4,7 +4,6 @@
 // stub so no proposal image is ever emitted. scripts/draft-guard.mjs fails the production deploy if
 // any proposal string, logo file or the logo page leaks.
 import proposals from '../content/proposals/en.json';
-import type { NavLink } from './drafts';
 
 export const PROPOSALS = proposals;
 export type HeroCopy = { eyebrow: string; title: string; mark: string; lead: string; introTitle: string; introLead: string };
@@ -29,7 +28,7 @@ export function oldPageText(enabled: boolean, slug: string, text: string): strin
   return map?.[text] ?? text;
 }
 
-/** Every proposed live-copy string, hero included: the review copy highlights them, the Review tab counts them. */
+/** Every proposed live-copy string, hero included: the review copy highlights them. */
 export function proposedLiveTexts(p = PROPOSALS): string[] {
   const hero = Object.values(p.hero);
   const old = Object.values(p.oldPages as Record<string, Record<string, string>>).flatMap((m) => Object.values(m));
@@ -42,11 +41,6 @@ export const LOGO_OPTIONS_PATH = `/en/${PROPOSALS.logos.slug}/`;
 /** Route params for the logo options page: one page on the review copy, none in production. */
 export function logoOptionsStaticPaths(review: boolean): { params: { view: undefined } }[] {
   return review ? [{ params: { view: undefined } }] : [];
-}
-
-/** The logo options link, for the review copy's "Review" tab (src/lib/review-links.ts); empty otherwise. */
-export function proposalNav(enabled: boolean): NavLink[] {
-  return enabled ? [{ href: LOGO_OPTIONS_PATH, label: PROPOSALS.logos.navLabel }] : [];
 }
 
 /** Every proposal string the live site must never contain (draft-guard.mjs reads the same file). */

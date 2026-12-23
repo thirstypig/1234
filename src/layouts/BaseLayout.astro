@@ -3,7 +3,6 @@ import '../styles/site.css';
 import { LOCALES, HTML_LANG, pathFor, type Lang, type PageId } from '../i18n/locales';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import ReviewTab from '../components/ReviewTab.astro';
 import ProposedMarks from '../components/ProposedMarks.astro';
 import GlossaryTerms from '../features/glossary/GlossaryTerms.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
@@ -58,6 +57,10 @@ const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-h
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
     {REVIEW && <script type="module" src="/_review/site-review.js" is:inline></script>}
     {REVIEW && <script src={NODDING_SCRIPT} data-site={NODDING_SITE} defer is:inline></script>}
+    {/* Phones, review copy only: Nodding's Feedback and To do tabs share one column (about 37px) over the right edge, so
+        the page's text column stops 44px from the right (2026-12-02); section backgrounds still run edge to edge and the
+        header (above the tabs) is unchanged. The live site keeps its 20px gutter. */}
+    {REVIEW && <style is:inline set:html={'@media (max-width:640px){main .ui-wrap,footer.ui-footer .ui-wrap{padding-right:44px}}'} />}
     <StructuredData page={page} lang={lang} draft={Boolean(draftPath)} />
     <Analytics />
   </head>
@@ -68,7 +71,6 @@ const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-h
       <slot />
       <SiteFooter lang={lang} page={page} draftPath={draftPath} langPaths={langPaths} />
     </div>
-    {REVIEW && <ReviewTab />}
     {REVIEW && <ProposedMarks lang={lang} />}
     {REVIEW && <GlossaryTerms lang={lang} />}
   </body>

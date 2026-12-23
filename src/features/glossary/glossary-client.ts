@@ -7,7 +7,7 @@ import type { Lang } from '../../i18n/locales';
 
 const LANG: Record<string, Lang> = { en: 'en', 'zh-Hant': 'zh-hant', 'zh-Hans': 'zh-hans' };
 const SKIP = 'h1,h2,h3,h4,h5,h6,nav,header,footer,a,button,label,summary,select,textarea,input,figcaption,blockquote,q,code,script,style,svg,'
-  + '[data-no-terms],.c-legal,.c-review,.c-quote,.c-byline,[data-draft-byline],[data-draft-gap],.ui-btn,.ui-eyebrow,.c-trust-chip,.c-term,.c-term-pop,[data-review-tab]';
+  + '[data-no-terms],.c-legal,.c-review,.c-quote,.c-byline,[data-draft-byline],[data-draft-gap],.ui-btn,.ui-eyebrow,.c-trust-chip,.c-term,.c-term-pop';
 
 function textNodes(root: Element): Text[] {
   const out: Text[] = [];

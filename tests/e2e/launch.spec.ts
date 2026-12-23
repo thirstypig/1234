@@ -424,14 +424,10 @@ test('live contact pages have no booking form, no booking script and no Worker U
   }
 });
 
-test('no live page has a VIPOK link or the Review tab', async ({ page }) => {
+test('no live page has a VIPOK link', async ({ page }) => {
   for (const path of ['/en/', '/en/ortho-k/', '/zh-hans/', '/zh-hant/about/']) {
     await page.goto(path);
     await expect(page.locator('a[href*="vipok.com" i]')).toHaveCount(0);
-    await expect(page.locator('#review-tab, [data-review-tab]')).toHaveCount(0);
-    const html = await page.content();
-    expect(html, path).not.toContain('For Dr. Woo to review');
-    expect(html, path).not.toMatch(/ReviewTab|review-tab-client/);
   }
 });
 

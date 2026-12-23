@@ -164,7 +164,7 @@ test('the old feedback log is gone', async ({ request }) => {
   expect((await request.get('/_review/comments.html')).status()).toBe(404);
 });
 
-// The SEO plan page for Dr. Woo (2026-12-01): generated from the drafts file, behind the gate, linked from the To do tab.
+// The SEO plan page for Dr. Woo (2026-12-01): generated from the drafts file, behind the gate, listed in Nodding's To do tab.
 test('the SEO plan page is gated, lists every guide in date order, passes axe, fits 390px and never names Elaine', async ({ page }) => {
   await page.goto('/_review/seo-plan.html');
   await expect(page.locator('#review-gate-overlay')).toBeVisible();
@@ -184,14 +184,8 @@ test('the SEO plan page is gated, lists every guide in date order, passes axe, f
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('the To do tab links the SEO plan first, and the questions page no longer names Elaine', async ({ page }) => {
+test('the questions page no longer names Elaine', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
-  await page.goto('/en/');
-  await page.click('#review-tab');
-  const first = page.locator('#review-tab-panel .c-rt-list > li').first();
-  await expect(first).toHaveAttribute('data-rt-item', 'seo-plan');
-  await expect(first.locator('a')).toHaveAttribute('href', '/_review/seo-plan.html');
-  await expect(first.locator('a')).toHaveText('SEO plan and next steps');
   await page.goto('/en/questions/');
   await expect(page.locator('.ui-lead').first()).not.toContainText('Elaine');
 });
@@ -205,7 +199,6 @@ test('the review copy does not load Google Analytics', async ({ request }) => {
 // so these helpers mirror draftPath, QUESTIONS_PATH and stripMarkers there.
 const GUIDES_PATH = '/en/guides/';
 const draftPath = (slug: string) => (DRAFTS.pages.some((p) => p.slug === slug && (p as { guide?: boolean }).guide) ? `${GUIDES_PATH}${slug}/` : `/en/${slug}/`);
-const NON_GUIDES = DRAFTS.pages.filter((p) => !(p as { guide?: boolean }).guide);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Mirror plannedLabel in src/lib/drafts.ts.
 const plannedEn = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `Planned for ${MONTHS[m - 1]} ${d}, ${y}`; };
@@ -321,7 +314,7 @@ test.describe('draft pages', () => {
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/alhambra/"]')).toContainText(en.locations.alhambra.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] h3 a[href="/en/walnut/"]')).toContainText(en.locations.walnut.name);
     await expect(page.locator('footer.ui-footer [data-rf-col="visit"] a[href^="https://www.google.com/maps/dir/"]')).toHaveCount(2);
-    // Dr. Woo's draft page and the questions page are not in the menus or footer (the To do tab lists them).
+    // Dr. Woo's draft page and the questions page are not in the menus or footer (Nodding's To do tab lists them).
     await expect(page.locator(`.ui-footer a[href="${draftPath('dr-woo')}"], .ui-footer a[href="${QUESTIONS_PATH}"], .c-sn-nav a[href="${QUESTIONS_PATH}"]`)).toHaveCount(0);
   });
 
@@ -357,10 +350,10 @@ test.describe('draft pages', () => {
     }
   });
 
-  test('the review copy\'s Chinese pages show no draft links outside the To do tab', async ({ page }) => {
+  test('the review copy\'s Chinese pages show no draft links', async ({ page }) => {
     await page.goto('/zh-hant/');
     const hrefs = [...DRAFTS.pages.map((p) => draftPath(p.slug)), QUESTIONS_PATH, GUIDES_PATH];
-    for (const h of hrefs) await expect(page.locator(`a[href="${h}"]:not([data-review-tab] a)`)).toHaveCount(0);
+    for (const h of hrefs) await expect(page.locator(`a[href="${h}"]`)).toHaveCount(0);
     await expect(page.locator('.ui-footer h3', { hasText: 'Learn more' })).toHaveCount(0);
   });
 });
@@ -949,19 +942,17 @@ test.describe('review-copy proposals', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
-  test('the logo options page is linked from the To do tab only, and it is not in the sitemap', async ({ page, request }) => {
+  test('no page links the logo options page (Nodding\'s To do tab lists it), and it is not in the sitemap', async ({ page, request }) => {
     await page.goto('/en/');
-    await expect(page.locator(`[data-review-tab] a[href="${LOGO_PAGE}"]`)).toHaveText(PROPOSALS.logos.navLabel);
-    await expect(page.locator(`a[href="${LOGO_PAGE}"]:not([data-review-tab] a)`)).toHaveCount(0);
+    await expect(page.locator(`a[href="${LOGO_PAGE}"]`)).toHaveCount(0);
     const sitemap = await request.get('/sitemap.xml');
     if (sitemap.ok()) expect(await sitemap.text()).not.toContain(PROPOSALS.logos.slug);
   });
 });
 
-// The footer as the review copy shows it (src/components/SiteFooter.astro with review items: draft, guide and glossary links and the VIPOK link)
-// and the "Review" tab (src/components/ReviewTab.astro). The live build has neither extra (launch.spec.ts).
-test.describe('review footer and To do tab', () => {
-  const PRACTICE_COUNT = DRAFTS.questions.filter((q) => q.for === 'practice').length;
+// The footer as the review copy shows it (src/components/SiteFooter.astro with review items: draft, guide and glossary links and the VIPOK link).
+// The live build has none of the extras (launch.spec.ts). The To do tab is Nodding's own since 2026-12-23.
+test.describe('review footer', () => {
   const sent = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, [{ text: 'A.', at: '2026-11-30T18:00:00.000Z' }]]));
   test.beforeEach(async ({ page }) => {
     nodding.answers = sent('Q1', 'Q2');
@@ -1039,59 +1030,6 @@ test.describe('review footer and To do tab', () => {
     await expect(bar.locator('[data-cta="locations"]')).toHaveAttribute('href', '/en/contact/#locations');
   });
 
-  test('the To do tab opens and closes from the keyboard and lists what Dr. Woo has to review', async ({ page }) => {
-    await page.goto('/en/about/');
-    const tab = page.locator('#review-tab');
-    const panel = page.locator('#review-tab-panel');
-    await expect(tab).toHaveText('To do');
-    await expect(tab).toHaveAttribute('aria-expanded', 'false');
-    await expect(panel).toBeHidden();
-    await tab.focus();
-    await page.keyboard.press('Enter');
-    await expect(tab).toHaveAttribute('aria-expanded', 'true');
-    await expect(panel).toBeVisible();
-    await expect(panel).toHaveAttribute('role', 'dialog');
-    await expect(page.getByRole('dialog', { name: 'For Dr. Woo to review' })).toBeVisible();
-    await expect(page.getByRole('dialog', { name: 'For Dr. Woo to review' }).locator('.c-rt-brand')).toHaveText('Nodding');
-    await expect(page.locator('#review-tab-title')).toBeFocused();
-    // A key to the proposed-link marker, with a sample square (2026-12-02).
-    await expect(panel.locator('[data-review-tab-key]')).toHaveText('A small yellow square after a link means the link itself is proposed.');
-    const sq = await panel.locator('[data-review-tab-key] .c-rt-sq').evaluate((el) => { const c = getComputedStyle(el); return [c.width, c.height, c.backgroundColor]; });
-    expect(sq).toEqual(['8px', '8px', 'rgb(255, 214, 10)']);
-    await expect(panel.locator('[data-rt-item="questions"] a')).toHaveAttribute('href', QUESTIONS_PATH);
-    await expect(panel.locator('[data-review-tab-count]')).toHaveText(`2 of ${PRACTICE_COUNT} answered`);
-    await expect(panel.locator('[data-rt-item="logos"] a')).toHaveAttribute('href', `/en/${PROPOSALS.logos.slug}/`);
-    await expect(panel.locator('[data-rt-item="home"] a')).toHaveAttribute('href', '/en/');
-    await expect(panel.locator('[data-rt-item="home"]')).toContainText('Proposed simpler wording');
-    await expect(panel.locator('[data-rt-item="home"]')).toContainText(/\d+ passages on Home/);
-    await expect(panel.locator('[data-rt-item="log"]')).toHaveCount(0);
-    // The nine new pages, behind a keyboard-operable disclosure.
-    const summary = panel.locator('[data-rt-item="pages"] summary');
-    await expect(summary).toHaveText(`New pages (${NON_GUIDES.length})`);
-    await expect(panel.locator('[data-rt-item="guides"] > a')).toHaveAttribute('href', GUIDES_PATH);
-    await expect(panel.locator('[data-rt-item="guides"] > a')).toHaveText('Eye care guides');
-    await summary.focus();
-    await page.keyboard.press('Enter');
-    const pages = panel.locator('[data-rt-item="pages"] li a');
-    await expect(pages).toHaveText(NON_GUIDES.map((p) => p.title));
-    for (const [i, p] of NON_GUIDES.entries()) await expect(pages.nth(i)).toHaveAttribute('href', draftPath(p.slug));
-    // Esc closes and returns focus to the tab.
-    await page.keyboard.press('Escape');
-    await expect(panel).toBeHidden();
-    await expect(tab).toHaveAttribute('aria-expanded', 'false');
-    await expect(tab).toBeFocused();
-    // Space reopens; a click outside closes.
-    await page.keyboard.press(' ');
-    await expect(panel).toBeVisible();
-    await page.mouse.click(200, 400);
-    await expect(panel).toBeHidden();
-    // The close button closes too.
-    await tab.click();
-    await panel.locator('[data-review-tab-close]').click();
-    await expect(panel).toBeHidden();
-    await expect(tab).toBeFocused();
-  });
-
   // 2026-12-03: "Start here" on the questions page: the twelve questions to answer first, grouped by the four pages
   // they clear. Since 2026-12-08 they are answered in the box itself (choices and all), and the full list leaves them out.
   test('the questions page starts Dr. Woo with twelve multiple-choice questions that clear four pages', async ({ page }) => {
@@ -1125,142 +1063,20 @@ test.describe('review footer and To do tab', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
-  // 2026-12-02: one "Next for you:" line at the top of the panel, from live data: answer questions first, then approve
-  // pages, then nothing waiting. Each state from a fake Worker (never the real one).
-  test('the To do panel starts with "Next for you:" from live data: answer, then approve, then nothing waiting', async ({ page }) => {
-    const practice = DRAFTS.questions.filter((q) => q.for === 'practice').map((q) => q.id);
-    const approvable = DRAFTS.pages.map((p) => draftPath(p.slug));
-    const approve = (pages: string[]) => { nodding.items = Object.fromEntries(approvable.map((p) => [p, { state: pages.includes(p) ? 'approved' : 'needs_review' }])); };
-    approve([]);
-    const next = page.locator('#review-tab-panel [data-review-tab-next]');
-    const openPanel = async () => { await page.goto('/en/about/'); await page.click('#review-tab'); await expect(page.locator('#review-tab-panel')).toBeVisible(); };
-
-    // The "Start here" questions come first (2026-12-03), linking to that list on the questions page.
-    const start = (DRAFTS as { startHere?: string[] }).startHere ?? [];
-    expect(start.length).toBe(12);
-    await openPanel();
-    await expect(next).toHaveText('Next for you: answer the 12 “Start here” questions');
-    await expect(next.getByRole('link', { name: 'answer the 12 “Start here” questions' })).toHaveAttribute('href', `${QUESTIONS_PATH}#start-here`);
-    // It is the first thing under the title.
-    const order = await page.locator('#review-tab-panel').evaluate((p) => [...p.children].map((c) => c.className));
-    expect(order.slice(0, 2)).toEqual(['c-rt-head', 'c-rt-next']);
-    await expect(page.locator('[data-review-tab-count]')).toHaveText(`2 of ${practice.length} answered`);
-
-    // With every "Start here" question answered, the line counts all the rest.
-    nodding.answers = sent(...start);
-    await openPanel();
-    await expect(next).toHaveText(`Next for you: answer ${practice.length - 12} questions`);
-    await expect(next.getByRole('link', { name: `answer ${practice.length - 12} questions` })).toHaveAttribute('href', QUESTIONS_PATH);
-
-    nodding.answers = sent(...practice);
-    approve(approvable.slice(0, 3));
-    await openPanel();
-    await expect(next).toHaveText(`Next for you: approve ${approvable.length - 3} pages`);
-    await expect(next.locator('a')).toHaveCount(0);
-
-    approve(approvable);
-    await openPanel();
-    await expect(next).toHaveText('Nothing waiting — thank you.');
-
-    // Saving something in Nodding while the panel is open brings it up to date.
-    approve(approvable.slice(1));
-    await page.evaluate(() => document.dispatchEvent(new CustomEvent('nodding:changed')));
-    await expect(next).toHaveText('Next for you: approve 1 page');
-  });
-
-  test('signed out, the To do panel asks for the email sign-in and shows no counts; signed in, it shows them', async ({ page }) => {
-    nodding.signedIn = false;
-    await page.goto('/en/about/');
-    await page.click('#review-tab');
-    const ask = page.locator('[data-review-tab-signin]');
-    await expect(ask).toContainText('sign in with your email');
-    for (const sel of ['[data-review-tab-count]', '[data-review-tab-approved]', '[data-review-tab-next]']) await expect(page.locator(sel)).toBeHidden();
-    await ask.getByRole('button', { name: 'Sign in' }).click();
-    await expect.poll(() => nodding.signIns).toBe(1);
-    await signInElsewhere(page, nodding);
-    await expect(ask).toBeHidden();
-    await expect(page.locator('[data-review-tab-count]')).toHaveText(`2 of ${PRACTICE_COUNT} answered`);
-  });
-
-  test('the To do tab hides the answered count when Nodding can\'t be reached', async ({ page }) => {
-    nodding.fail = { status: 0, message: 'offline' };
-    await page.goto('/zh-hant/');
-    await page.click('#review-tab');
-    await expect(page.locator('#review-tab-panel')).toBeVisible();
-    await expect(page.locator('[data-rt-item="questions"] a')).toBeVisible();
-    await page.waitForTimeout(300);
-    await expect(page.locator('[data-review-tab-count]')).toBeHidden();
-    await expect(page.locator('[data-review-tab-next]')).toBeHidden();
-  });
-
-  // 2026-12-02: the panel scrolls, and nothing said so. A fade with "More below ↓" sits on its bottom edge while the list
-  // runs past it and goes at the end. It is decorative (aria-hidden): everything it hints at is in the list itself.
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px the To do panel shows "More below" while its list runs past the bottom, and not at the end`, async ({ page }) => {
+    test(`at ${w}px the text column stops short of Nodding's tab on phones; the footer passes axe and fits`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/en/about/');
-      await page.click('#review-tab');
-      const panel = page.locator('#review-tab-panel');
-      const more = panel.locator('[data-review-tab-more]');
-      await expect(more).toHaveAttribute('aria-hidden', 'true');
-      await expect(more).toHaveText('More below ↓');
-      for (const s of await panel.locator('summary').all()) await s.click();
-      const scroll = () => panel.evaluate((p) => ({ over: p.scrollHeight > p.clientHeight + 4, top: p.scrollTop }));
-      expect((await scroll()).over).toBe(true);
-      const shown = () => more.evaluate((el) => getComputedStyle(el).visibility === 'visible' && getComputedStyle(el).opacity === '1');
-      await expect.poll(shown).toBe(true);
-      // Pinned to the panel's bottom edge, inside it.
-      const pb = (await panel.boundingBox())!;
-      const mb = (await more.boundingBox())!;
-      expect(Math.abs(mb.y + mb.height - (pb.y + pb.height))).toBeLessThanOrEqual(2);
-      expect(mb.x).toBeGreaterThanOrEqual(pb.x - 1);
-      expect(mb.x + mb.width).toBeLessThanOrEqual(pb.x + pb.width + 1);
-      await panel.evaluate((p) => { p.scrollTop = p.scrollHeight; });
-      await expect.poll(shown).toBe(false);
-      await expect(panel).not.toHaveAttribute('data-rt-more', /.*/);
-      // The last link is fully visible at the end, not under the fade.
-      const last = (await panel.locator('.c-rt-list a').last().boundingBox())!;
-      expect(last.y + last.height).toBeLessThanOrEqual(pb.y + pb.height);
-      await panel.evaluate((p) => { p.scrollTop = 0; });
-      await expect.poll(shown).toBe(true);
-      if (w < 768) {
-        const barH = await page.locator('[data-sticky-bar]').evaluate((el) => (el as HTMLElement).offsetHeight);
-        expect(pb.y + pb.height).toBeLessThanOrEqual(h - 12 - barH);
-      }
-      const r = await new AxeBuilder({ page }).include('#review-tab-panel').withTags(['wcag2a', 'wcag2aa']).analyze();
-      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-    });
-  }
-
-  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px the To do tab sits clear of the Feedback tab and the sticky bar; footer and panel pass axe and fit`, async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await page.goto('/en/about/');
-      const review = await page.locator('#review-tab').boundingBox();
       const feedback = await noddingTab(page).boundingBox();
-      expect(review && feedback).toBeTruthy();
-      const overlap = (a: NonNullable<typeof review>, b: NonNullable<typeof review>) =>
-        a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-      expect(overlap(review!, feedback!)).toBe(false);
-      expect(review!.y).toBeGreaterThan(feedback!.y + feedback!.height);
-      // 19px bold; on phones (≤640px) a slim 12px tab that covers less text (UX review D9).
-      const st = await page.locator('#review-tab').evaluate((e) => { const c = getComputedStyle(e); return { size: c.fontSize, weight: c.fontWeight }; });
-      expect(st).toEqual({ size: w <= 640 ? '12px' : '19px', weight: '700' });
-      expect(review!.height).toBeGreaterThanOrEqual(44);
+      expect(feedback).toBeTruthy();
       if (w <= 640) {
-        // The text column stops short of the tabs (2026-12-02): no text in main runs under them.
-        const tabLeft = Math.min(review!.x, feedback!.x);
+        // The text column stops short of Nodding's tabs (2026-12-02): no text in main runs under them.
         const rights = await page.locator('main .ui-wrap').evaluateAll((wraps) => wraps.map((el) => {
           const r = el.getBoundingClientRect();
           return r.right - parseFloat(getComputedStyle(el).paddingRight);
         }));
         expect(rights.length).toBeGreaterThan(0);
-        for (const r of rights) expect(r).toBeLessThanOrEqual(tabLeft);
-      }
-      expect(review!.x + review!.width).toBeLessThanOrEqual(w);
-      if (w < 768) {
-        const bar = await page.locator('[data-sticky-bar]').boundingBox();
-        expect(overlap(review!, bar!)).toBe(false);
+        for (const r of rights) expect(r).toBeLessThanOrEqual(feedback!.x);
       }
       // Footer: no sideways scroll, nothing under the sticky bar once scrolled to the end.
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -1268,7 +1084,7 @@ test.describe('review footer and To do tab', () => {
       if (w < 768) {
         // The bar slides in (0.25s) once the hero's call button is off screen; measure it at rest. It rests 12px above
         // the bottom of the screen at the page's end too: the review overlay's pin layer once froze the hidden bar's
-        // slide-away overflow into the page height, so the bar parked 68px up, over the To do panel.
+        // slide-away overflow into the page height, so the bar parked 68px up.
         const barBottom = async () => { const b = await page.locator('[data-sticky-bar]').boundingBox(); return Math.round(b!.y + b!.height); };
         await expect.poll(barBottom).toBe(h - 12);
         const bar = await page.locator('[data-sticky-bar]').boundingBox();
@@ -1280,45 +1096,6 @@ test.describe('review footer and To do tab', () => {
       }
       const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-      // Open, with the page list expanded: still clear of the sticky bar, and still passes axe.
-      await page.click('#review-tab');
-      await page.locator('#review-tab-panel [data-rt-item="pages"] summary').click();
-      const panel = await page.locator('#review-tab-panel').boundingBox();
-      expect(panel!.x + panel!.width).toBeLessThanOrEqual(review!.x);
-      expect(panel!.x).toBeGreaterThanOrEqual(0);
-      if (w < 768) {
-        const bar = await page.locator('[data-sticky-bar]').boundingBox();
-        expect(panel!.y + panel!.height).toBeLessThanOrEqual(bar!.y);
-      }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
-      if (w < 768) {
-        // Back at the top the bar is slid away (the hero's call button is on screen); the panel still stops above the
-        // place the bar slides back into, so it never ends up under it.
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await expect(page.locator('[data-sticky-bar]')).toBeHidden();
-        const barH = await page.locator('[data-sticky-bar]').evaluate((el) => (el as HTMLElement).offsetHeight);
-        const top = (await page.locator('#review-tab-panel').boundingBox())!;
-        expect(top.y + top.height).toBeLessThanOrEqual(h - 12 - barH);
-      }
-      const r2 = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
-      expect(r2.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-    });
-  }
-
-  // Nodding draws its tab and panel above everything, so they step aside while the To do panel is open.
-  for (const [w, h] of [[1280, 900], [390, 844]] as const) {
-    test(`at ${w}px opening To do hides Nodding, and closing it any way brings Nodding back`, async ({ page }) => {
-      await page.setViewportSize({ width: w, height: h });
-      await page.goto('/en/about/');
-      const panel = page.locator('#review-tab-panel');
-      for (const close of [() => page.keyboard.press('Escape'), () => page.click('[data-review-tab-close]'), () => page.click('#review-tab'), () => page.mouse.click(5, 300)]) {
-        await page.click('#review-tab');
-        await expect(panel).toBeVisible();
-        await expect(noddingTab(page)).toBeHidden();
-        await close();
-        await expect(panel).toBeHidden();
-        await expect(noddingTab(page)).toBeVisible();
-      }
     });
   }
 
@@ -1659,7 +1436,7 @@ test.describe('glossary and term pop-ups', () => {
 });
 
 // Approvals: the status banner on every draft page and guide, its button (which opens Nodding, where the approver presses
-// Approve), and the ✓ in the banner, the To do tab and the guides index.
+// Approve), and the ✓ in the banner and the guides index.
 test.describe('approvals', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
   const page_ = (slug: string) => DRAFTS.pages.find((p) => p.slug === slug)! as typeof DRAFTS.pages[number] & { guide?: boolean; plannedDate?: string };
@@ -1741,13 +1518,6 @@ test.describe('approvals', () => {
       await expect(banner(page)).toHaveAttribute('data-approval-state', 'approved');
       await expect(approveBtn(page)).toBeHidden();
       await expect(how).toBeHidden(); // it goes with the button
-      await page.click('#review-tab');
-      const panel = page.locator('#review-tab-panel');
-      await expect(panel.locator('[data-review-tab-approved]')).toHaveText('1 of 33 approved');
-      await panel.locator('[data-rt-item="pages"] summary').click();
-      await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toHaveText('✓ approved');
-      await expect(panel.locator('[data-approval-key="draft:faq"] [data-approval-mark]')).toBeVisible();
-      await expect(panel.locator('[data-approval-key="draft:first-visit"] [data-approval-mark]')).toBeHidden();
       await axe(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     });
@@ -1792,10 +1562,6 @@ test.describe('approvals', () => {
       await axe(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
     }
-    await page.click('#review-tab');
-    await expect(page.locator('[data-review-tab-approved]')).toHaveText('1 of 33 approved');
-    await page.locator('[data-rt-item="guides"] summary').click();
-    await expect(page.locator(`[data-rt-item="guides"] [data-approval-key="guide:${AGE.slug}"] [data-approval-mark]`)).toBeVisible();
   });
 
   test('changes asked for: the banner says who and when, and the page can still be approved', async ({ page }) => {
@@ -1864,7 +1630,7 @@ test.describe('approvals', () => {
   });
 
   for (const how of ['its calls fail', 'it never loads'] as const) {
-    test(`when Nodding can't be reached (${how}): a quiet note, no button to press, no count in the To do tab`, async ({ page }) => {
+    test(`when Nodding can't be reached (${how}): a quiet note and no button to press`, async ({ page }) => {
       if (how === 'it never loads') nodding.missing = true;
       else nodding.fail = { status: 0, message: 'offline' };
       await page.goto('/en/faq/');
@@ -1872,9 +1638,6 @@ test.describe('approvals', () => {
       await expect(page.locator('[data-approval-offline]')).toHaveText('Couldn’t check the approval status right now. Please try again later.');
       await expect(page.locator('[data-approval-status]')).toHaveText('Not published — needs review');
       await expect(approveBtn(page)).toBeHidden();
-      await page.click('#review-tab');
-      await page.waitForTimeout(300);
-      await expect(page.locator('[data-review-tab-approved]')).toBeHidden();
     });
   }
 });

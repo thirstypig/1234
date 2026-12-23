@@ -1,11 +1,11 @@
 # How to review the new pages
 
-For Dr. Woo (and the attorney, where a question is marked for the attorney). Updated December 21, 2026.
+For Dr. Woo (and the attorney, where a question is marked for the attorney). Updated December 23, 2026.
 
 ## Short version (for a text message)
 
 > The draft pages are at 1234.pasadenaworks.com. Use the passphrase I gave you.
-> On the right edge of the screen: yellow Feedback tab to comment, green To do tab for your list.
+> On the right edge of the screen: yellow Feedback tab to comment, To do tab just below it for your list.
 > The first time, sign in with your email: you get a link from Nodding. Open it in the same browser.
 > Answer questions at 1234.pasadenaworks.com/en/questions/, then press "Approve for publishing" on each page. Nothing there is public.
 
@@ -23,8 +23,10 @@ For Dr. Woo (and the attorney, where a question is marked for the attorney). Upd
 
 ## The two tabs on the right edge
 
+Both tabs come from Nodding, the review tool. They are the same size and each has a small blue dot.
+
 - **Yellow "Feedback" tab**: opens a side panel for your comments on the page you are looking at, and for approving it.
-- **Green "To do" tab** (just below it): links the questions page, the new pages, the eye care guides and the proposed changes, and shows how many are answered or approved.
+- **"To do" tab** (just below it): lists the pages still waiting for your approval and the questions not answered yet.
 
 ## How to comment
 
@@ -34,7 +36,7 @@ For Dr. Woo (and the attorney, where a question is marked for the attorney). Upd
 
 ## How to answer questions
 
-- Go to **https://1234.pasadenaworks.com/en/questions/** (also listed in the green To do tab).
+- Go to **https://1234.pasadenaworks.com/en/questions/** (open questions are also listed in the To do tab).
 - Tap the answers that fit, or type in the box, and press **Send answers**. Until you send them they are saved only in your browser. You can change an answer later and send it again.
 - Questions for the attorney say "We’ll send this one to the attorney" instead of an answer box; James passes them on.
 

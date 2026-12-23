@@ -1,6 +1,7 @@
 // The review copy's connection to Nodding (nodding.pasadenaworks.com, 2026-12-21), which keeps the comments, Dr. Woo's
 // answers and the approvals. BaseLayout loads its script on the review copy only; the script puts `window.nodding` on the
-// page, and the questions page, the status banners and the To do tab use it through this file. Reviewers sign in
+// page, and the questions page and the status banners use it through this file (Nodding draws its own Feedback and
+// To do tabs). Reviewers sign in
 // with their email. Nothing live may import this: scripts/draft-guard.mjs fails the production deploy on any
 // mention of Nodding.
 import { REGISTRY, dateLabel, type Registry } from './approvals';
