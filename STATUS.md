@@ -1,6 +1,6 @@
 # STATUS — 1234
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
 ## One-line description
 Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (legal entity 1234 Eye Care Clinic & Optometric Center), an optometry practice in Alhambra and Walnut, CA. Design Concept C ("Picture Book").
@@ -21,7 +21,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Review (Nodding sign-in): https://1234.pasadenaworks.com
 
 ## Shipped (last 60 days)
-- Launch 2026-11-04; DBA as public name; Alhambra hours, Walnut call-only; search basics.
+- Launch 2026-11-04; DBA as public name; Alhambra hours, Walnut call-only; search basics. Favicon is the logo's color mark (2026-12-24; was the Astro default).
 - New navigation live (#64); one booking button style (#65, #74, #80); toll-free (800) 991-8881 primary, 626 second (#82, #85).
 - Staging safety: hashed passphrase, `noindex`, deploy guard, hardened Worker (#66–#68).
 - Review passphrase changed 2026-12-22 to the one kept in the Nodding admin for 1234; retired 2026-12-23 for Nodding's sign-in (below).
