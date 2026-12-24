@@ -17,6 +17,9 @@ Rules:
   nothing in production may load it. Three replacement options are proposals on the review copy
   (`/en/logo-options/`, option B in the review header; see "Review-copy proposals" below). The logo is not on About; structured data `logo` is the
   header PNG. The nav links keep #49's larger size; location cards stay text only.
+- Favicon (2026-12-24): the 051 logo's color mark alone (the five paths of the traced mark, no 1234 or text, which
+  can't be read at 16px): `public/favicon.svg`, `favicon.ico` (16 + 32 px) and `apple-touch-icon.png` (180 px, white),
+  linked from `BaseLayout` and `404.astro`. It replaced Astro's default rocket. If a logo option is approved, redo all three.
 - Use only client-provided copy. Exception (owner direction,
   2026-09-28): Claude drafted the Chinese translations of all site copy,
   the English and Simplified versions of the two eye-care pages, the
