@@ -2,7 +2,7 @@
 
 New website for 1234 Ortho-K Vision Care (Dr. Paul T. Woo, OD; Alhambra
 and Walnut, CA), built from design Concept C ("Picture Book"). Preview:
-<https://1234.pasadenaworks.com/en/> (password-protected, not indexed).
+<https://1234.pasadenaworks.com/en/> (reviewers sign in with Nodding, not indexed).
 
 ## Commands
 

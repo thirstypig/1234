@@ -199,7 +199,7 @@ One build, two copies (`scripts/assemble.sh`, `SITE_MODE`; `src/lib/site-mode.ts
   are the practice's email: never touch them. The Pages custom domain is set in repo
   settings (a workflow deploy ignores the CNAME file). It is `www.1234orthok.com`, not the bare domain: GitHub's HTTPS certificate for the bare domain stuck in `authorized` for a day (Let's Encrypt had issued it; resets and recreating the Pages site didn't help), and switching to www (2026-11-05) started a fresh request. Don't switch back.
 - **Review: `https://1234.pasadenaworks.com`** (`SITE_MODE=review`), for Dr. Woo and
-  Elaine's comments: the same pages behind the review password, `noindex`, with:
+  Elaine's comments: the same pages behind Nodding's sign-in, `noindex`, with:
   - `/concepts/<X>/…` — the five concepts, at their original URLs
   - `/concepts/` — concept gallery; `/concepts/legacy-images/` — image catalog
   - `/_review/` — gate + comments scripts, copied from `design/concepts/_review/`
@@ -227,21 +227,29 @@ covers all three languages. Each question and item in Nodding was imported from 
 The older notes below that describe the purple sidebar, the feedback log, `site-key.js`, `sidebar.js` or
 `review-comments.mjs` are gone with that tool; the old comments Worker still runs but nothing calls it.
 
-The password screen runs on the five homepage mockups (`Concept*-homepage-EN.html`, via `inject.js`; no
-comment boxes there any more) and on every page of the Concept C site (`public/_review/site-review.js`, loaded
-by `BaseLayout.astro`), and hides Nodding until unlocked (`html.review-locked`), only in the
-review copy: the live build leaves out `site-review.js`, the `noindex` tag and
-`dist/_review/` (`tests/e2e/launch.spec.ts`). Staging hiding (2026-12-02): every review HTML page carries
-`<meta name="robots" content="noindex, nofollow">` and loads the gate. Astro pages get both from `BaseLayout`
-(`index.astro`, `404.astro`); the pages copied from `design/` (gallery, concept homepages, every component preview,
-legacy catalog) get them in `dist/` only from `scripts/review-harden.mjs` (adds `/_review/gate-only.js` where no
-gate script loads; sources untouched), and `scripts/review-dist-check.mjs` fails the review assemble if any HTML page
-lacks either (redirect-only pages need just the robots tag).
-Google Analytics 4 (`G-ZS9T686F3W`, `src/components/Analytics.astro`) runs on the live site only, with Google signals and ad personalization off; the privacy notice describes it (N-21), so change both together. The gate is a browser-side courtesy screen (it says so) that keeps the drafts out of search, not
-security: anything deployed is effectively public. Since 2026-12-02 `gate.js` holds only the SHA-256
-of the staging passphrase (ask James), compared via `crypto.subtle` after lowercasing and removing
-spaces; never write the word itself in the repo, docs or tests (`gate.test.mjs` uses a stand-in hash;
-run it with `node --import ./design/concepts/_review/test-setup.mjs --test design/concepts/_review/*.test.mjs`).
+Nodding's sign-in replaced the shared review password on 2026-12-23 (owner's request: one sign-in for every site, as on
+Therese's and VIPOK's review copies). Every review page is hidden by one CSS rule in its head
+(`html:not([data-nodding-unlocked]) body{visibility:hidden!important}`) and loads Nodding, which covers the page with
+"Sign in to view this review copy" until it has confirmed the reviewer on its server, then marks the page unlocked. It
+stays hidden if Nodding can't be reached. Nodding's site setting `signin_gate` must be on for ortho-1234, and a
+reviewer must be added in Nodding's admin before they can see anything. The served `/_review/gate.js` is
+`scripts/review/signin-gate.js` (same `installGate` name, so `site-review.js`, `inject.js` and `gate-only.js` are
+unchanged): `scripts/sync-review.mjs` and the review assemble copy it over the old password screen from
+`design/concepts/_review/`, which is never edited (its old `gate.js` and `gate.test.mjs` stay there unused). All of
+this is the review copy only: the live build leaves out `site-review.js`, the `noindex` tag and `dist/_review/`
+(`tests/e2e/launch.spec.ts`), and `draft-guard.mjs` fails on any trace of Nodding. Staging hiding (2026-12-02):
+every review HTML page carries `<meta name="robots" content="noindex, nofollow">`, the gate, the hiding rule and
+Nodding. Astro pages load the gate and Nodding from `BaseLayout`; `scripts/review-harden.mjs`, run on all of the
+review `dist/`, adds the robots tag and the hiding rule to every page and the gate (`/_review/gate-only.js`) and
+Nodding where missing, so the pages copied from `design/` (gallery, concept homepages, every component preview,
+legacy catalog) show Nodding's tabs once signed in (owner's choice, 2026-12-23); sources untouched.
+`scripts/review-dist-check.mjs` fails the review assemble if any HTML page lacks one of them (redirect-only pages need
+just the robots tag). Hiding a page is not security: anything deployed is effectively public; the comments, answers and
+approvals are protected by Nodding's server-side sign-in. Tests: `scripts/review/signin-gate.test.mjs`,
+`scripts/review-dist.test.mjs`, and `deploy.spec.ts`, where `fake-nodding.ts` draws the cover like the real one
+(`gated: false` only for tests of the pages' own signed-out and offline messages, which the cover normally hides).
+Google Analytics 4 (`G-ZS9T686F3W`, `src/components/Analytics.astro`) runs on the live site only, with Google signals and ad personalization off; the privacy notice describes it (N-21), so change both together.
+The old shared review word is retired; still never write it in the repo, docs or tests.
 The review branch of `scripts/assemble.sh` ends with `scripts/review/stamp.mjs`, which appends
 `?v=<short commit sha>` (a timestamp without git) to every `/_review/*.js` URL in the HTML and every
 import between review scripts, because Pages caches them for 10 minutes; `deploy.spec.ts` checks it.
@@ -256,7 +264,6 @@ until reviews moved to Nodding. Since 2026-12-22 it is read-only (`src/read-only
 `/comments/all` and `/approvals` still return the old data (keys `<concept>:<page>`, concept must start A–E),
 and every `POST` answers 410 and stores nothing, except `/booking` (below). Don't delete the Worker or its KV
 namespace: James decides about them.
-The password screen has its own 44px field and button and hides "Incorrect password." on the next keystroke (2026-12-02).
 The booking form is hidden on the site (`BOOKING_FORM_ENABLED = false` in
 `src/lib/cta.ts`, owner 2026-11-07, N-24): "Book" links go to the contact page's
 Call section and the form's tests skip. Since 2026-12-02 the form and its script live in

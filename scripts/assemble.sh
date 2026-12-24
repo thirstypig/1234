@@ -37,6 +37,7 @@ mkdir -p dist/concepts dist/_review
 cp -R design/concepts/concepts/. dist/concepts/
 sed 's#href="concepts/#href="/concepts/#g' design/concepts/index.html > dist/concepts/index.html
 cp design/concepts/_review/*.js dist/_review/
+cp scripts/review/signin-gate.js dist/_review/gate.js   # Nodding's sign-in in place of the old password screen
 rm -f dist/_review/*.test.mjs dist/_review/test-setup.mjs
 rm -rf dist/concepts/legacy-images
 mkdir -p dist/concepts/legacy-images/img
@@ -44,7 +45,7 @@ cp design/legacy-catalog/index.html dist/concepts/legacy-images/
 cp assets/legacy/site/* dist/concepts/legacy-images/img/   # cleared images only
 cp design/concepts/CNAME dist/CNAME
 # The pages copied from design/ get noindex, nofollow and the review gate (in dist/ only).
-node scripts/review-harden.mjs dist/concepts
+node scripts/review-harden.mjs dist
 # Stamp every /_review/*.js URL and import with ?v=<short sha> so a deploy is never served stale scripts
 # (after harden, so the gate scripts it adds are stamped too).
 node scripts/review/stamp.mjs dist
