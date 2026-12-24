@@ -175,7 +175,7 @@ test('a proposal art file, or a page that loads one, is a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ '_astro/1234orthok-com-051.abc.webp': 'x', '_astro/logo-sign.C_dQTbJb.webp': 'x' })), []);
 });
 
-// The footer's VIPOK link and the Review tab (2026-11-30). The footer itself is live (2026-12-01).
+// The footer's VIPOK link (2026-11-30). The footer itself is live (2026-12-01).
 test('the live footer\'s markup is not a leak', () => {
   assert.deepEqual(findDraftLeaks(dist({ 'en/about/index.html': '<footer class="ui-footer c-rf"><div data-rf-col="practice"><a href="/en/about/">About</a></div></footer>' })), []);
 });
@@ -186,14 +186,6 @@ test('a VIPOK link, in any form, is a leak', () => {
   }
   // The VIPOK name and logo on How it works are live and fine.
   assert.deepEqual(findDraftLeaks(dist({ 'en/ortho-k/index.html': '<img src="/_astro/vipok.abc.webp" alt="VIPOK">' })), []);
-});
-
-test('the Review tab, its title, its script or its script file is a leak', () => {
-  for (const html of ['<div class="c-rt" data-review-tab lang="en"></div>', '<h2>For Dr. Woo to review</h2>', '<script type="module" src="/_astro/ReviewTab.astro_astro_type_script_index_0_lang.x.js"></script>']) {
-    assert.deepEqual(findDraftLeaks(dist({ 'en/index.html': html })), ['en/index.html: Review tab'], html);
-  }
-  assert.deepEqual(findDraftLeaks(dist({ '_astro/review-tab-client.CGWPExEn.js': 'x' })), ['_astro/review-tab-client.CGWPExEn.js: Review tab script']);
-  assert.deepEqual(findDraftLeaks(dist({ '_astro/ReviewTab.astro_astro_type_script_index_0_lang.DIMDwi7r.js': 'x' })), ['_astro/ReviewTab.astro_astro_type_script_index_0_lang.DIMDwi7r.js: Review tab script']);
 });
 
 test('CLI exits 1 and names the file on a leaky dist', () => {

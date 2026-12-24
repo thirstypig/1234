@@ -10,7 +10,8 @@
 // proposal string (the proposed Home hero, the logo page's wording) in any text file.
 // And the review copy's Chinese font (chiron-goround-tc-review*, file or reference).
 // And the review copy's chrome (2026-11-30): the footer's VIPOK link (any vipok.com reference: it waits on the
-// attorney, N-7/N-28; the footer itself went live 2026-12-01) and the Review tab (data-review-tab, its title, its script or script file).
+// attorney, N-7/N-28; the footer itself went live 2026-12-01). (The review copy's own To do tab was checked here until 2026-12-23; Nodding
+// draws the To do tab now, and NODDING below catches any trace of Nodding.)
 // And the review overlay (2026-12-01): any file under _review/ (assemble.sh deletes it from the live build) and
 // any link to the feedback log (/_review/comments.html) or its Worker listing (/comments/all), and any link to the
 // SEO plan page for Dr. Woo (/_review/seo-plan.html).
@@ -37,7 +38,6 @@ const ANSWERS = /en\/questions\/answers|1234-review-answer-drafts/;
 // Nodding, the review tool (src/lib/nodding.ts): its script, its panel, or any script that uses it.
 const NODDING = /nodding\.pasadenaworks\.com|data-nodding|window\.nodding|nodding:(?:ready|changed|signedout)/;
 const VIPOK = /vipok\.com/i;
-const REVIEW_TAB = /data-review-tab|review-tab-client|ReviewTab\.astro|For Dr\. Woo to review/;
 const FEEDBACK_LOG = /_review\/comments|\/comments\/all/;
 const SEO_PLAN = /_review\/seo-plan/;
 const GLOSSARY = /glossary-client|data-glossary|c-term-pop/;
@@ -166,10 +166,6 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
       leaks.push(`${rel}: review font`);
       continue;
     }
-    if (REVIEW_TAB.test(rel.split('/').pop())) {
-      leaks.push(`${rel}: Review tab script`);
-      continue;
-    }
     if (APPROVALS_FILE.test(rel.split('/').pop())) {
       leaks.push(`${rel}: approvals script`);
       continue;
@@ -183,7 +179,6 @@ export function findDraftLeaks(distDir, slugs = draftSlugs(), proposals = propos
     if (ANSWER_FORM_CSS.test(text)) leaks.push(`${rel}: answer form CSS`);
     if (ANSWERS.test(text)) leaks.push(`${rel}: answer-form script`);
     if (VIPOK.test(text)) leaks.push(`${rel}: VIPOK link`);
-    if (REVIEW_TAB.test(text)) leaks.push(`${rel}: Review tab`);
     if (FEEDBACK_LOG.test(text)) leaks.push(`${rel}: feedback log link`);
     if (SEO_PLAN.test(text)) leaks.push(`${rel}: SEO plan link`);
     if (GLOSSARY.test(text)) leaks.push(`${rel}: glossary pop-ups`);

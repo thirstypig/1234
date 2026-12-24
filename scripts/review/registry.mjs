@@ -9,7 +9,7 @@
 //   note:<id>          the eye care terms (src/content/review/glossary.json), whose notes wait on Dr. Woo
 // Only draft: and guide: items can be approved (they are the pages with an "Approve for publishing" button).
 //
-// The output, src/content/review/registry.json, is committed: the Review tab, the approval banner and the
+// The output, src/content/review/registry.json, is committed: the approval banner and the
 // comments Worker (workers/comments/src/approvals.ts, which bundles it at deploy) all read it.
 // `node scripts/review/registry.mjs` rewrites it (scripts/sync-review.mjs runs this before every build);
 // `node scripts/review/registry.mjs --check` exits 1 if it is stale. scripts/review/registry.test.mjs (npm run

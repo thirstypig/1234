@@ -14,7 +14,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const data = JSON.stringify(proposedLiveTexts()).replace(/</g, '\\u003c');
 // Dark neutral frame (white on the night-sky sections); square corners and a black-bordered yellow tag, so it
-// matches none of the site's rounded buttons, the purple Feedback tab, the green Review tab or the pale
+// matches none of the site's rounded buttons, Nodding's Feedback and To do tabs or the pale
 // "to confirm" highlight.
 const CSS = [
   '.c-proposal-area{position:relative}',

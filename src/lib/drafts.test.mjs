@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import {
   DRAFTS, validateChoices, splitMarkers, stripMarkers, pageText, validateDrafts, mostImportant, startHere,
-  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftNav, draftLocationHref, gapLabel,
+  draftStaticPaths, draftPath, QUESTIONS_PATH, draftPathCollisions, draftLocationHref, gapLabel,
   GUIDES_PATH, guideStaticPaths, guidesNav, guidePages, guideGroups, GUIDE_TRACKS,
   guidePath, guideLangPaths, guideIn, plannedLabel, validateGuideTranslations, TRANSLATIONS, GUIDE_WORDS,
 } from './drafts.ts';
@@ -216,15 +216,6 @@ test('validate: marker in an FAQ question is rejected', () => {
   const errs = validateDrafts(data([p]));
   assert.strictEqual(errs.length, 1);
   assert.match(errs[0], /is not allowed in sections\[0\]\.blocks\[0\]\.items\[0\]\.q/);
-});
-test('draftNav: every draft page in en.json order (the Review tab), empty in production', () => {
-  assert.deepStrictEqual(draftNav(false), []);
-  const nav = draftNav(true);
-  const pages = DRAFTS.pages.filter((p) => !p.guide);
-  assert.deepStrictEqual(nav.map((l) => l.href), pages.map((p) => `/en/${p.slug}/`));
-  assert.deepStrictEqual(nav.map((l) => l.label), pages.map((p) => p.title));
-  assert.ok(!nav.some((l) => l.href.startsWith(GUIDES_PATH)), 'guides have their own Review tab row');
-  assert.ok(!nav.some((l) => l.href === QUESTIONS_PATH), 'the questions page has its own Review tab row');
 });
 test('draftLocationHref: the Visit headings link the draft location pages on the review copy only', () => {
   assert.strictEqual(draftLocationHref(false, 'alhambra'), undefined);

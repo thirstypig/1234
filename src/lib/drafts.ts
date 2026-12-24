@@ -111,7 +111,7 @@ export type ChoiceGroup = { ask: string; options: ChoiceOption[]; why?: string; 
 export type DraftQuestion = { id: string; topic: string; text: string; for: 'practice' | 'attorney'; forNow: string; live?: LiveRef[]; choices?: ChoiceGroup[]; notePrompt?: string };
 /** startHere (2026-12-03): the practice questions Dr. Woo should answer first, in order. Picked from the Google
  *  listing's search terms (optometrist, eye doctor, Alhambra; cost and insurance; Ortho-K lenses): together they clear
- *  every open question on four clinic pages. Shown as "Start here" on /en/questions/ and in the Review tab. */
+ *  every open question on four clinic pages. Shown as "Start here" on /en/questions/. */
 export type DraftData = { pages: DraftPage[]; questions: DraftQuestion[]; documents: string[]; startHere?: string[] };
 
 export const DRAFTS = drafts as DraftData;
@@ -417,13 +417,7 @@ export function draftPathCollisions(d: DraftData): string[] {
 
 export type NavLink = { href: string; label: string };
 
-/** Every draft page except the guides, in en.json order (the Review tab's "New pages" list); empty in production. */
-export function draftNav(review: boolean, d: DraftData = DRAFTS): NavLink[] {
-  if (!review) return [];
-  return d.pages.filter((p) => !p.guide).map((p) => ({ href: draftPath(p.slug, d), label: p.title }));
-}
-
-/** The guides index link (Review tab, review footer); null in production or with no guides. */
+/** The guides index link (review menus and footer); null in production or with no guides. */
 export function guidesNav(review: boolean, d: DraftData = DRAFTS): NavLink | null {
   return review && d.pages.some((p) => p.guide) ? { href: GUIDES_PATH, label: GUIDES_TITLE } : null;
 }
