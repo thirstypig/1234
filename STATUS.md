@@ -18,15 +18,16 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 
 ## URLs
 - Live: https://www.1234orthok.com
-- Review (passphrase screen): https://1234.pasadenaworks.com
+- Review (Nodding sign-in): https://1234.pasadenaworks.com
 
 ## Shipped (last 60 days)
 - Launch 2026-11-04; DBA as public name; Alhambra hours, Walnut call-only; search basics.
 - New navigation live (#64); one booking button style (#65, #74, #80); toll-free (800) 991-8881 primary, 626 second (#82, #85).
 - Staging safety: hashed passphrase, `noindex`, deploy guard, hardened Worker (#66–#68).
-- Review passphrase changed 2026-12-22 to the one kept in the Nodding admin for 1234 (only its hash is in the repo).
+- Review passphrase changed 2026-12-22 to the one kept in the Nodding admin for 1234; retired 2026-12-23 for Nodding's sign-in (below).
 - Staging review tools: approvals (#69), proposal marking (#70), Review tab "Next for you" (#81), "Start here: 12 questions" (#83), guide schedule from Search Console (#84).
 - Dr. Woo's questions page (2026-12-08): all 56 practice questions multiple choice, with a Recommended option and reason only for what the site should say, plus a fill-in box (#87, #89); phone layout with folded text, a sticky "N of 12 answered · Send" bar and Answered chips (#88); checkboxes where several answers apply, unsent-drafts count, sent summary (#90). "Start here" questions answered in place, numbered 1–12 (#92, #94).
+- Review copy behind Nodding's sign-in (2026-12-23): the shared password is gone; every review page, the mockups and previews included, stays hidden until a reviewer added in Nodding signs in, and the mockups now show Nodding's tabs too.
 - Review moved to Nodding (2026-12-21): yellow Feedback tab for comments and pins, answers and approvals with email sign-in. The purple sidebar, the feedback log and the mockups' comment boxes are gone.
 - To do tab now comes from Nodding (2026-12-23): same size as Feedback, with the blue dot; lists open questions and the draft pages and guides to approve. The site's own green To do tab is removed. The logo options and SEO plan pages are no longer linked from the review copy; add them in Nodding's admin if Dr. Woo should see them in To do.
 

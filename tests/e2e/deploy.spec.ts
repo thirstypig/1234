@@ -14,7 +14,7 @@ import zhHans from '../../src/content/copy/zh-hans.json' with { type: 'json' };
 import PROPOSALS from '../../src/content/proposals/en.json' with { type: 'json' };
 import GUIDES_ZH_HANT from '../../src/content/drafts/zh-hant.json' with { type: 'json' };
 import GUIDES_ZH_HANS from '../../src/content/drafts/zh-hans.json' with { type: 'json' };
-import { fakeNodding, signInElsewhere, type FakeNodding } from './fake-nodding';
+import { fakeNodding, signInElsewhere, pageShown, type FakeNodding } from './fake-nodding';
 
 // Comments, answers and approvals are in Nodding (2026-12-21). Every test gets a stand-in for it, signed in, and fails if a
 // page still calls the old comments Worker.
@@ -22,13 +22,18 @@ let nodding: FakeNodding;
 test.beforeEach(async ({ page }) => { nodding = await fakeNodding(page); });
 test.afterEach(() => { expect(nodding.old).toEqual([]); });
 const noddingTab = (page: Page) => page.locator('[data-nodding] button');
+// Nodding's sign-in cover (2026-12-23): the page stays hidden under it until the reviewer is signed in.
+const cover = (page: Page) => page.locator('[data-nodding-gate]');
 
 test('concept homepage keeps its old URL and still loads the review script and gate', async ({ page }) => {
+  nodding.signedIn = false;
   await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await expect(cover(page)).toBeVisible();
+  expect(await pageShown(page)).toBe(false);
 });
 
-// Staging hiding (2026-12-02): every kind of review page is noindex, nofollow and behind the gate,
+// Staging hiding (2026-12-02; Nodding's sign-in since 2026-12-23): every kind of review page is noindex, nofollow, hidden
+// in its head and loads Nodding, which covers it until the reviewer signs in,
 // including the pages copied from design/ (scripts/review-harden.mjs; scripts/review-dist-check.mjs checks all of them).
 for (const path of [
   '/en/',
@@ -44,10 +49,14 @@ for (const path of [
   '/404.html',
 ]) {
   test(`${decodeURI(path)} is noindex, nofollow and gated`, async ({ page }) => {
+    nodding.signedIn = false;
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-    await expect(page.locator('#review-gate-overlay')).toBeVisible();
+    await expect(page.locator('head style#nodding-signin-gate')).toHaveCount(1);
+    await expect(cover(page)).toBeVisible();
+    expect(await pageShown(page)).toBe(false);
+    expect(nodding.sites).toEqual(['ortho-1234']);
   });
 }
 
@@ -60,10 +69,12 @@ test('concept gallery is served under /concepts/ and its links work', async ({ p
 });
 
 test('legacy catalog is gated, shows images, and filters by tag', async ({ page }) => {
+  nodding.signedIn = false;
   await page.goto('/concepts/legacy-images/');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await expect(cover(page)).toBeVisible();
+  nodding.signedIn = true;
   await page.reload();
+  await expect.poll(() => pageShown(page)).toBe(true);
   const first = page.locator('.card img').first();
   await expect(first).toBeVisible();
   expect(await first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -72,32 +83,41 @@ test('legacy catalog is gated, shows images, and filters by tag', async ({ page 
 });
 
 test('site root redirects to /en/ and is gated', async ({ page }) => {
+  nodding.signedIn = false;
   await page.goto('/');
   await expect(page).toHaveURL(/\/en\/$/);
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await expect(cover(page)).toBeVisible();
 });
 
-test('the gate says it is a courtesy screen, rejects a wrong password, and remembers an unlock', async ({ page }) => {
+// Nodding's sign-in replaced the shared password (2026-12-23), as on Therese's and VIPOK's review copies.
+test('signed out, the page stays hidden under Nodding\'s sign-in; signing in shows it; no password is left', async ({ page }) => {
+  nodding.signedIn = false;
   await page.goto('/en/');
-  await expect(page.locator('#review-gate-note')).toHaveText(/courtesy.*out of search engines.*not security/);
-  await page.fill('#review-gate-input', 'not the password');
-  await page.click('#review-gate-submit');
-  await expect(page.locator('#review-gate-error')).toBeVisible();
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('1234-review-unlocked'))).toBeNull();
-  // 2026-12-02: the field and the button are at least 44px tall, and the error goes as soon as the text changes.
-  for (const sel of ['#review-gate-input', '#review-gate-submit']) {
-    expect((await page.locator(sel).boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
-  }
-  await page.locator('#review-gate-input').pressSequentially('x');
-  await expect(page.locator('#review-gate-error')).toBeHidden();
-  await page.click('#review-gate-submit');
-  await expect(page.locator('#review-gate-error')).toBeVisible();
-  // Only the SHA-256 of the passphrase ships; the script holds no plain password constant.
+  await expect(cover(page)).toContainText('Sign in to view this review copy');
+  await expect(page.locator('#review-gate-overlay, #review-gate-input')).toHaveCount(0);
+  // Hidden by the head rule, not only by the cover.
+  expect(await page.evaluate(() => getComputedStyle(document.body).visibility)).toBe('hidden');
+  await expect(noddingTab(page)).toHaveCount(0);
+  await cover(page).getByRole('button', { name: 'Sign in' }).click();
+  await expect.poll(() => nodding.signIns).toBe(1);
+  await signInElsewhere(page, nodding);
+  await expect.poll(() => pageShown(page)).toBe(true);
+  await expect(noddingTab(page)).toBeVisible();
   const gate = await (await page.request.get('/_review/gate.js')).text();
-  expect(gate).toMatch(/PASSPHRASE_SHA256 = '[0-9a-f]{64}'/);
-  expect(gate).not.toMatch(/PASSPHRASE = /);
+  expect(gate).toContain('data-nodding-unlocked');
+  expect(gate).not.toMatch(/[0-9a-f]{64}|PASSPHRASE|1234-review-unlocked/);
 });
+
+for (const how of ['its calls fail', 'it never loads'] as const) {
+  test(`when Nodding can't be reached (${how}), the page stays hidden`, async ({ page }) => {
+    if (how === 'it never loads') nodding.missing = true;
+    else nodding.fail = { status: 0, message: 'offline' };
+    await page.goto('/en/about/');
+    if (how === 'its calls fail') await expect(cover(page)).toContainText('Couldn’t reach Nodding');
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => getComputedStyle(document.body).visibility)).toBe('hidden');
+  });
+}
 
 // 2026-12-02: Pages caches /_review/*.js for 10 minutes, so every review script URL and inner import carries
 // ?v=<short commit sha> (scripts/review/stamp.mjs, run by assemble.sh in review mode).
@@ -126,7 +146,7 @@ test('every review script URL and inner import carries ?v=', async ({ page, requ
   const requested: string[] = [];
   page.on('request', (r) => { if (new URL(r.url()).pathname.startsWith('/_review/') && r.url().includes('.js')) requested.push(r.url()); });
   await page.goto('/en/about/');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
+  await expect(noddingTab(page)).toBeVisible();
   await expect.poll(() => requested.length).toBeGreaterThanOrEqual(2);
   for (const u of requested) expect(u).toContain(version);
 });
@@ -136,12 +156,12 @@ test('patient photos are not published', async ({ request }) => {
   expect(res.status()).toBe(404);
 });
 
-test('Nodding loads for this site on every page and is hidden until the password is entered', async ({ page }) => {
+test('Nodding loads for this site on every page and shows its tab only once signed in', async ({ page }) => {
+  nodding.signedIn = false;
   await page.goto('/en/about/');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  await expect(noddingTab(page)).toHaveCount(1);
-  await expect(noddingTab(page)).toBeHidden();
-  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await expect(cover(page)).toBeVisible();
+  await expect(noddingTab(page)).toHaveCount(0);
+  nodding.signedIn = true;
   for (const path of ['/en/about/', '/zh-hant/', '/en/questions/', '/en/faq/', '/zh-hans/guides/ortho-k-age/']) {
     await page.goto(path);
     await expect(noddingTab(page)).toBeVisible();
@@ -151,13 +171,18 @@ test('Nodding loads for this site on every page and is hidden until the password
   await expect(page.locator('#review-sidebar, #review-sidebar-toggle, #review-pin-layer')).toHaveCount(0);
 });
 
-test('the old mockups keep the password screen and have no comment boxes', async ({ page }) => {
-  await page.goto('/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
-  await page.reload();
-  await expect(page.locator('#review-gate-overlay')).toHaveCount(0);
-  await expect(page.locator('#review-sidebar, #review-comment-input, [data-nodding]')).toHaveCount(0);
+// The pages copied from design/ load Nodding too (2026-12-23, owner's choice), so its tabs show there once signed in.
+test('the old mockups and previews use the same sign-in, then show Nodding\'s tab and no old comment boxes', async ({ page }) => {
+  for (const path of ['/concepts/C-picture-book/ConceptC-PictureBook-homepage-EN.html', '/concepts/C-picture-book/preview/Hero%20block/preview.html']) {
+    nodding.signedIn = false;
+    await page.goto(path);
+    await expect(cover(page)).toBeVisible();
+    nodding.signedIn = true;
+    await page.reload();
+    await expect.poll(() => pageShown(page)).toBe(true);
+    await expect(noddingTab(page)).toBeVisible();
+    await expect(page.locator('#review-gate-overlay, #review-sidebar, #review-comment-input')).toHaveCount(0);
+  }
 });
 
 test('the old feedback log is gone', async ({ request }) => {
@@ -166,9 +191,10 @@ test('the old feedback log is gone', async ({ request }) => {
 
 // The SEO plan page for Dr. Woo (2026-12-01): generated from the drafts file, behind the gate, listed in Nodding's To do tab.
 test('the SEO plan page is gated, lists every guide in date order, passes axe, fits 390px and never names Elaine', async ({ page }) => {
+  nodding.signedIn = false;
   await page.goto('/_review/seo-plan.html');
-  await expect(page.locator('#review-gate-overlay')).toBeVisible();
-  await page.evaluate(() => localStorage.setItem('1234-review-unlocked', 'true'));
+  await expect(cover(page)).toBeVisible();
+  nodding.signedIn = true;
   await page.reload();
   await expect(page.locator('h1')).toHaveText('SEO plan and next steps');
   const guides = DRAFTS.pages.filter((p: any) => p.guide).sort((a: any, b: any) => (a.plannedDate < b.plannedDate ? -1 : 1));
@@ -185,7 +211,6 @@ test('the SEO plan page is gated, lists every guide in date order, passes axe, f
 });
 
 test('the questions page no longer names Elaine', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   await page.goto('/en/questions/');
   await expect(page.locator('.ui-lead').first()).not.toContainText('Elaine');
 });
@@ -217,7 +242,6 @@ const BANNED = /\d+\s*%|success rate|most \w+|\bbest\b|\bfinest\b|\d[\d,]* patie
 
 test.describe('draft pages', () => {
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   for (const p of DRAFTS.pages) {
@@ -364,7 +388,6 @@ test.describe('eye care guides', () => {
   const GUIDES = DRAFTS.pages.filter((p) => (p as { guide?: boolean }).guide) as (typeof DRAFTS.pages[number] & { track: string; plannedDate: string; byline?: string })[];
   const TRACKS = [['ortho-k', 'Ortho-K'], ['children', 'Children’s vision'], ['family', 'Family eye health']];
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   test('/en/guides/ lists every guide under its track, only tracks with guides, one h1, passes axe and fits 390px', async ({ page }) => {
@@ -514,7 +537,6 @@ test.describe('answer form on /en/questions/', () => {
   const practice = DRAFTS.questions.filter((q) => q.for === 'practice');
   const attorney = DRAFTS.questions.filter((q) => q.for === 'attorney');
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   const box = (page: Page, id: string) => page.locator(`#${id} textarea[data-answer="${id}"]`);
@@ -718,6 +740,7 @@ test.describe('answer form on /en/questions/', () => {
   });
 
   test('signed out: Send asks for the email sign-in and keeps what was typed; after signing in, Send works', async ({ page }) => {
+    nodding.gated = false; // the page's own fallback, normally under Nodding's cover
     nodding.signedIn = false;
     await page.goto(QUESTIONS_PATH);
     await expect(page.locator('[data-signin-note]')).toBeVisible();
@@ -744,6 +767,7 @@ test.describe('answer form on /en/questions/', () => {
   });
 
   test('if the sign-in runs out while sending, the page asks again and keeps every word', async ({ page }) => {
+    nodding.gated = false; // the page's own fallback, normally under Nodding's cover
     await page.goto(QUESTIONS_PATH);
     await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
     await box(page, 'Q2').fill('Please keep this.');
@@ -767,6 +791,7 @@ test.describe('answer form on /en/questions/', () => {
 
   for (const how of ['its calls fail', 'it never loads'] as const) {
     test(`when Nodding can't be reached (${how}), the page says so and keeps every word`, async ({ page }) => {
+      nodding.gated = false; // the page's own fallback, normally under Nodding's cover
       if (how === 'it never loads') nodding.missing = true;
       else nodding.fail = { status: 0, message: 'offline' };
       await page.goto(QUESTIONS_PATH);
@@ -797,6 +822,7 @@ test.describe('answer form on /en/questions/', () => {
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
+    nodding.gated = false; // the page's own signed-out message, normally under Nodding's cover
     nodding.signedIn = false;
     await page.reload();
     await box(page, practice[1].id).fill('Draft 2');
@@ -835,7 +861,6 @@ test.describe('answer form on /en/questions/', () => {
 test.describe('review-copy proposals', () => {
   const LOGO_PAGE = `/en/${PROPOSALS.logos.slug}/`;
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   test('/en/ shows the proposed hero and intro, and none of the live hero and intro', async ({ page }) => {
@@ -956,7 +981,6 @@ test.describe('review footer', () => {
   const sent = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, [{ text: 'A.', at: '2026-11-30T18:00:00.000Z' }]]));
   test.beforeEach(async ({ page }) => {
     nodding.answers = sent('Q1', 'Q2');
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   for (const [path, copy, lang] of [['/en/about/', en, 'en'], ['/zh-hant/about/', zhHant, 'zh-hant'], ['/zh-hans/about/', zhHans, 'zh-hans']] as const) {
@@ -1116,7 +1140,6 @@ test.describe('draft and guide pictures', () => {
   const PAGES = DRAFTS.pages as (typeof DRAFTS.pages[number] & { guide?: boolean; images?: Img[] })[];
   const pathOf = (slug: string, guide: boolean, lang = 'en') => guide ? `/${lang}/guides/${slug}/` : `/en/${slug}/`;
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   test('every guide shows Dr. Woo’s portrait beside its review line, in all three languages', async ({ page }) => {
@@ -1173,7 +1196,6 @@ test.describe('draft and guide pictures', () => {
 
 // Proposed simpler wording for live English copy (2026-12-01, grade-8 target; src/content/proposals/en.json).
 test.describe('proposed simpler wording', () => {
-  test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true')); });
 
   test('/en/ortho-k/ shows the proposed safety answer and steps, each inside a PROPOSAL area', async ({ page }) => {
     await page.goto('/en/ortho-k/');
@@ -1214,7 +1236,6 @@ test.describe('proposal marking', () => {
   const PASSAGE_PAGES = ['/en/ortho-k/', '/en/about/', '/en/ortho-k/eye-exams/', '/en/ortho-k/eye-surface/'];
   const PASSAGES = Object.keys(PROPOSALS.copy).length + Object.values(OLD).reduce((n, m) => n + Object.keys(m).length, 0);
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   // Every [data-proposed] passage sits in exactly one area; every area has one frame with one tag.
@@ -1364,7 +1385,6 @@ test.describe('proposal marking', () => {
 // src/features/glossary/). The live build has neither (scripts/draft-guard.mjs, launch.spec.ts).
 test.describe('glossary and term pop-ups', () => {
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   for (const [lang, title] of [['en', 'Eye care terms'], ['zh-hant', '護眼名詞解釋'], ['zh-hans', '护眼名词解释']] as const) {
@@ -1417,7 +1437,6 @@ test.describe('glossary and term pop-ups', () => {
 
   test('on a phone a tap opens the definition, it fits the screen, and a second tap outside closes it', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-    await ctx.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
     const page = await ctx.newPage();
     await fakeNodding(page);
     await page.goto('/zh-hant/ortho-k/eye-exams/');
@@ -1450,7 +1469,6 @@ test.describe('approvals', () => {
   const axe = async (page: Page) => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('1234-review-unlocked', 'true'));
   });
 
   for (const [w, h] of [[1280, 900], [390, 844]] as const) {
@@ -1574,6 +1592,7 @@ test.describe('approvals', () => {
   });
 
   test('signed out: the banner asks for the email sign-in instead of guessing the status; signed in, it shows it', async ({ page }) => {
+    nodding.gated = false; // the page's own fallback, normally under Nodding's cover
     nodding.signedIn = false;
     nodding.items['/en/faq/'] = { state: 'approved', at: AT };
     await page.goto('/en/faq/');
@@ -1631,6 +1650,7 @@ test.describe('approvals', () => {
 
   for (const how of ['its calls fail', 'it never loads'] as const) {
     test(`when Nodding can't be reached (${how}): a quiet note and no button to press`, async ({ page }) => {
+      nodding.gated = false; // the page's own fallback, normally under Nodding's cover
       if (how === 'it never loads') nodding.missing = true;
       else nodding.fail = { status: 0, message: 'offline' };
       await page.goto('/en/faq/');
