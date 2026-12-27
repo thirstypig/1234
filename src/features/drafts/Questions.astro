@@ -12,7 +12,7 @@ const { questions, after, anchors = true, answers = false, css = answers, number
 {answers && css && <style is:inline set:html={ANSWERS_CSS} />}
 <ol class="c-draft-questions ui-stack">
   {questions.map((q) => (
-    <li id={anchors ? q.id : undefined} class={answers && q.for === 'practice' ? 'c-q-card' : undefined}>
+    <li id={anchors ? q.id : undefined} data-question-item={answers ? q.id : undefined} class={answers && q.for === 'practice' ? 'c-q-card' : undefined}>
       {answers && q.choices ? (
         /* Multiple choice (2026-12-08): the choices ask the question, so the long text folds away on phones. */
         <Fragment>

@@ -59,6 +59,10 @@ export function latestAnswers(questions: NoddingQuestion[]): SentAnswers {
   return out;
 }
 
+/** The registry ids of the questions Nodding has released to this reviewer. One in a round that hasn't started isn't
+ *  in Nodding's list, and an answer to it would be refused, so the review copy keeps it out of sight too. */
+export const releasedIds = (questions: Pick<NoddingQuestion, 'slug'>[]): Set<string> => new Set(questions.map((q) => q.slug.toUpperCase()));
+
 export type BannerWords = { state: 'needs-review' | 'approved' | 'posted'; title: string; detail: string };
 
 /** The status banner's words. "Changes asked for" still needs review, so the page can be approved after it. */

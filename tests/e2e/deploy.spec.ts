@@ -810,6 +810,55 @@ test.describe('answer form on /en/questions/', () => {
     });
   }
 
+  test('rounds: questions Nodding hasn’t released are hidden, uncounted and never sent, and show once their round starts', async ({ page }) => {
+    const start = (await (async () => { await page.goto(QUESTIONS_PATH); return page.locator('[data-answer-bar]').getAttribute('data-start'); })())!.split(',');
+    const rest = practice.map((q) => q.id).filter((id) => !start.includes(id));
+    // Typed before its round was made: it must wait on this device, not be sent and refused.
+    await box(page, rest[0]).fill('Typed early.');
+    const laterStart = start.slice(2), open = practice.length - laterStart.length - 1;
+    nodding.later = [...laterStart, rest[0], attorney[0].id];
+    await page.reload();
+    await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${open} answered`);
+    for (const id of nodding.later) await expect(page.locator(`#${id}`)).toBeHidden();
+    await expect(page.locator(`#${start[0]}`)).toBeVisible();
+    await expect(page.locator(`#${rest[1]}`)).toBeVisible();
+    await expect(page.locator('[data-start-title]')).toHaveText('Start here: 2 questions');
+    await expect(page.locator('[data-start-n]')).toHaveText('2 “Start here” questions are');
+    await expect(page.locator('[data-start-why]')).toBeHidden();
+    await expect(page.locator('[data-answer-bar-count]')).toHaveText('0 of 2 “Start here” answered');
+    await expect(page.locator('[data-later-note]')).toBeVisible();
+    for (const h of await page.locator('[data-start-page]:visible').all()) expect(await h.locator('[data-question-item]:visible').count()).toBeGreaterThan(0);
+    await expect(page.locator('[data-answer-bar-unsent]')).toBeHidden();
+    await panel(page, 'top').locator('[data-answer-send]').click();
+    await expect(panel(page, 'top').locator('[data-answer-msg]')).toContainText('nothing to send yet');
+    expect(nodding.saved).toEqual([]);
+
+    nodding.later = start; // the whole Start here list waits
+    await page.reload();
+    await expect(page.locator('[data-start-here]')).toBeHidden();
+    await expect(page.locator('[data-start-note]')).toBeHidden();
+
+    nodding.later = [];
+    await page.reload();
+    await expect(page.locator('[data-answer-count]')).toHaveText(`0 of ${practice.length} answered`);
+    await expect(box(page, rest[0])).toBeVisible();
+    await expect(box(page, rest[0])).toHaveValue('Typed early.');
+    await expect(page.locator('[data-later-note]')).toBeHidden();
+    await expect(page.locator('[data-start-why]')).toBeVisible();
+  });
+
+  test('rounds: later questions never flash up while the page is asking Nodding', async ({ page }) => {
+    const id = practice[0].id;
+    nodding.later = [id];
+    nodding.slow = 1500;
+    await page.goto(QUESTIONS_PATH);
+    await expect.poll(() => page.evaluate(() => document.documentElement.hasAttribute('data-nodding-unlocked'))).toBe(true);
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await page.locator('[data-question-item]').evaluateAll((els) => els.filter((e) => getComputedStyle(e).visibility === 'visible').length)).toBe(0);
+    await expect(page.locator(`#${practice[1].id}`)).toBeVisible();
+    await expect(page.locator(`#${id}`)).toBeHidden();
+  });
+
   test('passes axe with answers and errors showing, and fits 390px', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     nodding.answers = { [practice[0].id]: [{ text: 'Done.', at: '2026-11-30T18:00:00.000Z' }] };
@@ -1604,6 +1653,20 @@ test.describe('approvals', () => {
     await signInElsewhere(page, nodding);
     await expect(page.locator('[data-approval-status]')).toHaveText('✓ Approved — OK to post');
     await expect(banner(page).getByRole('button', { name: 'Sign in with your email' })).toBeHidden();
+  });
+
+  test('rounds: a question that isn’t open yet still holds approval back, but its topic isn’t shown', async ({ page }) => {
+    const [first, ...others] = FAQ.questions;
+    nodding.later = others;
+    await page.goto('/en/faq/');
+    await expect(banner(page).locator('[data-approval-left]')).toHaveText('Answer 1 question to approve');
+    await expect(banner(page).locator('[data-approval-q]:visible')).toHaveCount(1);
+    await expect(banner(page).locator('[data-approval-q]:visible')).toHaveAttribute('data-approval-q', first);
+    answer(first);
+    await page.reload();
+    await expect(banner(page).locator('[data-approval-left]')).toHaveText('More questions open later');
+    await expect(banner(page).locator('[data-approval-todo]')).toBeHidden();
+    await expect(approveBtn(page)).toBeDisabled();
   });
 
   test('with more than six open questions the banner lists six, then "+N more on the questions page"', async ({ page }) => {

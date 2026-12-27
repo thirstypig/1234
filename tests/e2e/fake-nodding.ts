@@ -1,6 +1,7 @@
 // A stand-in for Nodding (nodding.pasadenaworks.com) in the review copy's browser tests: the real script never loads
 // and nothing real is read or written. Set its state before opening a page; it is read on every call.
 import type { Page } from '@playwright/test';
+import DRAFTS from '../../src/content/drafts/en.json' with { type: 'json' };
 
 type Item = { state: 'needs_review' | 'changes' | 'approved' | 'posted'; by?: string; at?: string; postedAt?: string };
 export type FakeNodding = {
@@ -15,6 +16,10 @@ export type FakeNodding = {
   fail: null | { status: number; message: string };
   /** Answers already sent, by registry id. */
   answers: Record<string, { text: string; at: string }[]>;
+  /** Registry ids in a round that hasn't started: like the real Nodding, it doesn't mention them at all. */
+  later: string[];
+  /** How long its list of questions takes, in ms. */
+  slow: number;
   /** Items by their English page; every other page asked for "needs review". */
   items: Record<string, Item>;
   saved: { slug: string; text: string }[];
@@ -29,15 +34,16 @@ export const SAVED_AT = '2026-11-30T18:00:00.000Z';
 const SESSION = 'nodding:session:ortho-1234';
 
 export async function fakeNodding(page: Page): Promise<FakeNodding> {
-  const s: FakeNodding = { signedIn: true, gated: true, missing: false, fail: null, answers: {}, items: {}, saved: [], opened: [], signIns: 0, sites: [], old: [] };
+  const s: FakeNodding = { signedIn: true, gated: true, missing: false, fail: null, answers: {}, later: [], slow: 0, items: {}, saved: [], opened: [], signIns: 0, sites: [], old: [] };
   const event = (at: string, by: string, action?: string) => ({ action, created_at: at, author: { name: by, email: null } });
-  await page.exposeFunction('__nodding', (op: string, a?: string, b?: string) => {
+  await page.exposeFunction('__nodding', async (op: string, a?: string, b?: string) => {
     if (op === 'loaded') return void s.sites.push(a ?? null);
     if (op === 'gate') return { gated: s.gated, down: !!s.fail && s.fail.status === 0 };
     if (op === 'signIn') return void s.signIns++;
     if (op === 'open') return void s.opened.push(a ?? '');
     if (s.fail) return { fail: s.fail };
-    if (op === 'questions') return { ok: Object.entries(s.answers).map(([id, list]) => ({ slug: id.toLowerCase(), answers: list.map((x) => ({ comment: x.text, created_at: x.at })) })) };
+    if (op === 'questions' && s.slow) await new Promise((r) => setTimeout(r, s.slow));
+    if (op === 'questions') return { ok: DRAFTS.questions.map((q) => q.id).filter((id) => !s.later.includes(id)).map((id) => ({ slug: id.toLowerCase(), answers: (s.answers[id] ?? []).map((x) => ({ comment: x.text, created_at: x.at })) })) };
     if (op === 'items') return { ok: Object.entries(s.items).map(([p, i]) => {
       const e = event(i.at ?? SAVED_AT, i.by ?? 'Dr. Woo', i.state);
       return { title: p, page: p, status: { state: i.state, flags: [], ...(['approved', 'posted'].includes(i.state) ? { approval: e } : {}), ...(i.postedAt ? { posted: event(i.postedAt, 'James') } : {}) }, history: [e] };

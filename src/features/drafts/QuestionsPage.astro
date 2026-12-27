@@ -42,8 +42,8 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
         <p class="ui-body">Nothing here is on the live site. Each page goes live only after you approve it and it has been translated into <span lang="zh-Hans">简体</span> and <span lang="zh-Hant">繁體</span>.</p>
         {start.pages.length > 0 && (
           <div class="c-draft-callout ui-stack" id="start-here" data-start-here>
-            <h2 class="ui-h3">Start here: {start.questions.length} questions</h2>
-            <p class="ui-body">Answering these {start.questions.length} first lets {start.pages.length} pages be approved. Tap the answers that fit, then press “Send answers” at the bottom of the screen.</p>
+            <h2 class="ui-h3" data-start-title>Start here: {start.questions.length} questions</h2>
+            <p class="ui-body"><span data-start-why>Answering these {start.questions.length} first lets {start.pages.length} pages be approved. </span>Tap the answers that fit, then press “Send answers” at the bottom of the screen.</p>
             <p class="ui-body">You can send a few now and the rest later. To change an answer, change it and press “Send answers” again.</p>
             {/* 2026-12-08: the twelve questions are answered right here (they were links to the full list); the full list
                 below leaves them out, so each answer box exists once on the page. */}
@@ -51,7 +51,7 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
               <div class="ui-stack c-start-page" data-start-page={e.page.slug}>
                 <h3 class="ui-h3">For the page “{e.page.title}”</h3>
                 <Questions questions={e.questions} after={after} answers css={i === 0} numbers={startNumbers} />
-                {e.shared.length > 0 && <p class="ui-body c-start-shared">Also needs {e.shared.map((q) => `question ${startNumbers[q.id]}`).join(' and ')}, above.</p>}
+                {e.shared.length > 0 && <p class="ui-body c-start-shared" data-start-shared>Also needs {e.shared.map((q) => `question ${startNumbers[q.id]}`).join(' and ')}, above.</p>}
               </div>
             ))}
           </div>
@@ -92,7 +92,8 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
           <p class="ui-body c-answer-msg" role="status" aria-live="polite" data-answer-msg></p>
           <p class="ui-error" role="alert" hidden data-answer-error><Icon name="alert" /><span></span></p>
         </div>
-        {start.questions.length > 0 && <p class="ui-body" data-start-note>The {start.questions.length} “Start here” questions are <a href="#start-here">at the top of the page</a>; here are the rest.</p>}
+        {start.questions.length > 0 && <p class="ui-body" data-start-note>The <span data-start-n>{start.questions.length} “Start here” questions are</span> <a href="#start-here">at the top of the page</a>; here are the rest.</p>}
+        <p class="ui-body" data-later-note hidden>More questions will open here later.</p>
         <Questions questions={DRAFTS.questions.filter((q) => !startIds.has(q.id))} after={after} answers css={!start.pages.length} />
         <div class="c-answer-panel ui-stack" data-answer-panel="bottom">
           <div class="c-answer-buttons"><button class="ui-btn ui-btn--primary" type="button" data-answer-send>Send answers</button><button class="ui-btn ui-btn--secondary" type="button" data-answer-signin hidden>Sign in with your email</button></div>
@@ -112,7 +113,7 @@ const after = Object.fromEntries(DRAFTS.questions.map((q) => [q.id, questionPage
         </div>
         <style is:inline>
           .c-answer-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-          [data-answer-signin][hidden], [data-signin-note][hidden] { display: none !important; }
+          [data-answer-signin][hidden], [data-signin-note][hidden], [data-question-item][hidden], [data-start-page][hidden], [data-start-here][hidden] { display: none !important; }
           .c-answer-bar .c-answer-buttons { max-width: 960px; margin: 6px auto 0; }
           [data-sticky-bar] { display: none !important; }
           .c-answer-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid #1F3563; box-shadow: 0 -4px 12px rgba(0,0,0,.08); }

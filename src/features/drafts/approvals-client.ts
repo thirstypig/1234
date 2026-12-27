@@ -2,10 +2,10 @@
 // Reads the approvals and answers from Nodding (src/lib/nodding.ts), shows each banner's state, and enables "Approve
 // for publishing" only when every question on the page is answered. The button opens Nodding's Feedback panel at Review,
 // where the approver presses Approve; nothing here approves anything. Every word is set with textContent.
-import { leftLabel, moreLabel, questionsLeft, todoView } from '../../lib/approvals';
-import { errorStatus, itemStates, latestAnswers, onNoddingChange, whenNodding, type BannerWords, type Nodding } from '../../lib/nodding';
+import { LATER_LABEL, leftLabel, moreLabel, questionsLeft, todoView } from '../../lib/approvals';
+import { errorStatus, itemStates, latestAnswers, onNoddingChange, releasedIds, whenNodding, type BannerWords, type Nodding } from '../../lib/nodding';
 
-type State = { items: Record<string, BannerWords>; answered: Set<string> };
+type State = { items: Record<string, BannerWords>; answered: Set<string>; released: Set<string> };
 
 const q = <T extends HTMLElement = HTMLElement>(root: Element, sel: string) => root.querySelector<T>(sel);
 const SIGNED_OUT: BannerWords = { state: 'needs-review', title: 'Sign in to see its status', detail: '' };
@@ -43,10 +43,12 @@ function render(el: HTMLElement, state: State) {
   const english = q(el, '[data-approval-english]');
   if (english) english.hidden = left.length > 0;
   const count = q(el, '[data-approval-left]')!;
-  count.textContent = left.length ? leftLabel(left.length) : '';
+  // Questions in a round that hasn't started still hold approval back, but are never named.
+  const open = left.filter((id) => state.released.has(id));
+  count.textContent = open.length ? leftLabel(open.length) : left.length ? LATER_LABEL : '';
   count.hidden = !left.length;
-  todo.hidden = !left.length;
-  const view = todoView(left);
+  todo.hidden = !open.length;
+  const view = todoView(open);
   for (const li of todo.querySelectorAll<HTMLElement>('[data-approval-q]')) li.hidden = !view.shown.includes(li.dataset.approvalQ!);
   const more = q(todo, '[data-approval-more]')!;
   q(more, '[data-approval-more-text]')!.textContent = view.more ? moreLabel(view.more) : '';
@@ -61,7 +63,7 @@ function start(banners: HTMLElement[], nodding: Nodding) {
       try {
         const [items, questions] = await Promise.all([nodding.items(), nodding.questions()]);
         if (mine !== latest) return;
-        const state = { items: itemStates(items), answered: new Set(Object.keys(latestAnswers(questions))) };
+        const state = { items: itemStates(items), answered: new Set(Object.keys(latestAnswers(questions))), released: releasedIds(questions) };
         for (const el of banners) render(el, state);
         return;
       } catch (e) {

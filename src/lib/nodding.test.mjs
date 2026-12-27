@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NODDING_SCRIPT, NODDING_SITE, bannerWords, itemStates, latestAnswers } from './nodding.ts';
+import { NODDING_SCRIPT, NODDING_SITE, bannerWords, itemStates, latestAnswers, releasedIds } from './nodding.ts';
 import { DRAFTS } from './drafts.ts';
 import { itemKeyFor } from './approvals.ts';
 
@@ -18,6 +18,10 @@ test('latestAnswers: the newest answer per question from anyone, keyed by the re
     { slug: 'q4', answers: [] },
     { slug: 'q5', answers: [{ comment: null, created_at: at('01') }] },
   ]), { Q3: { text: 'New', at: at('03') }, Q5: { text: '', at: at('01') } });
+});
+
+test('releasedIds: the questions Nodding lists, answered or not, by registry id', () => {
+  assert.deepEqual(releasedIds([{ slug: 'q3' }, { slug: 'q80' }]), new Set(['Q3', 'Q80']));
 });
 
 test('itemStates: Nodding items are matched to approval keys by their English page', () => {
