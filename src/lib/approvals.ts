@@ -91,6 +91,9 @@ export const NOT_A_SIGNATURE = 'An approval records that the page was read and i
 /** The disabled approve button's second line: "Answer 3 questions to approve" / "Answer 1 question to approve". */
 export const leftLabel = (n: number) => `Answer ${n} question${n === 1 ? '' : 's'} to approve`;
 
+/** The same line when every question open now is answered, but some on the page are in a round that hasn't started. */
+export const LATER_LABEL = 'More questions open later';
+
 /** The banner's "Still to answer" list (2026-12-02): one full-width row per open question, at most TODO_MAX of
  *  them, then "+N more on the questions page". `shown` keeps the page's question order. */
 export const TODO_MAX = 6;

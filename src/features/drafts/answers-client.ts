@@ -6,7 +6,7 @@
 import {
   composeAnswer, splitAnswer, answeredCount, answeredDate, changedAnswers, mergeSent, type ChoiceGroupLike, type SentAnswers,
 } from '../../lib/answers';
-import { errorStatus, latestAnswers, onNoddingChange, whenNodding, type Nodding } from '../../lib/nodding';
+import { errorStatus, latestAnswers, onNoddingChange, releasedIds, whenNodding, type Nodding } from '../../lib/nodding';
 
 const DRAFTS_KEY = '1234-review-answer-drafts';
 
@@ -32,7 +32,8 @@ const boxes = [...document.querySelectorAll<HTMLTextAreaElement>('textarea[data-
 if (boxes.length) init();
 
 function init() {
-  const ids = boxes.map((b) => b.dataset.answer!);
+  const all = boxes.map((b) => b.dataset.answer!);
+  let ids = all; // the ones open to answer: all of them until Nodding says which it has released
   const byId = new Map(boxes.map((b) => [b.dataset.answer!, b]));
   const drafts: Record<string, string> = readJson(DRAFTS_KEY, {});
   let sent: SentAnswers = {};
@@ -50,7 +51,7 @@ function init() {
   // Multiple-choice groups (2026-12-08): an answer is still one text, composeAnswer(picks, note), so drafts,
   // what is sent and the counts are unchanged. Questions without choices use the box alone.
   const sets = new Map<string, HTMLFieldSetElement[]>();
-  for (const id of ids) {
+  for (const id of all) {
     const fs = [...document.querySelectorAll<HTMLFieldSetElement>(`fieldset[data-choice-group^="${id}:"]`)];
     if (fs.length) sets.set(id, fs);
   }
@@ -86,7 +87,7 @@ function init() {
     }
   };
 
-  for (const id of ids) if (typeof drafts[id] === 'string') setValue(id, drafts[id]);
+  for (const id of all) if (typeof drafts[id] === 'string') setValue(id, drafts[id]);
   syncClear();
 
   const bar = document.querySelector<HTMLElement>('[data-answer-bar]');
@@ -94,15 +95,42 @@ function init() {
   const barUnsent = document.querySelector<HTMLElement>('[data-answer-bar-unsent]');
   const startIds = (bar?.dataset.start ?? '').split(',').filter((id) => byId.has(id));
 
+  // Rounds (2026-12-27): Nodding leaves out questions in a round that hasn't started, so this page hides them too, and
+  // never counts or sends them. They stay invisible until Nodding has answered (or can't be reached), so a later
+  // question doesn't flash up first. What was typed in one stays on this device for when it opens.
+  const items = [...document.querySelectorAll<HTMLElement>('[data-question-item]')];
+  const conceal = (on: boolean) => { for (const li of items) li.style.visibility = on ? 'hidden' : ''; };
+  const set = (sel: string, fn: (e: HTMLElement) => void) => document.querySelectorAll<HTMLElement>(sel).forEach(fn);
+  function release(open: Set<string>) {
+    const was = items.map((li) => li.hidden).join();
+    for (const li of items) li.hidden = !open.has(li.dataset.questionItem!);
+    if (was === items.map((li) => li.hidden).join()) return;
+    ids = all.filter((id) => open.has(id));
+    const later = items.some((li) => li.hidden);
+    set('[data-later-note]', (e) => { e.hidden = !later; });
+    const start = startIds.filter((id) => open.has(id)).length, whole = start === startIds.length;
+    const words = `${start} ${start === 1 ? 'question' : 'questions'}`;
+    set('[data-start-here], [data-start-note]', (e) => { e.hidden = !start; });
+    set('[data-start-page]', (e) => { e.hidden = !e.querySelector('[data-question-item]:not([hidden])'); });
+    set('[data-start-title]', (e) => { e.textContent = `Start here: ${words}`; });
+    set('[data-start-n]', (e) => { e.textContent = `${start} “Start here” ${start === 1 ? 'question is' : 'questions are'}`; });
+    // These two describe the whole Start here list, so they'd be wrong for part of it.
+    set('[data-start-why], [data-start-shared]', (e) => { e.hidden = !whole; });
+    // The page got shorter or longer above it: bring the question the link asked for back into view.
+    const target = items.find((li) => li.id && li.id === decodeURIComponent(location.hash.slice(1)) && !li.hidden);
+    if (target) requestAnimationFrame(() => { target.scrollIntoView(); revealBox(); });
+  }
+  const openStart = () => startIds.filter((id) => ids.includes(id));
+
   function render() {
     if (signInNote) signInNote.hidden = !signedOut();
     if (!signedOut()) for (const b of signIns) if (!signInNote?.contains(b)) b.hidden = true;
     if (count) count.textContent = known ? `${answeredCount(ids, sent)} of ${ids.length} answered` : `${ids.length} questions for Dr. Woo.`;
     // The send bar counts the "Start here" questions until they are all answered, then every question.
     if (barCount) {
-      const startDone = answeredCount(startIds, sent);
-      barCount.textContent = signedOut() ? 'Sign in to send your answers' : !known ? '' : startIds.length && startDone < startIds.length
-        ? `${startDone} of ${startIds.length} “Start here” answered`
+      const start = openStart(), startDone = answeredCount(start, sent);
+      barCount.textContent = signedOut() ? 'Sign in to send your answers' : !known ? '' : start.length && startDone < start.length
+        ? `${startDone} of ${start.length} “Start here” answered`
         : `${answeredCount(ids, sent)} of ${ids.length} answered`;
     }
     // Drafts stay in this browser until sent, so the bar says how many are waiting.
@@ -171,9 +199,11 @@ function init() {
 
   async function load() {
     if (!nodding) return;
-    if (!nodding.signedIn()) { known = false; sent = {}; render(); return; }
+    if (!nodding.signedIn()) { known = false; sent = {}; conceal(false); render(); return; }
     try {
-      sent = mergeSent(latestAnswers(await nodding.questions()), sent);
+      const questions = await nodding.questions();
+      sent = mergeSent(latestAnswers(questions), sent);
+      release(releasedIds(questions));
       known = true;
       // Show what was already sent, from any device or person; never overwrite a draft typed here.
       for (const [id, s] of Object.entries(sent)) if (byId.has(id) && typeof drafts[id] !== 'string') setValue(id, s.text);
@@ -181,6 +211,7 @@ function init() {
     } catch (e) {
       if (errorStatus(e) !== 401) say(panels[0], '', UNREACHABLE); // 401: the sign-in ran out, and the note says so
     }
+    conceal(false);
     render();
   }
 
@@ -240,6 +271,7 @@ function init() {
   if (document.readyState === 'complete') requestAnimationFrame(revealBox);
   else window.addEventListener('load', () => requestAnimationFrame(revealBox), { once: true });
   for (const b of signIns) b.addEventListener('click', () => nodding?.signIn());
+  conceal(true);
   render();
   whenNodding((n) => {
     nodding = n;
@@ -250,5 +282,5 @@ function init() {
       load();
     });
     load();
-  }, () => say(panels[0], '', UNREACHABLE));
+  }, () => { conceal(false); say(panels[0], '', UNREACHABLE); });
 }
