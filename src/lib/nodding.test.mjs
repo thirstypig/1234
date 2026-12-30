@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NODDING_SCRIPT, NODDING_SITE, bannerWords, itemStates, latestAnswers, releasedIds } from './nodding.ts';
+import { NODDING_SCRIPT, NODDING_SITE, bannerWords, itemStates, latestAnswers, releasedIds, siteRelease } from './nodding.ts';
 import { DRAFTS } from './drafts.ts';
 import { itemKeyFor } from './approvals.ts';
 
@@ -43,4 +43,10 @@ test('bannerWords: each state in plain words', () => {
   assert.deepEqual(w({ state: 'posted', approval, posted: { created_at: at('05'), author: { name: 'James', email: null } } }), { state: 'posted', title: '✓ Posted (December 5, 2026)', detail: 'Approved by Dr. Woo, December 2, 2026' });
   // Someone added without a name is shown by email, as in Nodding's own panel.
   assert.match(w({ state: 'approved', approval: { created_at: at('02'), author: { name: null, email: 'a@example.com' } } }).detail, /^by a@example\.com,/);
+});
+
+test('the version line names the version and the commit, and copes without git', () => {
+  const git = (a) => (a.startsWith('rev-parse') ? 'abc1234\n' : '2026-12-30T14:00:00-08:00\n');
+  assert.deepEqual(siteRelease(git), { release: 'Version 1.0 · Build abc1234', updated: '2026-12-30T14:00:00-08:00' });
+  assert.deepEqual(siteRelease(() => { throw new Error('no git'); }), { release: 'Version 1.0', updated: '' });
 });
