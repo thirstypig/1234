@@ -7,7 +7,8 @@ import ProposedMarks from '../components/ProposedMarks.astro';
 import GlossaryTerms from '../features/glossary/GlossaryTerms.astro';
 import { REVIEW, SITE_ORIGIN } from '../lib/site-mode';
 import { BRAND } from '../lib/brand';
-import { NODDING_SCRIPT, NODDING_SITE } from '../lib/nodding';
+import { execSync } from 'node:child_process';
+import { NODDING_SCRIPT, NODDING_SITE, siteRelease } from '../lib/nodding';
 import Analytics from '../components/Analytics.astro';
 import StructuredData from '../components/StructuredData.astro';
 // The Chinese font subset: the live one, or the review copy's fuller one (the @site-font alias, astro.config.mjs).
@@ -26,6 +27,7 @@ interface Props {
 const { lang, page, title, description, draftPath, langPaths } = Astro.props;
 const site = Astro.site?.origin ?? SITE_ORIGIN;
 const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-hant': 'zh_TW' };
+const release = REVIEW ? siteRelease((args) => execSync(`git ${args}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString()) : null;
 ---
 <!doctype html>
 <html lang={HTML_LANG[lang]}>
@@ -58,6 +60,8 @@ const OG_LOCALE: Record<Lang, string> = { en: 'en_US', 'zh-hans': 'zh_CN', 'zh-h
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
     {REVIEW && <script type="module" src="/_review/site-review.js" is:inline></script>}
+    {release && <meta name="nodding-release" content={release.release} />}
+    {release?.updated && <meta name="nodding-updated" content={release.updated} />}
     {REVIEW && <script src={NODDING_SCRIPT} data-site={NODDING_SITE} defer is:inline></script>}
     {/* Phones, review copy only: Nodding's Feedback and To do tabs share one column (about 37px) over the right edge, so
         the page's text column stops 44px from the right (2026-12-02); section backgrounds still run edge to edge and the

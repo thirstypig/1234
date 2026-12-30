@@ -10,6 +10,15 @@ import type { SentAnswers } from './answers';
 export const NODDING_SCRIPT = 'https://nodding.pasadenaworks.com/v1/nodding.js';
 export const NODDING_SITE = 'ortho-1234';
 
+/** The version line in Nodding's panel. Raise the version when reviewers would notice a change. The build is the commit
+ *  this copy was made from: the review copy is rebuilt on a timer, so counting builds would mean nothing. */
+export const SITE_VERSION = '1.0';
+export function siteRelease(git: (args: string) => string): { release: string; updated: string } {
+  const ask = (args: string) => { try { return git(args).trim(); } catch { return ''; } };
+  const build = ask('rev-parse --short=7 HEAD');
+  return { release: `Version ${SITE_VERSION}${build ? ` · Build ${build}` : ''}`, updated: ask('log -1 --format=%cI') };
+}
+
 type Author = { name: string | null; email: string | null };
 export type NoddingEvent = { action?: string; created_at: string; author: Author };
 export type NoddingQuestion = { slug: string; answers: { comment: string | null; created_at: string }[] };

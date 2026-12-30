@@ -21,6 +21,7 @@ Website in three languages (EN / 简体 / 繁體) for 1234 Ortho-K Vision Care (
 - Review (Nodding sign-in): https://1234.pasadenaworks.com
 
 ## Shipped (last 60 days)
+- 2026-12-30: Nodding's panel shows this site's version, build and last update.
 - Launch 2026-11-04; DBA as public name; Alhambra hours, Walnut call-only; search basics. Favicon is the logo's color mark (2026-12-24; was the Astro default).
 - New navigation live (#64); one booking button style (#65, #74, #80); toll-free (800) 991-8881 primary, 626 second (#82, #85).
 - Staging safety: hashed passphrase, `noindex`, deploy guard, hardened Worker (#66–#68).
