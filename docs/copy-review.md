@@ -282,6 +282,9 @@ Every draft page and guide now reads as finished public copy; notes for Dr. Woo 
 
 ### Questions
 
+_2026-12-31: the 56 questions for Dr. Woo were rewritten in short, plain English (owner's request). The wording he sees is in
+`src/content/drafts/en.json`; the longer wording below is the earlier version, kept for the detail. Numbers and choices are unchanged._
+
 - [ ] **Q1 Starting age** (For Dr. Woo): youngest age he usually starts a child, and anything that makes a parent wait. The site's two age ranges stay as they are.
 - [ ] **Q2 Lens handling and training** (For Dr. Woo): who teaches the child, at which visit, how long, and up to what age parents handle the lenses.
 - [ ] **Q3 Price and what it includes** (For Dr. Woo): a price range for a full fitting and what it covers (exam, lenses, follow-ups, care kit, replacement), and any consultation fee.
