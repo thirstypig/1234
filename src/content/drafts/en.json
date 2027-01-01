@@ -4627,9 +4627,9 @@
     {
       "id": "Q1",
       "topic": "Starting age",
-      "text": "How it works says “Ortho-K for children, ages 7–18,” and the Home page says 5–45 (children and adults). For the FAQ answer to “What age can my child start?”, what is the youngest age at which Dr. Woo usually starts a child, and is there anything that makes a parent wait (for example, the child not yet able to handle lenses)? We won’t change either age range already on the site.",
+      "text": "What is the youngest age Dr. Woo usually starts a child on Ortho-K? What would make a parent wait? The site already gives two age ranges, 7–18 and 5–45. We won’t change either one.",
       "for": "practice",
-      "forNow": "The answer points to “ages 7–18” from How it works and says Dr. Woo decides after a full eye exam.",
+      "forNow": "The FAQ says ages 7–18, and that Dr. Woo decides after a full eye exam.",
       "choices": [
         {
           "ask": "Youngest age Dr. Woo usually starts a child",
@@ -4673,9 +4673,9 @@
     {
       "id": "Q2",
       "topic": "Lens handling and training",
-      "text": "Who teaches the child to put in and take out the lenses (Dr. Woo, a technician or the consultant), at which visit, and how long does the lesson take? Must the child show they can do it before taking the lenses home? Up to what age do parents usually handle the lenses for the child?",
+      "text": "Who teaches the child to put in and take out the lenses? At which visit, and how long does it take? Must the child show they can do it before taking the lenses home?",
       "for": "practice",
-      "forNow": "The answer says it takes practice and that the team teaches eye and lens hygiene (from the live treatment steps), with no details.",
+      "forNow": "The FAQ says it takes practice and our team teaches it. It gives no details.",
       "choices": [
         {
           "ask": "Who teaches the child to put in and take out the lenses?",
@@ -4728,9 +4728,9 @@
     {
       "id": "Q3",
       "topic": "Price and what it includes",
-      "text": "What does a full Ortho-K fitting cost, as a range parents can plan around (for example, “from $X to $Y for both eyes”)? What does that price include: the first exam, the lenses, follow-up visits (for how many months), a care kit, replacement within a set period? Is there a separate fee for the first consultation? This is the question parents ask first on the phone.",
+      "text": "Parents ask about cost first. What does a full Ortho-K fitting cost, and what does it include? Is the first visit a separate fee?",
       "for": "practice",
-      "forNow": "No prices anywhere. The pages say fees are settled with the consultant after the full eye exam (from the live treatment steps) and invite parents to call.",
+      "forNow": "No prices. The pages say fees are set after the full eye exam, and ask parents to call.",
       "choices": [
         {
           "ask": "Show Ortho-K prices on the site?",
@@ -4768,9 +4768,9 @@
     {
       "id": "Q4",
       "topic": "Replacement lenses",
-      "text": "What does a replacement lens cost if one is lost or broken, how soon can a new one be ready, and is there a warranty or replacement plan? How often are lenses normally replaced? Please also confirm two things the FAQ answer could say: that a child should not wear a chipped or cracked lens, and that the office helps families get a replacement.",
+      "text": "What does a new lens cost if one is lost or broken? How soon is it ready? Is there a warranty? How often are lenses normally replaced?",
       "for": "practice",
-      "forNow": "The FAQ answer only asks parents to call the office. The cost page says the office explains the cost of a new lens.",
+      "forNow": "The site asks parents to call the office.",
       "choices": [
         {
           "ask": "Show the replacement-lens cost on the site?",
@@ -4812,9 +4812,9 @@
     {
       "id": "Q5",
       "topic": "When the lenses come out, or treatment stops",
-      "text": "Two answers parents ask for. First: if a child skips a night, how long does clear vision usually last? Second: when a family stops Ortho-K for good, what happens to the child’s vision, over roughly how long, and will they need glasses again? Is there a right way to stop?",
+      "text": "If a child skips a night, how long does clear vision last? If a family stops for good, how long until vision goes back to what it was? Will the child need glasses again?",
       "for": "practice",
-      "forNow": "The FAQ says only that the lenses are worn at night for clear vision through the day, and that families should talk with Dr. Woo before stopping.",
+      "forNow": "The FAQ says to talk with Dr. Woo before stopping. It gives no time frames.",
       "choices": [
         {
           "ask": "After a skipped night, how long does clear vision usually last?",
@@ -4876,9 +4876,9 @@
     {
       "id": "Q7",
       "topic": "Visit length",
-      "text": "How long should a family plan for the first visit, including the dilated exam? Are the screening, the full eye exam and the results meeting on the same day, or on separate visits? Parents ask whether to take their child out of school for the day.",
+      "text": "How long is the first visit, with the dilated exam? Is everything done in one day? Parents ask if their child will miss school.",
       "for": "practice",
-      "forNow": "The page lists the first three treatment steps from the live site and says the office will tell families how much time to set aside.",
+      "forNow": "The page lists the first three steps and says the office will tell families how much time to plan for.",
       "choices": [
         {
           "ask": "How long is the first visit, with the dilated exam?",
@@ -4916,9 +4916,9 @@
     {
       "id": "Q8",
       "topic": "What to bring",
-      "text": "What should families bring to the first visit? For example: insurance card, the child’s current glasses or contact lenses, earlier eye records or prescriptions, a list of medicines, and a parent or legal guardian to sign consent. Can the medical history form be filled in before the visit? If so, please send it, and we can offer it on the site.",
+      "text": "What should families bring to the first visit? Can they fill in the medical history form at home?",
       "for": "practice",
-      "forNow": "The page says the office will explain what to bring when the family calls to book.",
+      "forNow": "The page says the office will explain when the family calls.",
       "choices": [
         {
           "ask": "Should the page list these: insurance card, current glasses or contacts, earlier eye records, a list of medicines, and a parent or guardian to sign?",
@@ -4950,9 +4950,9 @@
     {
       "id": "Q9",
       "topic": "Follow-up schedule",
-      "text": "After the lenses are fitted, when are the follow-up visits? For example: the morning after the first night, then after one week, one month and three months. How often after the correction phase ends? Does the child come in wearing the lenses for the first check?",
+      "text": "When are the follow-up visits? Does the child wear the lenses to the first one?",
       "for": "practice",
-      "forNow": "The page repeats the live site: routine checks during the three-to-six-month correction phase, then regular follow-up visits.",
+      "forNow": "The page says: routine checks for the first three to six months, then regular visits.",
       "choices": [
         {
           "ask": "Is this follow-up schedule right: the morning after the first night, then after 1 week, 1 month and 3 months?",
@@ -5001,9 +5001,9 @@
     {
       "id": "Q10",
       "topic": "Insurance",
-      "text": "Does the practice accept any vision or medical insurance plans, for the eye exam or for Ortho-K? If so, please list them. If not, does the office give families an itemized receipt they can send to their own plan for out-of-network reimbursement? Is the eye exam ever billed to insurance when the lenses are not?",
+      "text": "Do you take any vision or medical insurance, for the eye exam or for Ortho-K? If not, do you give families a receipt they can send to their plan?",
       "for": "practice",
-      "forNow": "The page asks families to call the office about insurance and promises no coverage.",
+      "forNow": "The page asks families to call. It promises no coverage.",
       "choices": [
         {
           "ask": "Does the practice take insurance?",
@@ -5040,9 +5040,9 @@
     {
       "id": "Q11",
       "topic": "Payment plans",
-      "text": "Does the practice let families pay for Ortho-K in installments, or work with a medical financing service? If so, what may the site say about the terms? Which payment methods does the office take (cash, check, credit cards)?",
+      "text": "Can families pay over time? How can they pay: cash, check or card?",
       "for": "practice",
-      "forNow": "The page mentions no payment plans and asks families to call about payment options.",
+      "forNow": "The page says nothing about payment plans. It asks families to call.",
       "choices": [
         {
           "ask": "Can families pay over time?",
@@ -5100,9 +5100,9 @@
     {
       "id": "Q12",
       "topic": "FSA and HSA",
-      "text": "Do families pay for Ortho-K with a Flexible Spending Account (FSA) or Health Savings Account (HSA) card at your office? Whether a cost is eligible depends on each family’s plan, so the site would only say that families can ask, unless you tell us more.",
+      "text": "Can families pay with an FSA or HSA card? Each plan has its own rules, so the site would only tell families to ask.",
       "for": "practice",
-      "forNow": "The page asks families to check with the office about FSA and HSA.",
+      "forNow": "The page tells families to check with the office.",
       "choices": [
         {
           "ask": "Can families pay with an FSA or HSA card at your office?",
@@ -5123,9 +5123,9 @@
     {
       "id": "Q13",
       "topic": "Alhambra parking and transit",
-      "text": "Where should families park at 1234 S. Garfield Ave.: a lot, a garage or the street? Is parking free or validated? How do families find suite #105: which entrance, and which floor? Is the clinic near a bus line families use?",
+      "text": "Where should families park at 1234 S. Garfield Ave.? Is it free? How do they find suite #105?",
       "for": "practice",
-      "forNow": "The page gives the address and suite number only.",
+      "forNow": "The page gives only the address and suite number.",
       "choices": [
         {
           "ask": "Where do families park?",
@@ -5163,9 +5163,9 @@
     {
       "id": "Q14",
       "topic": "Services at Alhambra",
-      "text": "Are all the services listed on How it works offered at the Alhambra clinic (eye exams, Ortho-K, atropine, flipper vision therapy, strabismus and amblyopia treatment, dry eye care), or only some?",
+      "text": "Does the Alhambra clinic offer every service on the How it works page? Those are eye exams, Ortho-K, atropine, flipper vision therapy, strabismus and amblyopia treatment, and dry eye care.",
       "for": "practice",
-      "forNow": "The page lists services drawn from How it works, introduced as “Services include,” and marks the list with this question.",
+      "forNow": "The page lists these services and marks them for you to check.",
       "choices": [
         {
           "ask": "Which services does the Alhambra clinic offer?",
@@ -5183,9 +5183,9 @@
     {
       "id": "Q15",
       "topic": "Services at Walnut",
-      "text": "Which services can families book at the Walnut clinic, compared with Alhambra? For example, are full exams with dilation, Ortho-K fittings and follow-up visits all done at Walnut? Does Dr. Woo see patients at Walnut, or only at Alhambra? The site will still show no opening hours; this is only so the page never promises a service Walnut doesn’t offer.",
+      "text": "What can families book at Walnut? Does Dr. Woo see patients there? We won’t show hours. We just don’t want to promise something Walnut doesn’t offer.",
       "for": "practice",
-      "forNow": "The page lists no services and asks families to call to check what they can book at Walnut. The line that Dr. Woo speaks English, Mandarin and Cantonese is marked with this question, so it doesn’t suggest he sees patients there until you confirm.",
+      "forNow": "The page lists no services and asks families to call. The line about the languages Dr. Woo speaks is marked until you answer.",
       "choices": [
         {
           "ask": "What can families book at Walnut?",
@@ -5223,9 +5223,9 @@
     {
       "id": "Q16",
       "topic": "Walnut parking",
-      "text": "Where should families park at 20265 Valley Blvd. (a shared lot or the street), and is it free? How do families find suite #E?",
+      "text": "Where should families park at 20265 Valley Blvd.? Is it free? How do they find suite #E?",
       "for": "practice",
-      "forNow": "The page gives the address and suite number only.",
+      "forNow": "The page gives only the address and suite number.",
       "choices": [
         {
           "ask": "Where do families park at Walnut?",
@@ -5260,9 +5260,9 @@
     {
       "id": "Q17",
       "topic": "Training and timeline",
-      "text": "This page now repeats the About page: a bachelor’s degree from the University of California, Irvine, and a Doctor of Optometry degree from the Southern California College of Optometry. It also says Dr. Woo practiced in Taiwan before opening the clinic in 1998. Is that order of events right? Is there anything to add that the site doesn’t say yet, such as graduation years, a residency, a fellowship or an orthokeratology certification?",
+      "text": "Is this the right order: UC Irvine, then the Southern California College of Optometry, then work in Taiwan, then the clinic in 1998? Is there anything to add, like graduation years, a residency or an Ortho-K certificate?",
       "for": "practice",
-      "forNow": "The page repeats the About page sentence on his degrees and the approved Taiwan sentence, and adds nothing else.",
+      "forNow": "The page says what the About page says.",
       "choices": [
         {
           "ask": "Is the order right: UC Irvine, then the Southern California College of Optometry, then practice in Taiwan, then the clinic in 1998?",
@@ -5294,9 +5294,9 @@
     {
       "id": "Q18",
       "topic": "California license number",
-      "text": "What is Dr. Woo’s California optometry license number, and does he want it shown on this page? Parents can look it up on the California State Board of Optometry website.",
+      "text": "Should this page show Dr. Woo’s California license number? Parents can look it up on the state board’s website.",
       "for": "practice",
-      "forNow": "No license number is shown.",
+      "forNow": "No number is shown.",
       "choices": [
         {
           "ask": "Show the license number on Dr. Woo’s page?",
@@ -5317,9 +5317,9 @@
     {
       "id": "Q19",
       "topic": "Other professional memberships",
-      "text": "The page repeats the About page: he is a former president of the San Gabriel Valley Optometric Association. Does he belong, or has he belonged, to any other professional groups the page should list? Please name only real memberships, with years if you want them shown.",
+      "text": "Does Dr. Woo belong to any other professional groups we should list? Please name only real memberships.",
       "for": "practice",
-      "forNow": "The page lists only the San Gabriel Valley Optometric Association, as the About page does.",
+      "forNow": "The page lists only the San Gabriel Valley Optometric Association.",
       "choices": [
         {
           "ask": "Other professional groups to list?",
@@ -5337,9 +5337,9 @@
     {
       "id": "Q20",
       "topic": "Why Ortho-K",
-      "text": "In his own words, why has Dr. Woo focused on Ortho-K for over 30 years? One to three sentences we can quote, or a few notes we can shape and send back for his approval. Please leave out comparisons with other doctors or clinics; the site makes no claims of being better than others.",
+      "text": "In his own words, why has Dr. Woo focused on Ortho-K for over 30 years? One to three sentences is plenty. Please don’t compare him with other doctors.",
       "for": "practice",
-      "forNow": "The section shows only the heading and this question.",
+      "forNow": "That part of the page is empty.",
       "choices": [
         {
           "ask": "How would Dr. Woo like to give this?",
@@ -5363,9 +5363,9 @@
     {
       "id": "Q21",
       "topic": "Exam ages and how often",
-      "text": "The Children’s Eye Exams page says “Bring your child for a first eye exam at age 3, then once a year,” and this page repeats it. For a child who is already nearsighted, or wearing Ortho-K, how often should they come in for an eye exam, so the page can tell parents?",
+      "text": "How often should a nearsighted child, or a child on Ortho-K, have an eye exam? The site says children should start at age 3, then come once a year.",
       "for": "practice",
-      "forNow": "The page repeats the age-3-then-yearly line and says nothing about more frequent visits for nearsighted children.",
+      "forNow": "The page gives only the once-a-year line.",
       "choices": [
         {
           "ask": "How often should a nearsighted child, or a child on Ortho-K, have an eye exam?",
@@ -5389,9 +5389,9 @@
     {
       "id": "Q22",
       "topic": "Explaining nearsightedness, and signs parents notice",
-      "text": "First, the explanation: “In a nearsighted eye, light focuses in front of the retina, the layer at the back of the eye, instead of on it.” Is that how Dr. Woo wants it explained to parents, or would he word it differently? Second, the page lists signs a parent may notice: squinting to see far away; sitting close to the TV or holding a book or tablet close; saying the board at school is hard to see; looking out of the corner of the eye or tilting the head; and not passing a school vision screening. The last two come from Children’s Eye Exams. Are the first three ones you hear from parents? Should any sign be added or taken out?",
+      "text": "Please check two things. First, how we explain it: “In a nearsighted eye, light focuses in front of the retina, the layer at the back of the eye, instead of on it.” Second, five signs a parent may notice: squinting to see far away; sitting close to the TV or holding a book or tablet close; saying the board at school is hard to see; looking out of the corner of the eye or tilting the head; and not passing a school vision screening.",
       "for": "practice",
-      "forNow": "The explanation and all five signs are marked for your check; the signs are ones a parent “may notice,” with no claim about how often they appear.",
+      "forNow": "Both are on the page, marked for you to check.",
       "choices": [
         {
           "ask": "The explanation of nearsightedness (the text is under “Read the full question”)",
@@ -5423,9 +5423,9 @@
     {
       "id": "Q23",
       "topic": "Options the practice offers",
-      "text": "The options page describes five ways to help a nearsighted child see clearly: glasses, daytime soft contact lenses, daytime soft lenses designed for nearsighted children, atropine eye drops (already listed on How it works as “Atropine: customized myopia management”) and Ortho-K. Please confirm which of these the practice offers or prescribes, so the page lists only those or says where families get the others. Also check each “may suit” line: is it how Dr. Woo explains the option to parents?",
+      "text": "The page lists five ways to help a nearsighted child see clearly: glasses, daytime soft contact lenses, daytime soft lenses designed for nearsighted children, atropine eye drops, and Ortho-K. Which do you offer? On the page, please also check the “may suit” line under each one.",
       "for": "practice",
-      "forNow": "The page describes all five options in no order of preference, says how each is worn or used, and makes no claims about results.",
+      "forNow": "The page lists all five in no special order and makes no claims about results.",
       "choices": [
         {
           "ask": "Which options does the practice offer or prescribe?",
@@ -5487,9 +5487,9 @@
     {
       "id": "Q25",
       "topic": "Lens-care routine and supplies",
-      "text": "Which cleaning and storage solutions, drops and lens cases do you give families for Ortho-K lenses? Please confirm or correct the night and morning steps on the page, word by word: at night, are the lenses rinsed or cleaned before they go in, and with what? Is there a neutralizing step (for example, with a peroxide system) and how long must it take before the lenses are worn? In the morning, what are the steps after the lenses come out? Is there a weekly cleaning step, and how often should the lens case and the solutions be replaced? Brand names stay off the page unless you want them shown. How often the lenses themselves are replaced is asked in Q4.",
+      "text": "What do families use to clean and store the lenses? Please check the night and morning steps on the page. Are the lenses rinsed or cleaned before they go in, and with what? Is there a neutralizing step, and how long does it take? Is there a weekly cleaning step? How often should the case and the solutions be replaced?",
       "for": "practice",
-      "forNow": "The night and morning steps are general and marked for your check. The rest uses only what the site already says (wash hands, use only the solutions we give you, never tap water, replace the case on schedule) and leaves the weekly step and the schedule open.",
+      "forNow": "The steps are general. The page leaves out the weekly step and how often to replace things.",
       "choices": [
         {
           "ask": "Are the night and morning steps on the lens-care page right?",
@@ -5537,9 +5537,9 @@
     {
       "id": "Q26",
       "topic": "Where the aftercare tips live",
-      "text": "This page repeats, word for word, the two lists of office tips now on How it works (from the aftercare flyer). When this page goes live, should the How it works section stay as it is, shrink to a short link to this page, or move here entirely?",
+      "text": "The aftercare tips are now on two pages: How it works and this new one. When this page goes live, what should happen to the tips on How it works?",
       "for": "practice",
-      "forNow": "Both pages show the same tips. Nothing on How it works changes until you decide.",
+      "forNow": "Both pages show the same tips.",
       "choices": [
         {
           "ask": "When the lens-care page goes live, what happens to the tips on How it works?",
@@ -5562,9 +5562,9 @@
     {
       "id": "Q27",
       "topic": "Review date on each guide",
-      "text": "Each eye care guide will show “Reviewed by Dr. Paul T. Woo, Optometrist” with the date he reviewed it, and the date is updated when he checks the guide again (about once a year). Is Dr. Woo comfortable with his name on each guide this way? Once he has read this guide and any changes are made, what date should it show?",
+      "text": "Each guide will say “Reviewed by Dr. Paul T. Woo, Optometrist,” with a date. He would check each one again about once a year. Is he OK with that? What date should it show?",
       "for": "practice",
-      "forNow": "The line shows “to confirm” instead of a date.",
+      "forNow": "The line says “to confirm” instead of a date.",
       "choices": [
         {
           "ask": "Show “Reviewed by Dr. Paul T. Woo, Optometrist” on each guide?",
@@ -5595,9 +5595,9 @@
     {
       "id": "Q28",
       "topic": "Eye exams before age 3",
-      "text": "The guide repeats the Children’s Eye Exams page: the years from birth to about age 4 or 5 are the key years for how vision develops. It tells parents not to wait for age 3 if they notice a warning sign. Does the practice see babies and toddlers under 3? Is there an age before 3 when you’d like every child seen, even with no signs? If so, what should the guide say?",
+      "text": "Do you see babies and toddlers under 3? Should every child be seen before 3, even with no signs?",
       "for": "practice",
-      "forNow": "The guide recommends a first routine exam at age 3, and an earlier visit only if a parent notices a sign.",
+      "forNow": "The guide says to come at age 3, or sooner if a parent sees a warning sign.",
       "choices": [
         {
           "ask": "Does the practice see babies and toddlers under 3?",
@@ -5629,9 +5629,9 @@
     {
       "id": "Q29",
       "topic": "Dilating drops at every exam",
-      "text": "The guide repeats the Children’s Eye Exams page on why the eye drops relax the focusing muscles and widen the pupils. Are the drops used at every yearly exam, or only at the first exam and when needed? Should the guide say which?",
+      "text": "Do you use the drops that widen the pupils at every yearly exam, or only sometimes?",
       "for": "practice",
-      "forNow": "The guide describes the drops as the Children’s Eye Exams page does and doesn’t say how often they’re used.",
+      "forNow": "The guide explains the drops but not how often they are used.",
       "choices": [
         {
           "ask": "When are the dilating drops used?",
@@ -5663,9 +5663,9 @@
     {
       "id": "Q30",
       "topic": "Age and readiness for Ortho-K",
-      "text": "The site gives two age ranges on purpose: Home says ages 5–45 (children and adults), and How it works says Ortho-K for children, ages 7–18. The guide “Is my child old enough for Ortho-K?” doesn’t pick one: it says there’s no single right age and that Dr. Woo decides after a full eye exam. What should it say about age: the youngest age at which Dr. Woo usually starts a child, a range, or nothing more? (Q1 asks the same for the FAQ, so one answer can serve both.) Please also check the readiness signs the guide lists: the child wants to try it and isn’t afraid of having their eyes touched; can wash hands well and follow steps in order; has a regular bedtime on school nights; will say when an eye hurts, itches or looks red; can stay still for a minute while a lens goes in or comes out. Should any be added or taken out?",
+      "text": "What should the guide say about age? The site already gives two ranges, 5–45 and 7–18, and we won’t change them. Please also check these signs that a child is ready: wants to try it and isn’t afraid of having their eyes touched; can wash hands well and follow steps in order; has a regular bedtime on school nights; will say when an eye hurts, itches or looks red; can stay still for a minute while a lens goes in or comes out.",
       "for": "practice",
-      "forNow": "The guide states no age, says Dr. Woo decides after a full eye exam, and lists the readiness signs, marked for your check.",
+      "forNow": "The guide gives no age and says Dr. Woo decides after a full eye exam.",
       "choices": [
         {
           "ask": "What should the guide say about age?",
@@ -5697,9 +5697,9 @@
     {
       "id": "Q31",
       "topic": "How long children stay on Ortho-K",
-      "text": "The guide on how long Ortho-K lasts says there’s no fixed end date, and that at follow-up visits Dr. Woo checks the child’s vision and eye health and talks with the family about whether to keep going. Is that right? Do children usually keep wearing Ortho-K until a certain age, or for a certain number of years? What leads Dr. Woo to suggest continuing or stopping? Please keep the answer to how long and why; what Ortho-K does to a prescription over time is with the attorney (Q6).",
+      "text": "How long do children usually stay on Ortho-K? The guide says there is no set end date, and families decide with Dr. Woo at follow-up visits. Is that right? Please leave out what Ortho-K does to a prescription over time. The attorney is looking at that.",
       "for": "practice",
-      "forNow": "The guide gives no age or number of years and says the decision is made with Dr. Woo at follow-up visits.",
+      "forNow": "The guide gives no age or number of years.",
       "choices": [
         {
           "ask": "Is the guide right that there’s no fixed end date, and it’s decided at follow-up visits?",
@@ -5735,9 +5735,9 @@
     {
       "id": "Q32",
       "topic": "Driver’s license vision test",
-      "text": "Teens on Ortho-K will take the vision test for a learner’s permit or a driver’s license. What should the teen guide tell them: wear glasses for the test, or take it without glasses after a night of lens wear? Should a teen bring anything from the office? Should the guide say anything about driving at night, given the halos or glare at night that the aftercare flyer lists?",
+      "text": "What should a teen on Ortho-K do for the driver’s license vision test: wear glasses, or go without after a night of lens wear? Should they bring a note? Should we say anything about night driving? The aftercare flyer lists halos and glare at night.",
       "for": "practice",
-      "forNow": "The guide tells teens to ask Dr. Woo well before the test and says nothing about passing it.",
+      "forNow": "The guide tells teens to ask Dr. Woo well before the test.",
       "choices": [
         {
           "ask": "For the driver’s license vision test, teens should",
@@ -5780,9 +5780,9 @@
     {
       "id": "Q33",
       "topic": "Hours of sleep with the lenses in",
-      "text": "Several guides (teens, sports, winter break) say a short night may mean less clear vision the next day. Is that right? How many hours of overnight wear do the lenses need, and is it different in the first weeks? What should a child do after a short night, such as a late study night or an early tournament?",
+      "text": "How many hours a night do the lenses need? Is it more in the first weeks? What should a child do after a short night? The guides say vision may be less clear the next day. Is that right?",
       "for": "practice",
-      "forNow": "The guides give no number of hours and ask families to check with Dr. Woo.",
+      "forNow": "The guides give no number of hours. They ask families to check with Dr. Woo.",
       "choices": [
         {
           "ask": "How many hours of overnight wear do the lenses need?",
@@ -5818,9 +5818,9 @@
     {
       "id": "Q34",
       "topic": "Camp, trips and nights away",
-      "text": "The travel guide asks families to call before camp or a long trip. What do you usually advise: keep wearing the lenses at camp, or take a break and wear glasses that week? Is it fine to skip a single night at a sleepover? After flying to a new time zone, should the lenses go in at the local bedtime? Does the office give travel-size solutions or a travel kit, and should families pack anything besides the guide’s list (lens case and a spare, the solutions in their own bottles, the corneal care drops and moisturizing drops, glasses, a small mirror, a flashlight for camp)?",
+      "text": "What do you tell families about camp, sleepovers and long flights? Please also check the packing list: lens case and a spare, the solutions in their own bottles, the corneal care drops and moisturizing drops, glasses, a small mirror, and a flashlight for camp.",
       "for": "practice",
-      "forNow": "The guide gives the packing list, built from the site’s own tips, and asks families to call before camp, a long trip or skipping a night.",
+      "forNow": "The guide asks families to call before camp, a long trip or skipping a night.",
       "choices": [
         {
           "ask": "At camp, children should usually",
@@ -5878,9 +5878,9 @@
     {
       "id": "Q35",
       "topic": "Vision in the first weeks",
-      "text": "The first-weeks and winter-break guides say that in the first weeks clear vision may not last the whole day yet, so a child may see well in the morning and less well by evening. Is that what families should expect? About how long until vision stays clear all day? What should a child wear for school in the meantime: their old glasses, another pair, or nothing?",
+      "text": "How long until vision stays clear all day? What should a child wear at school until then? The guides say that at first a child may see well in the morning and less well by evening. Is that right?",
       "for": "practice",
-      "forNow": "The guides say vision may not last the whole day yet, give no time frame, and ask families to check with Dr. Woo about what to wear.",
+      "forNow": "The guides give no time frame. They ask families to check with Dr. Woo about what to wear.",
       "choices": [
         {
           "ask": "How long until vision stays clear all day?",
@@ -5921,9 +5921,9 @@
     {
       "id": "Q36",
       "topic": "Swimming and sports",
-      "text": "The sports guide tells families: use the corneal care drops after swimming (from the aftercare flyer); wear swim goggles to help keep water out of the eyes; wear sports goggles or a face guard where the sport allows; and after a hit to the eye, don’t put the lenses in that night until you’ve talked with the office. Is each tip right? Do you recommend swim goggles, or sports goggles for ball sports? Is there any reason a child on Ortho-K should skip a sport or a swim?",
+      "text": "Please check these four tips: use the corneal care drops after swimming; wear swim goggles to help keep water out of the eyes; wear sports goggles or a face guard where the sport allows; and after a hit to the eye, don’t put the lenses in that night until you’ve talked with the office. Is there any sport or swim a child on Ortho-K should skip?",
       "for": "practice",
-      "forNow": "Each tip is marked for your check. The guide makes no claim about Ortho-K and sports beyond the site’s own words: lenses worn at night, clear vision through the day.",
+      "forNow": "The tips are on the page, marked for you to check.",
       "choices": [
         {
           "ask": "The four sports and swimming tips (the text is under “Read the full question”)",
@@ -5972,9 +5972,9 @@
     {
       "id": "Q37",
       "topic": "What to do after a warning sign",
-      "text": "The warning-signs guide tells parents, after taking the lenses out: keep them out until Dr. Woo says otherwise; put them in their case and bring the case and lenses to the visit; and don’t use eye drops other than the ones the office gave, or leftover medicine drops, unless Dr. Woo says to. It also lists a white or gray spot on the clear front of the eye as a warning sign. Is each step right? Should the lenses be brought dry or in solution? Is there anything to add or take out?",
+      "text": "Please check these steps for after a parent takes the lenses out: keep them out until Dr. Woo says otherwise; put them in their case and bring the case and lenses to the visit; and don’t use eye drops other than the ones the office gave, or leftover medicine drops, unless Dr. Woo says to. The guide also lists a white or gray spot on the clear front of the eye as a warning sign. Is that right?",
       "for": "practice",
-      "forNow": "These steps are marked for your check. The guide’s main advice is the site’s own: take the lenses out and call right away.",
+      "forNow": "The guide’s main advice is to take the lenses out and call right away.",
       "choices": [
         {
           "ask": "The steps after a warning sign (the text is under “Read the full question”)",
@@ -6006,9 +6006,9 @@
     {
       "id": "Q38",
       "topic": "Same-day and after-hours eye problems",
-      "text": "Several guides tell families to call right away for eye pain, a red eye that doesn’t clear up or has discharge, blurry or sudden changes in vision, something in the eye, or an eye injury. First: can a patient be seen the same day at either clinic for these? Second: what should families do when the office is closed, for example on a Thursday, a Sunday or at night? Is there an after-hours number? Third: for an Ortho-K wearer with a red, painful eye, eye pain or blurry vision, is (800) 991-8881 the right number to give, and does it reach someone after hours? Fourth: when should a family go to urgent care or an emergency room, or call 911, instead of waiting for the office? The guides now say to go right away for severe eye pain, a sudden loss of vision, a serious eye injury or a chemical in the eye.",
+      "text": "What should families do about an urgent eye problem? Can you see them the same day? When the office is closed, is there a number that reaches someone? For an Ortho-K wearer with a red, painful eye, eye pain or blurry vision, is (800) 991-8881 the right number? Please also check this list. Go to urgent care or an emergency room, or call 911, for severe eye pain, a sudden loss of vision, a serious eye injury or a chemical in the eye.",
       "for": "practice",
-      "forNow": "The guides say to call during office hours (Ortho-K wearers: take the lenses out first and call (800) 991-8881, as the safety FAQ says), to rinse with clean water if a chemical gets in the eye, and to go to urgent care or an emergency room, or call 911, for severe eye pain, a sudden loss of vision, a serious injury or a chemical in the eye.",
+      "forNow": "The guides say to call during office hours. Ortho-K wearers take the lenses out first and call (800) 991-8881. For the four problems on the list, families go to urgent care or an emergency room, or call 911. If a chemical gets in the eye, they rinse it with clean water.",
       "choices": [
         {
           "ask": "Can a patient be seen the same day for these?",
@@ -6057,7 +6057,7 @@
     {
       "id": "Q39",
       "topic": "A lens that won’t come out",
-      "text": "What should a parent do if an Ortho-K lens won’t come out in the morning or seems stuck to the eye? The aftercare flyer covers a lens that slides up or down (keep the eyes open, look down or up to find it, and take it out). Should parents put in a drop and wait, use a lens remover, or call? When is it urgent?",
+      "text": "What should a parent do if a lens won’t come out in the morning: put in a drop and wait, use a lens remover, or call? When is it urgent?",
       "for": "practice",
       "forNow": "The guide says not to force or pull at the lens, and to call the office.",
       "choices": [
@@ -6081,9 +6081,9 @@
     {
       "id": "Q40",
       "topic": "Starting over winter break",
-      "text": "The winter-break guide suggests booking the eye exam well before the break, so the lenses are ready when it starts. How long after the eye exam are custom lenses usually ready? How far ahead should families book to start over winter break? Is the office open during the holidays, and are there dates it closes? Should a family that travels over the break start before the trip or after?",
+      "text": "How long after the exam are the lenses ready? How early should a family book to start over winter break? Are you closed on any holiday dates?",
       "for": "practice",
-      "forNow": "The guide gives no lead time or holiday dates and asks families to call.",
+      "forNow": "The guide gives no dates and asks families to call.",
       "choices": [
         {
           "ask": "How long after the exam are custom lenses usually ready?",
@@ -6134,9 +6134,9 @@
     {
       "id": "Q50",
       "topic": "Signs that a child needs an eye exam",
-      "text": "The Signs guide repeats the signs already on the site (looking out of the corner of the eye, tilting the head, an eye that turns, a drooping eyelid, not passing a school screening) and the squinting and sitting-close signs from Q22. It adds signs that aren’t on the site yet: closing or covering one eye, blinking a lot, headaches or tired eyes after close work, losing their place when reading, avoiding reading or close work, and a pupil that looks white or cloudy in person or in photos (listed under “signs that shouldn’t wait”). The screen-time guide repeats the headaches sign. Are these right for parents to watch for? Should any be taken out, added, or moved between “book an exam” and “call right away”?",
+      "text": "Please check these new signs that a child may need an eye exam: closing or covering one eye, blinking a lot, headaches or tired eyes after close work, losing their place when reading, and avoiding reading or close work. We list a pupil that looks white or cloudy, in person or in photos, under “signs that shouldn’t wait.” Is that right?",
       "for": "practice",
-      "forNow": "The new signs are shown as ones a parent may notice, marked for your check, with no claim about how often they mean a problem.",
+      "forNow": "The guide says a parent may notice these. It doesn’t say how often they mean a problem.",
       "choices": [
         {
           "ask": "The new signs (the text is under “Read the full question”)",
@@ -6165,9 +6165,9 @@
     {
       "id": "Q51",
       "topic": "Strabismus treatment and referrals",
-      "text": "The site says mild strabismus may be treated with prism lenses and more severe cases may need eye-muscle surgery, and our services list “treatment for strabismus (crossed eyes) and amblyopia (lazy eye) in young children.” What does Dr. Woo do in the office for strabismus (for example, prism lenses, glasses or eye-muscle training)? When a child needs surgery, who does it: does Dr. Woo refer families to an eye surgeon, and should the guide say so?",
+      "text": "What does Dr. Woo do in the office for crossed eyes (strabismus)? If a child needs surgery, who does it, and may we say so?",
       "for": "practice",
-      "forNow": "The guide repeats the site’s treatment lines and says only that we’ll explain the next steps and who would do the surgery.",
+      "forNow": "The guide says we’ll explain the next steps and who would do the surgery.",
       "choices": [
         {
           "ask": "What does Dr. Woo do in the office for strabismus?",
@@ -6202,7 +6202,7 @@
     {
       "id": "Q52",
       "topic": "A baby’s eyes that drift",
-      "text": "The strabismus guide says a baby’s eyes may drift now and then in the first months of life, and that parents should call if an eye still turns after that, or turns all the time, without waiting for age 3. Is that how Dr. Woo wants it said? Is there an age, in months, after which any eye turn should be checked, and does the practice see babies for this (see also Q28)?",
+      "text": "A baby’s eyes may drift now and then in the first months. After what age should a parent have it checked? Do you see babies for this?",
       "for": "practice",
       "forNow": "The guide says “the first months of life,” with no exact age.",
       "choices": [
@@ -6239,9 +6239,9 @@
     {
       "id": "Q53",
       "topic": "Screen-time advice",
-      "text": "The screen-time guide gives general comfort habits: the “20-20-20” break rule (every 20 minutes, look about 20 feet away for 20 seconds), a comfortable distance, good light, blinking and less glare. It sets no daily time limit and says the habits aren’t a treatment for nearsightedness. Is Dr. Woo comfortable recommending the 20-20-20 rule? Does he want the guide to say anything about daily screen-time limits, blue-light glasses for screens, or whether screens or time outdoors affect nearsightedness? We’d add only what he states.",
+      "text": "Is Dr. Woo comfortable with the 20-20-20 rule? (Every 20 minutes, look about 20 feet away for 20 seconds.) Should the guide say anything about screen limits, blue-light glasses or time outdoors?",
       "for": "practice",
-      "forNow": "Comfort habits only: no time limits, nothing about blue-light glasses for screens, and no claim about screens, time outdoors and nearsightedness.",
+      "forNow": "The guide gives comfort tips only. It sets no time limits.",
       "choices": [
         {
           "ask": "Recommend the 20-20-20 rule?",
@@ -6272,9 +6272,9 @@
     {
       "id": "Q54",
       "topic": "Sunglasses for children who wear glasses",
-      "text": "The sunglasses guide says children who wear glasses can use prescription sunglasses or lenses that darken outdoors, and repeats the aftercare tip that Ortho-K wearers should wear sunglasses that block blue light when going out. Does the practice offer prescription sunglasses or lenses that darken outdoors for children? Is there anything Dr. Woo would add, such as polarized lenses or an age to start wearing sunglasses?",
+      "text": "Do you offer prescription sunglasses for children, or lenses that darken outdoors? Is there anything to add, like polarized lenses or what age to start?",
       "for": "practice",
-      "forNow": "The guide invites parents to ask which option suits their child, and doesn’t say whether the practice provides them.",
+      "forNow": "The guide tells parents to ask which kind suits their child.",
       "choices": [
         {
           "ask": "For children, the practice offers",
@@ -6309,9 +6309,9 @@
     {
       "id": "Q55",
       "topic": "School forms and screening results",
-      "text": "The school-screening guide asks parents to bring the school’s screening result or letter, and any school forms that need an eye doctor to fill them in. Does the practice fill in school eye-exam forms, and is there a fee or a wait? Is there anything else parents should bring to a back-to-school exam?",
+      "text": "Do you fill in school eye-exam forms? Is there a fee or a wait? Should parents bring anything else?",
       "for": "practice",
-      "forNow": "The guide lists school forms as something to bring, without saying how the practice handles them.",
+      "forNow": "The guide tells parents to bring the forms and the school’s screening result.",
       "choices": [
         {
           "ask": "Does the practice fill in school eye-exam forms?",
@@ -6343,9 +6343,9 @@
     {
       "id": "Q56",
       "topic": "Amblyopia treatment and age",
-      "text": "The amblyopia guide repeats the site: treatment depends on the cause (glasses first for a refractive cause, surgery first for a cataract or drooping eyelid, surgery or glasses for strabismus), and the key years are from birth to about age four or five. It adds that some children also need treatment that makes the weaker eye work harder, such as a patch over the stronger eye for part of the day. Does Dr. Woo use patching or eye drops for amblyopia? Is there an age after which treatment is less likely to help, and what should the guide tell parents of older children? The guide leaves out the 0.7 and 0.8 cutoffs until N-17 is settled.",
+      "text": "Do you use a patch or eye drops to treat lazy eye (amblyopia)? Is there an age after which treatment is less likely to help? What should we tell parents of older children?",
       "for": "practice",
-      "forNow": "Patching is described as something some children need, with no details on how long, and the guide says nothing about older children.",
+      "forNow": "The guide says some children need a patch. It says nothing about older children.",
       "choices": [
         {
           "ask": "For amblyopia, Dr. Woo uses",
@@ -6387,9 +6387,9 @@
     {
       "id": "Q57",
       "topic": "Itchy, allergic eyes in children",
-      "text": "The eye-rubbing guide names itchy eyes from allergies (allergic conjunctivitis) as a common reason children rub their eyes, and tells parents not to use leftover eye drops or someone else’s. Does the practice treat allergic eye itching in children (for example, with prescription drops), or would it send families to their pediatrician? What should the guide tell parents to do first?",
+      "text": "Do you treat itchy eyes from allergies in children, or send them to their pediatrician? What should parents do first?",
       "for": "practice",
-      "forNow": "The guide says to book an exam if the eyes are often itchy, red or watery, and to ask us before using any drops, without naming a treatment.",
+      "forNow": "The guide says to book an exam, and to ask us before using any drops.",
       "choices": [
         {
           "ask": "For allergic eye itching in children, the practice",
@@ -6410,9 +6410,9 @@
     {
       "id": "Q70",
       "topic": "Dry eye care and eye drops",
-      "text": "The dry eye guide repeats How it works: “Dry eye evaluation and treatment, for children and adults,” with a tear film stability test, flushing the tear ducts and under the eyelids, and a tear duct blockage procedure. Is that list complete and current, and is it offered at both clinics? The guide also mentions lubricating eye drops (artificial tears) and tells readers to ask us which kind to use. Is there a type of drop, or other home care (for example, warm compresses), that Dr. Woo usually recommends and wants the guide to name? We won’t name brands.",
+      "text": "Please check our three dry eye services: a tear film stability test, flushing the tear ducts and under the eyelids, and a tear duct blockage procedure. Do both clinics offer them? Should the guide name any home care, like warm compresses or a type of drop? We won’t name brands.",
       "for": "practice",
-      "forNow": "The guide lists the three services as How it works does, gives general home tips (humidifier, screen breaks, water, sunglasses, no rubbing), and tells readers to ask us which drops to use.",
+      "forNow": "The guide lists the three services and tells readers to ask us which drops to use.",
       "choices": [
         {
           "ask": "The three dry eye services",
@@ -6450,9 +6450,9 @@
     {
       "id": "Q71",
       "topic": "Ingrown eyelashes",
-      "text": "Does Dr. Woo remove ingrown eyelashes at the office? When lashes keep growing back, does the practice offer a longer-lasting treatment, or refer to an eyelid specialist? The guide also has a paragraph on young children, especially of East Asian descent, whose lower-eyelid skin fold turns the lashes toward the eye and who often outgrow it. Should that paragraph stay, and how does Dr. Woo usually handle these children?",
+      "text": "Does Dr. Woo remove ingrown eyelashes at the office? What if they keep growing back? The guide also says that some young children, especially of East Asian descent, have a lower-eyelid fold that turns the lashes toward the eye, and that they often outgrow it. Should that stay?",
       "for": "practice",
-      "forNow": "The guide says removing the lash is a common first step, that longer-lasting treatments may be done by an eyelid specialist, and “We can check it and tell you your options,” without saying what the office does.",
+      "forNow": "The guide says “We can check it and tell you your options.”",
       "choices": [
         {
           "ask": "Does Dr. Woo remove ingrown eyelashes at the office?",
@@ -6495,9 +6495,9 @@
     {
       "id": "Q73",
       "topic": "Removing something from the eye",
-      "text": "The Eye Surface Therapy page lists “Removing the foreign body” among eye-surface treatments. Does Dr. Woo remove foreign bodies (dust, a metal flake, an eyelash) from the eye at the office? Should the guide say so?",
+      "text": "Does Dr. Woo remove things stuck in the eye at the office, like dust, a metal flake or an eyelash? May we say so?",
       "for": "practice",
-      "forNow": "The guide says Dr. Woo can look at the eye with a slit lamp to check for anything stuck on the surface and for scratches, and doesn’t say he removes it.",
+      "forNow": "The guide says he can look for anything stuck in the eye. It doesn’t say he removes it.",
       "choices": [
         {
           "ask": "Does Dr. Woo remove foreign bodies at the office?",
@@ -6518,9 +6518,9 @@
     {
       "id": "Q74",
       "topic": "Red eyes and pink eye",
-      "text": "Does the practice see patients for red eyes and pink eye (conjunctivitis), including the contagious kind, and does Dr. Woo prescribe eye medication for it? The Eye Surface Therapy page lists “Medication for keratoconjunctivitis.” Is the list of warning signs that need care right away (pain, light sensitivity, blurry vision, thick discharge, injury or chemicals, headache or nausea with eye pain) the one you want?",
+      "text": "Do you see patients with red eyes or pink eye, including the kind that spreads? Does Dr. Woo prescribe medicine for it? Please also check this list of signs that need care right away: pain, light sensitivity, blurry vision, thick discharge, injury or chemicals, and headache or nausea with eye pain.",
       "for": "practice",
-      "forNow": "The guide repeats the treatments from Eye Surface Therapy and the dry eye services from How it works, and doesn’t say whether contagious pink eye is seen at the office.",
+      "forNow": "The guide doesn’t say if we see pink eye that spreads.",
       "choices": [
         {
           "ask": "Does the practice see red eyes and pink eye, including the contagious kind?",
@@ -6552,9 +6552,9 @@
     {
       "id": "Q75",
       "topic": "Removing calcium deposits",
-      "text": "The Eye Surface Therapy page says a deposit that causes symptoms is removed by an eye doctor with a fine needle, followed by prescribed medication and follow-up visits. Does Dr. Woo remove calcium deposits at the office? If so, may the guide say numbing drops are used, and how many follow-up visits are usual? The guide leaves out that page’s Taiwan statistics.",
+      "text": "Does Dr. Woo remove calcium deposits at the office? May we say numbing drops are used? How many follow-up visits are usual?",
       "for": "practice",
-      "forNow": "The guide describes removal as the Eye Surface Therapy page does and says “Dr. Woo can check it and tell you your options,” without saying it’s done at the office.",
+      "forNow": "The guide says “Dr. Woo can check it and tell you your options.”",
       "choices": [
         {
           "ask": "Does Dr. Woo remove calcium deposits at the office?",
@@ -6584,9 +6584,9 @@
     {
       "id": "Q76",
       "topic": "Tear duct procedures",
-      "text": "How it works lists “Flushing the tear ducts and under the eyelids” and “Tear duct blockage procedure” (淚管阻塞術) under dry eye care, and the Eye Surface Therapy page describes widening a narrow tear-duct opening with minor surgery and placing a silicone tube. Which of these are done at the practice? In plain words, what is the “tear duct blockage procedure”: treating a blocked tear duct, or placing small plugs that partly close the tear ducts to keep tears on the eye (a dry eye treatment)? Are any of these done for babies or young children?",
+      "text": "In plain words, what is the “tear duct blockage procedure” (淚管阻塞術)? Is it small plugs that keep tears on the eye, or a treatment for a blocked tear duct? Which of these do you do here: flushing, the blockage procedure, widening the opening, or placing a silicone tube? Do you do any of them for babies or young children?",
       "for": "practice",
-      "forNow": "The dry eye guide lists “a tear duct blockage procedure” in the site’s words without explaining it. The tear-duct guide names only the flushing as part of the office’s care, describes the other treatments as the Eye Surface Therapy page does, and says Dr. Woo can tell you your options, including whether you need another specialist.",
+      "forNow": "The dry eye guide names the procedure but doesn’t explain it. The tear-duct guide says Dr. Woo can tell you your options.",
       "choices": [
         {
           "ask": "The “tear duct blockage procedure” means",
@@ -6635,9 +6635,9 @@
     {
       "id": "Q77",
       "topic": "Ortho-K for adults",
-      "text": "The Home page says ages 5–45, for children and adults; How it works says “Ortho-K for children, ages 7–18.” The adult guide quotes both. Does Dr. Woo fit Ortho-K for adults, and up to what age? For what kinds of prescriptions (for example, how much nearsightedness or astigmatism)? Are there reasons he’d advise an adult against it (such as dry eye)? Do adults follow the same six treatment steps, including the three-to-six-month correction phase? We won’t change either age range on the site.",
+      "text": "Do you fit Ortho-K for adults? Up to what age? For what prescriptions? Who should not try it, such as people with dry eye? Do adults follow the same six steps? We won’t change the age ranges on the site.",
       "for": "practice",
-      "forNow": "The guide quotes the Home page’s 5–45, says Dr. Woo decides after a full eye exam, repeats the six steps from How it works, and makes no claims about results.",
+      "forNow": "The guide says ages 5–45, and that Dr. Woo decides after a full eye exam.",
       "choices": [
         {
           "ask": "Does Dr. Woo fit Ortho-K for adults?",
@@ -6673,9 +6673,9 @@
     {
       "id": "Q78",
       "topic": "Eyelid surgery for ectropion",
-      "text": "The Eye Surface Therapy page lists “Surgery to correct an outward-turning eyelid.” Is eyelid surgery done at the practice, or does Dr. Woo refer patients to an eyelid surgeon? What does the office do for ectropion (exam, drops or ointment, follow-up)?",
+      "text": "Do you do surgery for an eyelid that turns out (ectropion), or send patients to an eyelid surgeon? What do you do for it in the office?",
       "for": "practice",
-      "forNow": "The guide describes the signs, says surgery is the usual lasting fix, and says “We can check it and tell you your options,” without saying where surgery is done.",
+      "forNow": "The guide doesn’t say where surgery is done.",
       "choices": [
         {
           "ask": "Eyelid surgery for ectropion",
@@ -6694,9 +6694,9 @@
     {
       "id": "Q79",
       "topic": "Adults and older adults as patients",
-      "text": "Several family eye health guides invite parents and grandparents to call about their own eyes: red eyes, ingrown eyelashes, watery eyes, a sagging eyelid. Apart from dry eye care (“for children and adults” on How it works) and Ortho-K, does the practice see adults and seniors for these problems? Can a parent book a visit for themselves at the same time as their child?",
+      "text": "Do you see adults and seniors for problems like red eyes, watery eyes, ingrown eyelashes or a sagging eyelid? Can a parent book a visit at the same time as their child?",
       "for": "practice",
-      "forNow": "The guides invite adults to call about the problems on the Eye Surface Therapy page and about dry eye, and don’t mention routine eye exams for adults.",
+      "forNow": "The guides invite adults to call. They don’t mention routine eye exams for adults.",
       "choices": [
         {
           "ask": "Does the practice see adults and seniors for these problems?",
@@ -6728,9 +6728,9 @@
     {
       "id": "Q80",
       "topic": "The Home page sentence about children with a family history",
-      "text": "The opening paragraph of the Chinese Home page ends with 「對於有遺傳性近視家族史的兒童，更是高效控制近視的最佳方案」 (Simplified: 「对于有遗传性近视家族史的儿童，更是高效控制近视的最佳方案」). In English that reads roughly “for children with a family history of nearsightedness, it is the top choice for highly effective control of nearsightedness.” The English Home page says “for children with a family history of nearsightedness it is the best option for effective control.” The practice asked for this wording in October, and it is on the live site in all three languages. Everywhere else, the site avoids superlatives and wording about controlling nearsightedness, and the attorney may want to see this sentence too. Would you like to keep it as it is, soften it, or remove it? A softer version, the same in all three languages: “For children with a family history of nearsightedness, Dr. Woo checks after a full eye exam whether Ortho-K is a good fit.” (繁體：「對於有遺傳性近視家族史的兒童，胡醫師會在完整的眼睛檢查後，評估角膜塑型是否適合。」 简体：「对于有遗传性近视家族史的儿童，胡医生会在完整的眼睛检查后，评估角膜塑形镜是否适合。」) We won’t change the live site until you answer.",
+      "text": "The Home page says: “for children with a family history of nearsightedness it is the best option for effective control.” The Chinese pages say 「更是高效控制近視的最佳方案」 (简体：「更是高效控制近视的最佳方案」). You asked for this line in October, and it is live in all three languages. Everywhere else we avoid claims like this one, and the attorney may want to see it. Should we keep it, soften it or remove it? The softer line: “For children with a family history of nearsightedness, Dr. Woo checks after a full eye exam whether Ortho-K is a good fit.” (繁體：「對於有遺傳性近視家族史的兒童，胡醫師會在完整的眼睛檢查後，評估角膜塑型是否適合。」 简体：「对于有遗传性近视家族史的儿童，胡医生会在完整的眼睛检查后，评估角膜塑形镜是否适合。」)",
       "for": "practice",
-      "forNow": "The live Home page keeps the sentence as it is, in all three languages.",
+      "forNow": "The live Home page keeps the line in all three languages until you answer.",
       "live": [
         {
           "href": "/zh-hant/",
