@@ -10,12 +10,13 @@ import type { SentAnswers } from './answers';
 export const NODDING_SCRIPT = 'https://nodding.pasadenaworks.com/v1/nodding.js';
 export const NODDING_SITE = 'ortho-1234';
 
-/** The version line in Nodding's panel. Raise the version when reviewers would notice a change. The build is the commit
- *  this copy was made from: the review copy is rebuilt on a timer, so counting builds would mean nothing. */
+/** The version line in Nodding's panel. Raise the version when reviewers would notice a change. The build is the
+ *  number of the last pull request merged, so it goes up with every change. The review copy is rebuilt on a timer, so
+ *  counting builds would mean nothing. A commit made without a pull request shows its short code instead. */
 export const SITE_VERSION = '1.0';
 export function siteRelease(git: (args: string) => string): { release: string; updated: string } {
   const ask = (args: string) => { try { return git(args).trim(); } catch { return ''; } };
-  const build = ask('rev-parse --short=7 HEAD');
+  const build = /^Merge pull request #(\d+)|\(#(\d+)\)$/.exec(ask('log -1 --format=%s'))?.slice(1).find(Boolean) ?? ask('rev-parse --short=7 HEAD');
   return { release: `Version ${SITE_VERSION}${build ? ` · Build ${build}` : ''}`, updated: ask('log -1 --format=%cI') };
 }
 

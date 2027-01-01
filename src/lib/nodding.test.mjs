@@ -45,8 +45,11 @@ test('bannerWords: each state in plain words', () => {
   assert.match(w({ state: 'approved', approval: { created_at: at('02'), author: { name: null, email: 'a@example.com' } } }).detail, /^by a@example\.com,/);
 });
 
-test('the version line names the version and the commit, and copes without git', () => {
-  const git = (a) => (a.startsWith('rev-parse') ? 'abc1234\n' : '2026-12-30T14:00:00-08:00\n');
-  assert.deepEqual(siteRelease(git), { release: 'Version 1.0 · Build abc1234', updated: '2026-12-30T14:00:00-08:00' });
+test('the version line names the version and the last pull request, and copes without git', () => {
+  const git = (subject) => (a) => (a.startsWith('rev-parse') ? 'abc1234\n' : a.endsWith('%s') ? `${subject}\n` : '2026-12-30T14:00:00-08:00\n');
+  const updated = '2026-12-30T14:00:00-08:00';
+  assert.deepEqual(siteRelease(git('Review: a change (#101)')), { release: 'Version 1.0 · Build 101', updated });
+  assert.deepEqual(siteRelease(git('Merge pull request #100 from x/y')), { release: 'Version 1.0 · Build 100', updated });
+  assert.deepEqual(siteRelease(git('Fix Q3 and #12 wording')), { release: 'Version 1.0 · Build abc1234', updated });
   assert.deepEqual(siteRelease(() => { throw new Error('no git'); }), { release: 'Version 1.0', updated: '' });
 });
